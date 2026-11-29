@@ -1755,6 +1755,22 @@ page("compare/smile-vs-loyaltylion/index.html",
      "Loyalty app prices at the same order volume: Smile.io's free start and $999 top band against LoyaltyLion's $199 start and $50 steps. The cheaper option flips at 2,501 orders, where Smile.io steps up $550 a month.",
      loy_body, "../../")
 
+
+# --- truthful lastmod: hash each page, keep the date it last actually changed ---
+import hashlib as _hl, json as _jsonlm, datetime as _dtlm
+_lm_path = root / "data" / "pagehash.json"
+_lm = {}
+if _lm_path.exists():
+    try: _lm = _jsonlm.loads(_lm_path.read_text())
+    except Exception: _lm = {}
+_today = _dtlm.date.today().isoformat()
+def lastmod_for(rel, content):
+    h = _hl.sha256(content.encode("utf-8")).hexdigest()[:16]
+    rec = _lm.get(rel)
+    if not rec or rec.get("h") != h:
+        _lm[rel] = {"h": h, "d": _today}
+    return _lm[rel]["d"]
+
 # --- sitemap ---
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
@@ -1764,8 +1780,14 @@ for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u, pri in urls:
-    sm.append(f"  <url><loc>{base}/{u}</loc><lastmod>{checked}</lastmod><priority>{pri}</priority></url>")
+    _f = root / (u if u.endswith('.html') else u.rstrip('/') + '/index.html')
+    try:
+        _lm_date = lastmod_for(u, _f.read_text(encoding='utf-8'))
+    except Exception:
+        _lm_date = checked
+    sm.append(f"  <url><loc>{base}/{u}</loc><lastmod>{_lm_date}</lastmod><priority>{pri}</priority></url>")
 sm.append("</urlset>")
 (root/"sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
 (root/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
 print("sitemap written:", len(urls), "urls")
+_lm_path.write_text(_jsonlm.dumps(_lm, indent=1, sort_keys=True))
