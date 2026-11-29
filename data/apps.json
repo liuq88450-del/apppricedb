@@ -1,571 +1,699 @@
 {
-  "checked": "2026-11-27",
-  "apps": {
-    "klaviyo": {
-      "name": "Klaviyo",
-      "category": "Email & SMS marketing",
-      "source": "https://www.klaviyo.com/pricing",
-      "billing_unit": "active profiles (contacts who can receive marketing email)",
-      "plans": [
-        {
-          "name": "Free",
-          "price": "$0",
-          "includes": "250 active profiles, 500 email sends/month, $5 of SMS/MMS credit/month"
-        },
-        {
-          "name": "Email",
-          "price": "from $20/mo",
-          "includes": "500 active profiles, expanded email send capacity"
-        },
-        {
-          "name": "Email + SMS",
-          "price": "from $35/mo",
-          "includes": "500 active profiles, email plus SMS/MMS credits"
-        }
-      ],
-      "notes": [
-        "Every plan is priced by contact count, not by seats: above the entry tier the price rises with active profiles and is shown only in Klaviyo's own pricing calculator.",
-        "Exceeding the free plan's 250 profiles or 500 sends switches the account to a paid plan, it does not just throttle sending."
-      ],
-      "checked": "2026-11-21"
+ "checked": "2026-11-27",
+ "apps": {
+  "klaviyo": {
+   "name": "Klaviyo",
+   "category": "Email & SMS marketing",
+   "source": "https://www.klaviyo.com/pricing",
+   "billing_unit": "active profiles (contacts who can receive marketing email)",
+   "plans": [
+    {
+     "name": "Free",
+     "price": "$0",
+     "includes": "250 active profiles, 500 email sends/month, $5 of SMS/MMS credit/month"
     },
-    "gorgias": {
-      "name": "Gorgias",
-      "category": "Helpdesk for ecommerce",
-      "source": "https://www.gorgias.com/pricing",
-      "billing_unit": "support tickets per month",
-      "plans": [
-        {
-          "name": "Starter",
-          "price": "$10/mo",
-          "includes": "50 tickets/month included; $0.40 per-ticket overage; monthly billing only"
-        },
-        {
-          "name": "Basic",
-          "price": "$60/mo ($50/mo billed annually)",
-          "includes": "300 tickets/month included; $0.40 per-ticket overage"
-        },
-        {
-          "name": "Pro",
-          "price": "$360/mo ($300/mo billed annually)",
-          "includes": "2,000 tickets/month included; $0.36 per-ticket overage"
-        },
-        {
-          "name": "Enterprise",
-          "price": "custom quote",
-          "includes": "5,000 tickets/month included; $0.36 per-ticket overage"
-        }
-      ],
-      "notes": [
-        "AI Agent interactions are billed on top of the plan: $0.90 each on annual plans, $1.00 each on monthly plans.",
-        "A ticket is not the same unit as an AI interaction, and each AI interaction also counts against ticket volume — a detail most pricing roundups leave out."
-      ],
-      "checked": "2026-11-21"
+    {
+     "name": "Email",
+     "price": "from $20/mo",
+     "includes": "500 active profiles, expanded email send capacity"
     },
-    "vitals": {
-      "name": "Vitals",
-      "category": "All-in-one Shopify app bundle",
-      "source": "https://www.vitals.app/pricing",
-      "billing_unit": "monthly orders in the store",
-      "plans": [
-        {
-          "name": "Up to 200 orders",
-          "price": "$29.99/mo",
-          "includes": "All 40+ Vitals apps"
-        },
-        {
-          "name": "201–1,000 orders",
-          "price": "$79/mo",
-          "includes": "All 40+ Vitals apps"
-        },
-        {
-          "name": "1,001–5,000 orders",
-          "price": "$179/mo",
-          "includes": "All 40+ Vitals apps"
-        },
-        {
-          "name": "5,001+ orders",
-          "price": "$299/mo",
-          "includes": "All 40+ Vitals apps"
-        }
-      ],
-      "notes": [
-        "Vitals bills by order volume, not by feature: the feature set does not change between tiers, only the price.",
-        "Because it bundles 40+ apps, the comparison that matters is Vitals against the sum of the individual apps it replaces, not against any single app."
-      ],
-      "checked": "2026-11-13",
-      "affiliate_url": "https://vitals.app/shopify/18168872"
-    },
-    "judge.me": {
-      "name": "Judge.me",
-      "category": "Product reviews",
-      "source": "https://judge.me/pricing",
-      "billing_unit": "flat monthly fee (not order or review volume)",
-      "plans": [
-        {
-          "name": "Free",
-          "price": "$0",
-          "includes": "Unlimited review requests, photo and video reviews, SEO rich snippets"
-        },
-        {
-          "name": "Awesome",
-          "price": "$15/mo",
-          "includes": "Customisable email editor, automatic review reminders, Google Shopping integration, full widget customisation"
-        }
-      ],
-      "notes": [
-        "Judge.me prices by plan, not by order volume: a store doing 50 orders a month and one doing 5,000 pay the same $15 on the Awesome plan.",
-        "The free plan is not a trial; the vendor describes it as a permanent tier with unlimited review requests, so the paid tier is bought for automation and integrations rather than for volume."
-      ],
-      "checked": "2026-11-13"
-    },
-    "upsell.com": {
-      "name": "Upsell.com (formerly ReConvert)",
-      "category": "Upsells & cross-sell",
-      "source": "https://upsell.com/pricing",
-      "billing_unit": "order volume, with plan names tied to store size",
-      "plans": [
-        {
-          "name": "Growth",
-          "price": "starts free",
-          "includes": "Launch to 2,000 orders"
-        },
-        {
-          "name": "Scale",
-          "price": "$299/mo ($249/mo billed annually)",
-          "includes": "Growing brands"
-        },
-        {
-          "name": "Elite",
-          "price": "$899/mo ($749/mo billed annually)",
-          "includes": "High-volume merchants"
-        },
-        {
-          "name": "Enterprise",
-          "price": "custom quote",
-          "includes": "20,000+ orders / custom needs"
-        }
-      ],
-      "notes": [
-        "The annual saving is real but only on the two paid tiers: Scale drops from $299 to $249 a month, Elite from $899 to $749.",
-        "The company renamed from ReConvert to Upsell.com; most affiliate roundups still use the old name and old links."
-      ],
-      "checked": "2026-11-21"
-    },
-    "weglot": {
-      "name": "Weglot",
-      "category": "Translation & multilingual storefronts",
-      "source": "https://www.weglot.com/pricing",
-      "billing_unit": "translated words, shown as fixed plans",
-      "plans": [
-        {
-          "name": "Free",
-          "price": "€0 / $0",
-          "includes": "14-day trial of the paid product, 2,000 translated words"
-        },
-        {
-          "name": "Starter",
-          "price": "€15/mo ($17), €150/yr ($170)",
-          "includes": "Personal or early-stage sites"
-        },
-        {
-          "name": "Business",
-          "price": "€29/mo ($32), €290/yr ($320)",
-          "includes": "Small businesses ready to go multilingual"
-        },
-        {
-          "name": "Pro",
-          "price": "€79/mo ($87), €790/yr ($870)",
-          "includes": "Higher-volume translation needs"
-        }
-      ],
-      "notes": [
-        "Weglot prices in EUR and USD side by side, both excluding VAT — a store in the EU pays the VAT on top, which changes the real cost by roughly a fifth.",
-        "The free tier is a 14-day trial of the paid product rather than a permanent plan, unlike Klaviyo or Judge.me."
-      ],
-      "checked": "2026-11-21"
-    },
-    "postscript": {
-      "name": "Postscript",
-      "category": "SMS & RCS marketing",
-      "source": "https://www.postscript.io/pricing",
-      "billing_unit": "flat plan fee plus a monthly minimum spend and per-message rates",
-      "plans": [
-        {
-          "name": "Starter",
-          "price": "$0/mo + $49 monthly minimum spend",
-          "includes": "2 opt-in keywords, branded short-link subdomain"
-        },
-        {
-          "name": "Growth",
-          "price": "$100/mo",
-          "includes": "Starter features plus unlimited opt-in keywords, live chat and email support"
-        },
-        {
-          "name": "Professional",
-          "price": "$500/mo",
-          "includes": "Carrier fees, dedicated toll-free number, migration and onboarding"
-        },
-        {
-          "name": "Postscript AI",
-          "price": "$699/mo",
-          "includes": "Bundle of all Postscript AI products, per-message rates still apply"
-        }
-      ],
-      "notes": [
-        "The plan fee is not the bill: messages are charged at per-message rates on top, and the Starter tier also carries a $49 monthly minimum spend.",
-        "A $0/mo headline plan is the one most likely to mislead a store owner comparing SMS apps by sticker price.",
-        "A short code costs $750/month through the carriers on top of the plan — a figure most SMS pricing roundups omit entirely."
-      ],
-      "checked": "2026-11-11"
-    },
-    "yotpo": {
-      "name": "Yotpo",
-      "category": "Reviews, loyalty and UGC",
-      "source": "https://www.yotpo.com/pricing/",
-      "billing_unit": "product line plus monthly order volume",
-      "plans": [
-        {
-          "name": "Reviews & UGC",
-          "price": "free up to 50 monthly orders, paid from $15/mo",
-          "includes": "Review collection and display"
-        },
-        {
-          "name": "Loyalty & Referrals",
-          "price": "free plan, paid tiers from $199/mo",
-          "includes": "Points, referrals and VIP tiers"
-        },
-        {
-          "name": "Discover",
-          "price": "custom quote",
-          "includes": "Yotpo's discovery/shopping product"
-        }
-      ],
-      "notes": [
-        "Yotpo is not one price: each product line is priced separately, so a store using reviews and loyalty pays two subscriptions.",
-        "Its 'free plan' is capped by monthly order volume (50), which means a growing store crosses into paid without changing anything."
-      ],
-      "checked": "2026-11-11"
-    },
-    "help-scout": {
-      "name": "Help Scout",
-      "category": "Support helpdesk (incl. Shopify integration)",
-      "source": "https://www.helpscout.com/pricing/",
-      "billing_unit": "user seats, plus paid add-ons for extra inboxes and docs sites",
-      "plans": [
-        {
-          "name": "Free",
-          "price": "$0",
-          "includes": "Core shared inbox for a very small team"
-        },
-        {
-          "name": "Standard",
-          "price": "$25 per user/mo",
-          "includes": "Multiple inboxes, live chat and SMS, one basic SLA, AI inbox assistant"
-        },
-        {
-          "name": "Plus",
-          "price": "$45 per user/mo",
-          "includes": "Advanced workflows, two advanced SLAs, customer portal, unlimited AI drafts"
-        },
-        {
-          "name": "Pro",
-          "price": "$75 per user/mo",
-          "includes": "Unlimited workflows and SLA policies, highest scale and security tier"
-        }
-      ],
-      "notes": [
-        "Help Scout bills per seat, not per conversation: a five-person support team on Plus pays $225/mo before any add-ons, and Gorgias at the same volume can be far cheaper or far more expensive depending on ticket count.",
-        "Extra inboxes cost $10/mo each and extra docs sites $20/mo each, on top of the per-seat price; annual billing takes about 16% off."
-      ],
-      "checked": "2026-11-13"
-    },
-    "fera.ai": {
-      "name": "Fera",
-      "category": "Product reviews",
-      "source": "https://fera.ai/pricing",
-      "billing_unit": "monthly order volume, with every feature included at every tier",
-      "plans": [
-        {
-          "name": "Startup",
-          "price": "$9/mo",
-          "includes": "Up to 200 orders/mo, unlimited reviews, unlimited users, AI review moderation"
-        },
-        {
-          "name": "Small",
-          "price": "$29/mo",
-          "includes": "Up to 2,000 orders/mo, plus AI review replies"
-        },
-        {
-          "name": "Medium",
-          "price": "$99/mo",
-          "includes": "Up to 20,000 orders/mo, plus product grouping"
-        },
-        {
-          "name": "Semi-large",
-          "price": "$199/mo",
-          "includes": "Up to 50,000 orders/mo, all features"
-        },
-        {
-          "name": "Large",
-          "price": "$299/mo",
-          "includes": "Up to 100,000 orders/mo, all features"
-        }
-      ],
-      "notes": [
-        "Fera's free trial is temporary: there is no permanent free plan, unlike Judge.me or Klaviyo, so the $9 Startup tier is the real floor.",
-        "Yearly billing takes 30% off, which is the largest published annual discount among the review apps we have checked.",
-        "Order-volume tiers are wide (200 to 2,000 orders is a single step), so most growing stores jump from $9 to $29 in one month."
-      ],
-      "checked": "2026-11-21"
-    },
-    "loyaltylion": {
-      "name": "LoyaltyLion",
-      "category": "Loyalty and rewards",
-      "source": "https://loyaltylion.com/pricing",
-      "billing_unit": "monthly order volume (the Classic base price covers 500 orders/month)",
-      "plans": [
-        {
-          "name": "Classic",
-          "price": "$199/mo",
-          "includes": "500 orders/month, branded loyalty page built for you, pre-built earning rules, Klaviyo integration, dedicated onboarding support"
-        },
-        {
-          "name": "Advanced",
-          "price": "custom quote",
-          "includes": "All of Classic plus VIP tiers, points on product pages, enhanced Shopify POS, translations for 130+ languages, performance reviews twice a year on request"
-        },
-        {
-          "name": "Plus",
-          "price": "custom quote",
-          "includes": "All of Advanced plus AI-recommended rewards, discounts and send timing, Advanced Klaviyo Events, automated LoyaltyLion Flows, quarterly strategic advice"
-        }
-      ],
-      "notes": [
-        "Only Classic has a published price. The page asks for your monthly order volume first and uses it to price and recommend a plan, so the number you see moves with store size.",
-        "Advanced and Plus are both 'talk to sales' plans. There is no published rate card for either, which means the jump from $199 depends on your order volume and how you negotiate.",
-        "The volume slider runs from 500 to 1M+ orders a month, so the $199 entry point only applies to the smallest band."
-      ],
-      "checked": "2026-11-21"
-    },
-    "recharge": {
-      "name": "Recharge",
-      "category": "Subscriptions",
-      "source": "https://rechargepayments.com/pricing/",
-      "billing_unit": "monthly plan fee plus a percentage and a fixed fee on every transaction",
-      "plans": [
-        {
-          "name": "Starter",
-          "price": "$149/mo + 1.50% + $0.20 per transaction",
-          "includes": "Subscription widget, no-code customer portal, upsell and cross-sell tools, cancellation prevention, failed payment recovery"
-        },
-        {
-          "name": "Scale",
-          "price": "$499/mo",
-          "includes": "Scaling brands optimising subscription strategy; the pricing block does not quote a processing rate for this tier"
-        },
-        {
-          "name": "Custom",
-          "price": "volume-based rates",
-          "includes": "High-volume subscription brands; contact sales"
-        }
-      ],
-      "notes": [
-        "The $149 is the cheapest part. At 1,000 subscription orders a month with a $60 average order, the processing fee alone is 1.50% of $60,000 ($900) plus 1,000 x $0.20 ($200), so the real monthly bill is about $1,249, not $149.",
-        "The percentage means the bill rises with revenue, not with usage: a good month costs more than a quiet one on the same plan.",
-        "SMS is metered separately at +$0.03 per segment in the US and Canada and +$0.06 internationally.",
-        "No processing rate is shown for the Scale tier in the pricing block, so its all-in cost cannot be computed from the page."
-      ],
-      "checked": "2026-11-27"
-    },
-    "tidio": {
-      "name": "Tidio",
-      "category": "Live chat and AI support",
-      "source": "https://www.tidio.com/pricing/",
-      "billing_unit": "AI + human conversations per month (both draw on one pool)",
-      "plans": [
-        {
-          "name": "Starter AI",
-          "price": "from $33/mo on annual billing ($390/yr)",
-          "includes": "50 AI + human conversations/month, live chat and ticketing, Lyro for chat and email, basic analytics, 7-day free trial"
-        },
-        {
-          "name": "Growth AI",
-          "price": "from $63/mo on annual billing ($750/yr)",
-          "includes": "100 conversations to start, scalable up to 1,000; advanced analytics, routing workflows, user permissions, native Shopify actions"
-        },
-        {
-          "name": "Plus AI",
-          "price": "from $300/mo plus monthly usage",
-          "includes": "Custom conversation volume, dedicated success manager, departments, multiproject, OpenAPI, custom branding; contact sales"
-        }
-      ],
-      "notes": [
-        "AI-handled conversations and human conversations come out of the same monthly allowance, so switching more traffic to the bot does not buy you extra capacity.",
-        "The quoted numbers are the smallest conversation band. The page asks you to pick a volume, so the real price moves as your support load grows.",
-        "Plus AI carries usage charges on top of the $300 platform fee, which makes it the hardest plan to budget from the page alone.",
-        "Prices above are the annual-billing figures; monthly billing costs more for the same volume."
-      ],
-      "checked": "2026-11-27"
-    },
-    "searchanise": {
-      "name": "Searchanise",
-      "category": "Site search and filters",
-      "source": "https://searchanise.io/pricing/",
-      "billing_unit": "number of active products in your Shopify catalog",
-      "plans": [
-        {
-          "name": "Free",
-          "price": "$0",
-          "includes": "Free for development and standard store types"
-        },
-        {
-          "name": "Basic",
-          "price": "$16/mo annual, $19/mo monthly",
-          "includes": "Up to 1,500 products"
-        },
-        {
-          "name": "Essential",
-          "price": "$33/mo annual, $39/mo monthly",
-          "includes": "Up to 7,500 products"
-        },
-        {
-          "name": "Advanced",
-          "price": "$74/mo annual, $89/mo monthly",
-          "includes": "Up to 15,000 products"
-        },
-        {
-          "name": "Growth",
-          "price": "$116/mo annual, $139/mo monthly",
-          "includes": "Up to 30,000 products"
-        },
-        {
-          "name": "Pro",
-          "price": "$174/mo annual, $209/mo monthly",
-          "includes": "Up to 50,000 products"
-        },
-        {
-          "name": "Premium",
-          "price": "$291/mo annual, $349/mo monthly",
-          "includes": "Up to 300,000 products"
-        }
-      ],
-      "notes": [
-        "The plan is set by catalog size, not by searches or traffic: a store pays the same whether it gets 100 visitors or 10,000.",
-        "The count only includes products that are Active, assigned to the Online Store channel, and not excluded by tag. Draft or hidden products do not push you up a tier, but the moment you switch a collection live they might.",
-        "Annual billing saves up to 17% and the page offers a free site search audit with an annual subscription.",
-        "14-day free trial with no card required."
-      ],
-      "checked": "2026-11-27",
-      "affiliate_url": "https://searchanise.io?fpr=youquan-43bdb8"
-    },
-    "smile.io": {
-      "name": "Smile.io",
-      "category": "Loyalty and referrals",
-      "source": "https://smile.io/pricing",
-      "billing_unit": "monthly order volume (paid, unpaid and refunded orders all count)",
-      "plans": [
-        {
-          "name": "Free",
-          "price": "$0",
-          "includes": "Up to 200 orders/mo, points and referral basics"
-        },
-        {
-          "name": "Essential",
-          "price": "$15/mo",
-          "includes": "Up to 500 orders/mo"
-        },
-        {
-          "name": "Standard",
-          "price": "$79/mo",
-          "includes": "Up to 1,000 orders/mo"
-        },
-        {
-          "name": "Growth",
-          "price": "$199/mo",
-          "includes": "Up to 2,500 orders/mo, extra orders $20 per 100"
-        },
-        {
-          "name": "Smile Plus",
-          "price": "$999/mo (annual billing)",
-          "includes": "Up to 7,500 orders/mo, extra orders $5 per 100"
-        },
-        {
-          "name": "Enterprise",
-          "price": "custom quote",
-          "includes": "Above 7,500 orders/mo"
-        }
-      ],
-      "notes": [
-        "The order count includes unpaid and refunded orders. Smile's own wording is that orders count whether they are paid, unpaid, or refunded, so a store with heavy abandoned-checkout or refund volume can be pushed up a tier by orders that never turned into revenue.",
-        "The pricing page shows extra orders as purchasable on Growth ($20 per 100) and Smile Plus ($5 per 100), and shows extra orders as not included on Free, Essential and Standard. Treat that as the page's structure rather than a promise about what a sales conversation can arrange.",
-        "Tiers differ in features as well as order capacity, so moving up to gain capacity also changes what is included; Smile Plus is listed as annual billing, and the annual discount for the other tiers is not published on the pricing page."
-      ],
-      "checked": "2026-11-29"
-    },
-    "loox": {
-      "name": "Loox",
-      "category": "Product reviews",
-      "source": "https://loox.app/pricing",
-      "billing_unit": "orders per 30-day cycle, with a separate monthly email quota",
-      "plans": [
-        {
-          "name": "Beginner",
-          "price": "$0",
-          "includes": "Up to 500 fulfilled orders in total, 2,000 review-request emails/mo"
-        },
-        {
-          "name": "Convert",
-          "price": "$49.99/mo",
-          "includes": "300 orders per 30-day cycle, extra orders $50 per 300"
-        },
-        {
-          "name": "Unlimited",
-          "price": "$299.99/mo",
-          "includes": "No order cap"
-        }
-      ],
-      "notes": [
-        "Billing follows a 30-day cycle rather than the calendar month (Loox's FAQ ties it to Shopify's subscription billing period), so the period that bills you does not line up with the month you plan in.",
-        "A review-request email is consumed per completed order, and the email quota runs in parallel with the order allowance: a store can hit the email cap while still inside its order allowance, or the reverse.",
-        "The Beginner tier's order limit is a total of 500 fulfilled orders, not 500 per month, so it does not renew. When the 2,000-email monthly quota is reached, review requests pause, and requests left unsent for more than 30 days can be marked as missed."
-      ],
-      "checked": "2026-11-29"
-    },
-    "referralcandy": {
-      "name": "ReferralCandy",
-      "category": "Referral marketing",
-      "source": "https://www.referralcandy.com/pricing",
-      "billing_unit": "flat monthly fee plus a percentage of the revenue referrals generate",
-      "plans": [
-        {
-          "name": "Basic",
-          "price": "$39/mo + 10.5% of referral sales",
-          "includes": "Referral tracking, rewards, one shop"
-        },
-        {
-          "name": "Grow",
-          "price": "$79/mo + 3.5% of referral sales",
-          "includes": "Higher volume, lower success fee"
-        },
-        {
-          "name": "Scale",
-          "price": "$249/mo + 1.5% of referral sales",
-          "includes": "Multi-shop and larger programmes"
-        },
-        {
-          "name": "Enterprise",
-          "price": "$799/mo + 0.25% of referral sales",
-          "includes": "Custom rollout"
-        }
-      ],
-      "notes": [
-        "This vendor charges a success fee on top of the plan: the monthly fee is only part of the bill. The percentage applies to the revenue referrals produce, so the cost rises with performance rather than with order volume.",
-        "There is no order-volume tier and therefore no overage: you never pay a penalty for crossing a threshold, but you do pay more every month your referrals sell more.",
-        "Pricing is month-to-month only; the pricing page states no annual option. Additional shops are $20/month each, charged at the main store's success-fee rate.",
-        "The success fee is calculated on the subtotal of referred net-new customers' first three paid orders, after discounts and excluding shipping and tax, per the vendor's pricing page."
-      ],
-      "checked": "2026-11-29"
+    {
+     "name": "Email + SMS",
+     "price": "from $35/mo",
+     "includes": "500 active profiles, email plus SMS/MMS credits"
     }
+   ],
+   "notes": [
+    "Every plan is priced by contact count, not by seats: above the entry tier the price rises with active profiles and is shown only in Klaviyo's own pricing calculator.",
+    "Exceeding the free plan's 250 profiles or 500 sends switches the account to a paid plan, it does not just throttle sending."
+   ],
+   "checked": "2026-11-21"
+  },
+  "gorgias": {
+   "name": "Gorgias",
+   "category": "Helpdesk for ecommerce",
+   "source": "https://www.gorgias.com/pricing",
+   "billing_unit": "support tickets per month",
+   "plans": [
+    {
+     "name": "Starter",
+     "price": "$10/mo",
+     "includes": "50 tickets/month included; $0.40 per-ticket overage; monthly billing only"
+    },
+    {
+     "name": "Basic",
+     "price": "$60/mo ($50/mo billed annually)",
+     "includes": "300 tickets/month included; $0.40 per-ticket overage"
+    },
+    {
+     "name": "Pro",
+     "price": "$360/mo ($300/mo billed annually)",
+     "includes": "2,000 tickets/month included; $0.36 per-ticket overage"
+    },
+    {
+     "name": "Enterprise",
+     "price": "custom quote",
+     "includes": "5,000 tickets/month included; $0.36 per-ticket overage"
+    }
+   ],
+   "notes": [
+    "AI Agent interactions are billed on top of the plan: $0.90 each on annual plans, $1.00 each on monthly plans.",
+    "A ticket is not the same unit as an AI interaction, and each AI interaction also counts against ticket volume — a detail most pricing roundups leave out."
+   ],
+   "checked": "2026-11-21"
+  },
+  "vitals": {
+   "name": "Vitals",
+   "category": "All-in-one Shopify app bundle",
+   "source": "https://www.vitals.app/pricing",
+   "billing_unit": "monthly orders in the store",
+   "plans": [
+    {
+     "name": "Up to 200 orders",
+     "price": "$29.99/mo",
+     "includes": "All 40+ Vitals apps"
+    },
+    {
+     "name": "201–1,000 orders",
+     "price": "$79/mo",
+     "includes": "All 40+ Vitals apps"
+    },
+    {
+     "name": "1,001–5,000 orders",
+     "price": "$179/mo",
+     "includes": "All 40+ Vitals apps"
+    },
+    {
+     "name": "5,001+ orders",
+     "price": "$299/mo",
+     "includes": "All 40+ Vitals apps"
+    }
+   ],
+   "notes": [
+    "Vitals bills by order volume, not by feature: the feature set does not change between tiers, only the price.",
+    "Because it bundles 40+ apps, the comparison that matters is Vitals against the sum of the individual apps it replaces, not against any single app."
+   ],
+   "checked": "2026-11-13",
+   "affiliate_url": "https://vitals.app/shopify/18168872"
+  },
+  "judge.me": {
+   "name": "Judge.me",
+   "category": "Product reviews",
+   "source": "https://judge.me/pricing",
+   "billing_unit": "flat monthly fee (not order or review volume)",
+   "plans": [
+    {
+     "name": "Free",
+     "price": "$0",
+     "includes": "Unlimited review requests, photo and video reviews, SEO rich snippets"
+    },
+    {
+     "name": "Awesome",
+     "price": "$15/mo",
+     "includes": "Customisable email editor, automatic review reminders, Google Shopping integration, full widget customisation"
+    }
+   ],
+   "notes": [
+    "Judge.me prices by plan, not by order volume: a store doing 50 orders a month and one doing 5,000 pay the same $15 on the Awesome plan.",
+    "The free plan is not a trial; the vendor describes it as a permanent tier with unlimited review requests, so the paid tier is bought for automation and integrations rather than for volume."
+   ],
+   "checked": "2026-11-13"
+  },
+  "upsell.com": {
+   "name": "Upsell.com (formerly ReConvert)",
+   "category": "Upsells & cross-sell",
+   "source": "https://upsell.com/pricing",
+   "billing_unit": "order volume, with plan names tied to store size",
+   "plans": [
+    {
+     "name": "Growth",
+     "price": "starts free",
+     "includes": "Launch to 2,000 orders"
+    },
+    {
+     "name": "Scale",
+     "price": "$299/mo ($249/mo billed annually)",
+     "includes": "Growing brands"
+    },
+    {
+     "name": "Elite",
+     "price": "$899/mo ($749/mo billed annually)",
+     "includes": "High-volume merchants"
+    },
+    {
+     "name": "Enterprise",
+     "price": "custom quote",
+     "includes": "20,000+ orders / custom needs"
+    }
+   ],
+   "notes": [
+    "The annual saving is real but only on the two paid tiers: Scale drops from $299 to $249 a month, Elite from $899 to $749.",
+    "The company renamed from ReConvert to Upsell.com; most affiliate roundups still use the old name and old links."
+   ],
+   "checked": "2026-11-21"
+  },
+  "weglot": {
+   "name": "Weglot",
+   "category": "Translation & multilingual storefronts",
+   "source": "https://www.weglot.com/pricing",
+   "billing_unit": "translated words, shown as fixed plans",
+   "plans": [
+    {
+     "name": "Free",
+     "price": "€0 / $0",
+     "includes": "14-day trial of the paid product, 2,000 translated words"
+    },
+    {
+     "name": "Starter",
+     "price": "€15/mo ($17), €150/yr ($170)",
+     "includes": "Personal or early-stage sites"
+    },
+    {
+     "name": "Business",
+     "price": "€29/mo ($32), €290/yr ($320)",
+     "includes": "Small businesses ready to go multilingual"
+    },
+    {
+     "name": "Pro",
+     "price": "€79/mo ($87), €790/yr ($870)",
+     "includes": "Higher-volume translation needs"
+    }
+   ],
+   "notes": [
+    "Weglot prices in EUR and USD side by side, both excluding VAT — a store in the EU pays the VAT on top, which changes the real cost by roughly a fifth.",
+    "The free tier is a 14-day trial of the paid product rather than a permanent plan, unlike Klaviyo or Judge.me."
+   ],
+   "checked": "2026-11-21"
+  },
+  "postscript": {
+   "name": "Postscript",
+   "category": "SMS & RCS marketing",
+   "source": "https://www.postscript.io/pricing",
+   "billing_unit": "flat plan fee plus a monthly minimum spend and per-message rates",
+   "plans": [
+    {
+     "name": "Starter",
+     "price": "$0/mo + $49 monthly minimum spend",
+     "includes": "2 opt-in keywords, branded short-link subdomain"
+    },
+    {
+     "name": "Growth",
+     "price": "$100/mo",
+     "includes": "Starter features plus unlimited opt-in keywords, live chat and email support"
+    },
+    {
+     "name": "Professional",
+     "price": "$500/mo",
+     "includes": "Carrier fees, dedicated toll-free number, migration and onboarding"
+    },
+    {
+     "name": "Postscript AI",
+     "price": "$699/mo",
+     "includes": "Bundle of all Postscript AI products, per-message rates still apply"
+    }
+   ],
+   "notes": [
+    "The plan fee is not the bill: messages are charged at per-message rates on top, and the Starter tier also carries a $49 monthly minimum spend.",
+    "A $0/mo headline plan is the one most likely to mislead a store owner comparing SMS apps by sticker price.",
+    "A short code costs $750/month through the carriers on top of the plan — a figure most SMS pricing roundups omit entirely."
+   ],
+   "checked": "2026-11-11"
+  },
+  "yotpo": {
+   "name": "Yotpo",
+   "category": "Reviews, loyalty and UGC",
+   "source": "https://www.yotpo.com/pricing/",
+   "billing_unit": "product line plus monthly order volume",
+   "plans": [
+    {
+     "name": "Reviews & UGC",
+     "price": "free up to 50 monthly orders, paid from $15/mo",
+     "includes": "Review collection and display"
+    },
+    {
+     "name": "Loyalty & Referrals",
+     "price": "free plan, paid tiers from $199/mo",
+     "includes": "Points, referrals and VIP tiers"
+    },
+    {
+     "name": "Discover",
+     "price": "custom quote",
+     "includes": "Yotpo's discovery/shopping product"
+    }
+   ],
+   "notes": [
+    "Yotpo is not one price: each product line is priced separately, so a store using reviews and loyalty pays two subscriptions.",
+    "Its 'free plan' is capped by monthly order volume (50), which means a growing store crosses into paid without changing anything."
+   ],
+   "checked": "2026-11-11"
+  },
+  "help-scout": {
+   "name": "Help Scout",
+   "category": "Support helpdesk (incl. Shopify integration)",
+   "source": "https://www.helpscout.com/pricing/",
+   "billing_unit": "user seats, plus paid add-ons for extra inboxes and docs sites",
+   "plans": [
+    {
+     "name": "Free",
+     "price": "$0",
+     "includes": "Core shared inbox for a very small team"
+    },
+    {
+     "name": "Standard",
+     "price": "$25 per user/mo",
+     "includes": "Multiple inboxes, live chat and SMS, one basic SLA, AI inbox assistant"
+    },
+    {
+     "name": "Plus",
+     "price": "$45 per user/mo",
+     "includes": "Advanced workflows, two advanced SLAs, customer portal, unlimited AI drafts"
+    },
+    {
+     "name": "Pro",
+     "price": "$75 per user/mo",
+     "includes": "Unlimited workflows and SLA policies, highest scale and security tier"
+    }
+   ],
+   "notes": [
+    "Help Scout bills per seat, not per conversation: a five-person support team on Plus pays $225/mo before any add-ons, and Gorgias at the same volume can be far cheaper or far more expensive depending on ticket count.",
+    "Extra inboxes cost $10/mo each and extra docs sites $20/mo each, on top of the per-seat price; annual billing takes about 16% off."
+   ],
+   "checked": "2026-11-13"
+  },
+  "fera.ai": {
+   "name": "Fera",
+   "category": "Product reviews",
+   "source": "https://fera.ai/pricing",
+   "billing_unit": "monthly order volume, with every feature included at every tier",
+   "plans": [
+    {
+     "name": "Startup",
+     "price": "$9/mo",
+     "includes": "Up to 200 orders/mo, unlimited reviews, unlimited users, AI review moderation"
+    },
+    {
+     "name": "Small",
+     "price": "$29/mo",
+     "includes": "Up to 2,000 orders/mo, plus AI review replies"
+    },
+    {
+     "name": "Medium",
+     "price": "$99/mo",
+     "includes": "Up to 20,000 orders/mo, plus product grouping"
+    },
+    {
+     "name": "Semi-large",
+     "price": "$199/mo",
+     "includes": "Up to 50,000 orders/mo, all features"
+    },
+    {
+     "name": "Large",
+     "price": "$299/mo",
+     "includes": "Up to 100,000 orders/mo, all features"
+    }
+   ],
+   "notes": [
+    "Fera's free trial is temporary: there is no permanent free plan, unlike Judge.me or Klaviyo, so the $9 Startup tier is the real floor.",
+    "Yearly billing takes 30% off, which is the largest published annual discount among the review apps we have checked.",
+    "Order-volume tiers are wide (200 to 2,000 orders is a single step), so most growing stores jump from $9 to $29 in one month."
+   ],
+   "checked": "2026-11-21"
+  },
+  "loyaltylion": {
+   "name": "LoyaltyLion",
+   "category": "Loyalty and rewards",
+   "source": "https://loyaltylion.com/pricing",
+   "billing_unit": "monthly order volume (the Classic base price covers 500 orders/month)",
+   "plans": [
+    {
+     "name": "Classic",
+     "price": "$199/mo",
+     "includes": "500 orders/month, branded loyalty page built for you, pre-built earning rules, Klaviyo integration, dedicated onboarding support"
+    },
+    {
+     "name": "Advanced",
+     "price": "custom quote",
+     "includes": "All of Classic plus VIP tiers, points on product pages, enhanced Shopify POS, translations for 130+ languages, performance reviews twice a year on request"
+    },
+    {
+     "name": "Plus",
+     "price": "custom quote",
+     "includes": "All of Advanced plus AI-recommended rewards, discounts and send timing, Advanced Klaviyo Events, automated LoyaltyLion Flows, quarterly strategic advice"
+    }
+   ],
+   "notes": [
+    "Only Classic has a published price. The page asks for your monthly order volume first and uses it to price and recommend a plan, so the number you see moves with store size.",
+    "Advanced and Plus are both 'talk to sales' plans. There is no published rate card for either, which means the jump from $199 depends on your order volume and how you negotiate.",
+    "The volume slider runs from 500 to 1M+ orders a month, so the $199 entry point only applies to the smallest band."
+   ],
+   "checked": "2026-11-21"
+  },
+  "recharge": {
+   "name": "Recharge",
+   "category": "Subscriptions",
+   "source": "https://rechargepayments.com/pricing/",
+   "billing_unit": "monthly plan fee plus a percentage and a fixed fee on every transaction",
+   "plans": [
+    {
+     "name": "Starter",
+     "price": "$149/mo + 1.50% + $0.20 per transaction",
+     "includes": "Subscription widget, no-code customer portal, upsell and cross-sell tools, cancellation prevention, failed payment recovery"
+    },
+    {
+     "name": "Scale",
+     "price": "$499/mo",
+     "includes": "Scaling brands optimising subscription strategy; the pricing block does not quote a processing rate for this tier"
+    },
+    {
+     "name": "Custom",
+     "price": "volume-based rates",
+     "includes": "High-volume subscription brands; contact sales"
+    }
+   ],
+   "notes": [
+    "The $149 is the cheapest part. At 1,000 subscription orders a month with a $60 average order, the processing fee alone is 1.50% of $60,000 ($900) plus 1,000 x $0.20 ($200), so the real monthly bill is about $1,249, not $149.",
+    "The percentage means the bill rises with revenue, not with usage: a good month costs more than a quiet one on the same plan.",
+    "SMS is metered separately at +$0.03 per segment in the US and Canada and +$0.06 internationally.",
+    "No processing rate is shown for the Scale tier in the pricing block, so its all-in cost cannot be computed from the page."
+   ],
+   "checked": "2026-11-27"
+  },
+  "tidio": {
+   "name": "Tidio",
+   "category": "Live chat and AI support",
+   "source": "https://www.tidio.com/pricing/",
+   "billing_unit": "AI + human conversations per month (both draw on one pool)",
+   "plans": [
+    {
+     "name": "Starter AI",
+     "price": "from $33/mo on annual billing ($390/yr)",
+     "includes": "50 AI + human conversations/month, live chat and ticketing, Lyro for chat and email, basic analytics, 7-day free trial"
+    },
+    {
+     "name": "Growth AI",
+     "price": "from $63/mo on annual billing ($750/yr)",
+     "includes": "100 conversations to start, scalable up to 1,000; advanced analytics, routing workflows, user permissions, native Shopify actions"
+    },
+    {
+     "name": "Plus AI",
+     "price": "from $300/mo plus monthly usage",
+     "includes": "Custom conversation volume, dedicated success manager, departments, multiproject, OpenAPI, custom branding; contact sales"
+    }
+   ],
+   "notes": [
+    "AI-handled conversations and human conversations come out of the same monthly allowance, so switching more traffic to the bot does not buy you extra capacity.",
+    "The quoted numbers are the smallest conversation band. The page asks you to pick a volume, so the real price moves as your support load grows.",
+    "Plus AI carries usage charges on top of the $300 platform fee, which makes it the hardest plan to budget from the page alone.",
+    "Prices above are the annual-billing figures; monthly billing costs more for the same volume."
+   ],
+   "checked": "2026-11-27"
+  },
+  "searchanise": {
+   "name": "Searchanise",
+   "category": "Site search and filters",
+   "source": "https://searchanise.io/pricing/",
+   "billing_unit": "number of active products in your Shopify catalog",
+   "plans": [
+    {
+     "name": "Free",
+     "price": "$0",
+     "includes": "Free for development and standard store types"
+    },
+    {
+     "name": "Basic",
+     "price": "$16/mo annual, $19/mo monthly",
+     "includes": "Up to 1,500 products"
+    },
+    {
+     "name": "Essential",
+     "price": "$33/mo annual, $39/mo monthly",
+     "includes": "Up to 7,500 products"
+    },
+    {
+     "name": "Advanced",
+     "price": "$74/mo annual, $89/mo monthly",
+     "includes": "Up to 15,000 products"
+    },
+    {
+     "name": "Growth",
+     "price": "$116/mo annual, $139/mo monthly",
+     "includes": "Up to 30,000 products"
+    },
+    {
+     "name": "Pro",
+     "price": "$174/mo annual, $209/mo monthly",
+     "includes": "Up to 50,000 products"
+    },
+    {
+     "name": "Premium",
+     "price": "$291/mo annual, $349/mo monthly",
+     "includes": "Up to 300,000 products"
+    }
+   ],
+   "notes": [
+    "The plan is set by catalog size, not by searches or traffic: a store pays the same whether it gets 100 visitors or 10,000.",
+    "The count only includes products that are Active, assigned to the Online Store channel, and not excluded by tag. Draft or hidden products do not push you up a tier, but the moment you switch a collection live they might.",
+    "Annual billing saves up to 17% and the page offers a free site search audit with an annual subscription.",
+    "14-day free trial with no card required."
+   ],
+   "checked": "2026-11-27",
+   "affiliate_url": "https://searchanise.io?fpr=youquan-43bdb8"
+  },
+  "smile.io": {
+   "name": "Smile.io",
+   "category": "Loyalty and referrals",
+   "source": "https://smile.io/pricing",
+   "billing_unit": "monthly order volume (paid, unpaid and refunded orders all count)",
+   "plans": [
+    {
+     "name": "Free",
+     "price": "$0",
+     "includes": "Up to 200 orders/mo, points and referral basics"
+    },
+    {
+     "name": "Essential",
+     "price": "$15/mo",
+     "includes": "Up to 500 orders/mo"
+    },
+    {
+     "name": "Standard",
+     "price": "$79/mo",
+     "includes": "Up to 1,000 orders/mo"
+    },
+    {
+     "name": "Growth",
+     "price": "$199/mo",
+     "includes": "Up to 2,500 orders/mo, extra orders $20 per 100"
+    },
+    {
+     "name": "Smile Plus",
+     "price": "$999/mo (annual billing)",
+     "includes": "Up to 7,500 orders/mo, extra orders $5 per 100"
+    },
+    {
+     "name": "Enterprise",
+     "price": "custom quote",
+     "includes": "Above 7,500 orders/mo"
+    }
+   ],
+   "notes": [
+    "The order count includes unpaid and refunded orders. Smile's own wording is that orders count whether they are paid, unpaid, or refunded, so a store with heavy abandoned-checkout or refund volume can be pushed up a tier by orders that never turned into revenue.",
+    "The pricing page shows extra orders as purchasable on Growth ($20 per 100) and Smile Plus ($5 per 100), and shows extra orders as not included on Free, Essential and Standard. Treat that as the page's structure rather than a promise about what a sales conversation can arrange.",
+    "Tiers differ in features as well as order capacity, so moving up to gain capacity also changes what is included; Smile Plus is listed as annual billing, and the annual discount for the other tiers is not published on the pricing page."
+   ],
+   "checked": "2026-11-29"
+  },
+  "loox": {
+   "name": "Loox",
+   "category": "Product reviews",
+   "source": "https://loox.app/pricing",
+   "billing_unit": "orders per 30-day cycle, with a separate monthly email quota",
+   "plans": [
+    {
+     "name": "Beginner",
+     "price": "$0",
+     "includes": "Up to 500 fulfilled orders in total, 2,000 review-request emails/mo"
+    },
+    {
+     "name": "Convert",
+     "price": "$49.99/mo",
+     "includes": "300 orders per 30-day cycle, extra orders $50 per 300"
+    },
+    {
+     "name": "Unlimited",
+     "price": "$299.99/mo",
+     "includes": "No order cap"
+    }
+   ],
+   "notes": [
+    "Billing follows a 30-day cycle rather than the calendar month (Loox's FAQ ties it to Shopify's subscription billing period), so the period that bills you does not line up with the month you plan in.",
+    "A review-request email is consumed per completed order, and the email quota runs in parallel with the order allowance: a store can hit the email cap while still inside its order allowance, or the reverse.",
+    "The Beginner tier's order limit is a total of 500 fulfilled orders, not 500 per month, so it does not renew. When the 2,000-email monthly quota is reached, review requests pause, and requests left unsent for more than 30 days can be marked as missed."
+   ],
+   "checked": "2026-11-29"
+  },
+  "referralcandy": {
+   "name": "ReferralCandy",
+   "category": "Referral marketing",
+   "source": "https://www.referralcandy.com/pricing",
+   "billing_unit": "flat monthly fee plus a percentage of the revenue referrals generate",
+   "plans": [
+    {
+     "name": "Basic",
+     "price": "$39/mo + 10.5% of referral sales",
+     "includes": "Referral tracking, rewards, one shop"
+    },
+    {
+     "name": "Grow",
+     "price": "$79/mo + 3.5% of referral sales",
+     "includes": "Higher volume, lower success fee"
+    },
+    {
+     "name": "Scale",
+     "price": "$249/mo + 1.5% of referral sales",
+     "includes": "Multi-shop and larger programmes"
+    },
+    {
+     "name": "Enterprise",
+     "price": "$799/mo + 0.25% of referral sales",
+     "includes": "Custom rollout"
+    }
+   ],
+   "notes": [
+    "This vendor charges a success fee on top of the plan: the monthly fee is only part of the bill. The percentage applies to the revenue referrals produce, so the cost rises with performance rather than with order volume.",
+    "There is no order-volume tier and therefore no overage: you never pay a penalty for crossing a threshold, but you do pay more every month your referrals sell more.",
+    "Pricing is month-to-month only; the pricing page states no annual option. Additional shops are $20/month each, charged at the main store's success-fee rate.",
+    "The success fee is calculated on the subtotal of referred net-new customers' first three paid orders, after discounts and excluding shipping and tax, per the vendor's pricing page."
+   ],
+   "checked": "2026-11-29"
+  },
+  "omnisend": {
+   "name": "Omnisend",
+   "category": "Email & SMS marketing",
+   "source": "https://www.omnisend.com/pricing/",
+   "checked": "2026-11-29",
+   "billing_unit": "billable contacts (subscribers plus non-subscribers who received an automated message)",
+   "plans": [
+    {
+     "name": "Free",
+     "price": "$0",
+     "includes": "up to 250 billable contacts, 500 emails and 500 web pushes per month"
+    },
+    {
+     "name": "Standard",
+     "price": "from $16/mo",
+     "includes": "251-500 billable contacts, 6,000 emails per 30-day cycle (12x the band ceiling); no SMS for new subscribers"
+    },
+    {
+     "name": "Pro",
+     "price": "from $59/mo",
+     "includes": "flat $59 up to 2,000 contacts, unlimited email under a 60x fair-use cap, SMS sold separately"
+    },
+    {
+     "name": "Custom",
+     "price": "quote",
+     "includes": "150,001+ contacts or special needs; no published price"
+    }
+   ],
+   "notes": [
+    "You are billed for subscribers and non-subscribers who received automated messages; unsubscribed contacts are not billed, so the number that matters is not your list size.",
+    "The price the page shows first is a 3-months-upfront option at 30% off ($11.20 and $41.30). Omnisend's help centre says billing reverts to the full price from month four, so the real monthly cost is $16 and $59.",
+    "There is no per-email overage rate: exceeding the sending allowance means moving up a band. Each band's allowance is 12x the band ceiling, not 12x your actual contact count.",
+    "SMS is not included and, since May 2026, not available to new Standard subscribers. It starts at $0.007 per message for high-volume US sends and varies by country.",
+    "The billing cycle runs 30 days from the upgrade date, not a calendar month."
+   ]
+  },
+  "pushowl": {
+   "name": "PushOwl (Brevo PushOwl)",
+   "category": "Web push & email",
+   "source": "https://pushowl.com/pricing",
+   "checked": "2026-11-29",
+   "billing_unit": "usage: notifications successfully delivered, emails sent and SMS credits (subscriber count is unlimited and unbilled)",
+   "plans": [
+    {
+     "name": "basic bundle",
+     "price": "$0",
+     "includes": "500 notifications delivered per month; welcome, back-in-stock and price-drop automation only"
+    },
+    {
+     "name": "plus bundle",
+     "price": "from $19/mo",
+     "includes": "10,000 delivered notifications; adds cart recovery, shipping notifications. $38 at 20k, $57 at 30k"
+    },
+    {
+     "name": "power bundle",
+     "price": "from $79/mo",
+     "includes": "25,000 delivered notifications plus full automations and segmentation; $149 at 50k up to $999 at 500k"
+    },
+    {
+     "name": "Email (metered)",
+     "price": "from $0",
+     "includes": "500 emails free per month, $19 at 5,000, rising to $300 at 250,000; no per-email rate, you buy the next rung"
+    },
+    {
+     "name": "SMS (metered)",
+     "price": "from $7.50",
+     "includes": "750 credits for $7.50, $180 for 20,000; credits per message vary by country and length"
+    }
+   ],
+   "notes": [
+    "Subscriber count is unlimited and does not move the price. You pay for notifications that were actually delivered, not for how many people are on the list.",
+    "The bill is three separate meters added together - web push bundle, email allowance and SMS credits - so a single \"starting at $19\" figure understates a store that also emails and texts.",
+    "The email and SMS ladders are published in PushOwl's help docs, not on the pricing page; the pricing page only shows the push bundles.",
+    "Buying an SMS or WhatsApp plan moves push and email billing off the Shopify invoice onto Stripe, which is why the charge disappears from the Shopify bill.",
+    "Above 500,000 notifications, 250,000 emails or 20,000 SMS credits there is no published price."
+   ]
+  },
+  "okendo": {
+   "name": "Okendo",
+   "category": "Reviews, loyalty & surveys",
+   "source": "https://www.okendo.io/pricing/",
+   "checked": "2026-11-29",
+   "billing_unit": "monthly order volume (not contacts, not reviews, not sends)",
+   "plans": [
+    {
+     "name": "Platform 0-200 orders",
+     "price": "$105/mo",
+     "includes": "all five products; list price $175, shown at 40% off; annual term normally required"
+    },
+    {
+     "name": "Platform 201-1,500 orders",
+     "price": "$417/mo",
+     "includes": "all five products; list price $695"
+    },
+    {
+     "name": "Platform 1,501-3,500 orders",
+     "price": "$933/mo",
+     "includes": "all five products; list price $1,555"
+    },
+    {
+     "name": "Platform 3,501-10,000 orders",
+     "price": "$1,497/mo",
+     "includes": "all five products; list price $2,495"
+    },
+    {
+     "name": "Single products",
+     "price": "from $19/mo",
+     "includes": "Reviews, Quizzes, Referrals and Surveys at $19 up to 200 orders, Loyalty at $99; monthly or annual term"
+    },
+    {
+     "name": "Bundles (3 products)",
+     "price": "from $40/mo",
+     "includes": "Reviews+Referrals+Surveys $40, Reviews+Quizzes+Surveys $40, Reviews+Loyalty+Surveys $96, all at 0-200 orders; annual term normally required"
+    },
+    {
+     "name": "10,001+ orders",
+     "price": "quote",
+     "includes": "no published price; a fixed-fee unlimited tier exists but is quoted"
+    }
+   ],
+   "notes": [
+    "Platform and bundle subscriptions normally require an annual term; only the single-product plans can be paid monthly. A \"monthly\" figure from the Platform tiers is a 12-month commitment divided by twelve.",
+    "The bands are wide and the steps are steep: going from 200 to 201 orders a month moves the single Reviews plan from $19 to $119.",
+    "Bundles are exactly 30% below the sum of their three single products at every band we checked ($119+$79+$79=$277 against $194 at 201-1,500 orders).",
+    "Going over the order limit does not trigger a per-order charge: you move up a band or buy a one-off order-credit top-up whose price Okendo does not publish.",
+    "Okendo states surveys and referrals are unlimited inside the plan, so order volume is the only meter to watch."
+   ]
   }
+ }
 }

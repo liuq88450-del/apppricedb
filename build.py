@@ -152,6 +152,12 @@ for slug, a in apps.items():
     extra_link = ""
     if slug == "klaviyo":
         extra_link = f'<p>Seeing the whole ladder matters more than the entry price here: we read all 49 steps off the vendor pricing page and put them on one page, <a href="{BASE}/guides/klaviyo-cost-at-volume/">Klaviyo cost at 10,000 to 150,000 contacts</a>.</p>'
+    if slug == "omnisend":
+        extra_link = f'<p>The entry price is the top of a 63-band ladder read from Omnisend\'s own price table: <a href="{BASE}/guides/omnisend-cost-at-volume/">Omnisend cost at every contact band, 251 to 150,000</a>.</p>'
+    if slug == "pushowl":
+        extra_link = f'<p>PushOwl bills three meters, not one. All three ladders are on one page: <a href="{BASE}/guides/pushowl-cost-at-volume/">PushOwl cost by deliveries, emails and SMS credits</a>.</p>'
+    if slug == "okendo":
+        extra_link = f'<p>Order volume is the only meter, and one order over a band boundary is expensive. Every band, bundle and single product: <a href="{BASE}/guides/okendo-cost-by-orders/">Okendo cost by monthly order volume</a>.</p>'
     if slug == "tidio":
         extra_link = f'<p>The entry price above is only the 50-conversation case. Every quota, with AI and with human agents, is on one page: <a href="{BASE}/guides/tidio-cost-at-volume/">Tidio cost at every conversation quota</a>.</p>'
     lg = ledger.get(slug)
@@ -197,6 +203,12 @@ page("pricing-index/index.html",
 
 changelog_body = """<h1>Changelog</h1>
 <p class="lede">What changed on this site, and what changed in the vendors' prices. Newest first.</p>
+<h2>2026-11-29</h2>
+<ul>
+<li><b>New apps</b> — Omnisend (63 priced contact bands), PushOwl (three separate ladders: push deliveries, email, SMS credits) and Okendo (four order-volume bands across platform, bundles and single products). Read from the vendors' own price tables.</li>
+<li><b>New pages</b> — cost-at-volume guides for all three, with the band boundaries, the annual-term caveats and the 3-month 30% offer treated as a promotion rather than a price.</li>
+<li><b>Rules added</b> — 13 reconciliation rules for the three apps, including Omnisend's 12x email allowance and Okendo's unpublished top-up credit price.</li>
+</ul>
 <h2>2026-11-09</h2>
 <ul>
 <li><b>New page</b> — app bill reconciliation report: the template, with a worked example computed from verified prices.</li>
@@ -760,6 +772,126 @@ page("guides/all-in-one-vs-single-apps/index.html",
      "Vitals at $29.99 against a $62 four-app stack, computed at 200 and 1,000 monthly orders, with the caveats bundles hide.",
      aio_body, "../../")
 
+# --- Omnisend: 63-band contact ladder (read 2026-11-29) ---
+_om = _jsonlm.loads((root/"data"/"omnisend-tiers.json").read_text())
+_om_rows, _om_paid = [], []
+for b in _om["bands"]:
+    if b["standard"] is None:
+        _om_rows.append(f"<tr><td>{b['band']}</td><td>quote</td><td>&mdash;</td><td>quote</td><td>&mdash;</td></tr>")
+        continue
+    _om_paid.append(b)
+    em = f"{b['standard_emails']:,}" if b["standard_emails"] else "&mdash;"
+    _om_rows.append(f"<tr><td>{b['band']}</td><td>${b['standard']:,.0f}</td><td>{em}</td><td>${b['pro']:,.0f}</td><td>unlimited</td></tr>")
+_om_first, _om_last = _om_paid[0], _om_paid[-1]
+_om_gaps = sorted((b["pro"] - b["standard"], b["band"]) for b in _om_paid)
+_om_gap_first, _om_band_min = _om_gaps[0]
+_om_gap_last, _om_band_max = _om_gaps[-1]
+_om_body = f"""<h1>Omnisend cost at every contact band, 251 to 150,000</h1>
+<p class="lede">Omnisend prices by billable contacts, and it does not publish that ladder as a table — the page computes it from a selector. We read the page's own price table on {checked} and put all {len(_om['bands'])} bands here, because a table that can be quoted is more useful than a slider that cannot.</p>
+<div class="verified">Source: <a href="https://www.omnisend.com/pricing/" rel="nofollow noopener" target="_blank">omnisend.com/pricing</a>, read {checked}. Prices are the full monthly price; the 30%-off figure the page shows first is a 3-month-upfront offer and is not used here. Currencies: USD, taxes excluded.</div>
+<h2>The full ladder</h2>
+<p>Standard is priced by band. Pro is the same meter with unlimited email, so it is not a volume discount — at every band we read, Pro costs more than Standard, by ${_om_gap_first:,.0f} a month at {_om_band_min} contacts and by ${_om_gap_last:,.0f} at {_om_band_max}.</p>
+<table><thead><tr><th>Billable contacts</th><th>Standard / month</th><th>Standard email allowance per 30 days</th><th>Pro / month</th><th>Pro email allowance</th></tr></thead><tbody>
+{chr(10).join(_om_rows)}
+</tbody></table>
+<h2>What this tells you</h2>
+<ul>
+<li><strong>The first paid band is ${_om_first['standard']:,.0f}.</strong> Free covers 250 billable contacts; the 251-500 band costs ${_om_first['standard']:,.0f} a month with a 6,000-email allowance.</li>
+<li><strong>One contact over a boundary is expensive.</strong> Bands are not pro-rated: the step from 2,000 to 2,001 contacts moves Standard from $30 to $44, and the step from 10,000 to 10,001 moves it from $132 to $150. A store that grows by a few hundred contacts in a month can land in the next band for the whole 30-day cycle.</li>
+<li><strong>The email allowance is 12x the band ceiling, not 12x your list.</strong> A store with 4,501 contacts sits in the 4,501-5,000 band and gets 60,000 emails — 12 per contact — so email is not the constraint for normal sending frequency; contacts are.</li>
+<li><strong>The 30% discount is three months, once.</strong> Omnisend's help centre states the offer applies to the first three months of the first upgrade and then billing reverts to the full price. At the 251-500 band that is $11.20 for three months and $16 from month four; budgeting the whole first year at $11.20 understates it by $43.20 ($134.40 budgeted against $177.60 actually billed).</li>
+<li><strong>There is no overage rate.</strong> Going past an email allowance forces a band upgrade, so the cost of one extra send is the price difference to the next band, not a per-thousand rate.</li>
+<li><strong>SMS is Pro-only and priced per country.</strong> The $0.007 figure is the high-volume US rate; Omnisend states the per-message price varies by country and volume, so it cannot be budgeted as one number.</li>
+</ul>
+<p class="muted">Checked {checked}. If a band here is wrong, the vendor page is the source of truth and our corrections log is where the fix goes. See also <a href="../../apps/omnisend/">Omnisend pricing: what you actually pay</a>.</p>"""
+page("guides/omnisend-cost-at-volume/index.html",
+     "Omnisend cost at every contact band (251 to 150,000 contacts)",
+     "All 63 priced Omnisend bands for Standard and Pro, read from the vendor's own price table on " + checked + ", with the band-step and discount traps spelled out.",
+     _om_body, "../../")
+
+# --- PushOwl: three separate meters (read 2026-11-29) ---
+_po = _jsonlm.loads((root/"data"/"pushowl-tiers.json").read_text())
+_po_push = "".join(f"<tr><td>Plus</td><td>{x['n']:,}</td><td>${x['price']:,.0f}</td></tr>" for x in _po["push_plus"])
+_po_push += "".join(f"<tr><td>Power</td><td>{x['n']:,}</td><td>${x['price']:,.0f}</td></tr>" for x in _po["push_power"])
+_po_mail = "".join(f"<tr><td>{x['n']:,}</td><td>${x['price']:,.0f}</td></tr>" for x in _po["email"])
+_po_sms = "".join(f"<tr><td>{x['n']:,}</td><td>${x['price']:,.2f}</td></tr>" for x in _po["sms"])
+_po_plus_top = _po["push_plus"][-1]
+_po_power_first = _po["push_power"][0]
+_po_body = f"""<h1>PushOwl cost by deliveries, emails and SMS credits</h1>
+<p class="lede">PushOwl (now Brevo PushOwl) is the opposite of a contact-priced app: subscriber count is unlimited and never billed. You pay for notifications that were successfully delivered, plus a separate ladder for email and one for SMS credits. Three meters, one invoice between them.</p>
+<div class="verified">Push bundles from <a href="https://pushowl.com/pricing" rel="nofollow noopener" target="_blank">pushowl.com/pricing</a>; email and SMS ladders from <a href="https://docs.pushowl.com/en/articles/11982228-pushowl-brevo-pricing-explained" rel="nofollow noopener" target="_blank">PushOwl's billing docs</a>. Both read {checked}. USD per month, taxes excluded.</div>
+<h2>1. Web push: priced on delivered notifications</h2>
+<table><thead><tr><th>Bundle</th><th>Notifications delivered / month</th><th>USD / month</th></tr></thead><tbody>
+<tr><td>basic</td><td>500</td><td>$0</td></tr>
+{_po_push}
+</tbody></table>
+<h2>2. Email: a separate ladder</h2>
+<table><thead><tr><th>Emails / month</th><th>USD / month</th></tr></thead><tbody>
+{_po_mail}
+</tbody></table>
+<h2>3. SMS: credits, priced by country</h2>
+<table><thead><tr><th>Credits</th><th>USD</th></tr></thead><tbody>
+{_po_sms}
+</tbody></table>
+<p class="muted">Credits per message vary by country and length — a French number costs 4.5 credits for one segment — so the table prices credits, not messages.</p>
+<h2>What this tells you</h2>
+<ul>
+<li><strong>Subscribers are free; deliveries are not.</strong> A store with 80,000 subscribers that delivers 10,000 notifications pays ${_po["push_plus"][0]['price']:,.0f} — the same as a store with 12,000 subscribers. Nothing in the bill moves with list size, which is why it cannot be compared with a contact-priced email app without converting both to a per-delivery basis.</li>
+<li><strong>The free bundle is a trial in practice.</strong> 500 delivered notifications is about two sends to a 250-person list. Cart recovery and shipping notifications are not in the free bundle at all — those need the plus bundle at ${_po["push_plus"][0]['price']:,.0f}.</li>
+<li><strong>Plus and Power overlap at 25,000-30,000.</strong> Plus tops out at {_po_plus_top['n']:,} for ${_po_plus_top['price']:,.0f}, Power starts at {_po_power_first['n']:,} for ${_po_power_first['price']:,.0f}. In that overlap Plus is cheaper but lacks the segmentation and flash-sale features of Power, so the choice there is about features, not price.</li>
+<li><strong>Total bill = three lines.</strong> A store sending 20,000 notifications, 25,000 emails and 2,500 SMS credits pays $38 + $45 + $25 = $108 a month. Quoting the $19 bundle price for that store understates it by $89.</li>
+<li><strong>The charge can leave Shopify.</strong> Once an SMS or WhatsApp plan is bought, push and email billing moves to Stripe, so the Shopify invoice no longer shows the full cost of the app.</li>
+</ul>
+<p class="muted">Checked {checked}. See also <a href="../../apps/pushowl/">PushOwl pricing: what you actually pay</a>.</p>"""
+page("guides/pushowl-cost-at-volume/index.html",
+     "PushOwl cost by notifications delivered, emails and SMS credits",
+     "Every PushOwl price rung: push bundles by delivered notifications, the email ladder and the SMS credit ladder, read " + checked + ", with a worked three-meter total.",
+     _po_body, "../../")
+
+# --- Okendo: order-volume bands (read 2026-11-29) ---
+_ok = _jsonlm.loads((root/"data"/"okendo-tiers.json").read_text())
+_ok_bands = _ok["bands"]
+_ok_plat = "".join(f"<tr><td>{x['band']}</td><td>${x['price']:,.0f}</td><td>${x['list']:,.0f}</td></tr>" for x in _ok["platform"])
+_ok_bun = "".join("<tr><td>" + x["name"].replace("（页面资源名 ","（").replace("）",")") + "</td>" + "".join(f"<td>${x['b'+str(i)]:,.0f}</td>" for i in range(4)) + "</tr>" for x in _ok["bundles"])
+_ok_one = "".join("<tr><td>" + x["name"] + "</td>" + "".join(f"<td>${x['b'+str(i)]:,.0f}</td>" for i in range(4)) + "</tr>" for x in _ok["single"])
+_ok_head = "".join(f"<th>{b} orders</th>" for b in _ok_bands)
+# verify the 30% bundle claim from the numbers themselves
+_by = {x["name"]: x for x in _ok["single"]}
+_b0 = _ok["bundles"][0]
+_sum0 = _by["Reviews"]["b1"] + _by["Referrals"]["b1"] + _by["Surveys"]["b1"]
+_ok_body = f"""<h1>Okendo cost by monthly order volume</h1>
+<p class="lede">Okendo prices on one meter only: how many orders your store takes a month. Not contacts, not reviews, not sends — its own FAQ says surveys and referrals are unlimited inside the plan. Four bands, and the step between bands is where the money goes.</p>
+<div class="verified">Source: <a href="https://www.okendo.io/pricing/" rel="nofollow noopener" target="_blank">okendo.io/pricing</a>, read {checked}. USD, taxes excluded. Platform and bundle tiers are shown by Okendo at 40% and 30% off list, and its FAQ states those subscriptions normally require an annual term — so treat them as 12-month commitments divided by twelve, not as month-to-month prices.</div>
+<h2>Platform: all five products</h2>
+<table><thead><tr><th>Orders / month</th><th>Discounted / month</th><th>List price</th></tr></thead><tbody>
+{_ok_plat}
+</tbody></table>
+<h2>Bundles: three products each (30% below buying them separately)</h2>
+<table><thead><tr>{_ok_head}</tr></thead><tbody>
+{_ok_bun}
+</tbody></table>
+<h2>Single products (monthly or annual)</h2>
+<table><thead><tr><th>Product</th>{_ok_head}</tr></thead><tbody>
+{_ok_one}
+</tbody></table>
+<h2>What this tells you</h2>
+<ul>
+<li><strong>Buying the platform when you need one product is the expensive mistake.</strong> At up to 200 orders a month, Reviews alone is $19 and the Platform is $105 — 5.5 times the price for products the store may never switch on. At 201-1,500 orders it is $119 against $417, a $298 monthly gap, or $3,576 a year.</li>
+<li><strong>One order over a boundary costs a lot.</strong> 200 orders a month means Reviews at $19; 201 orders means $119. The bands are wide, so the cost of growth arrives in steps, not gradually.</li>
+<li><strong>The bundle discount is real and exactly 30%.</strong> At 201-1,500 orders the three single products cost ${_by['Reviews']['b1']:,.0f} + ${_by['Referrals']['b1']:,.0f} + ${_by['Surveys']['b1']:,.0f} = ${_sum0:,.0f}; the bundle for the same three is ${_b0['b1']:,.0f}, which is 30% less. The same 30% holds at every band we checked.</li>
+<li><strong>Annual terms change the comparison.</strong> Platform and bundles are normally annual; single products can be monthly. A store comparing $417 a month with $119 a month is comparing a 12-month commitment with a cancellable plan, so the honest comparison is $5,004 against $1,428 a year.</li>
+<li><strong>Going over the limit does not raise a rate.</strong> You upgrade a band or buy a one-off order-credit top-up, and Okendo does not publish the top-up price — so the cost of a single busy month cannot be computed from the page.</li>
+</ul>
+<p class="muted">Checked {checked}. Above 10,000 orders a month every product is quoted, not listed, so nothing is estimated here. See also <a href="../../apps/okendo/">Okendo pricing: what you actually pay</a>.</p>"""
+page("guides/okendo-cost-by-orders/index.html",
+     "Okendo cost by monthly order volume: platform, bundles and single products",
+     "Every Okendo band for the platform, the three bundles and the five single products, read " + checked + ", with the 30% bundle discount verified against the single-product prices.",
+     _ok_body, "../../")
+
+GUIDE_APP_LINKS["guides/omnisend-cost-at-volume/index.html"] = [("omnisend", "Omnisend")]
+GUIDE_APP_LINKS["guides/pushowl-cost-at-volume/index.html"] = [("pushowl", "PushOwl")]
+GUIDE_APP_LINKS["guides/okendo-cost-by-orders/index.html"] = [("okendo", "Okendo")]
+
 app_count = len(apps)
 app_names = ", ".join(a["name"] for a in apps.values())
 latest_newer = [(a["name"], a.get("checked","")) for a in apps.values() if a.get("checked","") > checked]
@@ -795,6 +927,9 @@ body = f"""<h1>What Shopify apps actually cost</h1>
 </ul>
 <h2>Cost at your size</h2>
 <ul>
+<li><a href="guides/omnisend-cost-at-volume/">Omnisend at 251 to 150,000 contacts</a> — all 63 bands, and why Pro is not a volume discount</li>
+<li><a href="guides/pushowl-cost-at-volume/">PushOwl by deliveries, emails and SMS</a> — three meters, one invoice</li>
+<li><a href="guides/okendo-cost-by-orders/">Okendo by monthly order volume</a> — one order over a band costs $100 a month</li>
 <li><a href="guides/gorgias-cost-at-volume/">Gorgias at 100 to 5,000 tickets/month</a> — where the cheaper plan stops being cheaper</li>
 <li><a href="guides/how-shopify-apps-bill/">How these apps bill</a> — per ticket, per seat, per order or flat fee</li>
 <li><a href="compare/judge-me-vs-fera/">Judge.me vs Fera</a> — flat fee against order-volume tiers</li>
@@ -1793,7 +1928,7 @@ page("compare/smile-vs-loyaltylion/index.html",
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

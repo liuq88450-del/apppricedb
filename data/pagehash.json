@@ -1,7 +1,7 @@
 {
  "": {
   "d": "2026-11-29",
-  "h": "6a386a56e9e86ccd"
+  "h": "2ba1ad28f3b757ab"
  },
  "about.html": {
   "d": "2026-11-29",
@@ -63,6 +63,22 @@
   "d": "2026-11-29",
   "h": "bbb3366e69bd7335"
  },
+ "apps/okendo/": {
+  "d": "2026-11-29",
+  "h": "8ab757e4f09ad221"
+ },
+ "apps/okendo/index.html": {
+  "d": "2026-11-29",
+  "h": "6a7214c9106cb5b2"
+ },
+ "apps/omnisend/": {
+  "d": "2026-11-29",
+  "h": "e56dcb5331716b19"
+ },
+ "apps/omnisend/index.html": {
+  "d": "2026-11-29",
+  "h": "2e80659c64aecd38"
+ },
  "apps/postscript/": {
   "d": "2026-11-29",
   "h": "2e1a1627d45cf689"
@@ -70,6 +86,14 @@
  "apps/postscript/index.html": {
   "d": "2026-11-29",
   "h": "cf2db0afc7381924"
+ },
+ "apps/pushowl/": {
+  "d": "2026-11-29",
+  "h": "8ced0ba13c59a060"
+ },
+ "apps/pushowl/index.html": {
+  "d": "2026-11-29",
+  "h": "f1090aef11e6307b"
  },
  "apps/recharge/": {
   "d": "2026-11-29",
@@ -161,15 +185,15 @@
  },
  "changelog.html": {
   "d": "2026-11-29",
-  "h": "3b0f4fb87f66891e"
+  "h": "90bb820c1645e1c2"
  },
  "changes/": {
   "d": "2026-11-29",
-  "h": "bbe38632a1152d53"
+  "h": "6585c855efb8fcac"
  },
  "changes/index.html": {
   "d": "2026-11-29",
-  "h": "18f53ee6bdf0be97"
+  "h": "53c51e389f6a5307"
  },
  "compare/gorgias-vs-help-scout/": {
   "d": "2026-11-29",
@@ -205,11 +229,11 @@
  },
  "data/": {
   "d": "2026-11-29",
-  "h": "81a782174ee38da1"
+  "h": "eae13465b1b845c5"
  },
  "data/index.html": {
   "d": "2026-11-29",
-  "h": "657a1c4ea6b1ce17"
+  "h": "69243c7aadef5b58"
  },
  "guides/all-in-one-vs-single-apps/": {
   "d": "2026-11-29",
@@ -253,11 +277,11 @@
  },
  "guides/billing-rules/": {
   "d": "2026-11-29",
-  "h": "0043b19cc6872e95"
+  "h": "0cfda982024af087"
  },
  "guides/billing-rules/index.html": {
   "d": "2026-11-29",
-  "h": "2bd04df927ca1419"
+  "h": "23220f2d44aff0fb"
  },
  "guides/fera-cost-at-volume/": {
   "d": "2026-11-29",
@@ -285,19 +309,19 @@
  },
  "guides/hidden-app-fees/": {
   "d": "2026-11-29",
-  "h": "d896f1daa07bdd02"
+  "h": "c8a77a1a70c0b2c1"
  },
  "guides/hidden-app-fees/index.html": {
   "d": "2026-11-29",
-  "h": "c9ecf45d717336fe"
+  "h": "cc582eb26e9e2438"
  },
  "guides/how-shopify-apps-bill/": {
   "d": "2026-11-29",
-  "h": "0907a10510dbb987"
+  "h": "379b06d60a596c85"
  },
  "guides/how-shopify-apps-bill/index.html": {
   "d": "2026-11-29",
-  "h": "de051b63e6d64415"
+  "h": "0a231b0bf0bcc499"
  },
  "guides/judge-me-worth-15-dollars/": {
   "d": "2026-11-29",
@@ -323,6 +347,22 @@
   "d": "2026-11-29",
   "h": "d030d119f9754b37"
  },
+ "guides/okendo-cost-by-orders/": {
+  "d": "2026-11-29",
+  "h": "ec43cc4c88c6d04f"
+ },
+ "guides/okendo-cost-by-orders/index.html": {
+  "d": "2026-11-29",
+  "h": "93620a0b4f612bd7"
+ },
+ "guides/omnisend-cost-at-volume/": {
+  "d": "2026-11-29",
+  "h": "f62c4a667538f644"
+ },
+ "guides/omnisend-cost-at-volume/index.html": {
+  "d": "2026-11-29",
+  "h": "c84599fa03be19e9"
+ },
  "guides/postscript-cost-at-volume/": {
   "d": "2026-11-29",
   "h": "556817988e551fa8"
@@ -330,6 +370,14 @@
  "guides/postscript-cost-at-volume/index.html": {
   "d": "2026-11-29",
   "h": "5c2a04bf4eb10397"
+ },
+ "guides/pushowl-cost-at-volume/": {
+  "d": "2026-11-29",
+  "h": "1114b8c95908d6c6"
+ },
+ "guides/pushowl-cost-at-volume/index.html": {
+  "d": "2026-11-29",
+  "h": "a0a7905568045a84"
  },
  "guides/recharge-cost-at-volume/": {
   "d": "2026-11-29",
@@ -437,7 +485,7 @@
  },
  "index.html": {
   "d": "2026-11-29",
-  "h": "55ca61df6643a045"
+  "h": "6cd018f5cf75c2ab"
  },
  "methodology.html": {
   "d": "2026-11-29",
@@ -445,10 +493,10 @@
  },
  "pricing-index/": {
   "d": "2026-11-29",
-  "h": "115c93966b954292"
+  "h": "428d4b2a16cfc98e"
  },
  "pricing-index/index.html": {
   "d": "2026-11-29",
-  "h": "70727b801d234924"
+  "h": "39505657a54fd470"
  }
 }

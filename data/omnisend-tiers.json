@@ -1,0 +1,396 @@
+{
+ "source": "https://www.omnisend.com/pricing/",
+ "checked": "2026-11-29",
+ "bands": [
+  {
+   "band": "0 – 250（Free）",
+   "standard": null,
+   "pro": 0.0,
+   "standard_emails": 500
+  },
+  {
+   "band": "251 - 500",
+   "standard": 16.0,
+   "pro": 59.0,
+   "standard_emails": 6000
+  },
+  {
+   "band": "501 - 1,000",
+   "standard": 20.0,
+   "pro": 59.0,
+   "standard_emails": 12000
+  },
+  {
+   "band": "1,001 - 1,500",
+   "standard": 25.0,
+   "pro": 59.0,
+   "standard_emails": 18000
+  },
+  {
+   "band": "1,501 - 2,000",
+   "standard": 30.0,
+   "pro": 59.0,
+   "standard_emails": 24000
+  },
+  {
+   "band": "2,001 - 2,500",
+   "standard": 44.0,
+   "pro": 59.0,
+   "standard_emails": 30000
+  },
+  {
+   "band": "2,501 - 3,000",
+   "standard": 50.0,
+   "pro": 70.0,
+   "standard_emails": 36000
+  },
+  {
+   "band": "3,001 - 3,500",
+   "standard": 56.0,
+   "pro": 75.0,
+   "standard_emails": 42000
+  },
+  {
+   "band": "3,501 - 4,000",
+   "standard": 63.0,
+   "pro": 80.0,
+   "standard_emails": 48000
+  },
+  {
+   "band": "4,001 - 4,500",
+   "standard": 75.0,
+   "pro": 85.0,
+   "standard_emails": 54000
+  },
+  {
+   "band": "4,501 - 5,000",
+   "standard": 81.0,
+   "pro": 90.0,
+   "standard_emails": 60000
+  },
+  {
+   "band": "5,001 - 5,500",
+   "standard": 88.0,
+   "pro": 105.0,
+   "standard_emails": 66000
+  },
+  {
+   "band": "5,501 - 6,000",
+   "standard": 100.0,
+   "pro": 115.0,
+   "standard_emails": 72000
+  },
+  {
+   "band": "6,001 - 6,500",
+   "standard": 106.0,
+   "pro": 125.0,
+   "standard_emails": 78000
+  },
+  {
+   "band": "6,501 - 7,000",
+   "standard": 113.0,
+   "pro": 135.0,
+   "standard_emails": 84000
+  },
+  {
+   "band": "7,001 - 9,000",
+   "standard": 127.0,
+   "pro": 145.0,
+   "standard_emails": 108000
+  },
+  {
+   "band": "9,001 - 10,000",
+   "standard": 132.0,
+   "pro": 150.0,
+   "standard_emails": 120000
+  },
+  {
+   "band": "10,001 - 10,500",
+   "standard": 150.0,
+   "pro": 170.0,
+   "standard_emails": 126000
+  },
+  {
+   "band": "10,501 - 11,000",
+   "standard": 163.0,
+   "pro": 190.0,
+   "standard_emails": 132000
+  },
+  {
+   "band": "11,001 - 11,500",
+   "standard": 169.0,
+   "pro": 210.0,
+   "standard_emails": 138000
+  },
+  {
+   "band": "11,501 - 12,000",
+   "standard": 175.0,
+   "pro": 242.0,
+   "standard_emails": 144000
+  },
+  {
+   "band": "12,001 - 12,500",
+   "standard": 188.0,
+   "pro": 264.0,
+   "standard_emails": 150000
+  },
+  {
+   "band": "12,501 - 13,000",
+   "standard": 200.0,
+   "pro": 288.0,
+   "standard_emails": 156000
+  },
+  {
+   "band": "13,001 - 13,500",
+   "standard": 206.0,
+   "pro": 312.0,
+   "standard_emails": 162000
+  },
+  {
+   "band": "13,501 - 15,000",
+   "standard": 207.0,
+   "pro": 348.0,
+   "standard_emails": 180000
+  },
+  {
+   "band": "15,001 - 16,000",
+   "standard": 228.0,
+   "pro": 372.0,
+   "standard_emails": 192000
+  },
+  {
+   "band": "16,001 - 17,000",
+   "standard": 240.0,
+   "pro": 373.0,
+   "standard_emails": 204000
+  },
+  {
+   "band": "17,001 - 18,500",
+   "standard": 253.0,
+   "pro": 374.0,
+   "standard_emails": 222000
+  },
+  {
+   "band": "18,501 - 20,000",
+   "standard": 265.0,
+   "pro": 375.0,
+   "standard_emails": 240000
+  },
+  {
+   "band": "20,001 - 21,500",
+   "standard": 270.0,
+   "pro": 396.0,
+   "standard_emails": 258000
+  },
+  {
+   "band": "21,501 - 23,500",
+   "standard": 276.0,
+   "pro": 398.0,
+   "standard_emails": 282000
+  },
+  {
+   "band": "23,501 - 25,000",
+   "standard": 282.0,
+   "pro": 400.0,
+   "standard_emails": 300000
+  },
+  {
+   "band": "25,001 - 26,000",
+   "standard": 288.0,
+   "pro": 425.0,
+   "standard_emails": 312000
+  },
+  {
+   "band": "26,001 - 27,000",
+   "standard": 319.0,
+   "pro": 447.0,
+   "standard_emails": 324000
+  },
+  {
+   "band": "27,001 - 28,000",
+   "standard": 325.0,
+   "pro": 473.0,
+   "standard_emails": 336000
+  },
+  {
+   "band": "28,001 - 29,000",
+   "standard": 331.0,
+   "pro": 494.0,
+   "standard_emails": 348000
+  },
+  {
+   "band": "29,001 - 30,000",
+   "standard": 338.0,
+   "pro": 497.0,
+   "standard_emails": 360000
+  },
+  {
+   "band": "30,001 - 31,000",
+   "standard": 344.0,
+   "pro": 542.0,
+   "standard_emails": 372000
+  },
+  {
+   "band": "31,001 - 32,000",
+   "standard": 350.0,
+   "pro": 544.0,
+   "standard_emails": 384000
+  },
+  {
+   "band": "32,001 - 35,000",
+   "standard": 356.0,
+   "pro": 546.0,
+   "standard_emails": 420000
+  },
+  {
+   "band": "35,001 - 37,500",
+   "standard": 363.0,
+   "pro": 594.0,
+   "standard_emails": 450000
+  },
+  {
+   "band": "37,501 - 40,000",
+   "standard": 375.0,
+   "pro": 599.0,
+   "standard_emails": 480000
+  },
+  {
+   "band": "40,001 - 45,000",
+   "standard": 388.0,
+   "pro": 648.0,
+   "standard_emails": 540000
+  },
+  {
+   "band": "45,001 - 50,000",
+   "standard": 413.0,
+   "pro": 715.0,
+   "standard_emails": 600000
+  },
+  {
+   "band": "50,001 - 55,000",
+   "standard": 450.0,
+   "pro": 784.0,
+   "standard_emails": 660000
+  },
+  {
+   "band": "55,001 - 60,000",
+   "standard": 500.0,
+   "pro": 855.0,
+   "standard_emails": 720000
+  },
+  {
+   "band": "60,001 - 65,000",
+   "standard": 550.0,
+   "pro": 928.0,
+   "standard_emails": 780000
+  },
+  {
+   "band": "65,001 - 70,000",
+   "standard": 600.0,
+   "pro": 986.0,
+   "standard_emails": 840000
+  },
+  {
+   "band": "70,001 - 75,000",
+   "standard": 650.0,
+   "pro": 1044.0,
+   "standard_emails": 900000
+  },
+  {
+   "band": "75,001 - 80,000",
+   "standard": 700.0,
+   "pro": 1102.0,
+   "standard_emails": 960000
+  },
+  {
+   "band": "80,001 - 85,000",
+   "standard": 750.0,
+   "pro": 1160.0,
+   "standard_emails": 1020000
+  },
+  {
+   "band": "85,001 - 90,000",
+   "standard": 800.0,
+   "pro": 1218.0,
+   "standard_emails": 1080000
+  },
+  {
+   "band": "90,001 - 95,000",
+   "standard": 850.0,
+   "pro": 1276.0,
+   "standard_emails": 1140000
+  },
+  {
+   "band": "95,001 - 100,000",
+   "standard": 900.0,
+   "pro": 1334.0,
+   "standard_emails": 1200000
+  },
+  {
+   "band": "100,001 - 105,000",
+   "standard": 988.0,
+   "pro": 1392.0,
+   "standard_emails": 1260000
+  },
+  {
+   "band": "105,001 - 110,000",
+   "standard": 1040.0,
+   "pro": 1450.0,
+   "standard_emails": 1320000
+  },
+  {
+   "band": "110,001 - 115,000",
+   "standard": 1092.0,
+   "pro": 1508.0,
+   "standard_emails": 1380000
+  },
+  {
+   "band": "115,001 - 120,000",
+   "standard": 1144.0,
+   "pro": 1566.0,
+   "standard_emails": 1440000
+  },
+  {
+   "band": "120,001 - 125,000",
+   "standard": 1196.0,
+   "pro": 1624.0,
+   "standard_emails": 1500000
+  },
+  {
+   "band": "125,001 - 130,000",
+   "standard": 1248.0,
+   "pro": 1682.0,
+   "standard_emails": 1560000
+  },
+  {
+   "band": "130,001 - 135,000",
+   "standard": 1300.0,
+   "pro": 1740.0,
+   "standard_emails": 1620000
+  },
+  {
+   "band": "135,001 - 140,000",
+   "standard": 1352.0,
+   "pro": 1798.0,
+   "standard_emails": 1680000
+  },
+  {
+   "band": "140,001 - 145,000",
+   "standard": 1404.0,
+   "pro": 1856.0,
+   "standard_emails": 1740000
+  },
+  {
+   "band": "145,001 - 150,000",
+   "standard": 1456.0,
+   "pro": 1914.0,
+   "standard_emails": 1800000
+  },
+  {
+   "band": "150,001+",
+   "standard": null,
+   "pro": null,
+   "standard_emails": null
+  }
+ ]
+}
