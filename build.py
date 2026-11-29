@@ -72,7 +72,7 @@ TEMPLATE = """<!doctype html>
 <main>
 {body}
 </main>
-<footer>Prices checked {checked}. Some outbound links may be affiliate links, disclosed on the page. Visits are counted anonymously: no cookies, no personal data. © AppPriceDB</footer>
+<footer><a href="{p}all/">Every page on this site</a> &middot; Prices checked {checked}. Some outbound links may be affiliate links, disclosed on the page. Visits are counted anonymously: no cookies, no personal data. © AppPriceDB</footer>
 </body>
 </html>
 """
@@ -107,6 +107,7 @@ def lastmod_for(rel, content):
 
 
 PAGE_READ_DATES = {}
+PAGE_TITLES = {}
 _DATE_RE = re.compile(r"20\d\d-\d\d-\d\d")
 def _fit(text, limit):
     """截到 limit 字符以内，尽量在词边界断开；不加省略号（谷歌自己会加）。
@@ -166,6 +167,7 @@ def page(path, title, desc, body, p="", read_date=None):
     rendered = rendered.replace("</body>", ANALYTICS_TAG + "\n</body>", 1)
     out.write_text(rendered, encoding="utf-8")
     PAGE_READ_DATES[path] = read_date or checked
+    PAGE_TITLES[path.replace("index.html", "").rstrip("/")] = title
     print("wrote", path)
 
 for slug, a in apps.items():
@@ -2019,12 +2021,52 @@ page("compare/smile-vs-loyaltylion/index.html",
      loy_body, "../../")
 
 
+# --- 全站目录：让每个页面都至少有一条内链（消灭孤岛页） ---
+_cats = {}
+for slug, a in apps.items():
+    _cats.setdefault(a["category"], []).append((slug, a["name"], a.get("checked", checked)))
+_cat_rows = "\n".join(
+    f"<h3>{html.escape(cat)}</h3><ul>" +
+    "".join(f'<li><a href="../apps/{sl}/">{html.escape(nm)}</a> <span class="muted">checked {dt}</span></li>' for sl, nm, dt in sorted(items)) +
+    "</ul>"
+    for cat, items in sorted(_cats.items()))
+_guides = sorted((k, v) for k, v in PAGE_TITLES.items() if k)
+_g_rows = "\n".join(f'<li><a href="../{g}/">{html.escape(t)}</a></li>' for g, t in _guides if g.startswith("guides/"))
+_cmp = "\n".join(f'<li><a href="../{g}/">{html.escape(t)}</a></li>' for g, t in _guides if g.startswith("compare/"))
+all_body = f"""<h1>Every page on AppPriceDB</h1>
+<p class="lede">One list of everything published here: {len(apps)} app price pages, every cost-at-volume guide and every comparison, each with the date its figures were read.</p>
+<div class="verified">This page exists so nothing on the site is reachable from only one direction. If a page is missing from this list, it is a bug and we want to hear about it.</div>
+<h2>Apps</h2>
+{_cat_rows}
+<h2>Cost-at-volume guides</h2>
+<ul>
+{_g_rows}
+</ul>
+<h2>Comparisons</h2>
+<ul>
+{_cmp}
+</ul>
+<h2>Site</h2>
+<ul>
+<li><a href="../">Home</a></li>
+<li><a href="../calculator/">Cost calculator</a></li>
+<li><a href="../pricing-index/">Pricing index</a></li>
+<li><a href="../data/">Open data (JSON)</a></li>
+<li><a href="../changes/">Price-change archive</a></li>
+<li><a href="../corrections/">Corrections log</a></li>
+<li><a href="../methodology.html">Methodology</a></li>
+<li><a href="../audit/">App stack audit</a></li>
+</ul>"""
+page("all/index.html", "Every page on AppPriceDB: all app prices and guides",
+     "A complete index of every app price page, cost-at-volume guide and comparison on AppPriceDB, with the date each figure was read.",
+     all_body, "../")
+
 (root/"data"/"pagedates.json").write_text(_jsonlm.dumps(PAGE_READ_DATES, ensure_ascii=False, indent=1), encoding="utf-8")
 # --- sitemap ---
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("all/", "0.7")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
