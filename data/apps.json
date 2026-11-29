@@ -531,6 +531,41 @@
         "The Beginner tier's order limit is a total of 500 fulfilled orders, not 500 per month, so it does not renew. When the 2,000-email monthly quota is reached, review requests pause, and requests left unsent for more than 30 days can be marked as missed."
       ],
       "checked": "2026-11-29"
+    },
+    "referralcandy": {
+      "name": "ReferralCandy",
+      "category": "Referral marketing",
+      "source": "https://www.referralcandy.com/pricing",
+      "billing_unit": "flat monthly fee plus a percentage of the revenue referrals generate",
+      "plans": [
+        {
+          "name": "Basic",
+          "price": "$39/mo + 10.5% of referral sales",
+          "includes": "Referral tracking, rewards, one shop"
+        },
+        {
+          "name": "Grow",
+          "price": "$79/mo + 3.5% of referral sales",
+          "includes": "Higher volume, lower success fee"
+        },
+        {
+          "name": "Scale",
+          "price": "$249/mo + 1.5% of referral sales",
+          "includes": "Multi-shop and larger programmes"
+        },
+        {
+          "name": "Enterprise",
+          "price": "$799/mo + 0.25% of referral sales",
+          "includes": "Custom rollout"
+        }
+      ],
+      "notes": [
+        "This vendor charges a success fee on top of the plan: the monthly fee is only part of the bill. The percentage applies to the revenue referrals produce, so the cost rises with performance rather than with order volume.",
+        "There is no order-volume tier and therefore no overage: you never pay a penalty for crossing a threshold, but you do pay more every month your referrals sell more.",
+        "Pricing is month-to-month only; the pricing page states no annual option. Additional shops are $20/month each, charged at the main store's success-fee rate.",
+        "The success fee is calculated on the subtotal of referred net-new customers' first three paid orders, after discounts and excluding shipping and tax, per the vendor's pricing page."
+      ],
+      "checked": "2026-11-29"
     }
   }
 }

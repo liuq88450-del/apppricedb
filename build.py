@@ -1612,11 +1612,61 @@ page("guides/judge-me-worth-15-dollars/index.html",
      "Judge.me at $15 flat against Fera's order bands and Yotpo's ladder: what each costs at 100 to 5,000 orders, and the one volume window where Judge.me is not the cheapest.",
      jm_body, "../../")
 
+
+# --- ReferralCandy: monthly fee plus success fee on referral revenue (read 2026-11-29) ---
+rc_plans = [("Basic", 39, 0.105), ("Grow", 79, 0.035), ("Scale", 249, 0.015), ("Enterprise", 799, 0.0025)]
+rc_rows = []
+for R in (0, 500, 1000, 5000, 10000, 25000, 100000):
+    costs = [(n, f + pct * R) for n, f, pct in rc_plans]
+    best = min(costs, key=lambda x: x[1])
+    cells = "".join(f"<td>${c:,.0f}</td>" for _, c in costs)
+    rc_rows.append(f"<tr><td>${R:,}</td>{cells}<td>{best[0]}</td></tr>")
+rc_table = "\n".join(rc_rows)
+rc_plan_rows = "\n".join(
+    f"<tr><td>{n}</td><td>${f}/mo</td><td>{pct*100:.2g}% of referral sales</td></tr>"
+    for n, f, pct in rc_plans)
+
+rc_body = """<h1>ReferralCandy pricing: the plan you pick should depend on what your referrals sell</h1>
+<p class="lede">ReferralCandy is not priced by order volume. It charges a monthly fee <em>plus</em> a percentage of the revenue that referrals produce. That makes the right plan a question about performance, not about store size &mdash; and the wrong choice gets expensive fast.</p>
+<div class="verified">Read from the rendered <a href="https://www.referralcandy.com/pricing" rel="nofollow noopener" target="_blank">referralcandy.com/pricing</a> page on __DATE__. All four plans are published in USD. Pricing is month-to-month only; the page states no annual option. Additional shops are $20/month each.</div>
+<h2>The four plans</h2>
+<table><thead><tr><th>Plan</th><th>Monthly fee</th><th>Success fee</th></tr></thead><tbody>
+__PLANS__
+</tbody></table>
+<h2>Why the monthly fee is the small number</h2>
+<p>Take a store whose referrals bring in $20,000 a month. On Basic that bill is <strong>$2,139</strong> &mdash; the $39 plan fee is under 2% of what you actually pay. On Scale the same referrals cost <strong>$549</strong>. Same vendor, same referrals, <strong>four times the bill</strong>, purely from being on the wrong plan for your volume.</p>
+<h2>What each plan costs at different referral volumes</h2>
+<table><thead><tr><th>Referral revenue / month</th><th>Basic</th><th>Grow</th><th>Scale</th><th>Enterprise</th><th>Cheapest</th></tr></thead><tbody>
+__ROWS__
+</tbody></table>
+<p class="muted">Every figure in this table is rounded to the nearest dollar; the vendor does not price in round numbers once the percentage is applied (Enterprise at $500 of referral revenue is $800.25, shown as $800).</p>
+<h2>The three crossover points</h2>
+<ul>
+<li><strong>$571 a month of referral revenue</strong> is where Grow overtakes Basic: below it Basic is cheaper despite the 10.5% fee, above it the higher monthly fee pays for itself.</li>
+<li><strong>$8,500 a month</strong> is where Scale overtakes Grow.</li>
+<li><strong>$44,000 a month</strong> is where Enterprise overtakes Scale. At that point Basic would cost about $4,659 and Enterprise about $909.</li>
+</ul>
+<p>These crossovers are arithmetic on the published prices, not vendor guidance: fee + (percentage × referral revenue). The vendor does not publish a volume calculator, so the lines above are the only way to compare the plans without a sales call.</p>
+<h2>What to watch</h2>
+<ul>
+<li><strong>The success fee is charged on referred customers' first three paid orders</strong>, on the subtotal after discounts and excluding shipping and tax, per the pricing page. That definition decides whether your number matches theirs.</li>
+<li><strong>There is no overage and no tier cliff</strong> &mdash; the model is the opposite of an order-banded app: you never pay for crossing a threshold, you pay more when referrals perform better.</li>
+<li><strong>Annual billing does not exist here</strong>, so there is no yearly discount to weigh against another vendor.</li>
+<li><strong>Extra shops are not flat $20.</strong> The pricing page states $20/month per additional store <em>at the main store's success-fee rate</em>, so the effective cost of a second shop depends on which plan carries it.</li>
+<li><strong>How a purchase gets attributed to a referral</strong> is not explained on the pricing page, and that rule decides which sales enter the success fee. Ask the vendor before you model the bill on their numbers.</li>
+</ul>
+<p class="muted">Source: <a href="https://www.referralcandy.com/pricing" rel="nofollow noopener" target="_blank">referralcandy.com/pricing</a>, rendered and read __DATE__. Crossovers are our arithmetic on the published fees. Found a plan that has changed? Tell us and it goes in the <a href="__P__corrections/">corrections log</a>.</p>"""
+rc_body = rc_body.replace("__PLANS__", rc_plan_rows).replace("__ROWS__", rc_table).replace("__DATE__", checked).replace("__P__", "../../")
+page("guides/referralcandy-cost-by-referral-revenue/index.html",
+     "ReferralCandy cost by referral revenue: which plan is cheapest (%s)" % checked,
+     "ReferralCandy charges a monthly fee plus a percentage of referral sales. Here is what each plan costs at seven referral volumes, and the three crossover points ($571, $8,500, $44,000 a month) where the next plan becomes cheaper.",
+     rc_body, "../../")
+
 # --- sitemap ---
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
