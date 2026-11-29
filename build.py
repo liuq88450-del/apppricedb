@@ -553,6 +553,28 @@ _td_rows = "\n".join(
     f"<td>{('$0' if _td_human.get(x['quota'],0)==0 else '$%.0f' % _td_human[x['quota']])}</td></tr>"
     for x in _tdd["aiConversations"])
 
+_omd = _jd.loads((root/"data"/"omnisend-tiers.json").read_text())
+_pod = _jd.loads((root/"data"/"pushowl-tiers.json").read_text())
+_okd = _jd.loads((root/"data"/"okendo-tiers.json").read_text())
+_omd_checked, _pod_checked, _okd_checked = _omd["checked"], _pod["checked"], _okd["checked"]
+def _omd_row(b):
+    if b["standard"] is None:
+        if "Free" in b["band"]:
+            return "<tr><td>0 - 250 (Free plan)</td><td>&mdash;</td><td>500</td><td>$0</td></tr>"
+        return f"<tr><td>{b['band']}</td><td>quote</td><td>&mdash;</td><td>quote</td></tr>"
+    em = f"{b['standard_emails']:,}" if b.get("standard_emails") else "&mdash;"
+    return f"<tr><td>{b['band']}</td><td>${b['standard']:,.0f}</td><td>{em}</td><td>${b['pro']:,.0f}</td></tr>"
+_omd_rows = "\n".join(_omd_row(b) for b in _omd["bands"])
+_pod_push = "\n".join(f"<tr><td>Plus</td><td>{x['n']:,}</td><td>${x['price']:,.0f}</td></tr>" for x in _pod["push_plus"])
+_pod_push += "\n" + "\n".join(f"<tr><td>Power</td><td>{x['n']:,}</td><td>${x['price']:,.0f}</td></tr>" for x in _pod["push_power"])
+_pod_mail = "\n".join(f"<tr><td>{x['n']:,}</td><td>${x['price']:,.0f}</td></tr>" for x in _pod["email"])
+_pod_sms = "\n".join(f"<tr><td>{x['n']:,}</td><td>${x['price']:,.2f}</td></tr>" for x in _pod["sms"])
+_okd_bands = _okd["bands"]
+_okd_rows = "\n".join(
+    ["<tr><td><strong>Platform (5 products)</strong></td>" + "".join(f"<td>${x['price']:,.0f}</td>" for x in _okd["platform"]) + "</tr>"]
+    + ["<tr><td>" + b["name"].replace("（页面资源名 ", "(").replace("）", ")") + "</td>" + "".join(f"<td>${b['b%d' % i]:,.0f}</td>" for i in range(4)) + "</tr>" for b in _okd["bundles"]]
+    + ["<tr><td>" + x["name"] + "</td>" + "".join(f"<td>${x['b%d' % i]:,.0f}</td>" for i in range(4)) + "</tr>" for x in _okd["single"]])
+
 data_body += f"""
 <h2>The published ladders, in full</h2>
 <p>Two vendors put their volume prices behind a slider and never publish them as a table. We read both pages on {checked} and put the numbers here, because a table that can be quoted is more useful than a slider that cannot.</p>
@@ -564,11 +586,38 @@ data_body += f"""
 <table><thead><tr><th>Conversations / month</th><th>With Lyro AI, monthly</th><th>Same, billed annually (per month)</th><th>Human only, monthly</th></tr></thead><tbody>
 {_td_rows}
 </tbody></table>
+<h2>Omnisend — billable contacts, 65 bands, USD per month</h2>
+<table><thead><tr><th>Billable contacts</th><th>Standard</th><th>Standard emails per 30 days</th><th>Pro</th></tr></thead><tbody>
+{_omd_rows}
+</tbody></table>
+<p class="muted">Read {_omd_checked}. Standard email allowance is 12x the band ceiling. The 30% figure Omnisend shows first is a 3-month-upfront offer, not the monthly price, so it is not in this table.</p>
+<h2>PushOwl — three meters, USD per month</h2>
+<h3>Web push, by notifications delivered</h3>
+<table><thead><tr><th>Bundle</th><th>Delivered / month</th><th>USD / month</th></tr></thead><tbody>
+{_pod_push}
+</tbody></table>
+<h3>Email, by sends</h3>
+<table><thead><tr><th>Emails / month</th><th>USD / month</th></tr></thead><tbody>
+{_pod_mail}
+</tbody></table>
+<h3>SMS, by credits</h3>
+<table><thead><tr><th>Credits</th><th>USD</th></tr></thead><tbody>
+{_pod_sms}
+</tbody></table>
+<p class="muted">Read {_pod_checked}. Subscriber count is not a billed meter on these bundles.</p>
+<h2>Okendo — monthly order volume, USD per month</h2>
+<table><thead><tr><th>Product</th><th>0-200</th><th>201-1,500</th><th>1,501-3,500</th><th>3,501-10,000</th></tr></thead><tbody>
+{_okd_rows}
+</tbody></table>
+<p class="muted">Read {_okd_checked}. Platform and bundle rows are the discounted figures Okendo shows; its FAQ says those normally require an annual term, while single products can be monthly. Above 10,000 orders every row is quoted, so no figure is given.</p>
 <h2>Cite it</h2>
 <p>You may quote any figure here, including in a paid article, as long as the sentence keeps the number, the check date and this site's name. Copy one of these:</p>
 <pre>AppPriceDB (checked {checked}). "Klaviyo cost at 10,000 to 150,000 contacts." https://apppricedb.com/guides/klaviyo-cost-at-volume/</pre>
 <pre>AppPriceDB (checked {checked}). "Tidio cost at every conversation quota." https://apppricedb.com/guides/tidio-cost-at-volume/</pre>
 <pre>AppPriceDB (checked {checked}). "Shopify app cost calculator." https://apppricedb.com/calculator/</pre>
+<pre>AppPriceDB (checked {_omd_checked}). "Omnisend cost at every contact band." https://apppricedb.com/guides/omnisend-cost-at-volume/</pre>
+<pre>AppPriceDB (checked {_pod_checked}). "PushOwl cost by deliveries, emails and SMS credits." https://apppricedb.com/guides/pushowl-cost-at-volume/</pre>
+<pre>AppPriceDB (checked {_okd_checked}). "Okendo cost by monthly order volume." https://apppricedb.com/guides/okendo-cost-by-orders/</pre>
 <p>If a number here is wrong, tell us and the fix is logged in the <a href="../corrections/">corrections log</a> — that is the only reason to prefer us over a vendor page that quietly changes.</p>
 """
 
