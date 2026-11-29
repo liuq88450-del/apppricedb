@@ -1789,6 +1789,6 @@ for u, pri in urls:
     sm.append(f"  <url><loc>{base}/{u}</loc><lastmod>{_lm_date}</lastmod><priority>{pri}</priority></url>")
 sm.append("</urlset>")
 (root/"sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
-(root/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
+(root/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n\n# LLM index\n# {base}/llms.txt\n", encoding="utf-8")
 print("sitemap written:", len(urls), "urls")
 _lm_path.write_text(_jsonlm.dumps(_lm, indent=1, sort_keys=True))

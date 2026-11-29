@@ -1,0 +1,51 @@
+# AppPriceDB
+
+> Shopify app pricing, read from each vendor's own pricing page and dated. Every plan, band and overage rate, plus what a store at a given volume actually pays.
+
+Every figure carries the date it was read. Where a vendor quotes privately, the page says so instead of estimating.
+
+## App pricing pages
+- [Klaviyo pricing](https://apppricedb.com/apps/klaviyo/): Email & SMS marketing, billed by active profiles (contacts who can receive marketing email). Checked 2026-11-21.
+- [Gorgias pricing](https://apppricedb.com/apps/gorgias/): Helpdesk for ecommerce, billed by support tickets per month. Checked 2026-11-21.
+- [Vitals pricing](https://apppricedb.com/apps/vitals/): All-in-one Shopify app bundle, billed by monthly orders in the store. Checked 2026-11-13.
+- [Judge.me pricing](https://apppricedb.com/apps/judge.me/): Product reviews, billed by flat monthly fee (not order or review volume). Checked 2026-11-13.
+- [Upsell.com (formerly ReConvert) pricing](https://apppricedb.com/apps/upsell.com/): Upsells & cross-sell, billed by order volume, with plan names tied to store size. Checked 2026-11-21.
+- [Weglot pricing](https://apppricedb.com/apps/weglot/): Translation & multilingual storefronts, billed by translated words, shown as fixed plans. Checked 2026-11-21.
+- [Postscript pricing](https://apppricedb.com/apps/postscript/): SMS & RCS marketing, billed by flat plan fee plus a monthly minimum spend and per-message rates. Checked 2026-11-11.
+- [Yotpo pricing](https://apppricedb.com/apps/yotpo/): Reviews, loyalty and UGC, billed by product line plus monthly order volume. Checked 2026-11-11.
+- [Help Scout pricing](https://apppricedb.com/apps/help-scout/): Support helpdesk (incl. Shopify integration), billed by user seats, plus paid add-ons for extra inboxes and docs sites. Checked 2026-11-13.
+- [Fera pricing](https://apppricedb.com/apps/fera.ai/): Product reviews, billed by monthly order volume, with every feature included at every tier. Checked 2026-11-21.
+- [LoyaltyLion pricing](https://apppricedb.com/apps/loyaltylion/): Loyalty and rewards, billed by monthly order volume (the Classic base price covers 500 orders/month). Checked 2026-11-21.
+- [Recharge pricing](https://apppricedb.com/apps/recharge/): Subscriptions, billed by monthly plan fee plus a percentage and a fixed fee on every transaction. Checked 2026-11-27.
+- [Tidio pricing](https://apppricedb.com/apps/tidio/): Live chat and AI support, billed by AI + human conversations per month (both draw on one pool). Checked 2026-11-27.
+- [Searchanise pricing](https://apppricedb.com/apps/searchanise/): Site search and filters, billed by number of active products in your Shopify catalog. Checked 2026-11-27.
+- [Smile.io pricing](https://apppricedb.com/apps/smile.io/): Loyalty and referrals, billed by monthly order volume (paid, unpaid and refunded orders all count). Checked 2026-11-29.
+- [Loox pricing](https://apppricedb.com/apps/loox/): Product reviews, billed by orders per 30-day cycle, with a separate monthly email quota. Checked 2026-11-29.
+- [ReferralCandy pricing](https://apppricedb.com/apps/referralcandy/): Referral marketing, billed by flat monthly fee plus a percentage of the revenue referrals generate. Checked 2026-11-29.
+
+## Cost guides (what you pay at your volume)
+- [Klaviyo cost at 10,000-150,000 contacts](https://apppricedb.com/guides/klaviyo-cost-at-volume/)
+- [Tidio cost at every conversation quota](https://apppricedb.com/guides/tidio-cost-at-volume/)
+- [Gorgias cost at 500-5,000 tickets](https://apppricedb.com/guides/gorgias-cost-at-volume/)
+- [Vitals cost by order volume](https://apppricedb.com/guides/vitals-cost-at-volume/)
+- [Fera cost by order volume](https://apppricedb.com/guides/fera-cost-at-volume/)
+- [Help Scout cost by seats](https://apppricedb.com/guides/help-scout-cost-by-seats/)
+- [Recharge cost at volume (plan + 1.5% + 20c)](https://apppricedb.com/guides/recharge-cost-at-volume/)
+- [Yotpo Reviews cost by order volume](https://apppricedb.com/guides/yotpo-cost-by-orders/)
+- [LoyaltyLion cost by order volume](https://apppricedb.com/guides/loyaltylion-cost-by-orders/)
+- [Searchanise cost by product count](https://apppricedb.com/guides/searchanise-cost-by-products/)
+- [Weglot cost by word count](https://apppricedb.com/guides/weglot-cost-by-words/)
+- [Postscript cost by message volume](https://apppricedb.com/guides/postscript-cost-at-volume/)
+- [Upsell.com tiers and the billing contradiction](https://apppricedb.com/guides/upsell-cost-by-orders/)
+- [Judge.me: is $15 worth it](https://apppricedb.com/guides/judge-me-worth-15-dollars/)
+- [ReferralCandy cost by referral revenue](https://apppricedb.com/guides/referralcandy-cost-by-referral-revenue/)
+- [Smile.io vs LoyaltyLion at the same volume](https://apppricedb.com/compare/smile-vs-loyaltylion/)
+
+## Tools and data
+- [Cost calculator](https://apppricedb.com/calculator/): 14 apps, enter orders/contacts/tickets/products and get the monthly total.
+- [Machine-readable data](https://apppricedb.com/data/): JSON with plans, tiers and check dates, plus citation formats.
+- [Audit service](https://apppricedb.com/audit/): a four-page audit of what a store's stack costs at its own volume.
+- [Corrections log](https://apppricedb.com/corrections/): every mistake we found and when we fixed it.
+
+## How to cite
+AppPriceDB, <page title>, checked <date>, https://apppricedb.com/<path>
