@@ -105,7 +105,8 @@ def lastmod_for(rel, content):
     return _lm[rel]["d"]
 
 
-def page(path, title, desc, body, p=""):
+PAGE_READ_DATES = {}
+def page(path, title, desc, body, p="", read_date=None):
     out = root/path
     out.parent.mkdir(parents=True, exist_ok=True)
     canon = BASE + "/" + (path[:-len("index.html")] if path.endswith("index.html") else path)
@@ -133,6 +134,7 @@ def page(path, title, desc, body, p=""):
     rendered = rendered.replace("</head>", '<script type="application/ld+json">' + _json_ld.dumps(_ld, ensure_ascii=False) + "</script>\n</head>", 1)
     rendered = rendered.replace("</body>", ANALYTICS_TAG + "\n</body>", 1)
     out.write_text(rendered, encoding="utf-8")
+    PAGE_READ_DATES[path] = read_date or checked
     print("wrote", path)
 
 for slug, a in apps.items():
@@ -811,7 +813,7 @@ _om_body = _om_body.replace(checked, _om["checked"])
 page("guides/omnisend-cost-at-volume/index.html",
      "Omnisend cost at every contact band (251 to 150,000 contacts)",
      "All 63 priced Omnisend bands for Standard and Pro, read from the vendor's own price table on " + _om["checked"] + ", with the band-step and discount traps spelled out.",
-     _om_body, "../../")
+     _om_body, "../../", read_date=_om["checked"])
 
 # --- PushOwl: three separate meters (read 2026-11-29) ---
 _po = _jsonlm.loads((root/"data"/"pushowl-tiers.json").read_text())
@@ -851,7 +853,7 @@ _po_body = _po_body.replace(checked, _po["checked"])
 page("guides/pushowl-cost-at-volume/index.html",
      "PushOwl cost by notifications delivered, emails and SMS credits",
      "Every PushOwl price rung: push bundles by delivered notifications, the email ladder and the SMS credit ladder, read " + _po["checked"] + ", with a worked three-meter total.",
-     _po_body, "../../")
+     _po_body, "../../", read_date=_po["checked"])
 
 # --- Okendo: order-volume bands (read 2026-11-29) ---
 _ok = _jsonlm.loads((root/"data"/"okendo-tiers.json").read_text())
@@ -893,7 +895,7 @@ _ok_body = _ok_body.replace(checked, _ok["checked"])
 page("guides/okendo-cost-by-orders/index.html",
      "Okendo cost by monthly order volume: platform, bundles and single products",
      "Every Okendo band for the platform, the three bundles and the five single products, read " + _ok["checked"] + ", with the 30% bundle discount verified against the single-product prices.",
-     _ok_body, "../../")
+     _ok_body, "../../", read_date=_ok["checked"])
 
 GUIDE_APP_LINKS["guides/omnisend-cost-at-volume/index.html"] = [("omnisend", "Omnisend")]
 GUIDE_APP_LINKS["guides/pushowl-cost-at-volume/index.html"] = [("pushowl", "PushOwl")]
@@ -1935,6 +1937,7 @@ page("compare/smile-vs-loyaltylion/index.html",
      loy_body, "../../")
 
 
+(root/"data"/"pagedates.json").write_text(_jsonlm.dumps(PAGE_READ_DATES, ensure_ascii=False, indent=1), encoding="utf-8")
 # --- sitemap ---
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
