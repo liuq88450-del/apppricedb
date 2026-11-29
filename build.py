@@ -895,6 +895,21 @@ _om_body = f"""<h1>Omnisend cost at every contact band, 251 to 150,000</h1>
 <li><strong>SMS is Pro-only and priced per country.</strong> The $0.007 figure is the high-volume US rate; Omnisend states the per-message price varies by country and volume, so it cannot be budgeted as one number.</li>
 </ul>
 <p class="muted">Checked {checked}. If a band here is wrong, the vendor page is the source of truth and our corrections log is where the fix goes. See also <a href="../../apps/omnisend/">Omnisend pricing: what you actually pay</a>.</p>"""
+_om_body += """
+<h2>The 30% is a 3-month prepayment, not an annual plan</h2>
+<p>A pricing card states "Pay 3 months upfront (save 30%)" and then, on the same card, "After 3 months, you will be billed monthly." The discounted rate therefore covers the first quarter only. The month-to-month price after that quarter is not published, so it is marked <strong>unverified</strong> rather than assumed to return to the headline rate.</p>
+<h2>What counts as a billable contact</h2>
+<p>The vendor's own wording is <em>"You're billed for subscribers and non-subscribers who received automated messages. Unsubscribed contacts aren't billed."</em> The stated basis is delivery of automated messages, not list size, so an imported list that is never messaged is a case the page does not spell out.</p>
+<h2>Email allowance scales with the list</h2>
+<p>Free allows 250 contacts, 500 emails a month and 500 web push notifications. Standard allows 12 times the list size in emails, so 2,500 contacts allows 30,000 a month. Pro is marketed as unlimited with a fair-use ceiling of 60 times the list size.</p>
+<h2>What remains unverified</h2>
+<ul>
+<li>The month-to-month price after the 3-month prepayment.</li>
+<li>Whether the 30% covers every plan and band, and when the offer ends.</li>
+<li>Whether Standard can buy SMS credits; the SMS credit option appears on the Pro card only.</li>
+<li>SMS rates outside the United States; the published volume rates are labelled as US estimates.</li>
+</ul>
+"""
 _om_body = _om_body.replace(checked, _om["checked"])
 page("guides/omnisend-cost-at-volume/index.html",
      "Omnisend cost at every contact band (251 to 150,000 contacts)",
@@ -2070,49 +2085,13 @@ page("all/index.html", "Every page on AppPriceDB: all app prices and guides",
 
 (root/"data"/"pagedates.json").write_text(_jsonlm.dumps(PAGE_READ_DATES, ensure_ascii=False, indent=1), encoding="utf-8")
 
-# --- Omnisend: contact bands, 3-month prepay, list-scaled allowances (read 2026-11-29) ---
-omni_body = """<h1>Omnisend pricing: three contact bands, and the 30% that ends after 3 months</h1>
-<p class="lede">Omnisend prices by contact count, like Klaviyo. Two details on its pricing page change the answer, and both are easy to miss: the headline 30% is a <strong>3-month prepayment</strong>, not an annual plan, and the email allowance on Standard is a multiple of your list size, while Pro is marketed as unlimited with a fair-use ceiling.</p>
-<div class="verified">Read from <a href="https://www.omnisend.com/pricing/" rel="nofollow noopener" target="_blank">omnisend.com/pricing</a> on 2026-11-29, including the price table embedded in the page's own script (65 bands, up to 150,001+ contacts). Prices in USD.</div>
-<h2>Three contact bands, both plans</h2>
-<table><thead><tr><th>Contact band</th><th>Standard / month</th><th>Standard, 3-month prepay, per month</th><th>Standard, prepay total</th><th>Pro / month</th><th>Pro, 3-month prepay, per month</th></tr></thead><tbody>
-<tr><td>251 &ndash; 500 contacts</td><td>$16</td><td>$11.20</td><td>$33.60</td><td>$59</td><td>$41.30</td></tr>
-<tr><td>2,001 &ndash; 2,500 contacts</td><td>$50</td><td>$35.00</td><td>$105.00</td><td>$70</td><td>$49.00</td></tr>
-<tr><td>9,001 &ndash; 10,000 contacts</td><td>$150</td><td>$105.00</td><td>$315.00</td><td>$170</td><td>$119.00</td></tr>
-</tbody></table>
-<h2>The 30% is a prepayment, not an annual contract</h2>
-<p>One card states "Pay 3 months upfront (save 30%)" and the same card continues: "After 3 months, you will be billed monthly." So the discounted rate covers the first quarter only. What the month-to-month price is after that quarter is not stated on the page, so we mark it <strong>unverified</strong> rather than assume it returns to the headline rate.</p>
-<p>The saving is genuine for the first quarter: on the 2,001&ndash;2,500 band, Standard is $35 a month for three months against $50, which is $45 saved in the quarter. It is not a 30% discount that continues.</p>
-<h2>What counts as a billable contact</h2>
-<p>The billing unit is narrower than "everyone in the list": in the vendor's own words, <em>"You're billed for subscribers and non-subscribers who received automated messages. Unsubscribed contacts aren't billed."</em> Read literally, the rule points at delivery rather than at list size: a contact who never received an automated message is outside the stated billing basis. The page does not spell out how it treats imported lists that are never messaged, so treat that case as unverified.</p>
-<h2>The email allowance is tied to list size</h2>
-<ul>
-<li><strong>Free:</strong> up to 250 contacts, 500 emails a month and 500 web push notifications.</li>
-<li><strong>Standard:</strong> the email allowance is 12 times the list size, so 2,500 contacts allows 30,000 emails a month.</li>
-<li><strong>Pro:</strong> marketed as unlimited, with a fair-use ceiling of 60 times the list size.</li>
-</ul>
-<p>This differs from Klaviyo, which bundles a fixed send allowance with each contact band; here sends scale with the list.</p>
-<h2>SMS is charged separately</h2>
-<p>The page states SMS is "charged separately, per SMS" and gives US volume rates: $0.009 per SMS at $10&ndash;$49.99 of monthly SMS spend, falling to $0.0085, $0.008 and $0.007 at higher spend. Those rates are labelled as estimated for the United States; other countries are <strong>unverified</strong>.</p>
-<h2>What we could not verify</h2>
-<ul>
-<li><strong>The month-to-month price after the 3-month prepayment.</strong> The page says billing reverts to monthly; it does not give the figure.</li>
-<li><strong>Whether the 30% covers every plan and band.</strong> The banner says "Black Friday is here: 30% off for 3 months" and the cards show &minus;30%, but no exclusions or end date are published.</li>
-<li><strong>Whether Standard can buy SMS credits.</strong> The SMS credit option appears on the Pro card only.</li>
-<li><strong>SMS rates outside the United States.</strong></li>
-</ul>
-<p>Only the three bands above are published here because they were read from the rendered page. The other 62 bands exist in the vendor's script but remain <strong>unverified</strong> against the rendered page, so they are not reproduced.</p>
-<p class="muted">Source: <a href="https://www.omnisend.com/pricing/" rel="nofollow noopener" target="_blank">omnisend.com/pricing</a>, checked 2026-11-29. Unverified items are labelled rather than estimated. Found a band that has changed? Tell us and it goes in the <a href="../../corrections/">corrections log</a>.</p>"""
-page("guides/omnisend-cost-by-contacts/index.html",
-     "Omnisend pricing: contact bands, the 3-month 30 percent rule and email allowances (" + checked + ")",
-     "Omnisend prices by contact count. Three bands on Standard and Pro, why the 30% only lasts three months, what counts as a billable contact, and how the email allowance scales with list size.",
-     omni_body, "../../")
+
 
 # --- sitemap ---
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("guides/omnisend-cost-by-contacts/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("all/", "0.7")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("all/", "0.7")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
