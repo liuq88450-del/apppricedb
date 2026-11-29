@@ -1,5 +1,5 @@
 import re
-import json, pathlib, html
+import json, pathlib, html, re
 import json as _json_ld
 
 root = pathlib.Path(__file__).parent
@@ -142,8 +142,10 @@ def page(path, title, desc, body, p="", read_date=None):
     out = root/path
     out.parent.mkdir(parents=True, exist_ok=True)
     canon = BASE + "/" + (path[:-len("index.html")] if path.endswith("index.html") else path)
+    _dates = re.findall(r'20\d\d-\d\d-\d\d', body)
+    _page_date = max(_dates) if _dates else checked
     rendered = TEMPLATE.format(title=html.escape(title), desc=html.escape(desc),
-                               body=body, checked=checked, p=p, canon=canon, rss=BASE + "/feed.xml")
+                               body=body, checked=_page_date, p=p, canon=canon, rss=BASE + "/feed.xml")
     links = GUIDE_APP_LINKS.get(path)
     if links:
         items = ", ".join(f'<a href="{p}apps/{slug}/">{name} pricing and plans</a>' for slug, name in links)
@@ -1556,7 +1558,7 @@ bk_body = """<h1>Why a Shopify month never closes cleanly: the app billing cycle
 <li>A store at 400 support tickets pays Gorgias <strong>$100</strong> on its Basic tier (300 tickets included, $0.40 per ticket after), not the $10 starter headline.</li>
 </ul>
 <p class="muted">Sources: vendor billing documentation and pricing pages, read __DATE__. The Klaviyo mechanics are from its billing help page; the 30-day renewal wording is Tidio's own pricing FAQ. Found something that no longer matches? Tell us and it goes in the <a href="__P__corrections/">corrections log</a>.</p>"""
-bk_body = bk_body.replace("__DATE__", checked).replace("__P__", "../../")
+bk_body = bk_body.replace("__DATE__", "2026-11-29").replace("__P__", "../../")
 page("guides/why-shopify-months-dont-close/index.html",
      "Why your Shopify app bill never matches the calendar month (%s)" % checked,
      "Every app runs its own 30-day billing cycle from install day, so month-end never reconciles: the mechanics, the accrual to use instead, and three worked examples from vendor price lists.",
@@ -1595,7 +1597,7 @@ u_body = """<h1>You uninstalled the app and still got charged. Shopify's own rul
 <li>Before reinstalling to "test" something, check the trial terms &mdash; a reinstall can start a new paid cycle immediately if the trial was already used.</li>
 </ol>
 <p class="muted">Sources: Shopify's app charges help page, read __DATE__; vendor pricing pages for the arithmetic. Found a rule that has changed? Tell us and it goes in the <a href="__P__corrections/">corrections log</a>.</p>"""
-u_body = u_body.replace("__DATE__", checked).replace("__P__", "../../")
+u_body = u_body.replace("__DATE__", "2026-11-29").replace("__P__", "../../")
 page("guides/uninstalled-app-still-charged/index.html",
      "Uninstalled the app and still got charged? Shopify's own rules explain it (%s)" % checked,
      "Three separate mechanisms behind one surprise: a pending charge that already exists, the app's own 30-day cycle, and external charges that never appear on your Shopify bill, quoted from Shopify's documentation.",
@@ -1635,7 +1637,7 @@ __ROWS__
 <h2>What this means for a stack</h2>
 <p>Because the fee scales with revenue, a subscription app is usually the single largest line in a Shopify app bill. In our calculator's default scenario (1,000 orders, $60 average order, plus Klaviyo, Tidio, Gorgias and Judge.me) the stack came to $1,623 a month, and Recharge was $1,249 of it &mdash; 77%.</p>
 <p class="muted">Sources: <a href="https://rechargepayments.com/pricing" rel="nofollow noopener" target="_blank">rechargepayments.com/pricing</a>, read __DATE__. Found a rate change? Tell us and it goes in the <a href="__P__corrections/">corrections log</a>. Try your own numbers in the <a href="__P__calculator/">cost calculator</a>.</p>"""
-rc_body = rc_body.replace("__ROWS__", rc_table).replace("__DATE__", checked).replace("__P__", "../../")
+rc_body = rc_body.replace("__ROWS__", rc_table).replace("__DATE__", "2026-11-29").replace("__P__", "../../")
 page("guides/recharge-cost-at-volume/index.html",
      "Recharge cost at 100 to 5,000 orders a month, calculated (%s)" % checked,
      "Recharge is $149/mo plus 1.50% plus 20c per order: what that comes to at 100 to 5,000 subscription orders, and why the effective rate is 4.3% of revenue at low volume.",
@@ -1687,9 +1689,9 @@ __PRO__
 <p>Several comparison pages put Yotpo's top published price at $379 for "4,000 to 5,999 orders". That band does not exist in the slider data. The block behind the slider returns <strong>$379 for 3,001-5,000</strong> and <strong>$429 for 5,001-5,999</strong>, with 6,000 and above disabled and quoted instead.</p>
 <p>The discrepancy is upstream of those articles: Yotpo's own machine-readable summary of the same pricing page, read on 2026-11-29, still lists "4,000-5,999 &mdash; $379" and calls $379 the highest published price. Both URLs are Yotpo's; they disagree with each other. This page follows the slider, because that is the data the page's own order selector reads and the number it shows when a band is selected &mdash; and because a store at 5,500 orders is charged $429.</p>
 <p>If you are quoting Yotpo from a summary block rather than the slider, the two checks worth doing are the 3,001 and 5,001 boundaries &mdash; those are where a summary that reads "$379 up to 5,999" goes wrong.</p>
-<p class="muted">Sources: <a href="https://www.yotpo.com/pricing/" rel="nofollow noopener" target="_blank">yotpo.com/pricing</a>, rendered and read __DATE__ (slider data block). Yotpo's own FAQ says pricing "scales with your store's monthly order volume". Found a band that has changed? Tell us and it goes in the <a href="__P__corrections/">corrections log</a>.</p>"""
+<p class="muted">Sources: <a href="https://www.yotpo.com/pricing/" rel="nofollow noopener" target="_blank">yotpo.com/pricing</a>, rendered and read __DATE__ (slider data block). Yotpo's own FAQ says pricing "scales with your store's monthly order volume". If you find a band that has changed, tell us and it will be added to the <a href="__P__corrections/">corrections log</a>.</p>"""
 yotpo_body = (yotpo_body.replace("__STARTER__", ys_rows).replace("__PRO__", yp_rows)
-              .replace("__DATE__", checked).replace("__P__", "../../"))
+              .replace("__DATE__", "2026-11-29").replace("__P__", "../../"))
 page("guides/yotpo-cost-by-orders/index.html",
      "Yotpo Reviews cost by order volume: every published band (%s)" % checked,
      "Yotpo prices reviews by monthly order volume, and the price table is hidden behind a slider: here are all 12 published bands, and the 1,001-order boundary where one more order costs $170 more a month.",
@@ -1720,7 +1722,7 @@ __ROWS__
 <h2>How this compares to being quoted</h2>
 <p>Because the ladder is linear and predictable, LoyaltyLion is one of the few apps where you can budget a year ahead without a quote: pick your band, add 8% if you expect growth of about 800 orders a month. The moment you cross 4,000, that predictability ends &mdash; which is worth knowing before you build a loyalty programme around the platform.</p>
 <p class="muted">Sources: <a href="https://loyaltylion.com/pricing" rel="nofollow noopener" target="_blank">loyaltylion.com/pricing</a>, rendered and read __DATE__. Per-1,000 and step figures are our arithmetic from the eight published points. Found a band change? Tell us and it goes in the <a href="__P__corrections/">corrections log</a>.</p>"""
-ll_body = ll_body.replace("__ROWS__", ll_rows).replace("__DATE__", checked).replace("__P__", "../../")
+ll_body = ll_body.replace("__ROWS__", ll_rows).replace("__DATE__", "2026-11-29").replace("__P__", "../../")
 page("guides/loyaltylion-cost-by-orders/index.html",
      "LoyaltyLion cost by order volume: the full published ladder (%s)" % checked,
      "LoyaltyLion Classic is $199 for 500 orders then $50 per additional 500, up to $549 at 4,000 orders: every published band, the per-1,000 cost, and why the $199 is a floor rather than a small-store price.",
@@ -1780,7 +1782,7 @@ __ROWS__
 <li><strong>Chat-first rather than ticket-first:</strong> Tidio's quota is the cheapest of the three up to about 300 conversations and stays competitive to 1,000, but its ceiling is the 1,000-conversation quota.</li>
 </ul>
 <p class="muted">Sources: gorgias.com/pricing, tidio.com/pricing, helpscout.com/pricing, all read __DATE__. Annual billing changes each of these figures (Gorgias Basic is $50/yr, Help Scout is about 16% off annually, Tidio's annual price is ten months). Found a plan change? Tell us and it goes in the <a href="__P__corrections/">corrections log</a>.</p>"""
-sup_body = (sup_body.replace("__ROWS__", sup_table).replace("__DATE__", checked).replace("__P__", "../../"))
+sup_body = (sup_body.replace("__ROWS__", sup_table).replace("__DATE__", "2026-11-29").replace("__P__", "../../"))
 page("guides/support-app-comparison/index.html",
      "Gorgias vs Tidio vs Help Scout: cost at the same ticket volume (%s)" % checked,
      "Three support apps, three pricing units: what Gorgias, Tidio and Help Scout cost at 100 to 2,000 tickets a month, plus how many Help Scout seats it takes to match a Gorgias bill.",
@@ -1821,7 +1823,7 @@ __ROWS__
 <li>If you are near 10,000 orders and your upsell revenue is the higher figure, ask Upsell which tier that puts you in before you sign &mdash; the page does not publish the conversion between revenue and the order cap.</li>
 </ol>
 <p class="muted">Source: <a href="https://upsell.com/pricing" rel="nofollow noopener" target="_blank">upsell.com/pricing</a>, rendered and read __DATE__. We do not publish an annual price for this vendor because the page does not state one coherently. Found that the page now agrees with itself? Tell us and it goes in the <a href="__P__corrections/">corrections log</a>.</p>"""
-up_body = up_body.replace("__ROWS__", up_table).replace("__DATE__", checked).replace("__P__", "../../")
+up_body = up_body.replace("__ROWS__", up_table).replace("__DATE__", "2026-11-29").replace("__P__", "../../")
 page("guides/upsell-cost-by-orders/index.html",
      "Upsell.com pricing by order volume, and the billing contradiction on its own page (%s)" % checked,
      "Upsell.com's published tiers ($299 up to 10,000 orders, $899 up to 20,000), the order-or-upsell-revenue cap that actually decides your tier, and the monthly-versus-annual-only contradiction on its own pricing page.",
@@ -1929,7 +1931,7 @@ __ROWS__
 <li><strong>How a purchase gets attributed to a referral</strong> is not explained on the pricing page, and that rule decides which sales enter the success fee. Ask the vendor before you model the bill on their numbers.</li>
 </ul>
 <p class="muted">Source: <a href="https://www.referralcandy.com/pricing" rel="nofollow noopener" target="_blank">referralcandy.com/pricing</a>, rendered and read __DATE__. Crossovers are our arithmetic on the published fees. Found a plan that has changed? Tell us and it goes in the <a href="__P__corrections/">corrections log</a>.</p>"""
-rc_body = rc_body.replace("__PLANS__", rc_plan_rows).replace("__ROWS__", rc_table).replace("__DATE__", checked).replace("__P__", "../../")
+rc_body = rc_body.replace("__PLANS__", rc_plan_rows).replace("__ROWS__", rc_table).replace("__DATE__", "2026-11-29").replace("__P__", "../../")
 page("guides/referralcandy-cost-by-referral-revenue/index.html",
      "ReferralCandy cost by referral revenue: which plan is cheapest (%s)" % checked,
      "ReferralCandy charges a monthly fee plus a percentage of referral sales. Here is what each plan costs at seven referral volumes, and the three crossover points ($571, $8,500, $44,000 a month) where the next plan becomes cheaper.",
@@ -2019,7 +2021,7 @@ __ROWS__
 <li><strong>Feature fit.</strong> This page compares prices only. A loyalty programme you cannot configure the way you need is not cheap at any price.</li>
 </ul>
 <p class="muted">Sources: <a href="https://smile.io/pricing" rel="nofollow noopener" target="_blank">smile.io/pricing</a> read __DATE__; <a href="https://loyaltylion.com/pricing" rel="nofollow noopener" target="_blank">loyaltylion.com/pricing</a> read 2026-11-21. Our arithmetic on published fees. Put your own volumes into the <a href="__P__calculator/">calculator</a>.</p>"""
-loy_body = loy_body.replace("__ROWS__", loy_table).replace("__DATE__", checked).replace("__P__", "../../")
+loy_body = loy_body.replace("__ROWS__", loy_table).replace("__DATE__", "2026-11-29").replace("__P__", "../../")
 page("compare/smile-vs-loyaltylion/index.html",
      "Smile.io vs LoyaltyLion: loyalty app cost by order volume (%s)" % checked,
      "Loyalty app prices at the same order volume: Smile.io's free start and $999 top band against LoyaltyLion's $199 start and $50 steps. The cheaper option flips at 2,501 orders, where Smile.io steps up $550 a month.",
@@ -2070,8 +2072,8 @@ page("all/index.html", "Every page on AppPriceDB: all app prices and guides",
 
 # --- Omnisend: contact bands, 3-month prepay, list-scaled allowances (read 2026-11-29) ---
 omni_body = """<h1>Omnisend pricing: three contact bands, and the 30% that ends after 3 months</h1>
-<p class="lede">Omnisend prices by contact count, like Klaviyo. Two details on its pricing page change the answer and are easy to miss: the headline 30% is a <strong>3-month prepayment</strong> rather than an annual plan, and the email allowance scales with your list size instead of being unlimited.</p>
-<div class="verified">Read from <a href="https://www.omnisend.com/pricing/" rel="nofollow noopener" target="_blank">omnisend.com/pricing</a> on 2026-11-29, including the price table the page ships in its own script (65 bands, up to 150,001+ contacts). Prices in USD.</div>
+<p class="lede">Omnisend prices by contact count, like Klaviyo. Two details on its pricing page change the answer, and both are easy to miss: the headline 30% is a <strong>3-month prepayment</strong>, not an annual plan, and the email allowance on Standard is a multiple of your list size, while Pro is marketed as unlimited with a fair-use ceiling.</p>
+<div class="verified">Read from <a href="https://www.omnisend.com/pricing/" rel="nofollow noopener" target="_blank">omnisend.com/pricing</a> on 2026-11-29, including the price table embedded in the page's own script (65 bands, up to 150,001+ contacts). Prices in USD.</div>
 <h2>Three contact bands, both plans</h2>
 <table><thead><tr><th>Contact band</th><th>Standard / month</th><th>Standard, 3-month prepay, per month</th><th>Standard, prepay total</th><th>Pro / month</th><th>Pro, 3-month prepay, per month</th></tr></thead><tbody>
 <tr><td>251 &ndash; 500 contacts</td><td>$16</td><td>$11.20</td><td>$33.60</td><td>$59</td><td>$41.30</td></tr>
@@ -2080,7 +2082,7 @@ omni_body = """<h1>Omnisend pricing: three contact bands, and the 30% that ends 
 </tbody></table>
 <h2>The 30% is a prepayment, not an annual contract</h2>
 <p>One card states "Pay 3 months upfront (save 30%)" and the same card continues: "After 3 months, you will be billed monthly." So the discounted rate covers the first quarter only. What the month-to-month price is after that quarter is not stated on the page, so we mark it <strong>unverified</strong> rather than assume it returns to the headline rate.</p>
-<p>The saving is real while it lasts: on the 2,001&ndash;2,500 band, Standard is $35 a month for three months against $50, which is $45 saved in the quarter. It is not a 30% discount that continues.</p>
+<p>The saving is genuine for the first quarter: on the 2,001&ndash;2,500 band, Standard is $35 a month for three months against $50, which is $45 saved in the quarter. It is not a 30% discount that continues.</p>
 <h2>What counts as a billable contact</h2>
 <p>The billing unit is narrower than "everyone in the list": in the vendor's own words, <em>"You're billed for subscribers and non-subscribers who received automated messages. Unsubscribed contacts aren't billed."</em> Read literally, the rule points at delivery rather than at list size: a contact who never received an automated message is outside the stated billing basis. The page does not spell out how it treats imported lists that are never messaged, so treat that case as unverified.</p>
 <h2>The email allowance is tied to list size</h2>
@@ -2089,7 +2091,7 @@ omni_body = """<h1>Omnisend pricing: three contact bands, and the 30% that ends 
 <li><strong>Standard:</strong> the email allowance is 12 times the list size, so 2,500 contacts allows 30,000 emails a month.</li>
 <li><strong>Pro:</strong> marketed as unlimited, with a fair-use ceiling of 60 times the list size.</li>
 </ul>
-<p>That differs from Klaviyo, which bundles a fixed send allowance with each contact band: here the sends scale with the list.</p>
+<p>This differs from Klaviyo, which bundles a fixed send allowance with each contact band; here sends scale with the list.</p>
 <h2>SMS is charged separately</h2>
 <p>The page states SMS is "charged separately, per SMS" and gives US volume rates: $0.009 per SMS at $10&ndash;$49.99 of monthly SMS spend, falling to $0.0085, $0.008 and $0.007 at higher spend. Those rates are labelled as estimated for the United States; other countries are <strong>unverified</strong>.</p>
 <h2>What we could not verify</h2>
@@ -2099,7 +2101,7 @@ omni_body = """<h1>Omnisend pricing: three contact bands, and the 30% that ends 
 <li><strong>Whether Standard can buy SMS credits.</strong> The SMS credit option appears on the Pro card only.</li>
 <li><strong>SMS rates outside the United States.</strong></li>
 </ul>
-<p>Only the three bands above are published here because they were read from the rendered page. The other 62 bands exist in the vendor's script and have not each been checked against the rendered page, so they are not reproduced.</p>
+<p>Only the three bands above are published here because they were read from the rendered page. The other 62 bands exist in the vendor's script but remain <strong>unverified</strong> against the rendered page, so they are not reproduced.</p>
 <p class="muted">Source: <a href="https://www.omnisend.com/pricing/" rel="nofollow noopener" target="_blank">omnisend.com/pricing</a>, checked 2026-11-29. Unverified items are labelled rather than estimated. Found a band that has changed? Tell us and it goes in the <a href="../../corrections/">corrections log</a>.</p>"""
 page("guides/omnisend-cost-by-contacts/index.html",
      "Omnisend pricing: contact bands, the 3-month 30 percent rule and email allowances (" + checked + ")",
