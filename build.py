@@ -777,7 +777,10 @@ _om = _jsonlm.loads((root/"data"/"omnisend-tiers.json").read_text())
 _om_rows, _om_paid = [], []
 for b in _om["bands"]:
     if b["standard"] is None:
-        _om_rows.append(f"<tr><td>{b['band']}</td><td>quote</td><td>&mdash;</td><td>quote</td><td>&mdash;</td></tr>")
+        if "Free" in b["band"]:
+            _om_rows.append("<tr><td>0 - 250 (Free plan)</td><td>&mdash;</td><td>500</td><td>$0</td><td>&mdash;</td></tr>")
+        else:
+            _om_rows.append(f"<tr><td>{b['band']}</td><td>quote</td><td>&mdash;</td><td>quote</td><td>&mdash;</td></tr>")
         continue
     _om_paid.append(b)
     em = f"{b['standard_emails']:,}" if b["standard_emails"] else "&mdash;"
@@ -798,15 +801,16 @@ _om_body = f"""<h1>Omnisend cost at every contact band, 251 to 150,000</h1>
 <ul>
 <li><strong>The first paid band is ${_om_first['standard']:,.0f}.</strong> Free covers 250 billable contacts; the 251-500 band costs ${_om_first['standard']:,.0f} a month with a 6,000-email allowance.</li>
 <li><strong>One contact over a boundary is expensive.</strong> Bands are not pro-rated: the step from 2,000 to 2,001 contacts moves Standard from $30 to $44, and the step from 10,000 to 10,001 moves it from $132 to $150. A store that grows by a few hundred contacts in a month can land in the next band for the whole 30-day cycle.</li>
-<li><strong>The email allowance is 12x the band ceiling, not 12x your list.</strong> A store with 4,501 contacts sits in the 4,501-5,000 band and gets 60,000 emails — 12 per contact — so email is not the constraint for normal sending frequency; contacts are.</li>
+<li><strong>The email allowance is 12x the band ceiling, not 12x your list.</strong> A store with 4,501 contacts sits in the 4,501-5,000 band and gets 60,000 emails — 12 per contact — so the allowance is twelve times the top of the band: a store sitting at the very top of 4,501-5,000 can send exactly 12 emails per contact in a cycle, and a store at 4,501 contacts gets 60,000 sends, which is 13.3 per contact. Sending more often than that against the whole list is what turns the allowance into the constraint; below it, contacts are the meter that moves the price.</li>
 <li><strong>The 30% discount is three months, once.</strong> Omnisend's help centre states the offer applies to the first three months of the first upgrade and then billing reverts to the full price. At the 251-500 band that is $11.20 for three months and $16 from month four; budgeting the whole first year at $11.20 understates it by $43.20 ($134.40 budgeted against $177.60 actually billed).</li>
-<li><strong>There is no overage rate.</strong> Going past an email allowance forces a band upgrade, so the cost of one extra send is the price difference to the next band, not a per-thousand rate.</li>
+<li><strong>There is no overage rate, and no automatic jump.</strong> Omnisend's FAQ says that if you exceed the sending limit on Free or Standard it emails you and offers a plan upgrade, and that you are always asked to confirm an upgrade before it happens. So the marginal cost of one extra send is not a per-thousand fee; it is the price of the next step up, taken only if you accept it.</li>
 <li><strong>SMS is Pro-only and priced per country.</strong> The $0.007 figure is the high-volume US rate; Omnisend states the per-message price varies by country and volume, so it cannot be budgeted as one number.</li>
 </ul>
 <p class="muted">Checked {checked}. If a band here is wrong, the vendor page is the source of truth and our corrections log is where the fix goes. See also <a href="../../apps/omnisend/">Omnisend pricing: what you actually pay</a>.</p>"""
+_om_body = _om_body.replace(checked, _om["checked"])
 page("guides/omnisend-cost-at-volume/index.html",
      "Omnisend cost at every contact band (251 to 150,000 contacts)",
-     "All 63 priced Omnisend bands for Standard and Pro, read from the vendor's own price table on " + checked + ", with the band-step and discount traps spelled out.",
+     "All 63 priced Omnisend bands for Standard and Pro, read from the vendor's own price table on " + _om["checked"] + ", with the band-step and discount traps spelled out.",
      _om_body, "../../")
 
 # --- PushOwl: three separate meters (read 2026-11-29) ---
@@ -818,7 +822,7 @@ _po_sms = "".join(f"<tr><td>{x['n']:,}</td><td>${x['price']:,.2f}</td></tr>" for
 _po_plus_top = _po["push_plus"][-1]
 _po_power_first = _po["push_power"][0]
 _po_body = f"""<h1>PushOwl cost by deliveries, emails and SMS credits</h1>
-<p class="lede">PushOwl (now Brevo PushOwl) is the opposite of a contact-priced app: subscriber count is unlimited and never billed. You pay for notifications that were successfully delivered, plus a separate ladder for email and one for SMS credits. Three meters, one invoice between them.</p>
+<p class="lede">PushOwl (now Brevo PushOwl) is the opposite of a contact-priced app: subscriber count is not a billed meter on any bundle it publishes. You pay for notifications that were successfully delivered, plus a separate ladder for email and one for SMS credits. Three meters, one invoice between them.</p>
 <div class="verified">Push bundles from <a href="https://pushowl.com/pricing" rel="nofollow noopener" target="_blank">pushowl.com/pricing</a>; email and SMS ladders from <a href="https://docs.pushowl.com/en/articles/11982228-pushowl-brevo-pricing-explained" rel="nofollow noopener" target="_blank">PushOwl's billing docs</a>. Both read {checked}. USD per month, taxes excluded.</div>
 <h2>1. Web push: priced on delivered notifications</h2>
 <table><thead><tr><th>Bundle</th><th>Notifications delivered / month</th><th>USD / month</th></tr></thead><tbody>
@@ -837,21 +841,22 @@ _po_body = f"""<h1>PushOwl cost by deliveries, emails and SMS credits</h1>
 <h2>What this tells you</h2>
 <ul>
 <li><strong>Subscribers are free; deliveries are not.</strong> A store with 80,000 subscribers that delivers 10,000 notifications pays ${_po["push_plus"][0]['price']:,.0f} — the same as a store with 12,000 subscribers. Nothing in the bill moves with list size, which is why it cannot be compared with a contact-priced email app without converting both to a per-delivery basis.</li>
-<li><strong>The free bundle is a trial in practice.</strong> 500 delivered notifications is about two sends to a 250-person list. Cart recovery and shipping notifications are not in the free bundle at all — those need the plus bundle at ${_po["push_plus"][0]['price']:,.0f}.</li>
+<li><strong>The free bundle is a standing $0 tier, not a trial — but a small one.</strong> 500 delivered notifications is about two sends to a 250-person list, and cart recovery and shipping notifications are not in it at all; those need plus at ${_po["push_plus"][0]['price']:,.0f}.</li>
 <li><strong>Plus and Power overlap at 25,000-30,000.</strong> Plus tops out at {_po_plus_top['n']:,} for ${_po_plus_top['price']:,.0f}, Power starts at {_po_power_first['n']:,} for ${_po_power_first['price']:,.0f}. In that overlap Plus is cheaper but lacks the segmentation and flash-sale features of Power, so the choice there is about features, not price.</li>
 <li><strong>Total bill = three lines.</strong> A store sending 20,000 notifications, 25,000 emails and 2,500 SMS credits pays $38 + $45 + $25 = $108 a month. Quoting the $19 bundle price for that store understates it by $89.</li>
 <li><strong>The charge can leave Shopify.</strong> Once an SMS or WhatsApp plan is bought, push and email billing moves to Stripe, so the Shopify invoice no longer shows the full cost of the app.</li>
 </ul>
 <p class="muted">Checked {checked}. See also <a href="../../apps/pushowl/">PushOwl pricing: what you actually pay</a>.</p>"""
+_po_body = _po_body.replace(checked, _po["checked"])
 page("guides/pushowl-cost-at-volume/index.html",
      "PushOwl cost by notifications delivered, emails and SMS credits",
-     "Every PushOwl price rung: push bundles by delivered notifications, the email ladder and the SMS credit ladder, read " + checked + ", with a worked three-meter total.",
+     "Every PushOwl price rung: push bundles by delivered notifications, the email ladder and the SMS credit ladder, read " + _po["checked"] + ", with a worked three-meter total.",
      _po_body, "../../")
 
 # --- Okendo: order-volume bands (read 2026-11-29) ---
 _ok = _jsonlm.loads((root/"data"/"okendo-tiers.json").read_text())
 _ok_bands = _ok["bands"]
-_ok_plat = "".join(f"<tr><td>{x['band']}</td><td>${x['price']:,.0f}</td><td>${x['list']:,.0f}</td></tr>" for x in _ok["platform"])
+_ok_plat = "".join(f"<tr><td>{x['band']}</td><td>${x['price']:,.0f}</td><td>${x['price']*12:,.0f}</td><td>${x['list']:,.0f}</td></tr>" for x in _ok["platform"])
 _ok_bun = "".join("<tr><td>" + x["name"].replace("（页面资源名 ","（").replace("）",")") + "</td>" + "".join(f"<td>${x['b'+str(i)]:,.0f}</td>" for i in range(4)) + "</tr>" for x in _ok["bundles"])
 _ok_one = "".join("<tr><td>" + x["name"] + "</td>" + "".join(f"<td>${x['b'+str(i)]:,.0f}</td>" for i in range(4)) + "</tr>" for x in _ok["single"])
 _ok_head = "".join(f"<th>{b} orders</th>" for b in _ok_bands)
@@ -863,10 +868,10 @@ _ok_body = f"""<h1>Okendo cost by monthly order volume</h1>
 <p class="lede">Okendo prices on one meter only: how many orders your store takes a month. Not contacts, not reviews, not sends — its own FAQ says surveys and referrals are unlimited inside the plan. Four bands, and the step between bands is where the money goes.</p>
 <div class="verified">Source: <a href="https://www.okendo.io/pricing/" rel="nofollow noopener" target="_blank">okendo.io/pricing</a>, read {checked}. USD, taxes excluded. Platform and bundle tiers are shown by Okendo at 40% and 30% off list, and its FAQ states those subscriptions normally require an annual term — so treat them as 12-month commitments divided by twelve, not as month-to-month prices.</div>
 <h2>Platform: all five products</h2>
-<table><thead><tr><th>Orders / month</th><th>Discounted / month</th><th>List price</th></tr></thead><tbody>
+<table><thead><tr><th>Orders / month</th><th>Discounted, per month if annual</th><th>Yearly commitment at that rate</th><th>List price per month</th></tr></thead><tbody>
 {_ok_plat}
 </tbody></table>
-<h2>Bundles: three products each (30% below buying them separately)</h2>
+<h2>Bundles: three products each (30% below buying them separately, per month if annual)</h2>
 <table><thead><tr>{_ok_head}</tr></thead><tbody>
 {_ok_bun}
 </tbody></table>
@@ -874,18 +879,20 @@ _ok_body = f"""<h1>Okendo cost by monthly order volume</h1>
 <table><thead><tr><th>Product</th>{_ok_head}</tr></thead><tbody>
 {_ok_one}
 </tbody></table>
+<p class="muted">The yearly column is arithmetic on the discounted figure, not a published annual price: Okendo's FAQ says Platform and bundle subscriptions normally require an annual term, so if that is how the discount is earned, the commitment is twelve times the per-month figure. Okendo's page shows the discount without stating the term, so treat the yearly column as the cost if you sign for a year.</p>
 <h2>What this tells you</h2>
 <ul>
-<li><strong>Buying the platform when you need one product is the expensive mistake.</strong> At up to 200 orders a month, Reviews alone is $19 and the Platform is $105 — 5.5 times the price for products the store may never switch on. At 201-1,500 orders it is $119 against $417, a $298 monthly gap, or $3,576 a year.</li>
+<li><strong>Buying all five products when you need one is the expensive mistake.</strong> At up to 200 orders a month, Reviews alone is $19 and the Platform is $105 — 5.5 times the price for products the store may never switch on. At 201-1,500 orders it is $119 against $417, a $298 monthly gap, or $3,576 a year.</li>
 <li><strong>One order over a boundary costs a lot.</strong> 200 orders a month means Reviews at $19; 201 orders means $119. The bands are wide, so the cost of growth arrives in steps, not gradually.</li>
-<li><strong>The bundle discount is real and exactly 30%.</strong> At 201-1,500 orders the three single products cost ${_by['Reviews']['b1']:,.0f} + ${_by['Referrals']['b1']:,.0f} + ${_by['Surveys']['b1']:,.0f} = ${_sum0:,.0f}; the bundle for the same three is ${_b0['b1']:,.0f}, which is 30% less. The same 30% holds at every band we checked.</li>
+<li><strong>The bundle discount is real and rounds to 30%.</strong> At 201-1,500 orders the three single products cost ${_by['Reviews']['b1']:,.0f} + ${_by['Referrals']['b1']:,.0f} + ${_by['Surveys']['b1']:,.0f} = ${_sum0:,.0f}; the bundle for the same three is ${_b0['b1']:,.0f}, which is 30.0% less. Every bundle is 30.0% less at the three higher bands; in the 0-200 band rounding makes it 29.8-29.9%, because three $19 products sum to $57 and the bundle is $40.</li>
 <li><strong>Annual terms change the comparison.</strong> Platform and bundles are normally annual; single products can be monthly. A store comparing $417 a month with $119 a month is comparing a 12-month commitment with a cancellable plan, so the honest comparison is $5,004 against $1,428 a year.</li>
-<li><strong>Going over the limit does not raise a rate.</strong> You upgrade a band or buy a one-off order-credit top-up, and Okendo does not publish the top-up price — so the cost of a single busy month cannot be computed from the page.</li>
+<li><strong>Going over the limit does not raise a rate, and the cheaper of the two fixes cannot be known.</strong> You either upgrade a band or buy a one-off order-credit top-up. Okendo does not publish the top-up price, how many orders it covers, whether it expires or how it is triggered, so a top-up cannot be costed against an upgrade — that comparison is not made on this page rather than estimated.</li>
 </ul>
 <p class="muted">Checked {checked}. Above 10,000 orders a month every product is quoted, not listed, so nothing is estimated here. See also <a href="../../apps/okendo/">Okendo pricing: what you actually pay</a>.</p>"""
+_ok_body = _ok_body.replace(checked, _ok["checked"])
 page("guides/okendo-cost-by-orders/index.html",
      "Okendo cost by monthly order volume: platform, bundles and single products",
-     "Every Okendo band for the platform, the three bundles and the five single products, read " + checked + ", with the 30% bundle discount verified against the single-product prices.",
+     "Every Okendo band for the platform, the three bundles and the five single products, read " + _ok["checked"] + ", with the 30% bundle discount verified against the single-product prices.",
      _ok_body, "../../")
 
 GUIDE_APP_LINKS["guides/omnisend-cost-at-volume/index.html"] = [("omnisend", "Omnisend")]
@@ -1575,7 +1582,7 @@ __PRO__
 </ul>
 <p><strong>But that is not the only way out, and most articles miss this.</strong> Yotpo runs an option called <strong>Reviews Booster</strong> on both Starter and Pro. Its own documentation describes it plainly:</p>
 <blockquote>If you enable Reviews Booster and then exceed your monthly order limit, we'll charge your monthly subscription fee plus the number of additional orders you used. &hellip; You can cap your additional orders to make sure you stay in control of your spending, and you won't be charged for any additional orders you don't use.</blockquote>
-<p>So a store at 1,001 orders has three routes, not one: stay under the line, enable Booster and pay per extra order, or move up to Pro. The per-order rate for Booster is not published on the pricing page &mdash; the documentation says it "will vary according to your Yotpo plan" &mdash; so the $170 step is the cost of <em>upgrading</em>, not a charge that is forced on you.</p>
+<p>So a store at 1,001 orders has three routes, not one: stay under the line, enable Booster and pay per extra order, or move up to Pro. The per-order rate for Booster is not published on the pricing page &mdash; the documentation says it "will vary according to your Yotpo plan" &mdash; so the $170 step is the cost of <em>upgrading</em>, not a charge that is forced on you. Because that per-order rate is not published, we cannot say whether Booster is cheaper than upgrading at any given volume, and this page does not guess either way.</p>
 <p>One trap worth knowing: the same documentation warns that extra orders only cover requests made <em>after</em> you enable Booster. Orders that already passed the limit before you turned it on do not get request emails.</p>
 <p>For scale: 1,001 orders and 2,000 orders both cost $299 on Pro. So a store that just crossed the line pays the same as one doing nearly double the volume &mdash; unless it uses Booster instead.</p>
 <h2>Why the table is not on the page</h2>
@@ -1584,11 +1591,11 @@ __PRO__
 <ol>
 <li>Find your monthly order count, not your yearly one. Yotpo charges on the monthly figure.</li>
 <li>Locate the band. Up to 1,000 orders Starter is available; above that the slider marks it unavailable, so your choice is Booster (pay per extra order, cap set by you) or Pro.</li>
-<li>If you are within about 50 orders of 1,000 and your volume is seasonal, keeping a month under the line can avoid the $170 step &mdash; but this only works if the cycle that bills you is the quiet month, because Yotpo charges on the order volume in the billing period. And check whether the review features you actually use exist on Starter at all: this page compares prices, not feature sets.</li>
+<li>If you are within about 50 orders of 1,000 and your volume is seasonal, keeping a month under the line can avoid the $170 step &mdash; but this only works if the cycle that bills you is the quiet month, because Yotpo charges on the order volume in the billing period. Yotpo's pricing page does not state how that billing period is defined or when a subscription is moved between bands, so treat this as something to confirm with Yotpo before planning around a quiet month. And check whether the review features you actually use exist on Starter at all: this page compares prices, not feature sets.</li>
 </ol>
 <h2>Where a lower top figure comes from</h2>
 <p>Several comparison pages put Yotpo's top published price at $379 for "4,000 to 5,999 orders". That band does not exist in the slider data. The block behind the slider returns <strong>$379 for 3,001-5,000</strong> and <strong>$429 for 5,001-5,999</strong>, with 6,000 and above disabled and quoted instead.</p>
-<p>The discrepancy is upstream of those articles: Yotpo's own machine-readable summary of the same pricing page, read on __DATE__, still lists "4,000-5,999 &mdash; $379" and calls $379 the highest published price. Both URLs are Yotpo's; they disagree with each other. This page follows the slider, because that is the number the slider is actually used to quote at checkout, and because a store at 5,500 orders is charged $429.</p>
+<p>The discrepancy is upstream of those articles: Yotpo's own machine-readable summary of the same pricing page, read on __DATE__, still lists "4,000-5,999 &mdash; $379" and calls $379 the highest published price. Both URLs are Yotpo's; they disagree with each other. This page follows the slider, because that is the data the page's own order selector reads and the number it shows when a band is selected &mdash; and because a store at 5,500 orders is charged $429.</p>
 <p>If you are quoting Yotpo from a summary block rather than the slider, the two checks worth doing are the 3,001 and 5,001 boundaries &mdash; those are where a summary that reads "$379 up to 5,999" goes wrong.</p>
 <p class="muted">Sources: <a href="https://www.yotpo.com/pricing/" rel="nofollow noopener" target="_blank">yotpo.com/pricing</a>, rendered and read __DATE__ (slider data block). Yotpo's own FAQ says pricing "scales with your store's monthly order volume". Found a band that has changed? Tell us and it goes in the <a href="__P__corrections/">corrections log</a>.</p>"""
 yotpo_body = (yotpo_body.replace("__STARTER__", ys_rows).replace("__PRO__", yp_rows)
