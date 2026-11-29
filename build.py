@@ -61,7 +61,7 @@ TEMPLATE = """<!doctype html>
 <body>
 <header>
   <a class="brand" href="{p}index.html">AppPriceDB</a>
-  <a href="{p}calculator/">Calculator</a>
+  <a href="{p}calculator/">Calculator</a> <a href="{p}audit/">Audit</a>
   <a href="{p}pricing-index/">Pricing index</a>
   <a href="{p}methodology.html">Method</a>
   <a href="{p}changelog.html">Changelog</a>
@@ -1662,11 +1662,50 @@ page("guides/referralcandy-cost-by-referral-revenue/index.html",
      "ReferralCandy charges a monthly fee plus a percentage of referral sales. Here is what each plan costs at seven referral volumes, and the three crossover points ($571, $8,500, $44,000 a month) where the next plan becomes cheaper.",
      rc_body, "../../")
 
+
+# --- audit service landing page (no prices promised; scope only) ---
+audit_body = """<h1>App stack audit: what your eight apps actually cost you</h1>
+<p class="lede">Most stores know what they pay per app. Almost none know what the stack costs as a share of revenue, which app drives it, or which bill is about to step up. That is the gap this audit fills, and it is built on the same published prices this site publishes.</p>
+<h2>What the audit covers</h2>
+<ul>
+<li><strong>Every app in your stack, priced at your actual volume</strong> &mdash; not at the entry price on the vendor's page. The full ladder, the band you are in, and what happens one order or one contact past it.</li>
+<li><strong>Your stack as a share of revenue</strong>, and which single app is carrying that share. In the sample below, one app is 72% of the stack.</li>
+<li><strong>Concrete savings</strong>, ranked by annual value against effort: a cheaper app for the same job, a per-seat model where you are paying per ticket, annual billing where the monthly rate is the default.</li>
+<li><strong>The billing traps that apply to you</strong> &mdash; 30-day cycles that do not line up with calendar months, fees that survive a refund, quotas that stop review requests without warning.</li>
+</ul>
+<h2>What it does not cover</h2>
+<ul>
+<li><strong>Feature comparison.</strong> A cheaper app that cannot do the job is not cheaper. We price plans; you decide on fit.</li>
+<li><strong>Private quotes.</strong> Where a vendor says "contact sales", the audit records it as a quote and does not estimate.</li>
+<li><strong>Your invoices.</strong> The first pass works from the volumes you state and published prices. Reconciling actual invoices line by line is a second, separate pass.</li>
+</ul>
+<h2>What you get</h2>
+<p>A four-page PDF in the same format as the sample: stack table with shares, findings ranked by annual value, a savings table with effort and risk against each line, and the sources with the date each price was read. Sample figures, one store of 1,200 orders a month at a $65 average order:</p>
+<table><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody>
+<tr><td>Monthly app spend</td><td>$2,171</td></tr>
+<tr><td>Annual app spend</td><td>$26,052</td></tr>
+<tr><td>Share of revenue</td><td>2.8%</td></tr>
+<tr><td>Largest single app</td><td>71.8% of the stack</td></tr>
+<tr><td>Verified savings found</td><td>$2,296/year</td></tr>
+</tbody></table>
+<h2>How it runs</h2>
+<ol>
+<li>You send the volumes: monthly orders, average order value, active profiles, conversations, tickets, products, agents, languages.</li>
+<li>We price every app you name against published prices and send the report, with the date each price was read.</li>
+<li>If the report raises questions, the invoice reconciliation pass is available separately: line by line against your Shopify bills, each line classified as incorrect, expected but badly explained, or recoverable.</li>
+</ol>
+<p class="muted">Built on the same data as the <a href="__P__apps/klaviyo/">app pages</a> and the <a href="__P__calculator/">calculator</a>. If a number here disagrees with a vendor page, tell us and it goes in the <a href="__P__corrections/">corrections log</a>.</p>"""
+audit_body = audit_body.replace("__P__", "../")
+page("audit/index.html",
+     "Shopify app stack audit: the full cost of your apps at your volume",
+     "A four-page audit of what your Shopify apps cost at your actual volume, which app drives the stack, what you can save, and the billing traps that apply to you. Built on published prices with the date each was read.",
+     audit_body, "../")
+
 # --- sitemap ---
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

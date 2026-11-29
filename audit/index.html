@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopify app stack audit: the full cost of your apps at your volume</title>
+<meta name="description" content="A four-page audit of what your Shopify apps cost at your actual volume, which app drives the stack, what you can save, and the billing traps that apply to you. Built on published prices with the date each was read.">
+<link rel="canonical" href="https://apppricedb.com/audit/">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">AppPriceDB</a>
+  <a href="../calculator/">Calculator</a> <a href="../audit/">Audit</a>
+  <a href="../pricing-index/">Pricing index</a>
+  <a href="../methodology.html">Method</a>
+  <a href="../changelog.html">Changelog</a>
+  <a href="../about.html">About</a>
+</header>
+<main>
+<h1>App stack audit: what your eight apps actually cost you</h1>
+<p class="lede">Most stores know what they pay per app. Almost none know what the stack costs as a share of revenue, which app drives it, or which bill is about to step up. That is the gap this audit fills, and it is built on the same published prices this site publishes.</p>
+<h2>What the audit covers</h2>
+<ul>
+<li><strong>Every app in your stack, priced at your actual volume</strong> &mdash; not at the entry price on the vendor's page. The full ladder, the band you are in, and what happens one order or one contact past it.</li>
+<li><strong>Your stack as a share of revenue</strong>, and which single app is carrying that share. In the sample below, one app is 72% of the stack.</li>
+<li><strong>Concrete savings</strong>, ranked by annual value against effort: a cheaper app for the same job, a per-seat model where you are paying per ticket, annual billing where the monthly rate is the default.</li>
+<li><strong>The billing traps that apply to you</strong> &mdash; 30-day cycles that do not line up with calendar months, fees that survive a refund, quotas that stop review requests without warning.</li>
+</ul>
+<h2>What it does not cover</h2>
+<ul>
+<li><strong>Feature comparison.</strong> A cheaper app that cannot do the job is not cheaper. We price plans; you decide on fit.</li>
+<li><strong>Private quotes.</strong> Where a vendor says "contact sales", the audit records it as a quote and does not estimate.</li>
+<li><strong>Your invoices.</strong> The first pass works from the volumes you state and published prices. Reconciling actual invoices line by line is a second, separate pass.</li>
+</ul>
+<h2>What you get</h2>
+<p>A four-page PDF in the same format as the sample: stack table with shares, findings ranked by annual value, a savings table with effort and risk against each line, and the sources with the date each price was read. Sample figures, one store of 1,200 orders a month at a $65 average order:</p>
+<table><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody>
+<tr><td>Monthly app spend</td><td>$2,171</td></tr>
+<tr><td>Annual app spend</td><td>$26,052</td></tr>
+<tr><td>Share of revenue</td><td>2.8%</td></tr>
+<tr><td>Largest single app</td><td>71.8% of the stack</td></tr>
+<tr><td>Verified savings found</td><td>$2,296/year</td></tr>
+</tbody></table>
+<h2>How it runs</h2>
+<ol>
+<li>You send the volumes: monthly orders, average order value, active profiles, conversations, tickets, products, agents, languages.</li>
+<li>We price every app you name against published prices and send the report, with the date each price was read.</li>
+<li>If the report raises questions, the invoice reconciliation pass is available separately: line by line against your Shopify bills, each line classified as incorrect, expected but badly explained, or recoverable.</li>
+</ol>
+<p class="muted">Built on the same data as the <a href="../apps/klaviyo/">app pages</a> and the <a href="../calculator/">calculator</a>. If a number here disagrees with a vendor page, tell us and it goes in the <a href="../corrections/">corrections log</a>.</p>
+</main>
+<footer>Prices checked 2026-11-27. Some outbound links may be affiliate links, disclosed on the page. Visits are counted anonymously: no cookies, no personal data. © AppPriceDB</footer>
+<script>
+(function(){
+var H="https://abacus.jasoncameron.dev/hit/apppricedb/";
+function hit(k){try{(new Image()).src=H+k+"?r="+Date.now()+Math.random().toString(36).slice(2,7);}catch(e){}}
+function host(u){var m=/^https?:\/\/([^\/?#]+)/i.exec(u||"");return m?m[1].toLowerCase().replace(/^www\./,"").replace(/:\d+$/,""):"";}
+try{
+ var ua=navigator.userAgent||"";
+ var d=new Date(Date.now()+28800000).toISOString().slice(0,10);
+ var bm=/googlebot|bingbot|yandexbot|duckduckbot|baiduspider|applebot|petalbot|gptbot|ccbot/i.exec(ua);
+ if(bm){hit("b-"+d+"-"+bm[0].toLowerCase());return;}
+ if(/bot|crawl|spider|slurp|headless|monitor|lighthouse|preview/i.test(ua))return;
+ var dnt=navigator.doNotTrack||window.doNotTrack;if(dnt===1||dnt==="1"||dnt==="yes")return;
+ hit("v-"+d);
+ var p=location.pathname.replace(/index\.html$/,"").replace(/^\/+|\/+$/g,"");
+ hit("p-"+d+"-"+(p?p.replace(/[^a-zA-Z0-9]+/g,"-").slice(0,40):"home"));
+ var b="direct";
+ try{
+  var r=host(document.referrer);
+  var me=host("https://"+location.hostname);
+  if(r&&r.indexOf(me)<0){
+   var M=[["google","google"],["bing","bing"],["duckduckgo","duckduckgo"],["yahoo","yahoo"],["yandex","yandex"],["baidu","baidu"],["ecosia","ecosia"],["search.brave","brave"],["startpage","startpage"],["reddit","reddit"],["facebook","facebook"],["linkedin","linkedin"],["pinterest","pinterest"],["x.com","x"],["twitter","x"],["t.co","x"],["quora","quora"],["youtube","youtube"],["medium","medium"],["shopify","shopify"],["googlemail","email"],["mail.","email"]];
+   b="other";
+   for(var i=0;i<M.length;i++){if(r.indexOf(M[i][0])>=0){b=M[i][1];break;}}
+  }
+ }catch(e){}
+ hit("s-"+d+"-"+b);
+ document.addEventListener("click",function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a[rel~="sponsored"]'):null;
+  if(!a)return;
+  var h="unknown";
+  h=host(a.href).replace(/[^a-z0-9.]/g,"")||"unknown";
+  hit("a-"+d+"-"+h);
+ },true);
+}catch(e){}
+})();
+</script>
+</body>
+</html>
