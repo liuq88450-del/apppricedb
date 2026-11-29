@@ -264,7 +264,7 @@ changelog_body = """<h1>Changelog</h1>
 <li><b>Judge.me</b> — verified flat pricing: Free $0, Awesome $15/mo, no volume tiers.</li>
 <li>Site launches with the pricing index, methodology and this changelog.</li>
 </ul>"""
-page("changelog.html", "Changelog — price changes and site updates", "Every price we re-check and every page we add, dated.", changelog_body, "")
+page("changelog.html", "Changelog — price changes and site updates", "Every price we re-check, every page we add and every correction we make, each with the date it happened, newest first.", changelog_body, "")
 
 
 # --- cost-at-volume page (arithmetic from verified overage rates) ---
@@ -503,7 +503,7 @@ corr_body = """<h1>Corrections</h1>
 </ul>"""
 page("corrections/index.html",
      "Corrections — errors found and fixed on this site",
-     "The record of mistakes made on AppPriceDB and when they were corrected, kept public on purpose.",
+     "Every mistake found on AppPriceDB, dated, with what was wrong and what the vendor page actually said. Kept public so you can judge the data, not the marketing.",
      corr_body, "../")
 
 
@@ -674,7 +674,7 @@ vit_body = f"""<h1>Vitals cost at your monthly order volume</h1>
 <li>Because Vitals bundles 40+ apps, compare the tier price against the sum of the separate apps it replaces, not against any single app.</li>
 </ul>"""
 page("guides/vitals-cost-at-volume/index.html", "Vitals cost by monthly order volume",
-     "Vitals pricing by order band, monthly and yearly, computed from its published tiers.", vit_body, "../../")
+     "Vitals costs $29.99 to $299 a month by order band, monthly and yearly, with the $49 jump at 200 orders. All 40+ apps at every tier and no metered fees.", vit_body, "../../")
 
 fera_bands = [("Up to 200", 9), ("201–2,000", 29), ("2,001–20,000", 99), ("20,001–50,000", 199), ("50,001–100,000", 299)]
 fera_rows = "".join(f"<tr><td>{b}</td><td>${pr:,.0f}</td><td>${pr*12:,.0f}</td><td>${pr*12*0.7:,.0f}</td></tr>" for b, pr in fera_bands)
@@ -711,7 +711,7 @@ hs_body = f"""<h1>Help Scout cost by team size</h1>
 <li>The free tier covers one seat, so it is a trial in practice rather than a small-team plan.</li>
 </ul>"""
 page("guides/help-scout-cost-by-seats/index.html", "Help Scout cost by team size",
-     "Help Scout's per-seat cost at 1, 3, 5, 10 and 20 seats across its three paid plans.", hs_body, "../../")
+     "Help Scout costs $50 per seat, plus $10 per extra inbox and $20 per Docs site, so the bill moves with your team and your setup, not with order volume.", hs_body, "../../")
 
 
 # --- verified starter stack page ---
@@ -745,7 +745,7 @@ stack_body = f"""<h1>What a five-app Shopify stack costs</h1>
 </ul>
 <p class="muted">We only include apps whose prices we have verified from the vendor page. That is why this stack has five apps rather than the eight or ten some guides list.</p>"""
 page("guides/starter-stack-cost/index.html", "What a five-app Shopify stack costs (verified prices)",
-     "Two store profiles, five verified apps each, with exact monthly and yearly totals.", stack_body, "../../")
+     "What five apps cost a real store: two profiles, small and growing, each priced at verified rates with exact monthly and yearly totals, plus what is easy to miss.", stack_body, "../../")
 
 
 # --- billing rules library page ---
@@ -826,7 +826,7 @@ audit_body = f"""<h1>How to audit a Shopify app bill: ten checks</h1>
 </ul>
 <p class="muted">We do not promise a saving before seeing the bill. The checklist finds the candidates; the numbers come from the invoice.</p>"""
 page("guides/app-audit-checklist/index.html", "How to audit a Shopify app bill: ten checks",
-     "A ten-step audit checklist for Shopify app bills, derived from verified billing rules.", audit_body, "../../")
+     "Ten checks that find money in a Shopify app bill: what to pull from admin, where overcharges hide, and the billing rules that decide who is right.", audit_body, "../../")
 
 
 # --- all-in-one vs single-purpose guide ---
@@ -1007,6 +1007,10 @@ body = f"""<h1>What Shopify apps actually cost</h1>
 <p><a href="pricing-index/">See the full pricing index →</a></p>
 <h2>The archive</h2>
 <ul>
+<li><a href="changelog.html">Changelog</a> — every price re-check and every page added, dated</li>
+<li><a href="about.html">About this site</a> — who checks the figures, and what we refuse to publish</li>
+<li><a href="methodology.html">How we check a price</a> — the method behind every dated figure</li>
+<li><a href="all/">Every page on this site</a> — the full index, so nothing is only reachable from one direction</li>
 <li><a href="data/">Open price data (JSON)</a> — the whole dataset, machine-readable</li>
 </ul>
 
