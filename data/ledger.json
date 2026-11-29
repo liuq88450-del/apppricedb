@@ -1,20 +1,20 @@
 {
  "klaviyo": {
   "first": "2026-11-06",
-  "last": "2026-11-27",
-  "checks": 9,
-  "changes": 0
+  "last": "2026-11-29",
+  "checks": 10,
+  "changes": 1
  },
  "gorgias": {
   "first": "2026-11-06",
-  "last": "2026-11-27",
-  "checks": 9,
-  "changes": 0
+  "last": "2026-11-29",
+  "checks": 10,
+  "changes": 1
  },
  "vitals": {
   "first": "2026-11-06",
-  "last": "2026-11-27",
-  "checks": 9,
+  "last": "2026-11-29",
+  "checks": 10,
   "changes": 0
  },
  "judge.me": {

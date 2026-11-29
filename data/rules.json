@@ -29,11 +29,6 @@
   },
   {
    "app": "Gorgias",
-   "type": "overage",
-   "detail": "$0.40 per ticket over the included volume on Starter and Basic, $0.36 on Pro"
-  },
-  {
-   "app": "Gorgias",
    "type": "metered_addon",
    "detail": "AI Agent interactions $0.90 each annually, $1.00 monthly, and each also consumes ticket volume"
   },
@@ -181,6 +176,36 @@
    "app": "Okendo",
    "type": "overage",
    "detail": "No automatic per-order charge; over the limit you either upgrade a band or buy a one-off top-up"
+  },
+  {
+   "app": "Klaviyo",
+   "type": "metered_addon",
+   "detail": "SMS and MMS are an add-on with no published per-message price; the Email card also lists a $5 mobile-message credit, which contradicts its own comparison table"
+  },
+  {
+   "app": "Gorgias",
+   "type": "overage",
+   "detail": "Ticket overage $0.40 (Starter, Basic) and $0.36 (Pro, Advanced); the overage bills per ticket, it does not force a plan change"
+  },
+  {
+   "app": "Gorgias",
+   "type": "metered_addon",
+   "detail": "AI interactions included per plan as prepaid blocks (30/30/190/530), then $1.00 each monthly or $0.90 on annual; the page also shows $0.85 for the top tier in one table, which we do not quote"
+  },
+  {
+   "app": "Gorgias",
+   "type": "annual_discount",
+   "detail": "Annual billing takes about 16.7% off Basic, Pro and Advanced; Starter has no annual discount"
+  },
+  {
+   "app": "Vitals",
+   "type": "volume_band",
+   "detail": "Four bands by orders in the last 30 days: up to 200, 201-1,000, 1,001-5,000, 5,001+; the band is confirmed in Shopify"
+  },
+  {
+   "app": "Vitals",
+   "type": "trial",
+   "detail": "7-day free trial on every tier; uninstalling inside the trial avoids the charge"
   }
  ]
 }

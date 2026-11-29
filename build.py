@@ -171,7 +171,7 @@ for slug, a in apps.items():
     app_checked = a.get('checked', checked)
     body = ld_script + f"""<h1>{html.escape(a['name'])} pricing: what you actually pay</h1>
 <p class="lede">{html.escape(a['category'])}. Billed by {html.escape(a['billing_unit'])}.</p>
-{affiliate_cta}<div class="verified">Every figure below was read from <a href="{a['source']}" rel="nofollow noopener" target="_blank">the vendor's own pricing page</a> on {app_checked}. Nothing here is inferred.{record}</div>
+{affiliate_cta}<div class="verified">The plan prices and allowances below were read from <a href="{a['source']}" rel="nofollow noopener" target="_blank">the vendor's own pricing page</a> on {app_checked}; every total on this site is our arithmetic on those inputs.{record}</div>
 {extra_link}<h2>Plans</h2>
 <table><thead><tr><th>Plan</th><th>Price</th><th>What is included</th></tr></thead><tbody>
 {rows}
@@ -207,6 +207,7 @@ changelog_body = """<h1>Changelog</h1>
 <p class="lede">What changed on this site, and what changed in the vendors' prices. Newest first.</p>
 <h2>2026-11-29</h2>
 <ul>
+<li><b>Re-checks: Klaviyo, Gorgias, Vitals (all read again 2026-11-29).</b> Klaviyo's Email ladder is unchanged across all 49 steps, but the $35 Email + SMS plan is gone and Marketing at $25/month for 500 profiles replaces it. Gorgias added an <b>Advanced</b> tier at $900/month ($750 annual) covering 5,000 tickets; the 5,000-ticket band previously sat under Enterprise, which is now quote-only above 5,000. Vitals did not change: $29.99 / $79 / $179 / $299.</li>
 <li><b>New apps</b> — Omnisend (63 priced contact bands), PushOwl (three separate ladders: push deliveries, email, SMS credits) and Okendo (four order-volume bands across platform, bundles and single products). Read from the vendors' own price tables.</li>
 <li><b>New pages</b> — cost-at-volume guides for all three, with the band boundaries, the annual-term caveats and the 3-month 30% offer treated as a promotion rather than a price.</li>
 <li><b>Rules added</b> — 13 reconciliation rules for the three apps, including Omnisend's 12x email allowance and Okendo's unpublished top-up credit price.</li>
@@ -224,7 +225,7 @@ changelog_body = """<h1>Changelog</h1>
 </ul>
 <h2>2026-11-06</h2>
 <ul>
-<li><b>Klaviyo</b> — verified three tiers: Free $0, Email from $20/mo, Email + SMS from $35/mo.</li>
+<li><b>Klaviyo</b> — verified three tiers: Free $0, Email from $20/mo, and (until Nov 2026) Email + SMS from $35/mo.</li>
 <li><b>Gorgias</b> — verified four tiers ($10 / $60 / $360 / custom), ticket overage $0.40 and $0.36, AI interactions $0.90–$1.00 each.</li>
 <li><b>Vitals</b> — verified four order-volume tiers ($29.99 / $79 / $179 / $299).</li>
 <li><b>Judge.me</b> — verified flat pricing: Free $0, Awesome $15/mo, no volume tiers.</li>
@@ -234,7 +235,7 @@ page("changelog.html", "Changelog — price changes and site updates", "Every pr
 
 
 # --- cost-at-volume page (arithmetic from verified overage rates) ---
-plans = [("Starter", 10, 50, 0.40), ("Basic", 60, 300, 0.40), ("Pro", 360, 2000, 0.36)]
+plans = [("Starter", 10, 50, 0.40), ("Basic", 60, 300, 0.40), ("Pro", 360, 2000, 0.36), ("Advanced", 900, 5000, 0.36)]
 volumes = [100, 300, 500, 1000, 2000, 5000]
 rows = []
 for label, base, included, over in plans:
@@ -252,9 +253,9 @@ cost_body = f"""<h1>What Gorgias costs at your ticket volume</h1>
 </tbody></table>
 <h2>What this tells you</h2>
 <ul>
-<li>Starter's $10 headline only holds up to about 175 tickets. At 500 tickets it costs $190, while Basic costs $140 for the same load.</li>
+<li>Starter's $10 base covers 50 tickets; at 175 tickets the bill reaches $60, which is where Basic starts, so above roughly 175 tickets Basic is the cheaper plan. At 500 tickets Starter costs $190 while Basic costs $140.</li>
 <li>Pro overtakes Basic at roughly 1,050 tickets: below that Basic is cheaper, above it Pro's lower overage rate wins despite a base price six times higher.</li>
-<li>AI interactions are billed separately ($0.90–$1.00 each) and each one also consumes ticket volume, so the real bill is higher than this table for any store using the AI agent.</li>
+<li>AI interactions come with an included allowance per plan (30 / 30 / 190 / 530) and are charged after that — the page shows $1.00 monthly and $0.90 on annual billing, while one of its tables also lists $0.85 for the top tier; those two statements on the same page disagree and we quote the FAQ figure. Whether an AI interaction also counts against the ticket allowance is not stated on the page we read, so it is not added to the totals here.</li>
 </ul>"""
 page("guides/gorgias-cost-at-volume/index.html",
      "Gorgias cost at 100 to 5,000 tickets per month (calculated)",

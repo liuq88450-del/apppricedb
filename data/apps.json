@@ -10,24 +10,26 @@
     {
      "name": "Free",
      "price": "$0",
-     "includes": "250 active profiles, 500 email sends/month, $5 of SMS/MMS credit/month"
+     "includes": "250 active profiles, 500 email sends/month, $5 of mobile-message credit, $10 Composer credit, 10 Customer Agent conversations, 10 Helpdesk tickets/month"
     },
     {
      "name": "Email",
      "price": "from $20/mo",
-     "includes": "500 active profiles, expanded email send capacity"
+     "includes": "500 active profiles, 49 published steps up to 150,000 profiles ($1,955/mo); SMS and MMS are an add-on"
     },
     {
-     "name": "Email + SMS",
-     "price": "from $35/mo",
-     "includes": "500 active profiles, email plus SMS/MMS credits"
+     "name": "Marketing",
+     "price": "from $25/mo",
+     "includes": "500 profiles plus marketing channels (email, SMS and more); the full ladder is not published"
     }
    ],
    "notes": [
     "Every plan is priced by contact count, not by seats: above the entry tier the price rises with active profiles and is shown only in Klaviyo's own pricing calculator.",
+    "The $35 Email + SMS plan that was on the page until November 2026 has been replaced by Marketing at $25/month for 500 profiles.",
+    "The Email page and the comparison table disagree about SMS: the comparison table marks SMS as an add-on on both paid plans, while the Email card lists $5 of mobile messages inside the plan. No per-message SMS price is published, so SMS cannot be costed from the page.",
     "Exceeding the free plan's 250 profiles or 500 sends switches the account to a paid plan, it does not just throttle sending."
    ],
-   "checked": "2026-11-21"
+   "checked": "2026-11-29"
   },
   "gorgias": {
    "name": "Gorgias",
@@ -38,29 +40,37 @@
     {
      "name": "Starter",
      "price": "$10/mo",
-     "includes": "50 tickets/month included; $0.40 per-ticket overage; monthly billing only"
+     "includes": "50 tickets/month, ticket overage $0.40, 30 AI interactions included"
     },
     {
      "name": "Basic",
-     "price": "$60/mo ($50/mo billed annually)",
-     "includes": "300 tickets/month included; $0.40 per-ticket overage"
+     "price": "$60/mo (annual: $50)",
+     "includes": "300 tickets/month, overage $0.40, 30 AI interactions included"
     },
     {
      "name": "Pro",
-     "price": "$360/mo ($300/mo billed annually)",
-     "includes": "2,000 tickets/month included; $0.36 per-ticket overage"
+     "price": "$360/mo (annual: $300)",
+     "includes": "2,000 tickets/month, overage $0.36, 190 AI interactions included"
+    },
+    {
+     "name": "Advanced",
+     "price": "$900/mo (annual: $750)",
+     "includes": "5,000 tickets/month, overage $0.36, 530 AI interactions included"
     },
     {
      "name": "Enterprise",
-     "price": "custom quote",
-     "includes": "5,000 tickets/month included; $0.36 per-ticket overage"
+     "price": "quote",
+     "includes": "above 5,000 tickets/month; no published price"
     }
    ],
    "notes": [
-    "AI Agent interactions are billed on top of the plan: $0.90 each on annual plans, $1.00 each on monthly plans.",
-    "A ticket is not the same unit as an AI interaction, and each AI interaction also counts against ticket volume — a detail most pricing roundups leave out."
+    "Advanced at $900/month is new in November 2026: the 5,000-ticket band used to be described as Enterprise, and Enterprise now starts above 5,000 tickets with a quote.",
+    "AI interactions are sold in prepaid blocks included per plan (30 / 30 / 190 / 530) and cost $1.00 each monthly, $0.90 on annual billing once the block is used. The page also shows a per-plan $0.85 for the top tier in one table; two statements on the same page disagree, and we quote the FAQ figure.",
+    "Annual billing takes roughly 16.7% off Basic, Pro and Advanced ($60 to $50, $360 to $300, $900 to $750). Starter has no annual discount.",
+    "Voice and SMS are add-ons priced by call or message volume; no unit price is published.",
+    "Over the ticket allowance the plan still bills per ticket at the rates above, so a busy month raises the bill instead of forcing an upgrade."
    ],
-   "checked": "2026-11-21"
+   "checked": "2026-11-29"
   },
   "vitals": {
    "name": "Vitals",
@@ -69,31 +79,33 @@
    "billing_unit": "monthly orders in the store",
    "plans": [
     {
-     "name": "Up to 200 orders",
+     "name": "Starter",
      "price": "$29.99/mo",
-     "includes": "All 40+ Vitals apps"
+     "includes": "up to 200 orders/month; all 40+ apps at every tier; 7-day free trial"
     },
     {
-     "name": "201–1,000 orders",
+     "name": "Growth",
      "price": "$79/mo",
-     "includes": "All 40+ Vitals apps"
+     "includes": "201-1,000 orders/month"
     },
     {
-     "name": "1,001–5,000 orders",
+     "name": "Pro",
      "price": "$179/mo",
-     "includes": "All 40+ Vitals apps"
+     "includes": "1,001-5,000 orders/month"
     },
     {
-     "name": "5,001+ orders",
+     "name": "Enterprise",
      "price": "$299/mo",
-     "includes": "All 40+ Vitals apps"
+     "includes": "5,001+ orders/month"
     }
    ],
    "notes": [
-    "Vitals bills by order volume, not by feature: the feature set does not change between tiers, only the price.",
-    "Because it bundles 40+ apps, the comparison that matters is Vitals against the sum of the individual apps it replaces, not against any single app."
+    "No metered fees on any plan: the page states the price is the whole bill, and every app is included at every tier.",
+    "Billing tracks the order count of the last 30 days and Vitals confirms the band in Shopify, so a quiet month can move a store down a tier.",
+    "Every tier carries a 7-day free trial; uninstalling inside the trial avoids the charge.",
+    "Prices did not change between our 2026-11-06 check and 2026-11-29."
    ],
-   "checked": "2026-11-13",
+   "checked": "2026-11-29",
    "affiliate_url": "https://vitals.app/shopify/18168872"
   },
   "judge.me": {
