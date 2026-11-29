@@ -1,19 +1,19 @@
 {
  "": {
   "d": "2026-11-29",
-  "h": "2b018f995c57534b"
+  "h": "1b4133c5e015fc34"
  },
  "about.html": {
   "d": "2026-11-29",
-  "h": "d08dbdda61a701f3"
+  "h": "c80f05953e9ea887"
  },
  "all/": {
   "d": "2026-11-29",
-  "h": "f1686844894e16de"
+  "h": "f06ee441c8efab14"
  },
  "all/index.html": {
   "d": "2026-11-29",
-  "h": "5a856fd3a539683c"
+  "h": "3dff5226565984f8"
  },
  "apps/fera.ai/": {
   "d": "2026-11-29",
@@ -89,11 +89,11 @@
  },
  "apps/postscript/": {
   "d": "2026-11-29",
-  "h": "7972ade7167a422c"
+  "h": "0b1b5af46116a738"
  },
  "apps/postscript/index.html": {
   "d": "2026-11-29",
-  "h": "4e3c9ae5eec8309d"
+  "h": "6b6ca66ebdbb9206"
  },
  "apps/pushowl/": {
   "d": "2026-11-29",
@@ -121,11 +121,11 @@
  },
  "apps/searchanise/": {
   "d": "2026-11-29",
-  "h": "9f30f2f6a5627279"
+  "h": "9baa0e8ae8f2b178"
  },
  "apps/searchanise/index.html": {
   "d": "2026-11-29",
-  "h": "d81b1952d73d3cce"
+  "h": "35adbac79e7776c3"
  },
  "apps/smile.io/": {
   "d": "2026-11-29",
@@ -161,11 +161,11 @@
  },
  "apps/weglot/": {
   "d": "2026-11-29",
-  "h": "8ea0a42c30f47a0e"
+  "h": "b7ec09d9b7f9d22b"
  },
  "apps/weglot/index.html": {
   "d": "2026-11-29",
-  "h": "a1784e91c48b7e05"
+  "h": "a01f608dcb0d403d"
  },
  "apps/yotpo/": {
   "d": "2026-11-29",
@@ -193,15 +193,15 @@
  },
  "changelog.html": {
   "d": "2026-11-29",
-  "h": "6b55dca0f68d495c"
+  "h": "b19de0e08a03f9be"
  },
  "changes/": {
   "d": "2026-11-29",
-  "h": "1b43137ec6961541"
+  "h": "16988b2c587b68fd"
  },
  "changes/index.html": {
   "d": "2026-11-29",
-  "h": "f58b972ba7d6893f"
+  "h": "e81e7c9191172a36"
  },
  "compare/gorgias-vs-help-scout/": {
   "d": "2026-11-29",
@@ -285,11 +285,11 @@
  },
  "guides/billing-rules/": {
   "d": "2026-11-29",
-  "h": "8441f00644543b6b"
+  "h": "ddb132b80ddcbadb"
  },
  "guides/billing-rules/index.html": {
   "d": "2026-11-29",
-  "h": "93938fb7c7f321e4"
+  "h": "21a817db7b5226e3"
  },
  "guides/fera-cost-at-volume/": {
   "d": "2026-11-29",
@@ -493,7 +493,7 @@
  },
  "index.html": {
   "d": "2026-11-29",
-  "h": "788fe36d39efe684"
+  "h": "2dafe147be16f8b8"
  },
  "methodology.html": {
   "d": "2026-11-29",
@@ -501,10 +501,10 @@
  },
  "pricing-index/": {
   "d": "2026-11-29",
-  "h": "4cf9e2f36134fc4d"
+  "h": "0f769fc5f4fbfd00"
  },
  "pricing-index/index.html": {
   "d": "2026-11-29",
-  "h": "2a770f9d19000dd3"
+  "h": "3433ab97e7c41a86"
  }
 }

@@ -176,7 +176,7 @@
       "slug": "weglot",
       "category": "Translation & multilingual storefronts",
       "billing_unit": "translated words, shown as fixed plans",
-      "checked": "2026-11-21",
+      "checked": "2026-11-29",
       "source": "https://www.weglot.com/pricing",
       "plans": [
         {
@@ -187,22 +187,40 @@
         {
           "name": "Starter",
           "price": "€15/mo ($17), €150/yr ($170)",
-          "includes": "Personal or early-stage sites"
+          "includes": "entry plan; the word allowance is a running total, not a monthly allowance"
         },
         {
           "name": "Business",
           "price": "€29/mo ($32), €290/yr ($320)",
-          "includes": "Small businesses ready to go multilingual"
+          "includes": "small stores going multilingual"
         },
         {
           "name": "Pro",
           "price": "€79/mo ($87), €790/yr ($870)",
-          "includes": "Higher-volume translation needs"
+          "includes": "higher translation volume"
+        },
+        {
+          "name": "Advanced",
+          "price": "€299/mo ($329), €2,990/yr ($3,290)",
+          "includes": "added November 2026; the largest published ladder step before Extended"
+        },
+        {
+          "name": "Extended",
+          "price": "€699/mo ($769), €6,990/yr ($7,690)",
+          "includes": "added November 2026"
+        },
+        {
+          "name": "Enterprise",
+          "price": "price on request",
+          "includes": "no published price"
         }
       ],
       "notes": [
-        "Weglot prices in EUR and USD side by side, both excluding VAT — a store in the EU pays the VAT on top, which changes the real cost by roughly a fifth.",
-        "The free tier is a 14-day trial of the paid product rather than a permanent plan, unlike Klaviyo or Judge.me."
+        "Weglot counts total translated words: the allowance is a running total rather than a figure that resets each month, so the plan caps the size of the site, not the traffic.",
+        "Annual billing costs ten months for twelve, about 16.7% off, on every paid tier.",
+        "Prices are quoted in EUR and USD excluding VAT; the USD figure is Weglot's own, not a conversion of ours.",
+        "Two tiers (Advanced at €299 and Extended at €699) were added to the published page between our 2026-11-21 check and 2026-11-29.",
+        "Above the largest published tier, or for special requirements, the page shows Enterprise with no figure."
       ]
     },
     {
@@ -210,34 +228,41 @@
       "slug": "postscript",
       "category": "SMS & RCS marketing",
       "billing_unit": "flat plan fee plus a monthly minimum spend and per-message rates",
-      "checked": "2026-11-11",
+      "checked": "2026-11-29",
       "source": "https://www.postscript.io/pricing",
       "plans": [
         {
           "name": "Starter",
           "price": "$0/mo + $49 monthly minimum spend",
-          "includes": "2 opt-in keywords, branded short-link subdomain"
+          "includes": "2 opt-in keywords, branded short-link subdomain; SMS $0.009, MMS $0.045 per message"
         },
         {
           "name": "Growth",
           "price": "$100/mo",
-          "includes": "Starter features plus unlimited opt-in keywords, live chat and email support"
+          "includes": "unlimited opt-in keywords, live chat and email support; SMS $0.008, MMS $0.030 per message"
         },
         {
           "name": "Professional",
           "price": "$500/mo",
-          "includes": "Carrier fees, dedicated toll-free number, migration and onboarding"
+          "includes": "carrier fees, dedicated toll-free number, onboarding; SMS $0.007, MMS $0.024 per message"
         },
         {
           "name": "Postscript AI",
           "price": "$699/mo",
-          "includes": "Bundle of all Postscript AI products, per-message rates still apply"
+          "includes": "bundle of all Postscript AI products; per-message rates still apply"
+        },
+        {
+          "name": "Enterprise",
+          "price": "contact us",
+          "includes": "no published price"
         }
       ],
       "notes": [
-        "The plan fee is not the bill: messages are charged at per-message rates on top, and the Starter tier also carries a $49 monthly minimum spend.",
-        "A $0/mo headline plan is the one most likely to mislead a store owner comparing SMS apps by sticker price.",
-        "A short code costs $750/month through the carriers on top of the plan — a figure most SMS pricing roundups omit entirely."
+        "The $0 Starter is not free to run: it carries a $49 monthly minimum spend, so the cheapest real bill is $49 before any message is sent.",
+        "The plan fee is only part of the bill. Per message the page now quotes SMS at $0.009 / $0.008 / $0.007 and MMS at $0.045 / $0.030 / $0.024 across Starter / Growth / Professional, and separately quotes average US carrier fees of $0.00435 per SMS and $0.00832 per MMS.",
+        "That makes one US SMS about $0.01335 on Starter ($0.009 + $0.00435), so about $0.0134 once rounded, not $0.009: the carrier fee sits on top of the message rate.",
+        "A short code carries a $750/month charge that sits outside the plan fee; the page lists it as a separate line rather than part of Starter, Growth or Professional.",
+        "The page does not say whether the $49 minimum spend is counted before or after carrier fees."
       ]
     },
     {
@@ -440,7 +465,7 @@
       "slug": "searchanise",
       "category": "Site search and filters",
       "billing_unit": "number of active products in your Shopify catalog",
-      "checked": "2026-11-27",
+      "checked": "2026-11-29",
       "source": "https://searchanise.io/pricing/",
       "plans": [
         {
@@ -477,13 +502,20 @@
           "name": "Premium",
           "price": "$291/mo annual, $349/mo monthly",
           "includes": "Up to 300,000 products"
+        },
+        {
+          "name": "Enterprise",
+          "price": "$416/mo annual, $499/mo monthly",
+          "includes": "up to 2,000,000 products; the price sits outside the plan cards, so we flag it as read but not click-verified"
         }
       ],
       "notes": [
         "The plan is set by catalog size, not by searches or traffic: a store pays the same whether it gets 100 visitors or 10,000.",
-        "The count only includes products that are Active, assigned to the Online Store channel, and not excluded by tag. Draft or hidden products do not push you up a tier, but the moment you switch a collection live they might.",
+        "The plan is driven by active products; the pricing page itself does not say whether channel assignment or tags change the count, so check that against the app before assuming headroom. Draft or hidden products do not push you up a tier, but the moment you switch a collection live they might.",
         "Annual billing saves up to 17% and the page offers a free site search audit with an annual subscription.",
-        "14-day free trial with no card required."
+        "14-day free trial with no card required.",
+        "An Enterprise tier covering up to 2,000,000 products was added to the page; its $416/$499 figures appear outside the plan cards and could not be confirmed by selecting the tier, so treat them as read, not verified.",
+        "Annual billing saves 15.4% to 16.9% depending on the tier, which is what the page rounds to 'up to 17%'."
       ]
     },
     {

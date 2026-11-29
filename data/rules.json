@@ -69,11 +69,6 @@
   },
   {
    "app": "Postscript",
-   "type": "minimum_spend",
-   "detail": "$49 monthly minimum spend applies even on the $0/mo Starter tier"
-  },
-  {
-   "app": "Postscript",
    "type": "metered_addon",
    "detail": "Messages billed per unit on top, and a dedicated short code costs $750/month through the carriers"
   },
@@ -206,6 +201,31 @@
    "app": "Vitals",
    "type": "trial",
    "detail": "7-day free trial on every tier; uninstalling inside the trial avoids the charge"
+  },
+  {
+   "app": "Weglot",
+   "type": "volume_band",
+   "detail": "Priced by total translated words, and the allowance is a lifetime total that does not reset monthly, so the plan caps site size rather than traffic"
+  },
+  {
+   "app": "Postscript",
+   "type": "minimum_spend",
+   "detail": "Starter is $0/mo but carries a $49 monthly minimum spend, so the floor is $49 before any message is sent"
+  },
+  {
+   "app": "Postscript",
+   "type": "metered_addon",
+   "detail": "Per message: SMS $0.009/$0.008/$0.007 and MMS $0.045/$0.030/$0.024 by tier, plus average US carrier fees of $0.00435 per SMS and $0.00832 per MMS on top"
+  },
+  {
+   "app": "Postscript",
+   "type": "metered_addon",
+   "detail": "A short code is $750/month billed by the carrier, outside the Postscript invoice"
+  },
+  {
+   "app": "Searchanise",
+   "type": "annual_discount",
+   "detail": "Annual billing saves 15.4%-16.9% by tier, rounded to 'up to 17%' on the page"
   }
  ]
 }
