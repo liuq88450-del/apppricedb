@@ -1704,11 +1704,62 @@ page("audit/index.html",
      "A four-page audit of what your Shopify apps cost at your actual volume, which app drives the stack, what you can save, and the billing traps that apply to you. Built on published prices with the date each was read.",
      audit_body, "../")
 
+
+# --- loyalty apps: Smile.io vs LoyaltyLion by order volume (both read 2026-11-29) ---
+def _smile(o):
+    for cap, price in [(200, 0), (500, 15), (1000, 79), (2500, 199), (7500, 999)]:
+        if o <= cap: return price
+    return None
+def _ll(o):
+    if o <= 500: return 199
+    if o > 4000: return None
+    return 199 + 50 * ((o - 500 + 499) // 500)
+loy_rows = []
+for o in (200, 500, 1000, 2000, 2500, 3000, 4000):
+    a, b = _smile(o), _ll(o)
+    fa = "<td>&mdash;</td>" if a is None else f"<td>${a:,}</td>"
+    fb = "<td>&mdash;</td>" if b is None else f"<td>${b:,}</td>"
+    if a is None and b is None: win = "both a quote"
+    elif b is None: win = "Smile.io"
+    elif a is None: win = "LoyaltyLion"
+    else: win = "Smile.io" if a < b else ("LoyaltyLion" if b < a else "tie")
+    loy_rows.append(f"<tr><td>{o:,}</td>{fa}{fb}<td>{win}</td></tr>")
+loy_table = "\n".join(loy_rows)
+
+loy_body = """<h1>Smile.io vs LoyaltyLion: the cheaper loyalty app flips at 2,501 orders</h1>
+<p class="lede">Both loyalty apps price by monthly order volume, but their ladders are shaped differently: one starts free and jumps at the top, the other starts at $199 and climbs $50 at a time. That makes the answer depend on a single number, and the flip is sharp.</p>
+<div class="verified">Smile.io plans read from its rendered pricing page on __DATE__ (Free to 200 orders, $15 to 500, $79 to 1,000, $199 to 2,500, $999 to 7,500, then a quote). LoyaltyLion read from its pricing page on 2026-11-21: $199 Classic includes 500 orders, $50 per additional 500, custom quote above 4,000.</div>
+<h2>Cost at the same order volume</h2>
+<table><thead><tr><th>Orders / month</th><th>Smile.io</th><th>LoyaltyLion</th><th>Cheaper</th></tr></thead><tbody>
+__ROWS__
+</tbody></table>
+<h2>Why the flip is so sharp</h2>
+<p>Smile.io's price is flat inside a band and then jumps by hundreds of dollars: $199 covers everything up to 2,500 orders, and the next tier above that is <strong>$999</strong>. LoyaltyLion moves in $50 steps, so at 2,501 orders it is $449 and rising steadily.</p>
+<p>The crossover is therefore not gradual. At <strong>2,500 orders Smile.io is $199 and LoyaltyLion is $399</strong>. At <strong>2,501 orders Smile.io is $999 and LoyaltyLion is $449</strong> &mdash; one order a month costs $550 a month, or $6,600 a year, on Smile.io's ladder.</p>
+<h2>What that means in practice</h2>
+<ul>
+<li><strong>Up to 2,500 orders:</strong> Smile.io is cheaper at every band, and free under 200 orders. The gap is largest at the bottom: $15 against $199 at 500 orders.</li>
+<li><strong>2,501 to 4,000 orders:</strong> LoyaltyLion is cheaper, by $550 a month at the start and less as the gap closes.</li>
+<li><strong>Above 4,000 orders:</strong> both vendors move to a quote, so published prices stop being useful and the only honest number is the one they give you in writing.</li>
+<li><strong>Watch the boundary month, not the average.</strong> A store averaging 2,400 orders that has one 2,600-order month pays the top band for that cycle on Smile.io.</li>
+</ul>
+<h2>Two things this comparison does not settle</h2>
+<ul>
+<li><strong>Both count orders the same way?</strong> Not established. Smile.io counts orders placed in the calendar month including unpaid and refunded orders; LoyaltyLion's page does not state its counting rule as clearly, so the volume you put in the table may not be the volume they bill.</li>
+<li><strong>Feature fit.</strong> This page compares prices only. A loyalty programme you cannot configure the way you need is not cheap at any price.</li>
+</ul>
+<p class="muted">Sources: <a href="https://smile.io/pricing" rel="nofollow noopener" target="_blank">smile.io/pricing</a> read __DATE__; <a href="https://loyaltylion.com/pricing" rel="nofollow noopener" target="_blank">loyaltylion.com/pricing</a> read 2026-11-21. Our arithmetic on published fees. Put your own volumes into the <a href="__P__calculator/">calculator</a>.</p>"""
+loy_body = loy_body.replace("__ROWS__", loy_table).replace("__DATE__", checked).replace("__P__", "../../")
+page("compare/smile-vs-loyaltylion/index.html",
+     "Smile.io vs LoyaltyLion: loyalty app cost by order volume (%s)" % checked,
+     "Loyalty app prices at the same order volume: Smile.io's free start and $999 top band against LoyaltyLion's $199 start and $50 steps. The cheaper option flips at 2,501 orders, where Smile.io steps up $550 a month.",
+     loy_body, "../../")
+
 # --- sitemap ---
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
