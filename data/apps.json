@@ -458,6 +458,79 @@
       ],
       "checked": "2026-11-27",
       "affiliate_url": "https://searchanise.io?fpr=youquan-43bdb8"
+    },
+    "smile.io": {
+      "name": "Smile.io",
+      "category": "Loyalty and referrals",
+      "source": "https://smile.io/pricing",
+      "billing_unit": "monthly order volume (paid, unpaid and refunded orders all count)",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "includes": "Up to 200 orders/mo, points and referral basics"
+        },
+        {
+          "name": "Essential",
+          "price": "$15/mo",
+          "includes": "Up to 500 orders/mo"
+        },
+        {
+          "name": "Standard",
+          "price": "$79/mo",
+          "includes": "Up to 1,000 orders/mo"
+        },
+        {
+          "name": "Growth",
+          "price": "$199/mo",
+          "includes": "Up to 2,500 orders/mo, extra orders $20 per 100"
+        },
+        {
+          "name": "Smile Plus",
+          "price": "$999/mo (annual billing)",
+          "includes": "Up to 7,500 orders/mo, extra orders $5 per 100"
+        },
+        {
+          "name": "Enterprise",
+          "price": "custom quote",
+          "includes": "Above 7,500 orders/mo"
+        }
+      ],
+      "notes": [
+        "The order count includes unpaid and refunded orders. Smile's own wording is that orders count whether they are paid, unpaid, or refunded, so a store with heavy abandoned-checkout or refund volume can be pushed up a tier by orders that never turned into revenue.",
+        "The pricing page shows extra orders as purchasable on Growth ($20 per 100) and Smile Plus ($5 per 100), and shows extra orders as not included on Free, Essential and Standard. Treat that as the page's structure rather than a promise about what a sales conversation can arrange.",
+        "Tiers differ in features as well as order capacity, so moving up to gain capacity also changes what is included; Smile Plus is listed as annual billing, and the annual discount for the other tiers is not published on the pricing page."
+      ],
+      "checked": "2026-11-29"
+    },
+    "loox": {
+      "name": "Loox",
+      "category": "Product reviews",
+      "source": "https://loox.app/pricing",
+      "billing_unit": "orders per 30-day cycle, with a separate monthly email quota",
+      "plans": [
+        {
+          "name": "Beginner",
+          "price": "$0",
+          "includes": "Up to 500 fulfilled orders in total, 2,000 review-request emails/mo"
+        },
+        {
+          "name": "Convert",
+          "price": "$49.99/mo",
+          "includes": "300 orders per 30-day cycle, extra orders $50 per 300"
+        },
+        {
+          "name": "Unlimited",
+          "price": "$299.99/mo",
+          "includes": "No order cap"
+        }
+      ],
+      "notes": [
+        "Billing follows a 30-day cycle rather than the calendar month (Loox's FAQ ties it to Shopify's subscription billing period), so the period that bills you does not line up with the month you plan in.",
+        "A review-request email is consumed per completed order, and the email quota runs in parallel with the order allowance: a store can hit the email cap while still inside its order allowance, or the reverse.",
+        "The Beginner tier's order limit is a total of 500 fulfilled orders, not 500 per month, so it does not renew. When the 2,000-email monthly quota is reached, review requests pause, and requests left unsent for more than 30 days can be marked as missed."
+      ],
+      "checked": "2026-11-29"
     }
   }
 }

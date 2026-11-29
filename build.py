@@ -127,9 +127,10 @@ for slug, a in apps.items():
         record = (f' We have read this page {lg["checks"]} times since {lg["first"]}, '
                   f'and the published plans have changed {lg["changes"]} time' + ('s' if lg["changes"] != 1 else '') + '.')
     affiliate_cta = (f'<p class="cta"><a class="btn" href="{aff}" rel="sponsored nofollow noopener" target="_blank">Start the free trial &rarr;</a> <span class="muted">Affiliate link: we may earn a commission, the price you pay is the same. This link is for stores that have not installed the app yet. Already subscribed? Change or cancel your plan in your own Shopify admin &mdash; clicking here does not change an existing subscription or its billing.</span></p>' if aff else "")
+    app_checked = a.get('checked', checked)
     body = ld_script + f"""<h1>{html.escape(a['name'])} pricing: what you actually pay</h1>
 <p class="lede">{html.escape(a['category'])}. Billed by {html.escape(a['billing_unit'])}.</p>
-{affiliate_cta}<div class="verified">Every figure below was read from <a href="{a['source']}" rel="nofollow noopener" target="_blank">the vendor's own pricing page</a> on {checked}. Nothing here is inferred.{record}</div>
+{affiliate_cta}<div class="verified">Every figure below was read from <a href="{a['source']}" rel="nofollow noopener" target="_blank">the vendor's own pricing page</a> on {app_checked}. Nothing here is inferred.{record}</div>
 {extra_link}<h2>Plans</h2>
 <table><thead><tr><th>Plan</th><th>Price</th><th>What is included</th></tr></thead><tbody>
 {rows}
@@ -728,9 +729,11 @@ page("guides/all-in-one-vs-single-apps/index.html",
 
 app_count = len(apps)
 app_names = ", ".join(a["name"] for a in apps.values())
+latest_newer = [(a["name"], a.get("checked","")) for a in apps.values() if a.get("checked","") > checked]
+latest_note = ("; newer reads: " + ", ".join(f"{n} {d}" for n, d in latest_newer)) if latest_newer else ""
 body = f"""<h1>What Shopify apps actually cost</h1>
 <p class="lede">Every plan, billing unit and overage rate, read from the vendor's own pricing page. Each figure carries the date we checked it.</p>
-<div class="verified">{app_count} verified: {app_names}. Last checked {checked}.</div>
+<div class="verified">{app_count} verified: {app_names}. Last checked {checked}{latest_note}.</div>
 <h2>Start here</h2>
 <ul>
 <li><a href="apps/klaviyo/">Klaviyo pricing</a> — billed by active profiles, not seats</li>
