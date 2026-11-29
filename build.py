@@ -1780,7 +1780,8 @@ for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u, pri in urls:
-    _f = root / (u if u.endswith('.html') else u.rstrip('/') + '/index.html')
+    _clean = u.strip('/')
+    _f = root / (_clean if _clean.endswith('.html') else (_clean + '/index.html' if _clean else 'index.html'))
     try:
         _lm_date = lastmod_for(u, _f.read_text(encoding='utf-8'))
     except Exception:
