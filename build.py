@@ -85,6 +85,7 @@ GUIDE_APP_LINKS = {
     "guides/klaviyo-cost-at-volume/index.html": [("klaviyo", "Klaviyo")],
     "guides/tidio-cost-at-volume/index.html": [("tidio", "Tidio")],
     "guides/gorgias-cost-at-volume/index.html": [("gorgias", "Gorgias")],
+    "guides/upsell-cost-by-orders/index.html": [("upsell.com", "Upsell.com")],
 }
 
 def page(path, title, desc, body, p=""):
@@ -1514,8 +1515,8 @@ page("guides/support-app-comparison/index.html",
 # --- Upsell.com: order-based tiers with a self-contradicting billing statement (read 2026-11-29) ---
 up_rows = [
     ("Growth", "free", "Up to 2,000"),
-    ("Scale", "$299/mo", "Up to 10,000"),
-    ("Elite", "$899/mo", "Up to 20,000"),
+    ("Scale", "from $299/mo", "Up to 10,000"),
+    ("Elite", "from $899/mo", "Up to 20,000"),
     ("Enterprise", "custom", "20,000+"),
 ]
 up_table = "\n".join(f"<tr><td>{n}</td><td>{p_}</td><td>{c}</td></tr>" for n, p_, c in up_rows)
@@ -1524,11 +1525,11 @@ up_body = """<h1>Upsell.com pricing: three published tiers, and a billing statem
 <p class="lede">Upsell prices by monthly order volume, with two published paid plans. The prices themselves are clear. What is not clear is the billing period &mdash; the same page says two different things, so we report both and tell you which one we can stand behind.</p>
 <div class="verified">Read from the rendered <a href="https://upsell.com/pricing" rel="nofollow noopener" target="_blank">upsell.com/pricing</a> page on __DATE__. The plan cards say "Billed monthly."; the plan comparison table on the same page says billing is "Monthly or annual" for Growth and <strong>"Annual only"</strong> for Scale and Elite. Both statements are on the page, in the same scroll, at the same time.</div>
 <h2>The tiers</h2>
-<table><thead><tr><th>Plan</th><th>Monthly price</th><th>Monthly order cap</th></tr></thead><tbody>
+<table><thead><tr><th>Plan</th><th>Monthly price (from)</th><th>Monthly order cap</th></tr></thead><tbody>
 __ROWS__
 </tbody></table>
 <h2>The cap that actually decides your bill</h2>
-<p>The cap is not "orders". The page states it as <strong>"Monthly store orders or upsell revenue (the higher of the two)"</strong>. That means a store with few orders but high upsell revenue can be pushed up a tier by the revenue side, not the order count. Two stores doing the same order volume can land on different plans.</p>
+<p>Two caveats before the numbers. The published figures are all <strong>"starting at"</strong> prices, not fixed ones. And the cap is not "orders": the page states it as <strong>"Monthly store orders or upsell revenue (the higher of the two)"</strong>. That means a store with few orders but high upsell revenue can be pushed up a tier by the revenue side, not the order count. Two stores doing the same order volume can land on different plans.</p>
 <h2>The billing contradiction, stated plainly</h2>
 <ul>
 <li>The plan cards say <strong>$299/mo and $899/mo, "Billed monthly"</strong>.</li>
@@ -1536,13 +1537,13 @@ __ROWS__
 <li>A toggle above the pricing says <strong>"Save 25% with Annual"</strong>.</li>
 <li>The annual-equivalent figures commonly quoted in third-party articles &mdash; $249 and $749 &mdash; are <strong>10 months of the monthly price</strong>, which is a 16.7% saving, not 25%.</li>
 </ul>
-<p><strong>What we can stand behind:</strong> the monthly prices, $299 and $899, and the order caps. <strong>What we cannot:</strong> the annual price. The page's own statements conflict and the arithmetic does not close either, so anyone quoting an annual number is guessing until they reach checkout. Ask Upsell for the annual figure in writing before you budget on it.</p>
+<p><strong>What we can stand behind:</strong> the monthly prices, $299 and $899, and the order caps. <strong>What we cannot:</strong> the annual price. The page's own statements conflict and the arithmetic does not close either, so anyone quoting an annual number is guessing until they reach checkout. Ask Upsell for the annual figure in writing before you budget on it. The same applies to the revenue cap: the page says the higher of orders or upsell revenue decides your tier, but it does not publish how revenue converts into a tier, so treat any estimate as an estimate.</p>
 <h2>How to read your own tier</h2>
 <ol>
 <li>Take your monthly order count <em>and</em> your monthly upsell revenue. The higher of the two places you.</li>
 <li>Under 2,000 either way: Growth is free.</li>
 <li>Above 2,000: Scale covers up to 10,000, Elite up to 20,000, then it is a quote.</li>
-<li>If you are near 10,000 orders but your upsell revenue is higher in dollar terms, expect to be treated as above 10,000.</li>
+<li>If you are near 10,000 orders and your upsell revenue is the higher figure, ask Upsell which tier that puts you in before you sign &mdash; the page does not publish the conversion between revenue and the order cap.</li>
 </ol>
 <p class="muted">Source: <a href="https://upsell.com/pricing" rel="nofollow noopener" target="_blank">upsell.com/pricing</a>, rendered and read __DATE__. We do not publish an annual price for this vendor because the page does not state one coherently. Found that the page now agrees with itself? Tell us and it goes in the <a href="__P__corrections/">corrections log</a>.</p>"""
 up_body = up_body.replace("__ROWS__", up_table).replace("__DATE__", checked).replace("__P__", "../../")
