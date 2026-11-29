@@ -1586,7 +1586,11 @@ __PRO__
 <li>Locate the band. Up to 1,000 orders Starter is available; above that the slider marks it unavailable, so your choice is Booster (pay per extra order, cap set by you) or Pro.</li>
 <li>If you are within about 50 orders of 1,000 and your volume is seasonal, keeping a month under the line can avoid the $170 step &mdash; but this only works if the cycle that bills you is the quiet month, because Yotpo charges on the order volume in the billing period. And check whether the review features you actually use exist on Starter at all: this page compares prices, not feature sets.</li>
 </ol>
-<p class="muted">Sources: <a href="https://www.yotpo.com/pricing/" rel="nofollow noopener" target="_blank">yotpo.com/pricing</a>, rendered and read __DATE__. Yotpo's own FAQ says pricing "scales with your store's monthly order volume". Found a band that has changed? Tell us and it goes in the <a href="__P__corrections/">corrections log</a>.</p>"""
+<h2>Where a lower top figure comes from</h2>
+<p>Several comparison pages put Yotpo's top published price at $379 for "4,000 to 5,999 orders". That band does not exist in the slider data. The block behind the slider returns <strong>$379 for 3,001-5,000</strong> and <strong>$429 for 5,001-5,999</strong>, with 6,000 and above disabled and quoted instead.</p>
+<p>The discrepancy is upstream of those articles: Yotpo's own machine-readable summary of the same pricing page, read on __DATE__, still lists "4,000-5,999 &mdash; $379" and calls $379 the highest published price. Both URLs are Yotpo's; they disagree with each other. This page follows the slider, because that is the number the slider is actually used to quote at checkout, and because a store at 5,500 orders is charged $429.</p>
+<p>If you are quoting Yotpo from a summary block rather than the slider, the two checks worth doing are the 3,001 and 5,001 boundaries &mdash; those are where a summary that reads "$379 up to 5,999" goes wrong.</p>
+<p class="muted">Sources: <a href="https://www.yotpo.com/pricing/" rel="nofollow noopener" target="_blank">yotpo.com/pricing</a>, rendered and read __DATE__ (slider data block). Yotpo's own FAQ says pricing "scales with your store's monthly order volume". Found a band that has changed? Tell us and it goes in the <a href="__P__corrections/">corrections log</a>.</p>"""
 yotpo_body = (yotpo_body.replace("__STARTER__", ys_rows).replace("__PRO__", yp_rows)
               .replace("__DATE__", checked).replace("__P__", "../../"))
 page("guides/yotpo-cost-by-orders/index.html",
