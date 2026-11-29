@@ -1,4 +1,5 @@
 import json, pathlib, html
+import json as _json_ld
 
 root = pathlib.Path(__file__).parent
 data = json.loads((root/"data/apps.json").read_text())
@@ -55,7 +56,7 @@ TEMPLATE = """<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{canon}">
+<link rel="canonical" href="{canon}">\n<link rel="alternate" type="application/rss+xml" title="AppPriceDB" href="{rss}">
 <link rel="stylesheet" href="{p}assets/style.css">
 </head>
 <body>
@@ -88,16 +89,48 @@ GUIDE_APP_LINKS = {
     "guides/upsell-cost-by-orders/index.html": [("upsell.com", "Upsell.com")],
 }
 
+# --- truthful lastmod: hash each page, keep the date it last actually changed ---
+import hashlib as _hl, json as _jsonlm, datetime as _dtlm
+_lm_path = root / "data" / "pagehash.json"
+_lm = {}
+if _lm_path.exists():
+    try: _lm = _jsonlm.loads(_lm_path.read_text())
+    except Exception: _lm = {}
+_today = _dtlm.date.today().isoformat()
+def lastmod_for(rel, content):
+    h = _hl.sha256(content.encode("utf-8")).hexdigest()[:16]
+    rec = _lm.get(rel)
+    if not rec or rec.get("h") != h:
+        _lm[rel] = {"h": h, "d": _today}
+    return _lm[rel]["d"]
+
+
 def page(path, title, desc, body, p=""):
     out = root/path
     out.parent.mkdir(parents=True, exist_ok=True)
     canon = BASE + "/" + (path[:-len("index.html")] if path.endswith("index.html") else path)
     rendered = TEMPLATE.format(title=html.escape(title), desc=html.escape(desc),
-                               body=body, checked=checked, p=p, canon=canon)
+                               body=body, checked=checked, p=p, canon=canon, rss=BASE + "/feed.xml")
     links = GUIDE_APP_LINKS.get(path)
     if links:
         items = ", ".join(f'<a href="{p}apps/{slug}/">{name} pricing and plans</a>' for slug, name in links)
         rendered = rendered.replace("</main>", f'<p class="muted">See also: {items} &mdash; the published plans and what each one includes, with the date checked.</p>\n</main>', 1)
+    # JSON-LD: every page is an Article; app pages add a Product-ish Dataset marker
+    _ld = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": title,
+        "description": desc,
+        "dateModified": lastmod_for(path, rendered),
+        "datePublished": lastmod_for(path, rendered),
+        "author": {"@type": "Organization", "name": "AppPriceDB", "url": BASE + "/"},
+        "publisher": {"@type": "Organization", "name": "AppPriceDB", "url": BASE + "/"},
+        "mainEntityOfPage": canon,
+        "isAccessibleForFree": True,
+    }
+    if "/apps/" in path:
+        _ld["about"] = {"@type": "SoftwareApplication", "name": title.split(" pricing")[0], "applicationCategory": "BusinessApplication"}
+    rendered = rendered.replace("</head>", '<script type="application/ld+json">' + _json_ld.dumps(_ld, ensure_ascii=False) + "</script>\n</head>", 1)
     rendered = rendered.replace("</body>", ANALYTICS_TAG + "\n</body>", 1)
     out.write_text(rendered, encoding="utf-8")
     print("wrote", path)
@@ -1756,21 +1789,6 @@ page("compare/smile-vs-loyaltylion/index.html",
      loy_body, "../../")
 
 
-# --- truthful lastmod: hash each page, keep the date it last actually changed ---
-import hashlib as _hl, json as _jsonlm, datetime as _dtlm
-_lm_path = root / "data" / "pagehash.json"
-_lm = {}
-if _lm_path.exists():
-    try: _lm = _jsonlm.loads(_lm_path.read_text())
-    except Exception: _lm = {}
-_today = _dtlm.date.today().isoformat()
-def lastmod_for(rel, content):
-    h = _hl.sha256(content.encode("utf-8")).hexdigest()[:16]
-    rec = _lm.get(rel)
-    if not rec or rec.get("h") != h:
-        _lm[rel] = {"h": h, "d": _today}
-    return _lm[rel]["d"]
-
 # --- sitemap ---
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
@@ -1789,6 +1807,38 @@ for u, pri in urls:
     sm.append(f"  <url><loc>{base}/{u}</loc><lastmod>{_lm_date}</lastmod><priority>{pri}</priority></url>")
 sm.append("</urlset>")
 (root/"sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
+
+# --- RSS feed: fresh-content signal for crawlers and readers ---
+import datetime as _dtfeed
+_feed_items = []
+for _slug, _a in apps.items():
+    _feed_items.append((_a.get("checked", checked), f"https://apppricedb.com/apps/{_slug}/", f"{_a['name']} pricing: plans, limits and overage", f"{_a['category']}, billed by {_a['billing_unit']}."))
+_guide_meta = [
+    ("guides/klaviyo-cost-at-volume/", "Klaviyo cost at 10,000 to 150,000 contacts", "Every band of Klaviyo's 49-step ladder, and where the per-contact price jumps."),
+    ("guides/tidio-cost-at-volume/", "Tidio cost at every conversation quota", "AI and human quotas priced side by side, including the 2.6-3.5x gap."),
+    ("guides/yotpo-cost-by-orders/", "Yotpo Reviews cost by order volume", "Twelve published bands, the 1,001-order step, and the Reviews Booster route."),
+    ("guides/recharge-cost-at-volume/", "Recharge cost at volume", "Plan fee plus 1.50% plus $0.20, worked out at real order volumes."),
+    ("guides/judge-me-worth-15-dollars/", "Is Judge.me worth $15?", "Three review apps, three pricing models, and the one volume window where $15 loses."),
+    ("guides/upsell-cost-by-orders/", "Upsell.com tiers and the billing contradiction", "Published tiers, the order-or-revenue cap, and why the page disagrees with itself."),
+    ("guides/referralcandy-cost-by-referral-revenue/", "ReferralCandy cost by referral revenue", "Three crossover points where the next plan becomes cheaper."),
+    ("compare/smile-vs-loyaltylion/", "Smile.io vs LoyaltyLion at the same volume", "The cheaper loyalty app flips at 2,501 orders."),
+]
+for _u, _t, _d in _guide_meta:
+    _feed_items.append((checked, "https://apppricedb.com/" + _u, _t, _d))
+_feed_items.sort(key=lambda x: x[0], reverse=True)
+_items_xml = "\n".join(
+    f"  <item><title>{html.escape(t)}</title><link>{u}</link><guid>{u}</guid>"
+    f"<pubDate>{d}T08:00:00+00:00</pubDate><description>{html.escape(desc)}</description></item>"
+    for d, u, t, desc in _feed_items[:25])
+_feed = ("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+         "<rss version=\"2.0\"><channel>"
+         f"<title>AppPriceDB - Shopify app pricing, checked and dated</title>"
+         f"<link>{base}/</link>"
+         "<description>Every Shopify app plan, band and overage rate, read from the vendor page and dated.</description>"
+         f"<language>en</language>\n{_items_xml}\n</channel></rss>\n")
+(root/"feed.xml").write_text(_feed, encoding="utf-8")
+print("feed written:", len(_feed_items), "items")
+
 (root/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n\n# LLM index\n# {base}/llms.txt\n", encoding="utf-8")
 print("sitemap written:", len(urls), "urls")
 _lm_path.write_text(_jsonlm.dumps(_lm, indent=1, sort_keys=True))

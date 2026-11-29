@@ -1,7 +1,7 @@
 {
  "": {
   "d": "2026-11-29",
-  "h": "5fc04561e7263535"
+  "h": "6a386a56e9e86ccd"
  },
  "about.html": {
   "d": "2026-11-29",
@@ -9,219 +9,435 @@
  },
  "apps/fera.ai/": {
   "d": "2026-11-29",
-  "h": "3addeb27f6960181"
+  "h": "8ba97728c59fbaa7"
+ },
+ "apps/fera.ai/index.html": {
+  "d": "2026-11-29",
+  "h": "4571dfa559a3a74d"
  },
  "apps/gorgias/": {
   "d": "2026-11-29",
-  "h": "1a215d6cd9e40f94"
+  "h": "3db8305f99bf7ec7"
+ },
+ "apps/gorgias/index.html": {
+  "d": "2026-11-29",
+  "h": "0c290b3dd33c3f2e"
  },
  "apps/help-scout/": {
   "d": "2026-11-29",
-  "h": "fb209e2b3e6e4a8e"
+  "h": "8d7fdf9196c3b06e"
+ },
+ "apps/help-scout/index.html": {
+  "d": "2026-11-29",
+  "h": "fb57070d3a8b29e4"
  },
  "apps/judge.me/": {
   "d": "2026-11-29",
-  "h": "8e07d2d990783821"
+  "h": "dc982e7ccc000aca"
+ },
+ "apps/judge.me/index.html": {
+  "d": "2026-11-29",
+  "h": "db0be498e138061f"
  },
  "apps/klaviyo/": {
   "d": "2026-11-29",
-  "h": "4b16bd0e3683d9f8"
+  "h": "fa8d6381051bd626"
+ },
+ "apps/klaviyo/index.html": {
+  "d": "2026-11-29",
+  "h": "401f5a04bb0b6c04"
  },
  "apps/loox/": {
   "d": "2026-11-29",
-  "h": "956498708c32687f"
+  "h": "add40956b63decec"
+ },
+ "apps/loox/index.html": {
+  "d": "2026-11-29",
+  "h": "f8443e2a912c29ad"
  },
  "apps/loyaltylion/": {
   "d": "2026-11-29",
-  "h": "3235c1f57c13fbd1"
+  "h": "90948829e9a2b5a3"
+ },
+ "apps/loyaltylion/index.html": {
+  "d": "2026-11-29",
+  "h": "bbb3366e69bd7335"
  },
  "apps/postscript/": {
   "d": "2026-11-29",
-  "h": "f84bc678708cd341"
+  "h": "2e1a1627d45cf689"
+ },
+ "apps/postscript/index.html": {
+  "d": "2026-11-29",
+  "h": "cf2db0afc7381924"
  },
  "apps/recharge/": {
   "d": "2026-11-29",
-  "h": "71194519229d9316"
+  "h": "c60561b5e8b2c00c"
+ },
+ "apps/recharge/index.html": {
+  "d": "2026-11-29",
+  "h": "70c64c2de70beef3"
  },
  "apps/referralcandy/": {
   "d": "2026-11-29",
-  "h": "da3387771c918b88"
+  "h": "ce47b34b730d793f"
+ },
+ "apps/referralcandy/index.html": {
+  "d": "2026-11-29",
+  "h": "3ddc3de594785f82"
  },
  "apps/searchanise/": {
   "d": "2026-11-29",
-  "h": "b9970cbfde2f3122"
+  "h": "5ea3d3c72b424733"
+ },
+ "apps/searchanise/index.html": {
+  "d": "2026-11-29",
+  "h": "63c137d836af98da"
  },
  "apps/smile.io/": {
   "d": "2026-11-29",
-  "h": "7d619204ae5626ed"
+  "h": "95b6b58bf7973f47"
+ },
+ "apps/smile.io/index.html": {
+  "d": "2026-11-29",
+  "h": "3a5b7e17feba11e3"
  },
  "apps/tidio/": {
   "d": "2026-11-29",
-  "h": "5896a923252e3deb"
+  "h": "caadb1ca7b2d330f"
+ },
+ "apps/tidio/index.html": {
+  "d": "2026-11-29",
+  "h": "0a0dd9d09951dd18"
  },
  "apps/upsell.com/": {
   "d": "2026-11-29",
-  "h": "f96ef51773c648c0"
+  "h": "e7a922fd423d5831"
+ },
+ "apps/upsell.com/index.html": {
+  "d": "2026-11-29",
+  "h": "5ad7250d3103fa98"
  },
  "apps/vitals/": {
   "d": "2026-11-29",
-  "h": "76a4c0d38eca4788"
+  "h": "70332d5dde42b962"
+ },
+ "apps/vitals/index.html": {
+  "d": "2026-11-29",
+  "h": "6e308a65248d6b9c"
  },
  "apps/weglot/": {
   "d": "2026-11-29",
-  "h": "0bbb0843fa3d0be9"
+  "h": "ff00a3df88b90b39"
+ },
+ "apps/weglot/index.html": {
+  "d": "2026-11-29",
+  "h": "2edba7bfac00f927"
  },
  "apps/yotpo/": {
   "d": "2026-11-29",
-  "h": "861c11a38dcd1225"
+  "h": "1d191b19cfe42a9b"
+ },
+ "apps/yotpo/index.html": {
+  "d": "2026-11-29",
+  "h": "84c90992c468dddb"
  },
  "audit/": {
   "d": "2026-11-29",
-  "h": "61f98cdbd5d5436c"
+  "h": "5fe76caf2825297c"
+ },
+ "audit/index.html": {
+  "d": "2026-11-29",
+  "h": "4553529f629b7c31"
  },
  "calculator/": {
   "d": "2026-11-29",
-  "h": "3eb5fef6f1aee3fa"
+  "h": "3c7112f002a141bc"
+ },
+ "calculator/index.html": {
+  "d": "2026-11-29",
+  "h": "59d82f002d5b8aea"
  },
  "changelog.html": {
   "d": "2026-11-29",
-  "h": "98f434d5ab6f5977"
+  "h": "3b0f4fb87f66891e"
  },
  "changes/": {
   "d": "2026-11-29",
-  "h": "4ff7fa18d0e37e9c"
+  "h": "bbe38632a1152d53"
+ },
+ "changes/index.html": {
+  "d": "2026-11-29",
+  "h": "18f53ee6bdf0be97"
  },
  "compare/gorgias-vs-help-scout/": {
   "d": "2026-11-29",
-  "h": "a2bca6c2eaba34f3"
+  "h": "8848c10c9f727123"
+ },
+ "compare/gorgias-vs-help-scout/index.html": {
+  "d": "2026-11-29",
+  "h": "ede1cf08cceb9713"
  },
  "compare/judge-me-vs-fera/": {
   "d": "2026-11-29",
-  "h": "ebc592e8bde4880e"
+  "h": "3167f7e650d52957"
+ },
+ "compare/judge-me-vs-fera/index.html": {
+  "d": "2026-11-29",
+  "h": "7df95fa88c694130"
  },
  "compare/smile-vs-loyaltylion/": {
   "d": "2026-11-29",
-  "h": "fd8bb8f7d85bf096"
+  "h": "a4ab749517bcbcea"
+ },
+ "compare/smile-vs-loyaltylion/index.html": {
+  "d": "2026-11-29",
+  "h": "d36dc7b52ac99bdc"
  },
  "corrections/": {
   "d": "2026-11-29",
-  "h": "accbdaba5fce1d52"
+  "h": "bc6d1a639282820b"
+ },
+ "corrections/index.html": {
+  "d": "2026-11-29",
+  "h": "fc71456741d23b8c"
  },
  "data/": {
   "d": "2026-11-29",
-  "h": "b7beda92e3d59414"
+  "h": "81a782174ee38da1"
+ },
+ "data/index.html": {
+  "d": "2026-11-29",
+  "h": "657a1c4ea6b1ce17"
  },
  "guides/all-in-one-vs-single-apps/": {
   "d": "2026-11-29",
-  "h": "f73847a4ee110e46"
+  "h": "ad75f5ea21c2c9ca"
+ },
+ "guides/all-in-one-vs-single-apps/index.html": {
+  "d": "2026-11-29",
+  "h": "8edc0c396ca9163d"
  },
  "guides/app-audit-checklist/": {
   "d": "2026-11-29",
-  "h": "89f6d9e88b0ff31e"
+  "h": "353efa7303041883"
+ },
+ "guides/app-audit-checklist/index.html": {
+  "d": "2026-11-29",
+  "h": "b1d4ced72262e042"
  },
  "guides/apps-that-charge-a-percentage/": {
   "d": "2026-11-29",
-  "h": "b9332dc2388fe440"
+  "h": "788ba480b3d960ca"
+ },
+ "guides/apps-that-charge-a-percentage/index.html": {
+  "d": "2026-11-29",
+  "h": "edc2cb9b4b39aa41"
  },
  "guides/apps-that-rise-with-growth/": {
   "d": "2026-11-29",
-  "h": "800b3992cb9678ce"
+  "h": "33ad67b6b11d4c94"
+ },
+ "guides/apps-that-rise-with-growth/index.html": {
+  "d": "2026-11-29",
+  "h": "7d9e702523ef26d9"
  },
  "guides/billing-reconciliation-report/": {
   "d": "2026-11-29",
-  "h": "8e072e970c2b4341"
+  "h": "8207941c5da4e932"
+ },
+ "guides/billing-reconciliation-report/index.html": {
+  "d": "2026-11-29",
+  "h": "e7856ed3a96d37e8"
  },
  "guides/billing-rules/": {
   "d": "2026-11-29",
-  "h": "78ed2c04b2391c94"
+  "h": "0043b19cc6872e95"
+ },
+ "guides/billing-rules/index.html": {
+  "d": "2026-11-29",
+  "h": "2bd04df927ca1419"
  },
  "guides/fera-cost-at-volume/": {
   "d": "2026-11-29",
-  "h": "3b4522ff2bbeef50"
+  "h": "d0ceb6eb9e34b019"
+ },
+ "guides/fera-cost-at-volume/index.html": {
+  "d": "2026-11-29",
+  "h": "472b5f186d6421c4"
  },
  "guides/gorgias-cost-at-volume/": {
   "d": "2026-11-29",
-  "h": "3d05fbd6c7b55dce"
+  "h": "fe3727a76f7aa622"
+ },
+ "guides/gorgias-cost-at-volume/index.html": {
+  "d": "2026-11-29",
+  "h": "24853b4dd6374905"
  },
  "guides/help-scout-cost-by-seats/": {
   "d": "2026-11-29",
-  "h": "80714f783811b57a"
+  "h": "83e2cee4adda56c4"
+ },
+ "guides/help-scout-cost-by-seats/index.html": {
+  "d": "2026-11-29",
+  "h": "5baa46e7cd296e0d"
  },
  "guides/hidden-app-fees/": {
   "d": "2026-11-29",
-  "h": "7d805ddc714c0aa3"
+  "h": "d896f1daa07bdd02"
+ },
+ "guides/hidden-app-fees/index.html": {
+  "d": "2026-11-29",
+  "h": "c9ecf45d717336fe"
  },
  "guides/how-shopify-apps-bill/": {
   "d": "2026-11-29",
-  "h": "7f5c2666d451687f"
+  "h": "0907a10510dbb987"
+ },
+ "guides/how-shopify-apps-bill/index.html": {
+  "d": "2026-11-29",
+  "h": "de051b63e6d64415"
  },
  "guides/judge-me-worth-15-dollars/": {
   "d": "2026-11-29",
-  "h": "afe044ca5d61737d"
+  "h": "bba604ce4e79f4b3"
+ },
+ "guides/judge-me-worth-15-dollars/index.html": {
+  "d": "2026-11-29",
+  "h": "b5ce4a2c9c0d0388"
  },
  "guides/klaviyo-cost-at-volume/": {
   "d": "2026-11-29",
-  "h": "81cfff8d75c4ab7e"
+  "h": "ef4e5fdba07ed73b"
+ },
+ "guides/klaviyo-cost-at-volume/index.html": {
+  "d": "2026-11-29",
+  "h": "dfb6aaecb217941c"
  },
  "guides/loyaltylion-cost-by-orders/": {
   "d": "2026-11-29",
-  "h": "7f39ad96fa7a77e6"
+  "h": "55450df167bd33c1"
+ },
+ "guides/loyaltylion-cost-by-orders/index.html": {
+  "d": "2026-11-29",
+  "h": "d030d119f9754b37"
  },
  "guides/postscript-cost-at-volume/": {
   "d": "2026-11-29",
-  "h": "eb8d523837a76f7a"
+  "h": "556817988e551fa8"
+ },
+ "guides/postscript-cost-at-volume/index.html": {
+  "d": "2026-11-29",
+  "h": "5c2a04bf4eb10397"
  },
  "guides/recharge-cost-at-volume/": {
   "d": "2026-11-29",
-  "h": "938bc0abd2eaaa43"
+  "h": "c3a5cea2a106704a"
+ },
+ "guides/recharge-cost-at-volume/index.html": {
+  "d": "2026-11-29",
+  "h": "00b45d6049efa7ec"
  },
  "guides/referralcandy-cost-by-referral-revenue/": {
   "d": "2026-11-29",
-  "h": "806d841dfbce877b"
+  "h": "a4fed61453f340d5"
+ },
+ "guides/referralcandy-cost-by-referral-revenue/index.html": {
+  "d": "2026-11-29",
+  "h": "9184419b0b04fc35"
  },
  "guides/review-app-cost/": {
   "d": "2026-11-29",
-  "h": "a77acb49008aba02"
+  "h": "faf83853a84803e2"
+ },
+ "guides/review-app-cost/index.html": {
+  "d": "2026-11-29",
+  "h": "6764ee9f6393fb84"
  },
  "guides/searchanise-cost-by-products/": {
   "d": "2026-11-29",
-  "h": "c98c5eaa29ae7f86"
+  "h": "2bbb4c616d5569aa"
+ },
+ "guides/searchanise-cost-by-products/index.html": {
+  "d": "2026-11-29",
+  "h": "3d9f8c7abe14a3ad"
  },
  "guides/starter-stack-cost/": {
   "d": "2026-11-29",
-  "h": "46cd261c3e95bc60"
+  "h": "e65fce0f065b3279"
+ },
+ "guides/starter-stack-cost/index.html": {
+  "d": "2026-11-29",
+  "h": "7769657d48413ee1"
  },
  "guides/support-app-comparison/": {
   "d": "2026-11-29",
-  "h": "841bca7a0f3100b6"
+  "h": "47da3a5a840196d5"
+ },
+ "guides/support-app-comparison/index.html": {
+  "d": "2026-11-29",
+  "h": "b4563e9d82d24c9a"
  },
  "guides/tidio-cost-at-volume/": {
   "d": "2026-11-29",
-  "h": "9629a25366d31da9"
+  "h": "9d9df25aa3fe1899"
+ },
+ "guides/tidio-cost-at-volume/index.html": {
+  "d": "2026-11-29",
+  "h": "c34572425d0d51cb"
  },
  "guides/uninstalled-app-still-charged/": {
   "d": "2026-11-29",
-  "h": "ef6857de32e5357f"
+  "h": "918e18b8516cab0f"
+ },
+ "guides/uninstalled-app-still-charged/index.html": {
+  "d": "2026-11-29",
+  "h": "bc107357b3682a72"
  },
  "guides/upsell-cost-by-orders/": {
   "d": "2026-11-29",
-  "h": "5d6d80868b46b1fa"
+  "h": "ae82acc23f876090"
+ },
+ "guides/upsell-cost-by-orders/index.html": {
+  "d": "2026-11-29",
+  "h": "3c4e4225643f9537"
  },
  "guides/vitals-cost-at-volume/": {
   "d": "2026-11-29",
-  "h": "c28e4a021d40f9a5"
+  "h": "b333a59d3eceae4d"
+ },
+ "guides/vitals-cost-at-volume/index.html": {
+  "d": "2026-11-29",
+  "h": "182774875d8ec761"
  },
  "guides/weglot-cost-by-words/": {
   "d": "2026-11-29",
-  "h": "aa917631a497b78c"
+  "h": "f1c51bc0996e243c"
+ },
+ "guides/weglot-cost-by-words/index.html": {
+  "d": "2026-11-29",
+  "h": "14958940db798db9"
  },
  "guides/why-shopify-months-dont-close/": {
   "d": "2026-11-29",
-  "h": "65c3689804bf37e2"
+  "h": "91799fede4f11c47"
+ },
+ "guides/why-shopify-months-dont-close/index.html": {
+  "d": "2026-11-29",
+  "h": "0f512f560ad39cda"
  },
  "guides/yotpo-cost-by-orders/": {
   "d": "2026-11-29",
-  "h": "d8a4f83dc6bdc106"
+  "h": "6e14eb4464085525"
+ },
+ "guides/yotpo-cost-by-orders/index.html": {
+  "d": "2026-11-29",
+  "h": "dc2c83aa9b680e18"
+ },
+ "index.html": {
+  "d": "2026-11-29",
+  "h": "55ca61df6643a045"
  },
  "methodology.html": {
   "d": "2026-11-29",
@@ -229,6 +445,10 @@
  },
  "pricing-index/": {
   "d": "2026-11-29",
-  "h": "4b1188a5fdaec267"
+  "h": "115c93966b954292"
+ },
+ "pricing-index/index.html": {
+  "d": "2026-11-29",
+  "h": "70727b801d234924"
  }
 }
