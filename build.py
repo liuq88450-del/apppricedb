@@ -1552,11 +1552,68 @@ page("guides/upsell-cost-by-orders/index.html",
      "Upsell.com's published tiers ($299 up to 10,000 orders, $899 up to 20,000), the order-or-upsell-revenue cap that actually decides your tier, and the monthly-versus-annual-only contradiction on its own pricing page.",
      up_body, "../../")
 
+
+# --- Judge.me vs the order-priced review apps (data verified 2026-11-27/28) ---
+def yotpo_at(orders):
+    bands = [(50,15),(100,24),(250,59),(500,89),(1000,129),
+             (2000,299),(3000,329),(5000,379),(5999,429)]
+    for cap, price in bands:
+        if orders <= cap: return price
+    return None  # Premium quote above 5,999
+
+def fera_at(orders):
+    bands = [(200,9),(2000,29),(20000,99),(50000,199),(100000,299)]
+    for cap, price in bands:
+        if orders <= cap: return price
+    return None
+
+jm_rows = []
+for o in (100, 300, 500, 1000, 5000):
+    jm = 15
+    fe = fera_at(o)
+    yo = yotpo_at(o)
+    cells = []
+    for v in (jm, fe, yo):
+        cells.append("<td>&mdash;</td>" if v is None else f"<td>${v}</td>")
+    cheapest = min(v for v in (jm, fe, yo) if v is not None)
+    name = "Judge.me" if cheapest == jm else ("Fera" if cheapest == fe else "Yotpo")
+    jm_rows.append("<tr><td>" + format(o, ",") + "</td>" + "".join(cells) + "<td>" + name + "</td></tr>")
+jm_table = "\n".join(jm_rows)
+
+jm_body = """<h1>Is Judge.me worth $15? Three review apps, three pricing models, one clear answer</h1>
+<p class="lede">The review app decision looks like a feature comparison. It is mostly a pricing-model comparison: Judge.me charges a flat fee, Fera charges by order band, Yotpo charges by order band with a much steeper ladder. On price alone, at most volumes only one of them is competitive.</p>
+<div class="verified">Judge.me: Free and Awesome $15/mo, flat (read from the vendor page 2026-11-27). Fera: order bands, $9 up to 200 orders, $29 to 2,000, $99 to 20,000 (2026-11-27). Yotpo Reviews: order bands from its rendered pricing data, $15 up to 50 orders rising to $429 at 5,001&ndash;5,999, then a Premium quote above 6,000 (2026-11-28). All figures are published monthly prices.</div>
+<h2>What each one charges at your order volume</h2>
+<table><thead><tr><th>Orders / month</th><th>Judge.me</th><th>Fera</th><th>Yotpo Reviews</th><th>Cheapest</th></tr></thead><tbody>
+__ROWS__
+</tbody></table>
+<h2>The answer, plainly</h2>
+<ul>
+<li><strong>200 orders or fewer:</strong> Fera at $9 is the only one that beats Judge.me's $15. That is the one window where Judge.me is not the cheapest on price.</li>
+<li><strong>200 to 5,000 orders:</strong> Judge.me at $15 flat wins by a wide margin. At 1,000 orders it is $15 against $29 (Fera) and $129 (Yotpo) &mdash; Yotpo costs 8.6 times more.</li>
+<li><strong>Above 5,000 orders:</strong> Yotpo's published bands stop at 5,999 and become a quote, while Judge.me stays at $15. On published prices the gap widens with volume; whether that matters depends on features this page does not compare.</li>
+</ul>
+<h2>Why the flat fee is the whole argument</h2>
+<p>Judge.me's price does not move with volume, so the more you sell the cheaper it gets per order. At 100 orders it is 15 cents an order; at 5,000 it is three tenths of a cent. The band-priced apps move the other way: Fera is $9 while the store is inside its up-to-200 band and $29 once it passes 200, and Yotpo's ladder climbs to $129 at the 1,000-order band where Judge.me has not moved at all.</p>
+<p>That is also the trap. <strong>Flat pricing is only cheap if the features cover what you need.</strong> Judge.me's free plan already includes unlimited review requests and photo reviews; the $15 tier adds the email editor, automatic reminders and Google Shopping integration. Read the feature list before you switch on price alone &mdash; we do not compare feature sets, and a $15 app that cannot do the job is more expensive than a $99 one that can.</p>
+<h2>What this page cannot tell you</h2>
+<ul>
+<li><strong>What counts as an order</strong> for Fera's and Yotpo's bands: all store orders, or only orders eligible for review requests. Neither vendor states it on the pricing page, and it decides which band you land in.</li>
+<li><strong>How refunds and cancellations</strong> affect the band in the month they happen.</li>
+<li><strong>Feature fit.</strong> This page compares prices only. Judge.me's free plan covers unlimited review requests and photo reviews; paid tiers add editing, reminders and integrations. Check those against what you actually use before moving.</li>
+</ul>
+<p class="muted">Sources: vendor pricing pages, read 2026-11-27 and 2026-11-28 as noted above. Yotpo's ladder is the one behind its pricing slider; we rendered the page and read the bands from its own data. Found a price change? Tell us and it goes in the <a href="__P__corrections/">corrections log</a>. Put your own numbers into the <a href="__P__calculator/">cost calculator</a>.</p>"""
+jm_body = jm_body.replace("__ROWS__", jm_table).replace("__P__", "../../")
+page("guides/judge-me-worth-15-dollars/index.html",
+     "Is Judge.me worth $15? Review app pricing at 100 to 5,000 orders (%s)" % checked,
+     "Judge.me at $15 flat against Fera's order bands and Yotpo's ladder: what each costs at 100 to 5,000 orders, and the one volume window where Judge.me is not the cheapest.",
+     jm_body, "../../")
+
 # --- sitemap ---
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
