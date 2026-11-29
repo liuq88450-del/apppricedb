@@ -1,3 +1,4 @@
+import re
 import json, pathlib, html
 import json as _json_ld
 
@@ -106,7 +107,37 @@ def lastmod_for(rel, content):
 
 
 PAGE_READ_DATES = {}
+_DATE_RE = re.compile(r"20\d\d-\d\d-\d\d")
+def _fit(text, limit):
+    """截到 limit 字符以内，尽量在词边界断开；不加省略号（谷歌自己会加）。
+    绝不把日期截断（否则会出现 'read 2026' 这种半截日期）。"""
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= limit:
+        return text
+    for m in _DATE_RE.finditer(text):
+        if m.start() < limit < m.end():
+            limit = m.start()
+            break
+    cut = text[:limit]
+    sp = cut.rfind(" ")
+    cut = (cut[:sp] if sp > limit * 0.6 else cut).rstrip(" ,;:-—–")
+    # 不要留下没闭合的括号
+    if cut.count("(") > cut.count(")"):
+        cut = cut[:cut.rfind("(")].rstrip(" ,;:-—–")
+    # 不要以连接词/介词收尾
+    for _ in range(3):
+        w = cut.rsplit(" ", 1)
+        if len(w) == 2 and w[1].lower() in {"and", "or", "for", "with", "to", "of", "the", "a", "in", "on", "by", "at", "vs"}:
+            cut = w[0].rstrip(" ,;:-—–")
+        else:
+            break
+    return cut
+
 def page(path, title, desc, body, p="", read_date=None):
+    # 标题：去掉尾部日期（日期已在描述和页内），并压到 60 字符内，避免搜索结果被截断
+    title = re.sub(r"\s*\(20\d\d-\d\d-\d\d\)\s*", " ", title)
+    title = _fit(title, 62)
+    desc = _fit(desc, 158)
     out = root/path
     out.parent.mkdir(parents=True, exist_ok=True)
     canon = BASE + "/" + (path[:-len("index.html")] if path.endswith("index.html") else path)
