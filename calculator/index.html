@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shopify app cost calculator (2026-11-27) - what your stack costs at your volume</title>
-<meta name="description" content="Enter orders, contacts, tickets and catalogue size: this adds up what eleven Shopify apps charge at that volume, from each vendor&#x27;s published formula, and shows the next step boundary.">
+<meta name="description" content="Enter orders, contacts, tickets and catalogue size: this adds up what fourteen Shopify apps charge at that volume, from each vendor&#x27;s published formula, and shows the next step boundary.">
 <link rel="canonical" href="https://apppricedb.com/calculator/">
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
@@ -27,6 +27,7 @@
   <div class="calc-inputs">
     <label>Orders per month <input id="orders" type="number" value="1000" min="0" step="50"></label>
     <label>Average order value ($) <input id="aov" type="number" value="60" min="0" step="5"></label>
+    <label>Referral revenue / month ($) <input id="refRev" type="number" value="2000" min="0" step="100"></label>
     <label>Active email contacts <input id="contacts" type="number" value="10000" min="0" step="500"></label>
     <label>Support tickets / conversations a month <input id="tickets" type="number" value="400" min="0" step="50"></label>
     <label>Products in catalogue <input id="products" type="number" value="1200" min="0" step="100"></label>
@@ -48,6 +49,9 @@
     <label><input id="useUpsell" type="checkbox"> Upsell.com</label>
     <label><input id="useLoyaltyLion" type="checkbox"> LoyaltyLion</label>
     <label><input id="useJudgeMe" type="checkbox" checked> Judge.me</label>
+    <label><input id="useSmile" type="checkbox"> Smile.io (loyalty)</label>
+    <label><input id="useLoox" type="checkbox"> Loox (reviews)</label>
+    <label><input id="useReferralCandy" type="checkbox"> ReferralCandy</label>
   </div>
 </div>
 
@@ -70,7 +74,7 @@
 </ul>
 <p class="muted">Formulas and step tables read 2026-11-27. Sources are linked from each app page. Found a number that no longer matches the vendor? Tell us and it goes in the <a href="../../corrections/">corrections log</a>.</p>
 <script>
-const D = {"checked": "2026-11-27", "klaviyo": [[500, 20], [1000, 30], [1500, 45], [2500, 60], [3000, 70], [3500, 80], [5000, 100], [5500, 110], [6000, 130], [6500, 140], [10000, 150], [10500, 175], [11000, 200], [11500, 225], [12000, 250], [12500, 275], [13000, 300], [13500, 325], [15000, 350], [20000, 375], [25000, 400], [26000, 425], [27000, 450], [28000, 475], [30000, 500], [35000, 550], [40000, 600], [45000, 650], [50000, 720], [55000, 790], [60000, 860], [65000, 930], [70000, 1000], [75000, 1070], [80000, 1140], [85000, 1205], [90000, 1265], [95000, 1325], [100000, 1380], [105000, 1440], [110000, 1495], [115000, 1555], [120000, 1610], [125000, 1670], [130000, 1725], [135000, 1785], [140000, 1840], [145000, 1900], [150000, 1955]], "tidioHuman": [[50, 0.0], [100, 29.0], [200, 49.0], [300, 69.0], [500, 109.0], [750, 159.0], [1000, 199.0]], "tidioAi": [[50, 39.0], [100, 75.0], [200, 140.0], [300, 210.0], [500, 350.0], [750, 525.0], [1000, 700.0]], "searchanise": [[0, 0], [1500, 19], [7500, 39], [15000, 89], [30000, 139], [50000, 209], [300000, 349]], "vitals": [[200, 29.99], [1000, 79], [5000, 179], [1000000000, 299]], "fera": [[200, 9], [2000, 29], [20000, 99], [50000, 199], [100000, 299]], "upsell": [[2000, 0], [1000000000, 299]], "gorgias": [[10, 50, 0.4], [60, 300, 0.4], [360, 2000, 0.36]], "helpScoutPerSeat": {"standard": 25, "plus": 45, "pro": 75}, "recharge": {"base": 149, "pct": 0.015, "perTxn": 0.2}, "judgeMe": 15, "loyaltyLion": {"base": 199, "includedOrders": 500}};
+const D = {"checked": "2026-11-27", "klaviyo": [[500, 20], [1000, 30], [1500, 45], [2500, 60], [3000, 70], [3500, 80], [5000, 100], [5500, 110], [6000, 130], [6500, 140], [10000, 150], [10500, 175], [11000, 200], [11500, 225], [12000, 250], [12500, 275], [13000, 300], [13500, 325], [15000, 350], [20000, 375], [25000, 400], [26000, 425], [27000, 450], [28000, 475], [30000, 500], [35000, 550], [40000, 600], [45000, 650], [50000, 720], [55000, 790], [60000, 860], [65000, 930], [70000, 1000], [75000, 1070], [80000, 1140], [85000, 1205], [90000, 1265], [95000, 1325], [100000, 1380], [105000, 1440], [110000, 1495], [115000, 1555], [120000, 1610], [125000, 1670], [130000, 1725], [135000, 1785], [140000, 1840], [145000, 1900], [150000, 1955]], "tidioHuman": [[50, 0.0], [100, 29.0], [200, 49.0], [300, 69.0], [500, 109.0], [750, 159.0], [1000, 199.0]], "tidioAi": [[50, 39.0], [100, 75.0], [200, 140.0], [300, 210.0], [500, 350.0], [750, 525.0], [1000, 700.0]], "searchanise": [[0, 0], [1500, 19], [7500, 39], [15000, 89], [30000, 139], [50000, 209], [300000, 349]], "vitals": [[200, 29.99], [1000, 79], [5000, 179], [1000000000, 299]], "fera": [[200, 9], [2000, 29], [20000, 99], [50000, 199], [100000, 299]], "upsell": [[2000, 0], [1000000000, 299]], "gorgias": [[10, 50, 0.4], [60, 300, 0.4], [360, 2000, 0.36]], "helpScoutPerSeat": {"standard": 25, "plus": 45, "pro": 75}, "recharge": {"base": 149, "pct": 0.015, "perTxn": 0.2}, "judgeMe": 15, "smile": [[200, 0], [500, 15], [1000, 79], [2500, 199], [7500, 999], [1000000000, null]], "loox": {"freeOrders": 500, "convertIncluded": 300, "convertPrice": 49.99, "block": 300, "blockPrice": 50, "unlimited": 299.99}, "referralCandy": [[39, 0.105], [79, 0.035], [249, 0.015], [799, 0.0025]], "loyaltyLion": {"base": 199, "includedOrders": 500}};
 const money = n => '$' + n.toLocaleString('en-US', {maximumFractionDigits: 0});
 const cents = n => '$' + n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 
@@ -128,6 +132,27 @@ function upsell(orders) {
   return {cost: 299, note: 'Scale plan, above 2,000 orders'};
 }
 
+function smile(orders) {
+  const T = D.smile, t = tierByOrders(T, orders);
+  if (t[1] === null) return {cost: null, note: 'above 7,500 orders: custom'};
+  return {cost: t[1], note: 'up to ' + t[0].toLocaleString() + ' orders/mo tier'};
+}
+function loox(orders) {
+  const L = D.loox;
+  if (orders <= L.freeOrders) return {cost: 0, note: 'Beginner: 500 fulfilled orders lifetime, 2,000 emails/mo'};
+  if (orders <= L.convertIncluded) return {cost: L.convertPrice, note: '$49.99 includes ' + L.convertIncluded + ' orders per 30-day cycle'};
+  const blocks = Math.ceil((orders - L.convertIncluded) / L.block);
+  const c = L.convertPrice + blocks * L.blockPrice;
+  if (c >= L.unlimited) return {cost: L.unlimited, note: '$299.99 Unlimited is cheaper than ' + blocks + ' extra blocks'};
+  return {cost: c, note: '$49.99 + ' + blocks + ' x $50 per 300 extra orders'};
+}
+function referralCandy(refRev) {
+  const P = D.referralCandy, rows = P.map(([fee, pct]) => [fee, fee + pct * refRev]);
+  rows.sort((a, b) => a[1] - b[1]);
+  const [fee, cost] = rows[0];
+  return {cost, note: 'cheapest plan at $' + refRev.toLocaleString() + ' referral revenue: $' + fee + '/mo + fee'};
+}
+
 function calc() {
   const v = id => Number(document.getElementById(id).value || 0);
   const on = id => document.getElementById(id).checked;
@@ -145,6 +170,10 @@ function calc() {
   if (on('useUpsell')) rows.push(['Upsell.com', 'orders', upsell(orders)]);
   if (on('useLoyaltyLion')) rows.push(['LoyaltyLion', 'orders', loyalty(orders)]);
   if (on('useJudgeMe')) rows.push(['Judge.me', 'flat', {cost: D.judgeMe, note: 'Awesome plan, flat'} ]);
+  if (on('useSmile')) rows.push(['Smile.io', 'orders', smile(orders)]);
+  if (on('useLoox')) rows.push(['Loox', 'orders', loox(orders)]);
+  const refRev = v('refRev');
+  if (on('useReferralCandy')) rows.push(['ReferralCandy', 'referral revenue', referralCandy(refRev)]);
 
   let total = 0, tbody = '';
   for (const [name, unit, r] of rows) {
@@ -185,7 +214,7 @@ function readURL() {
   set('tickets', 'tickets'); set('products', 'products'); set('seats', 'seats');
   if (q.has('apps')) {
     const on = new Set(q.get('apps').split(','));
-    for (const id of ['useKlaviyo','useTidio','useGorgias','useHelpScout','useRecharge','useSearchanise','useVitals','useFera','useUpsell','useLoyaltyLion','useJudgeMe']) {
+    for (const id of ['useKlaviyo','useTidio','useGorgias','useHelpScout','useRecharge','useSearchanise','useVitals','useFera','useUpsell','useLoyaltyLion','useJudgeMe','useSmile','useLoox','useReferralCandy']) {
       const el = document.getElementById(id);
       if (el) el.checked = on.has(id.replace('use', '').toLowerCase());
     }
@@ -193,7 +222,7 @@ function readURL() {
   if (q.get('tidioai') === '1') document.getElementById('tidioAi').checked = true;
 }
 function shareURL() {
-  const ids = ['useKlaviyo','useTidio','useGorgias','useHelpScout','useRecharge','useSearchanise','useVitals','useFera','useUpsell','useLoyaltyLion','useJudgeMe'];
+  const ids = ['useKlaviyo','useTidio','useGorgias','useHelpScout','useRecharge','useSearchanise','useVitals','useFera','useUpsell','useLoyaltyLion','useJudgeMe','useSmile','useLoox','useReferralCandy'];
   const apps = ids.filter(i => document.getElementById(i).checked).map(i => i.replace('use', '').toLowerCase()).join(',');
   const p = new URLSearchParams({
     orders: document.getElementById('orders').value,

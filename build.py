@@ -1087,13 +1087,16 @@ calc_data = {
     "helpScoutPerSeat": {"standard": 25, "plus": 45, "pro": 75},
     "recharge": {"base": 149, "pct": 0.015, "perTxn": 0.20},
     "judgeMe": 15,
+    "smile": [[200, 0], [500, 15], [1000, 79], [2500, 199], [7500, 999], [1000000000, None]],
+    "loox": {"freeOrders": 500, "convertIncluded": 300, "convertPrice": 49.99, "block": 300, "blockPrice": 50, "unlimited": 299.99},
+    "referralCandy": [[39, 0.105], [79, 0.035], [249, 0.015], [799, 0.0025]],
     "loyaltyLion": {"base": 199, "includedOrders": 500},
 }
 calc_body = (root/"data/calculator-body.html").read_text()
 calc_body = calc_body.replace("__DATA__", _j.dumps(calc_data)).replace("__CHECKED__", checked)
 page("calculator/index.html",
      "Shopify app cost calculator (%s) - what your stack costs at your volume" % checked,
-     "Enter orders, contacts, tickets and catalogue size: this adds up what eleven Shopify apps charge at that volume, from each vendor's published formula, and shows the next step boundary.",
+     "Enter orders, contacts, tickets and catalogue size: this adds up what fourteen Shopify apps charge at that volume, from each vendor's published formula, and shows the next step boundary.",
      calc_body, "../../")
 
 

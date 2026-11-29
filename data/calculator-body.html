@@ -7,6 +7,7 @@
   <div class="calc-inputs">
     <label>Orders per month <input id="orders" type="number" value="1000" min="0" step="50"></label>
     <label>Average order value ($) <input id="aov" type="number" value="60" min="0" step="5"></label>
+    <label>Referral revenue / month ($) <input id="refRev" type="number" value="2000" min="0" step="100"></label>
     <label>Active email contacts <input id="contacts" type="number" value="10000" min="0" step="500"></label>
     <label>Support tickets / conversations a month <input id="tickets" type="number" value="400" min="0" step="50"></label>
     <label>Products in catalogue <input id="products" type="number" value="1200" min="0" step="100"></label>
@@ -28,6 +29,9 @@
     <label><input id="useUpsell" type="checkbox"> Upsell.com</label>
     <label><input id="useLoyaltyLion" type="checkbox"> LoyaltyLion</label>
     <label><input id="useJudgeMe" type="checkbox" checked> Judge.me</label>
+    <label><input id="useSmile" type="checkbox"> Smile.io (loyalty)</label>
+    <label><input id="useLoox" type="checkbox"> Loox (reviews)</label>
+    <label><input id="useReferralCandy" type="checkbox"> ReferralCandy</label>
   </div>
 </div>
 
@@ -108,6 +112,27 @@ function upsell(orders) {
   return {cost: 299, note: 'Scale plan, above 2,000 orders'};
 }
 
+function smile(orders) {
+  const T = D.smile, t = tierByOrders(T, orders);
+  if (t[1] === null) return {cost: null, note: 'above 7,500 orders: custom'};
+  return {cost: t[1], note: 'up to ' + t[0].toLocaleString() + ' orders/mo tier'};
+}
+function loox(orders) {
+  const L = D.loox;
+  if (orders <= L.freeOrders) return {cost: 0, note: 'Beginner: 500 fulfilled orders lifetime, 2,000 emails/mo'};
+  if (orders <= L.convertIncluded) return {cost: L.convertPrice, note: '$49.99 includes ' + L.convertIncluded + ' orders per 30-day cycle'};
+  const blocks = Math.ceil((orders - L.convertIncluded) / L.block);
+  const c = L.convertPrice + blocks * L.blockPrice;
+  if (c >= L.unlimited) return {cost: L.unlimited, note: '$299.99 Unlimited is cheaper than ' + blocks + ' extra blocks'};
+  return {cost: c, note: '$49.99 + ' + blocks + ' x $50 per 300 extra orders'};
+}
+function referralCandy(refRev) {
+  const P = D.referralCandy, rows = P.map(([fee, pct]) => [fee, fee + pct * refRev]);
+  rows.sort((a, b) => a[1] - b[1]);
+  const [fee, cost] = rows[0];
+  return {cost, note: 'cheapest plan at $' + refRev.toLocaleString() + ' referral revenue: $' + fee + '/mo + fee'};
+}
+
 function calc() {
   const v = id => Number(document.getElementById(id).value || 0);
   const on = id => document.getElementById(id).checked;
@@ -125,6 +150,10 @@ function calc() {
   if (on('useUpsell')) rows.push(['Upsell.com', 'orders', upsell(orders)]);
   if (on('useLoyaltyLion')) rows.push(['LoyaltyLion', 'orders', loyalty(orders)]);
   if (on('useJudgeMe')) rows.push(['Judge.me', 'flat', {cost: D.judgeMe, note: 'Awesome plan, flat'} ]);
+  if (on('useSmile')) rows.push(['Smile.io', 'orders', smile(orders)]);
+  if (on('useLoox')) rows.push(['Loox', 'orders', loox(orders)]);
+  const refRev = v('refRev');
+  if (on('useReferralCandy')) rows.push(['ReferralCandy', 'referral revenue', referralCandy(refRev)]);
 
   let total = 0, tbody = '';
   for (const [name, unit, r] of rows) {
@@ -165,7 +194,7 @@ function readURL() {
   set('tickets', 'tickets'); set('products', 'products'); set('seats', 'seats');
   if (q.has('apps')) {
     const on = new Set(q.get('apps').split(','));
-    for (const id of ['useKlaviyo','useTidio','useGorgias','useHelpScout','useRecharge','useSearchanise','useVitals','useFera','useUpsell','useLoyaltyLion','useJudgeMe']) {
+    for (const id of ['useKlaviyo','useTidio','useGorgias','useHelpScout','useRecharge','useSearchanise','useVitals','useFera','useUpsell','useLoyaltyLion','useJudgeMe','useSmile','useLoox','useReferralCandy']) {
       const el = document.getElementById(id);
       if (el) el.checked = on.has(id.replace('use', '').toLowerCase());
     }
@@ -173,7 +202,7 @@ function readURL() {
   if (q.get('tidioai') === '1') document.getElementById('tidioAi').checked = true;
 }
 function shareURL() {
-  const ids = ['useKlaviyo','useTidio','useGorgias','useHelpScout','useRecharge','useSearchanise','useVitals','useFera','useUpsell','useLoyaltyLion','useJudgeMe'];
+  const ids = ['useKlaviyo','useTidio','useGorgias','useHelpScout','useRecharge','useSearchanise','useVitals','useFera','useUpsell','useLoyaltyLion','useJudgeMe','useSmile','useLoox','useReferralCandy'];
   const apps = ids.filter(i => document.getElementById(i).checked).map(i => i.replace('use', '').toLowerCase()).join(',');
   const p = new URLSearchParams({
     orders: document.getElementById('orders').value,
