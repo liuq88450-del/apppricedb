@@ -31,8 +31,8 @@
    "source_page": "https://apppricedb.com/apps/judge.me/"
   },
   {
-   "question": "What does Yotpo cost at 1,000 orders a month?",
-   "answer": "Yotpo Reviews on Starter is $129/mo up to 1,000 orders; at 1,001 orders Starter is unavailable and the plan moves to Pro at $299/mo. Source: yotpo.com/pricing (order selector data), checked 2026-11-29.",
+   "question": "What does Yotpo cost at 1,001 orders a month?",
+   "answer": "At 1,001 orders the Starter band is no longer published (the order slider marks it unavailable), but that is not a forced upgrade: Yotpo's Reviews Booster lets a store stay on Starter and pay the plan fee plus a per-order rate for orders over the limit, with a cap you set. The alternative is Pro at $299/mo, which covers up to 2,000 orders. Yotpo does not publish the Booster per-order rate, so which route is cheaper cannot be computed from the page. Source: yotpo.com/pricing and Yotpo's Booster documentation, checked 2026-11-29.",
    "source_page": "https://apppricedb.com/guides/yotpo-cost-by-orders/"
   },
   {

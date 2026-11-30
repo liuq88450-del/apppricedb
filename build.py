@@ -491,6 +491,7 @@ corr_body = """<h1>Corrections</h1>
 <p class="lede">Pages get things wrong. This is the record of what we got wrong on this site and when we fixed it.</p>
 <h2>2026-11-30</h2>
 <ul>
+<li><b>Yotpo — we repeated our own old mistake in two new pages.</b> The pages <a href="../answers/">answers</a> and <a href="../overcharged/">overcharged</a> said a store at 1,001 orders has to move to Pro at $299. That was corrected here on 2026-11-28 and the new pages were written without checking the corrected version: <b>Reviews Booster</b> lets a store stay on Starter and pay per extra order, so the upgrade is a choice, not a forced step. Both pages are fixed, and the Yotpo answer in <a href="../data/answers.json">data/answers.json</a> was corrected at the source so a rebuild cannot reintroduce it. Caught by an outside reviewer before anyone reported it.</li>
 <li><b>Recharge — we said the $499 tier published no processing rate. It does.</b> The page said Recharge "does not publish Scale's rates", and the Recharge cost guide built on that: it told readers to ask Recharge for the rate before comparing plans. Recharge's own pricing page states <b>Scale: $499/mo + 1.25% + 20¢</b>. This error surfaced when a teammate re-read the page for an outreach email: we check vendor pages for other people before we check our own. Both the app page and the guide now compute with 1.25%, and the guide adds the break-even: at a $60 average order Scale needs about 2,300 subscription orders a month just to recover the $350 platform-fee difference.</li>
 <li><b>What we changed so it does not recur:</b> our stale-price scanner now carries a rule for Recharge's percentage rate, and a re-check pass now starts with our own pages before it moves to anyone else's.</li>
 </ul>
@@ -928,7 +929,7 @@ _over_body = f"""<script type="application/ld+json">{json.dumps(_faq_ld, ensure_
 <h2>Where the money usually is</h2>
 <ul>
 <li><strong>Percentage apps.</strong> Recharge charges $149/mo plus 1.50% + 20c per subscription transaction on Starter, and $499/mo plus 1.25% + 20c on Scale. At 2,000 orders and a $60 average order that is about $2,349 a month, of which the platform fee is 6%.</li>
-<li><strong>Order-band apps.</strong> One order over a boundary can cost hundreds: Smile.io moves from $199 to $999 between 2,500 and 2,501 orders, and Yotpo's Reviews plan steps from $129 to $299 at 1,001 orders.</li>
+<li><strong>Order-band apps.</strong> One order over a boundary can cost hundreds: Smile.io moves from $199 to $999 between 2,500 and 2,501 orders. Yotpo is the exception worth knowing: at 1,001 orders its Starter band stops being published, but Reviews Booster lets a store stay on Starter and pay per extra order (a rate Yotpo does not publish) instead of jumping to Pro at $299.</li>
 <li><strong>Contact-band apps.</strong> Omnisend's Standard band at 4,501-5,000 contacts is $81 a month with a 60,000-email allowance; the same store at 5,001-5,500 pays $88. Small steps, but they compound with the allowances you do not use.</li>
 <li><strong>Charges after exit.</strong> The period already begun is not refunded, and apps that bill outside Shopify leave no line on the Shopify invoice to dispute.</li>
 </ul>
