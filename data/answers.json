@@ -62,7 +62,7 @@
   },
   {
    "question": "What does Smile.io cost at 3,000 orders a month?",
-   "answer": "Smile.io at 3,000 orders a month is $299: the Growth plan is $199 for 2,500 orders plus $20 per additional 100 orders, and 3,000 orders is five extra blocks. Smile Plus at $999 (annual billing, 7,500 orders) is not required — Growth allows overage. Source: smile.io/pricing, checked 2026-11-30.",
+   "answer": "Smile.io at 3,000 orders a month is about $299: Growth is $199 for 2,500 orders plus $20 per additional 100 orders, and 3,000 orders is five full blocks. This is our arithmetic on the published rate, not a quoted bill; Smile.io does not publish how a partial 100-order block rounds, so a store just over a boundary should ask for the next invoice. Smile Plus at $999 (annual billing, 7,500 orders) is not required — Growth allows overage. Source: smile.io/pricing, checked 2026-11-30.",
    "source_page": "https://apppricedb.com/apps/smile.io/"
   },
   {

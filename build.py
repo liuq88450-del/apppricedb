@@ -931,7 +931,7 @@ _over_body = f"""<script type="application/ld+json">{json.dumps(_faq_ld, ensure_
 <h2>Where the money usually is</h2>
 <ul>
 <li><strong>Percentage apps.</strong> Recharge charges $149/mo plus 1.50% + 20c per subscription transaction on Starter, and $499/mo plus 1.25% + 20c on Scale. At 2,000 orders and a $60 average order that is about $2,349 a month, of which the platform fee is 6%.</li>
-<li><strong>Order-band apps.</strong> One order over a boundary can cost hundreds: Smile.io's Growth plan charges $20 per additional 100 orders past 2,500, so crossing a boundary there costs $20, not hundreds &mdash; while its $999 Plus tier is annual billing. Yotpo is the exception worth knowing: at 1,001 orders its Starter band stops being published, but Reviews Booster lets a store stay on Starter and pay per extra order (a rate Yotpo does not publish) instead of jumping to Pro at $299.</li>
+<li><strong>Order-band apps.</strong> One order over a boundary can cost hundreds: Smile.io's Growth plan charges $20 per additional 100 orders past 2,500, so crossing a boundary there costs $20 per block rather than hundreds &mdash; while its $999 Plus tier is annual billing. How a partial block rounds is not published, so a store just over the line should confirm the next invoice rather than assume. Yotpo is the exception worth knowing: at 1,001 orders its Starter band stops being published, but Reviews Booster lets a store stay on Starter and pay per extra order (a rate Yotpo does not publish) instead of jumping to Pro at $299.</li>
 <li><strong>Contact-band apps.</strong> Omnisend's Standard band at 4,501-5,000 contacts is $81 a month with a 60,000-email allowance; the same store at 5,001-5,500 pays $88. Small steps, but they compound with the allowances you do not use.</li>
 <li><strong>Charges after exit.</strong> The period already begun is not refunded, and apps that bill outside Shopify leave no line on the Shopify invoice to dispute.</li>
 </ul>
@@ -2172,7 +2172,8 @@ loy_body = """<h1>Smile.io vs LoyaltyLion: Smile.io is cheaper at every publishe
 __ROWS__
 </tbody></table>
 <h2>Why there is no flip</h2>
-<p>Smile.io's Growth plan covers 2,500 orders and then charges <strong>$20 per additional 100 orders</strong> instead of forcing an upgrade, so the price climbs smoothly: $219 at 2,600 orders, $299 at 3,000, $499 at 4,000. LoyaltyLion charges $199 for 500 orders and then $50 per extra 500, which is a steeper slope: $449 at 3,000 and $549 at 4,000.</p>
+<p>Smile.io's Growth plan covers 2,500 orders and then charges <strong>$20 per additional 100 orders</strong> instead of forcing an upgrade. LoyaltyLion charges $199 for 500 orders and then $50 per extra 500, which is a steeper slope.</p>
+<p>The clean comparison points are the ones that sit on full blocks: at <strong>3,000 orders</strong> Smile.io is <strong>$299</strong> (five extra blocks of 100) against LoyaltyLion's <strong>$449</strong>; at <strong>4,000 orders</strong> it is <strong>$499</strong> (15 blocks) against <strong>$549</strong>. Those figures are our arithmetic on each vendor's published rate, not a quoted bill. <strong>How a partial block rounds is not published</strong> by either vendor, so a store at 2,501 orders should not take a hard number from this page: ask the vendor what the next invoice will be.</p>
 <p>Put together, the crossover never arrives inside LoyaltyLion's published range. At <strong>3,000 orders Smile.io is $299 against $449</strong>; at <strong>4,000 orders it is $499 against $549</strong>. Above 4,000 LoyaltyLion is a quote while Smile.io keeps publishing numbers up to 7,500 on Growth and $999 on Plus beyond that.</p>
 <h2>What that means in practice</h2>
 <ul>
