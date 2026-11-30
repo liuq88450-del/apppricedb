@@ -226,6 +226,11 @@
    "app": "Searchanise",
    "type": "annual_discount",
    "detail": "Annual billing saves 15.4%-16.9% by tier, rounded to 'up to 17%' on the page"
+  },
+  {
+   "app": "Recharge",
+   "type": "volume_band",
+   "detail": "Two published tiers: Starter $149/mo + 1.50% + 20c; Scale $499/mo + 1.25% + 20c; above that volume-based custom rates"
   }
  ]
 }

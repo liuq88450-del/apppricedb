@@ -1,7 +1,7 @@
 {
  "": {
   "d": "2026-11-30",
-  "h": "10d2d7d7c41c1ca2"
+  "h": "aa80d6a9ede22b26"
  },
  "about.html": {
   "d": "2026-11-29",
@@ -9,11 +9,11 @@
  },
  "all/": {
   "d": "2026-11-30",
-  "h": "25e599e2e9cae761"
+  "h": "280692b3e6a58428"
  },
  "all/index.html": {
   "d": "2026-11-30",
-  "h": "183f4d5593af4106"
+  "h": "ea7761a55e8a49bb"
  },
  "apps/fera.ai/": {
   "d": "2026-11-29",
@@ -104,12 +104,12 @@
   "h": "915a58a655485112"
  },
  "apps/recharge/": {
-  "d": "2026-11-29",
-  "h": "808960135c14e2e6"
+  "d": "2026-11-30",
+  "h": "c341733bc419073b"
  },
  "apps/recharge/index.html": {
-  "d": "2026-11-29",
-  "h": "6366aa72be38e2ed"
+  "d": "2026-11-30",
+  "h": "77aa66cb3a266a6f"
  },
  "apps/referralcandy/": {
   "d": "2026-11-29",
@@ -205,11 +205,11 @@
  },
  "changes/": {
   "d": "2026-11-30",
-  "h": "5306f3a76d5f88e0"
+  "h": "6ade71ee55aee520"
  },
  "changes/index.html": {
   "d": "2026-11-30",
-  "h": "d63f79bfc2bcc5f3"
+  "h": "9e5739c013852b1a"
  },
  "compare/gorgias-vs-help-scout/": {
   "d": "2026-11-29",
@@ -300,12 +300,12 @@
   "h": "11d5213306a349df"
  },
  "guides/billing-rules/": {
-  "d": "2026-11-29",
-  "h": "38dd71552537b1d5"
+  "d": "2026-11-30",
+  "h": "7f060977610de665"
  },
  "guides/billing-rules/index.html": {
-  "d": "2026-11-29",
-  "h": "109849a4a0c90fcc"
+  "d": "2026-11-30",
+  "h": "99c5eedae6acff02"
  },
  "guides/fera-cost-at-volume/": {
   "d": "2026-11-29",
@@ -412,12 +412,12 @@
   "h": "2f9692062fdfde96"
  },
  "guides/recharge-cost-at-volume/": {
-  "d": "2026-11-29",
-  "h": "3939886860c24570"
+  "d": "2026-11-30",
+  "h": "04b2fea7f117e33c"
  },
  "guides/recharge-cost-at-volume/index.html": {
-  "d": "2026-11-29",
-  "h": "d4a76377c39b0659"
+  "d": "2026-11-30",
+  "h": "7220b5e92e585f46"
  },
  "guides/referralcandy-cost-by-referral-revenue/": {
   "d": "2026-11-29",
@@ -517,7 +517,7 @@
  },
  "index.html": {
   "d": "2026-11-30",
-  "h": "217bb7fb6137a4a2"
+  "h": "99b0bb1824499b92"
  },
  "methodology.html": {
   "d": "2026-11-29",
@@ -525,10 +525,10 @@
  },
  "pricing-index/": {
   "d": "2026-11-30",
-  "h": "d86264422030c21b"
+  "h": "a18fe568b7740dff"
  },
  "pricing-index/index.html": {
   "d": "2026-11-30",
-  "h": "4416a05ac3443fa5"
+  "h": "d95b68fc77c8b9f2"
  }
 }

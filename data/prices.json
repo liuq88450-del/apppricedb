@@ -403,30 +403,31 @@
       "slug": "recharge",
       "category": "Subscriptions",
       "billing_unit": "monthly plan fee plus a percentage and a fixed fee on every transaction",
-      "checked": "2026-11-27",
+      "checked": "2026-11-30",
       "source": "https://rechargepayments.com/pricing/",
       "plans": [
         {
           "name": "Starter",
           "price": "$149/mo + 1.50% + $0.20 per transaction",
-          "includes": "Subscription widget, no-code customer portal, upsell and cross-sell tools, cancellation prevention, failed payment recovery"
+          "includes": "subscription widget, no-code customer portal, upsell and cross-sell, cancellation prevention, failed payment recovery"
         },
         {
           "name": "Scale",
-          "price": "$499/mo",
-          "includes": "Scaling brands optimising subscription strategy; the pricing block does not quote a processing rate for this tier"
+          "price": "$499/mo + 1.25% + $0.20 per transaction",
+          "includes": "benchmarks, scalable transaction rates for growing brands"
         },
         {
           "name": "Custom",
           "price": "volume-based rates",
-          "includes": "High-volume subscription brands; contact sales"
+          "includes": "high-volume brands; processing rate set by quote"
         }
       ],
       "notes": [
-        "The $149 is the cheapest part. At 1,000 subscription orders a month with a $60 average order, the processing fee alone is 1.50% of $60,000 ($900) plus 1,000 x $0.20 ($200), so the real monthly bill is about $1,249, not $149.",
-        "The percentage means the bill rises with revenue, not with usage: a good month costs more than a quiet one on the same plan.",
+        "The monthly fee is the cheap part. At 1,000 subscription orders a month with a $60 average order, Starter costs 1.50% of $60,000 ($900) plus 1,000 x $0.20 ($200) plus $149: about $1,249 a month.",
+        "Scale carries a lower percentage (1.25% instead of 1.50%) but a $350 higher platform fee, so the crossover is arithmetic: at a $60 average order the 0.25-point saving is worth about $0.15 per order, which needs roughly 2,333 subscription orders a month just to recover the $350.",
+        "The percentage means the bill rises with revenue, not usage: a good month costs more than a quiet one on the same plan.",
         "SMS is metered separately at +$0.03 per segment in the US and Canada and +$0.06 internationally.",
-        "No processing rate is shown for the Scale tier in the pricing block, so its all-in cost cannot be computed from the page."
+        "Correction: until 2026-11-30 this page said Recharge published no processing rate for the $499 tier. That was wrong - its pricing page states 1.25% + 20c for Scale - and the figure is now on the page."
       ]
     },
     {

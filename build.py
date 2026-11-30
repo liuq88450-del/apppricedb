@@ -168,7 +168,11 @@ def page(path, title, desc, body, p="", read_date=None):
     rendered = rendered.replace("</head>", '<script type="application/ld+json">' + _json_ld.dumps(_ld, ensure_ascii=False) + "</script>\n</head>", 1)
     rendered = rendered.replace("</body>", ANALYTICS_TAG + "\n</body>", 1)
     out.write_text(rendered, encoding="utf-8")
-    PAGE_READ_DATES[path] = read_date or checked
+    _ds = re.findall(r"20\d\d-\d\d-\d\d", rendered)
+    if read_date:
+        PAGE_READ_DATES[path] = read_date
+    elif _ds:
+        PAGE_READ_DATES[path] = max(_ds)
     PAGE_TITLES[path.replace("index.html", "").rstrip("/")] = title
     print("wrote", path)
 
@@ -1025,6 +1029,7 @@ body = f"""<h1>What Shopify apps actually cost</h1>
 <p><a href="pricing-index/">See the full pricing index →</a></p>
 <h2>The archive</h2>
 <ul>
+<li><a href="compare/skio-vs-recharge/">Skio vs Recharge</a> — what each charges at 1,000 to 5,000 orders a month</li>
 <li><a href="changelog.html">Changelog</a> — every price re-check and every page added, dated</li>
 <li><a href="about.html">About this site</a> — who checks the figures, and what we refuse to publish</li>
 <li><a href="methodology.html">How we check a price</a> — the method behind every dated figure</li>
@@ -1648,7 +1653,8 @@ __ROWS__
 </ul>
 <p>So "Recharge costs $149" is true only for a store with almost no subscriptions. A store doing 1,000 subscription orders a month pays roughly <strong>eight times</strong> the headline, and the floor of the model is the percentage, not the fee.</p>
 <h2>When the $499 plan makes sense</h2>
-<p>Scale is $499/mo, which is $350 more than Starter. If its processing rate were the same, it would never pay back. Recharge does not publish Scale's rates, so the honest answer is: ask them for the rate before assuming the bigger plan is cheaper, and compare against the table above rather than against the plan fee.</p>
+<p>Scale is $499/mo ($350 more than Starter) and its processing rate is <strong>1.25% + 20c</strong> against Starter's 1.50% + 20c. The 0.25-point saving is worth about $0.15 per order at a $60 average order, so Scale needs roughly <strong>2,300 subscription orders a month</strong> just to earn back the platform fee difference; below that, Starter is cheaper even at high volume.</p>
+<p class="muted">Correction, 2026-11-30: this page previously said Recharge published no processing rate for the $499 tier. That was our error — the rate is 1.25% + 20c on Recharge's own pricing page — and the paragraph above now computes with it.</p>
 <h2>What this means for a stack</h2>
 <p>Because the fee scales with revenue, a subscription app is usually the single largest line in a Shopify app bill. In our calculator's default scenario (1,000 orders, $60 average order, plus Klaviyo, Tidio, Gorgias and Judge.me) the stack came to $1,623 a month, and Recharge was $1,249 of it &mdash; 77%.</p>
 <p class="muted">Sources: <a href="https://rechargepayments.com/pricing" rel="nofollow noopener" target="_blank">rechargepayments.com/pricing</a>, read __DATE__. Found a rate change? Tell us and it goes in the <a href="__P__corrections/">corrections log</a>. Try your own numbers in the <a href="__P__calculator/">cost calculator</a>.</p>"""
