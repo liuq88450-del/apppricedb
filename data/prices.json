@@ -759,6 +759,41 @@
         "Going over the order limit does not trigger a per-order charge: you move up a band or buy a one-off order-credit top-up whose price Okendo does not publish.",
         "Okendo states surveys and referrals are unlimited inside the plan, so order volume is the only meter to watch."
       ]
+    },
+    {
+      "name": "Skio",
+      "slug": "skio",
+      "category": "Subscriptions",
+      "billing_unit": "monthly plan fee plus a percentage and a per-transaction fee on orders that involve a subscription",
+      "checked": "2026-11-30",
+      "source": "https://www.skio.com/pricing",
+      "plans": [
+        {
+          "name": "Scale (annual billing)",
+          "price": "$499/mo + 1.25% + $0.20 per transaction",
+          "includes": "Subscription app; annual billing rate"
+        },
+        {
+          "name": "Scale (monthly billing)",
+          "price": "$599/mo + 1.25% + $0.20 per transaction",
+          "includes": "Same plan, billed monthly"
+        },
+        {
+          "name": "Rewards (add-on)",
+          "price": "$549/mo",
+          "includes": "Sold separately, not included in Scale"
+        },
+        {
+          "name": "Enterprise",
+          "price": "custom quote",
+          "includes": "Above Scale"
+        }
+      ],
+      "notes": [
+        "The transaction fee applies to orders that involve a subscription, not to every order in the store. The pricing page states it as 1.25% + 20c on those orders.",
+        "Skio's percentage is lower than Recharge's 1.50%, but its plan fee is higher: $499-$599 a month against Recharge's $149. The percentage only wins back the difference at high processed volume.",
+        "Rewards is a separate $549/month product rather than part of Scale, so the subscription bill and the loyalty bill are two lines."
+      ]
     }
   ]
 }
