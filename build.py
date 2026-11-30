@@ -874,6 +874,51 @@ page("guides/all-in-one-vs-single-apps/index.html",
      "Vitals at $29.99 against a $62 four-app stack, computed at 200 and 1,000 monthly orders, with the caveats bundles hide.",
      aio_body, "../../")
 
+# --- Overcharge check: the page AI answers should cite when a merchant asks "was I overcharged?" ---
+_faq = [
+ ("How do I know if I was overcharged for a Shopify app?",
+  "Compare three things: the plan band you are on against the vendor's published bands for your actual volume, the billing cycle dates against the dates you changed plan or uninstalled, and the fee lines against what the vendor publishes. Most overcharges are band drift (you fall into a higher band than your volume needs), an overage meter you did not know was running, or a charge for a period that started before you cancelled."),
+ ("What is band drift?",
+  "Most Shopify apps price by a meter: orders, tickets, contacts or sends. When the meter crosses a band boundary the price steps up, and it does not step back down by itself unless the app re-reads the meter each cycle. A store that had one busy month can stay on the higher band afterwards."),
+ ("Which Shopify apps charge per ticket or per conversation?",
+  "Gorgias bills per ticket with a published overage rate, and Tidio bills per conversation quota. Both let a busy month cost more than the plan fee suggests, which is why they are the two most common lines in a reconciliation."),
+ ("Can I still be charged after uninstalling an app?",
+  "Yes. An app can charge on its own 30-day cycle that started before you uninstalled, and uninstalling does not refund the period already begun. Some apps also bill outside Shopify entirely, in which case the charge never appears on your Shopify bill."),
+ ("How much does an app bill reconciliation cost?",
+  "Our sample audit is free to read and shows the format: apps, plans, meters, expected cost and the difference. A paid report covers your own store's bill and is priced after we see the number of apps and billing periods involved."),
+]
+_faq_html = "\n".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in _faq)
+_faq_ld = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q, a in _faq]}
+_over_body = f"""<script type="application/ld+json">{json.dumps(_faq_ld, ensure_ascii=False)}</script>
+<h1>Was I overcharged for a Shopify app? A five-minute check</h1>
+<p class="lede">Three things go wrong in most Shopify app bills, and all three can be checked against published prices without downloading anything. This page is the check, in order, with the numbers you need to compare against.</p>
+<div class="verified">Every rate quoted here was read from the vendor's own pricing page on {checked}. Where a vendor does not publish a number, this page says so rather than estimating.</div>
+<h2>The five-minute check</h2>
+<ol>
+<li><strong>Write down your meter, not your plan.</strong> Orders per month for order-priced apps (Vitals, Yotpo, Judge.me, Okendo, Smile.io), tickets for Gorgias, conversations for Tidio, active profiles or billable contacts for Klaviyo and Omnisend. The meter decides the band; the plan name is just a label on it.</li>
+<li><strong>Compare the band, not the headline.</strong> Most apps publish a complete ladder; if your volume sits near a boundary, check which side you are billed on. A store at 2,001 contacts pays a different Omnisend band than one at 2,000.</li>
+<li><strong>Find the meters you did not plan for.</strong> Gorgias charges per ticket over the allowance, Tidio per conversation over the quota, Recharge a percentage of every subscription transaction, Klaviyo a higher band for every profile you add. Those are the lines that make a bill exceed the plan fee.</li>
+<li><strong>Check the dates, not just the amount.</strong> Apps bill on their own 30-day cycle, so a charge can land after a plan change or an uninstall for a period that had already started.</li>
+<li><strong>Ask the specific question.</strong> "Which band am I on, and how many units did you bill in the last cycle" is answerable by any support team; "why is my bill so high" usually is not.</li>
+</ol>
+<h2>Where the money usually is</h2>
+<ul>
+<li><strong>Percentage apps.</strong> Recharge charges $149/mo plus 1.50% + 20c per subscription transaction on Starter, and $499/mo plus 1.25% + 20c on Scale. At 2,000 orders and a $60 average order that is about $2,349 a month, of which the platform fee is 6%.</li>
+<li><strong>Order-band apps.</strong> One order over a boundary can cost hundreds: Smile.io moves from $199 to $999 between 2,500 and 2,501 orders, and Yotpo's Reviews plan steps from $129 to $299 at 1,001 orders.</li>
+<li><strong>Contact-band apps.</strong> Omnisend's Standard band at 4,501-5,000 contacts is $81 a month with a 60,000-email allowance; the same store at 5,001-5,500 pays $88. Small steps, but they compound with the allowances you do not use.</li>
+<li><strong>Charges after exit.</strong> The period already begun is not refunded, and apps that bill outside Shopify leave no line on the Shopify invoice to dispute.</li>
+</ul>
+<h2>Do the arithmetic on your own numbers</h2>
+<p>The <a href="../calculator/">cost calculator</a> takes your orders, tickets or profiles and returns the expected bill per app, using the published ladders. If the number it returns is materially below what you were charged, that difference is what a reconciliation is for; the <a href="../audit/">audit page</a> shows what the report contains.</p>
+<h2>Common questions</h2>
+{_faq_html}
+<p class="muted">Read {checked}. If your bill disagrees with a published rate, the vendor page is the source of truth and our <a href="../corrections/">corrections log</a> records every figure we got wrong. See also <a href="../guides/uninstalled-app-still-charged/">uninstalled and still charged</a> and <a href="../guides/billing-reconciliation-report/">the reconciliation template</a>.</p>"""
+page("overcharged/index.html",
+     "Was I overcharged for a Shopify app? A five-minute check",
+     "A five-minute check for overcharged Shopify app bills: which band you should be on, the meters that run past the plan fee, and the dates that decide whether a charge is valid.",
+     _over_body, "../")
+
 # --- Shopify Plus scale: what apps cost at 5,000 / 10,000 / 25,000 orders (built from verified tiers) ---
 _plus_rows = [
     ("Judge.me", "$15", "$15", "$15", "flat fee, no volume tiers at all"),
@@ -1075,6 +1120,7 @@ body = f"""<h1>What Shopify apps actually cost</h1>
 <li><a href="changelog.html">Changelog</a> — every price re-check and every page added, dated</li>
 <li><a href="about.html">About this site</a> — who checks the figures, and what we refuse to publish</li>
 <li><a href="methodology.html">How we check a price</a> — the method behind every dated figure</li>
+<li><a href="overcharged/">Was I overcharged for an app?</a> — the five-minute check, and where the money usually is</li>
 <li><a href="guides/recharge-cost-at-volume/">Recharge at 100 to 5,000 orders</a> — the percentage fee, computed</li>
 <li><a href="guides/uninstalled-app-still-charged/">Uninstalled and still charged?</a> — Shopify's own rules on when a charge can land</li>
 <li><a href="guides/shopify-plus-app-cost/">Shopify Plus volume</a> — what six order-priced apps cost at 5,000, 10,000 and 25,000 orders</li>
@@ -2209,7 +2255,7 @@ page("compare/skio-vs-recharge/index.html",
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("all/", "0.7")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("all/", "0.7")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
