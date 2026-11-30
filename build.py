@@ -1075,6 +1075,8 @@ body = f"""<h1>What Shopify apps actually cost</h1>
 <li><a href="changelog.html">Changelog</a> — every price re-check and every page added, dated</li>
 <li><a href="about.html">About this site</a> — who checks the figures, and what we refuse to publish</li>
 <li><a href="methodology.html">How we check a price</a> — the method behind every dated figure</li>
+<li><a href="guides/recharge-cost-at-volume/">Recharge at 100 to 5,000 orders</a> — the percentage fee, computed</li>
+<li><a href="guides/uninstalled-app-still-charged/">Uninstalled and still charged?</a> — Shopify's own rules on when a charge can land</li>
 <li><a href="guides/shopify-plus-app-cost/">Shopify Plus volume</a> — what six order-priced apps cost at 5,000, 10,000 and 25,000 orders</li>
 <li><a href="all/">Every page on this site</a> — the full index, so nothing is only reachable from one direction</li>
 <li><a href="data/">Open price data (JSON)</a> — the whole dataset, machine-readable</li>
@@ -1620,6 +1622,7 @@ bk_body = """<h1>Why a Shopify month never closes cleanly: the app billing cycle
 <li>At 1,000 orders and a $60 average order, Recharge charges <strong>$1,249</strong> in one cycle: $149 plan, $900 in percentage fees, $200 in per-transaction fees. Roughly three quarters of a typical app bill can sit in one line like this.</li>
 <li>A store at 400 support tickets pays Gorgias <strong>$100</strong> on its Basic tier (300 tickets included, $0.40 per ticket after), not the $10 starter headline.</li>
 </ul>
+<p>Two consequences worth their own pages: how charges land after you <a href="../uninstalled-app-still-charged/">uninstall an app</a>, and why a bill <a href="../why-shopify-months-dont-close/">never matches the calendar month</a>.</p>
 <p class="muted">Sources: vendor billing documentation and pricing pages, read __DATE__. The Klaviyo mechanics are from its billing help page; the 30-day renewal wording is Tidio's own pricing FAQ. Found something that no longer matches? Tell us and it goes in the <a href="__P__corrections/">corrections log</a>.</p>"""
 bk_body = bk_body.replace("__DATE__", "2026-11-29").replace("__P__", "../../")
 page("guides/why-shopify-months-dont-close/index.html",
