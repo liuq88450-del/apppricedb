@@ -1,7 +1,7 @@
 {
  "": {
   "d": "2026-11-30",
-  "h": "aa80d6a9ede22b26"
+  "h": "1f4fb93a54dd12b6"
  },
  "about.html": {
   "d": "2026-11-29",
@@ -9,11 +9,11 @@
  },
  "all/": {
   "d": "2026-11-30",
-  "h": "280692b3e6a58428"
+  "h": "00a111254601b3c3"
  },
  "all/index.html": {
   "d": "2026-11-30",
-  "h": "ea7761a55e8a49bb"
+  "h": "ebf233d79e5a4e52"
  },
  "apps/fera.ai/": {
   "d": "2026-11-29",
@@ -245,11 +245,11 @@
  },
  "corrections/": {
   "d": "2026-11-30",
-  "h": "d8388d4fcaf8f391"
+  "h": "ac1e1e4fcc8c8754"
  },
  "corrections/index.html": {
   "d": "2026-11-30",
-  "h": "e2264adcac35c289"
+  "h": "3121d719416b312e"
  },
  "data/": {
   "d": "2026-11-30",
@@ -413,11 +413,11 @@
  },
  "guides/recharge-cost-at-volume/": {
   "d": "2026-11-30",
-  "h": "04b2fea7f117e33c"
+  "h": "359d527a2dfa9a09"
  },
  "guides/recharge-cost-at-volume/index.html": {
   "d": "2026-11-30",
-  "h": "7220b5e92e585f46"
+  "h": "e2370f9667dcb74e"
  },
  "guides/referralcandy-cost-by-referral-revenue/": {
   "d": "2026-11-29",
@@ -442,6 +442,14 @@
  "guides/searchanise-cost-by-products/index.html": {
   "d": "2026-11-29",
   "h": "a437521112566214"
+ },
+ "guides/shopify-plus-app-cost/": {
+  "d": "2026-11-30",
+  "h": "f06d7ed07dede61b"
+ },
+ "guides/shopify-plus-app-cost/index.html": {
+  "d": "2026-11-30",
+  "h": "2687ede111f45a68"
  },
  "guides/starter-stack-cost/": {
   "d": "2026-11-29",
@@ -517,7 +525,7 @@
  },
  "index.html": {
   "d": "2026-11-30",
-  "h": "99b0bb1824499b92"
+  "h": "72e870b170c39443"
  },
  "methodology.html": {
   "d": "2026-11-29",

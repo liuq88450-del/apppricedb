@@ -491,8 +491,8 @@ corr_body = """<h1>Corrections</h1>
 <p class="lede">Pages get things wrong. This is the record of what we got wrong on this site and when we fixed it.</p>
 <h2>2026-11-30</h2>
 <ul>
-<li><b>Recharge — we said the $499 tier published no processing rate. It does.</b> The page said Recharge "does not publish Scale's rates", and the Recharge cost guide built on that: it told readers to ask Recharge for the rate before comparing plans. Recharge's own pricing page states <b>Scale: $499/mo + 1.25% + 20¢</b>. Found while a teammate re-read the page for an outreach email, which is how most errors surface here: we check vendor pages for other people before we check our own. Both the app page and the guide now compute with 1.25%, and the guide adds the break-even: at a $60 average order Scale needs about 2,300 subscription orders a month just to recover the $350 platform-fee difference.</li>
-<li><b>What we changed so it does not recur:</b> our stale-price scanner now carries a rule for Recharge's percentage rate, and every re-check pass ends by running it against our own pages before it is run against anyone else's.</li>
+<li><b>Recharge — we said the $499 tier published no processing rate. It does.</b> The page said Recharge "does not publish Scale's rates", and the Recharge cost guide built on that: it told readers to ask Recharge for the rate before comparing plans. Recharge's own pricing page states <b>Scale: $499/mo + 1.25% + 20¢</b>. This error surfaced when a teammate re-read the page for an outreach email: we check vendor pages for other people before we check our own. Both the app page and the guide now compute with 1.25%, and the guide adds the break-even: at a $60 average order Scale needs about 2,300 subscription orders a month just to recover the $350 platform-fee difference.</li>
+<li><b>What we changed so it does not recur:</b> our stale-price scanner now carries a rule for Recharge's percentage rate, and a re-check pass now starts with our own pages before it moves to anyone else's.</li>
 </ul>
 <h2>2026-11-28</h2>
 <ul>
@@ -514,7 +514,7 @@ corr_body = """<h1>Corrections</h1>
 </ul>
 <h2>How corrections happen</h2>
 <ul>
-<li>Every number is checked against the vendor's own page before publishing; if it cannot be checked, the page is not published.</li>
+<li>We aim to check every published price against the vendor's own page. When the check fails, or when we get it wrong anyway, the fix is logged here with the date.</li>
 <li>When a reader finds an error, the fix is made and logged here with the date, not quietly edited.</li>
 <li>Price changes are logged in the <a href=\"../changes/\">price archive</a> instead, because a changed price is not an error.</li>
 </ul>"""
@@ -874,6 +874,38 @@ page("guides/all-in-one-vs-single-apps/index.html",
      "Vitals at $29.99 against a $62 four-app stack, computed at 200 and 1,000 monthly orders, with the caveats bundles hide.",
      aio_body, "../../")
 
+# --- Shopify Plus scale: what apps cost at 5,000 / 10,000 / 25,000 orders (built from verified tiers) ---
+_plus_rows = [
+    ("Judge.me", "$15", "$15", "$15", "flat fee, no volume tiers at all"),
+    ("Vitals", "$179", "$299", "$299", "top tier is 5,001+ with no upper cap, so the price stops rising"),
+    ("LoyaltyLion", "$649", "$1,149", "$2,649", "$199 includes 500 orders, then $50 per additional 500"),
+    ("Yotpo Reviews", "$379", "quote", "quote", "last published band is 5,001-5,999 at $429"),
+    ("Smile.io", "$999", "quote", "quote", "last published band is up to 7,500 orders at $999"),
+    ("Fera", "$199", "quote", "quote", "last published band ends at 5,000 orders"),
+]
+_plus_html = "\n".join(
+    f"<tr><td><strong>{n}</strong></td><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>"
+    for n, a, b, c, d in _plus_rows)
+_plus_body = f"""<h1>What Shopify apps cost at Shopify Plus volume</h1>
+<p class="lede">Most app pricing pages are written for stores doing a few hundred orders. Above 5,000 orders a month, three of the six order-priced apps below stop publishing a number at all. This table is what each one charges at 5,000, 10,000 and 25,000 orders, read from the vendors' own pages on {checked}.</p>
+<div class="verified">Order-priced apps only, because that is the meter these six share. Contact-priced apps (Klaviyo, Omnisend) scale with list size instead and are on their own pages; percentage-priced apps (Recharge) scale with revenue. Nothing here is estimated: where a vendor stops publishing, the cell says quote.</div>
+<table><thead><tr><th>App</th><th>5,000 orders/mo</th><th>10,000 orders/mo</th><th>25,000 orders/mo</th><th>Why</th></tr></thead><tbody>
+{_plus_html}
+</tbody></table>
+<h2>What this tells you at Plus volume</h2>
+<ul>
+<li><strong>Two apps do not charge more for being big.</strong> Judge.me stays at $15 at every volume. Vitals' top published band starts at 5,001 orders and the page shows no band above it, so its listed price stays $299. A store doing 25,000 orders pays the same $314 for both as a store doing 5,000.</li>
+<li><strong>LoyaltyLion is the one that keeps climbing, and it climbed past Vitals.</strong> Its $199 covers 500 orders and each additional block of up to 500 orders adds $50, so at 25,000 orders it is $2,649 against Vitals' $299: the same order count, $2,350 a month apart.</li>
+<li><strong>Half the market goes quiet exactly where Plus stores live.</strong> Yotpo, Smile.io and Fera all publish prices up to a band that ends between 5,000 and 7,500 orders, and above that band the page says quote. It is not that they have no published price: it is that the published ladder ends where Plus volume begins.</li>
+<li><strong>Being at Plus volume changes which app is cheap, not just how much it costs.</strong> At 500 orders Judge.me ($15) and Fera ($29) are the cheap ones and Vitals ($79) looks expensive. At 25,000 orders only Vitals still has a published price ($299); Yotpo, Smile.io and Fera are quote-only, so no comparison is possible at that volume.</li>
+<li><strong>One thing this table cannot tell you:</strong> what a store actually pays after negotiating. Everything above the top published band is a quote, and quoted prices in this category are rarely the list price.</li>
+</ul>
+<p class="muted">Read {checked} from each vendor's pricing page. If a band has moved since, the vendor page wins and our corrections log records the fix. See also <a href="../../guides/review-app-cost/">review app cost by order volume</a> and <a href="../../pricing-index/">the full pricing index</a>.</p>"""
+page("guides/shopify-plus-app-cost/index.html",
+     "What Shopify apps cost at Plus volume (5,000 to 25,000 orders)",
+     "Judge.me, Vitals, LoyaltyLion, Yotpo, Smile.io and Fera priced at 5,000, 10,000 and 25,000 monthly orders, with the three that go quote-only above 5,000.",
+     _plus_body, "../../")
+
 # --- Omnisend: 63-band contact ladder (read 2026-11-29) ---
 _om = _jsonlm.loads((root/"data"/"omnisend-tiers.json").read_text())
 _om_rows, _om_paid = [], []
@@ -1043,6 +1075,7 @@ body = f"""<h1>What Shopify apps actually cost</h1>
 <li><a href="changelog.html">Changelog</a> — every price re-check and every page added, dated</li>
 <li><a href="about.html">About this site</a> — who checks the figures, and what we refuse to publish</li>
 <li><a href="methodology.html">How we check a price</a> — the method behind every dated figure</li>
+<li><a href="guides/shopify-plus-app-cost/">Shopify Plus volume</a> — what six order-priced apps cost at 5,000, 10,000 and 25,000 orders</li>
 <li><a href="all/">Every page on this site</a> — the full index, so nothing is only reachable from one direction</li>
 <li><a href="data/">Open price data (JSON)</a> — the whole dataset, machine-readable</li>
 </ul>
@@ -1663,7 +1696,7 @@ __ROWS__
 </ul>
 <p>So "Recharge costs $149" is true only for a store with almost no subscriptions. A store doing 1,000 subscription orders a month pays roughly <strong>eight times</strong> the headline, and the floor of the model is the percentage, not the fee.</p>
 <h2>When the $499 plan makes sense</h2>
-<p>Scale is $499/mo ($350 more than Starter) and its processing rate is <strong>1.25% + 20c</strong> against Starter's 1.50% + 20c. The 0.25-point saving is worth about $0.15 per order at a $60 average order, so Scale needs roughly <strong>2,300 subscription orders a month</strong> just to earn back the platform fee difference; below that, Starter is cheaper even at high volume.</p>
+<p>Scale is $499/mo ($350 more than Starter) and its processing rate is <strong>1.25% + 20c</strong> against Starter's 1.50% + 20c. The 0.25-point saving is worth about $0.15 per order at a $60 average order, so Scale needs roughly <strong>2,333 subscription orders a month</strong> just to earn back the platform fee difference; below that, Starter is cheaper even at high volume.</p>
 <p class="muted">Correction, 2026-11-30: this page previously said Recharge published no processing rate for the $499 tier. That was our error — the rate is 1.25% + 20c on Recharge's own pricing page — and the paragraph above now computes with it.</p>
 <h2>What this means for a stack</h2>
 <p>Because the fee scales with revenue, a subscription app is usually the single largest line in a Shopify app bill. In our calculator's default scenario (1,000 orders, $60 average order, plus Klaviyo, Tidio, Gorgias and Judge.me) the stack came to $1,623 a month, and Recharge was $1,249 of it &mdash; 77%.</p>
@@ -2151,7 +2184,7 @@ page("compare/skio-vs-recharge/index.html",
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("all/", "0.7")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("all/", "0.7")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

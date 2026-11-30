@@ -24,8 +24,8 @@
 <p class="lede">Pages get things wrong. This is the record of what we got wrong on this site and when we fixed it.</p>
 <h2>2026-11-30</h2>
 <ul>
-<li><b>Recharge — we said the $499 tier published no processing rate. It does.</b> The page said Recharge "does not publish Scale's rates", and the Recharge cost guide built on that: it told readers to ask Recharge for the rate before comparing plans. Recharge's own pricing page states <b>Scale: $499/mo + 1.25% + 20¢</b>. Found while a teammate re-read the page for an outreach email, which is how most errors surface here: we check vendor pages for other people before we check our own. Both the app page and the guide now compute with 1.25%, and the guide adds the break-even: at a $60 average order Scale needs about 2,300 subscription orders a month just to recover the $350 platform-fee difference.</li>
-<li><b>What we changed so it does not recur:</b> our stale-price scanner now carries a rule for Recharge's percentage rate, and every re-check pass ends by running it against our own pages before it is run against anyone else's.</li>
+<li><b>Recharge — we said the $499 tier published no processing rate. It does.</b> The page said Recharge "does not publish Scale's rates", and the Recharge cost guide built on that: it told readers to ask Recharge for the rate before comparing plans. Recharge's own pricing page states <b>Scale: $499/mo + 1.25% + 20¢</b>. This error surfaced when a teammate re-read the page for an outreach email: we check vendor pages for other people before we check our own. Both the app page and the guide now compute with 1.25%, and the guide adds the break-even: at a $60 average order Scale needs about 2,300 subscription orders a month just to recover the $350 platform-fee difference.</li>
+<li><b>What we changed so it does not recur:</b> our stale-price scanner now carries a rule for Recharge's percentage rate, and a re-check pass now starts with our own pages before it moves to anyone else's.</li>
 </ul>
 <h2>2026-11-28</h2>
 <ul>
@@ -47,7 +47,7 @@
 </ul>
 <h2>How corrections happen</h2>
 <ul>
-<li>Every number is checked against the vendor's own page before publishing; if it cannot be checked, the page is not published.</li>
+<li>We aim to check every published price against the vendor's own page. When the check fails, or when we get it wrong anyway, the fix is logged here with the date.</li>
 <li>When a reader finds an error, the fix is made and logged here with the date, not quietly edited.</li>
 <li>Price changes are logged in the <a href="../changes/">price archive</a> instead, because a changed price is not an error.</li>
 </ul>
