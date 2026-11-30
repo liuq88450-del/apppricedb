@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://apppricedb.com/corrections/">
 <link rel="alternate" type="application/rss+xml" title="AppPriceDB" href="https://apppricedb.com/feed.xml">
 <link rel="stylesheet" href="../assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Corrections — errors found and fixed on this site", "description": "Every mistake found on AppPriceDB, dated, with what was wrong and what the vendor page actually said. Kept public so you can judge the data, not", "dateModified": "2026-11-29", "datePublished": "2026-11-29", "author": {"@type": "Organization", "name": "AppPriceDB", "url": "https://apppricedb.com/"}, "publisher": {"@type": "Organization", "name": "AppPriceDB", "url": "https://apppricedb.com/"}, "mainEntityOfPage": "https://apppricedb.com/corrections/", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Corrections — errors found and fixed on this site", "description": "Every mistake found on AppPriceDB, dated, with what was wrong and what the vendor page actually said. Kept public so you can judge the data, not", "dateModified": "2026-11-30", "datePublished": "2026-11-30", "author": {"@type": "Organization", "name": "AppPriceDB", "url": "https://apppricedb.com/"}, "publisher": {"@type": "Organization", "name": "AppPriceDB", "url": "https://apppricedb.com/"}, "mainEntityOfPage": "https://apppricedb.com/corrections/", "isAccessibleForFree": true}</script>
 </head>
 <body>
 <header>
@@ -22,6 +22,11 @@
 <main>
 <h1>Corrections</h1>
 <p class="lede">Pages get things wrong. This is the record of what we got wrong on this site and when we fixed it.</p>
+<h2>2026-11-30</h2>
+<ul>
+<li><b>Recharge — we said the $499 tier published no processing rate. It does.</b> The page said Recharge "does not publish Scale's rates", and the Recharge cost guide built on that: it told readers to ask Recharge for the rate before comparing plans. Recharge's own pricing page states <b>Scale: $499/mo + 1.25% + 20¢</b>. Found while a teammate re-read the page for an outreach email, which is how most errors surface here: we check vendor pages for other people before we check our own. Both the app page and the guide now compute with 1.25%, and the guide adds the break-even: at a $60 average order Scale needs about 2,300 subscription orders a month just to recover the $350 platform-fee difference.</li>
+<li><b>What we changed so it does not recur:</b> our stale-price scanner now carries a rule for Recharge's percentage rate, and every re-check pass ends by running it against our own pages before it is run against anyone else's.</li>
+</ul>
 <h2>2026-11-28</h2>
 <ul>
 <li><b>Yotpo cost guide — a wrong headline, caught by an outside reviewer.</b> The first version said a store at 1,001 orders "is on Pro whether it picked it or not", and that one extra order costs $170 a month. Yotpo's own documentation shows a third route we missed: <b>Reviews Booster</b>, available on Starter and Pro, which charges the plan fee plus a per-order rate for orders over the limit (up to a cap you set). The $170 step is the cost of upgrading, not a charge forced on you. The page now states all three routes.</li>
@@ -47,7 +52,7 @@
 <li>Price changes are logged in the <a href="../changes/">price archive</a> instead, because a changed price is not an error.</li>
 </ul>
 </main>
-<footer><a href="../all/">Every page on this site</a> &middot; Prices checked 2026-11-28. Some outbound links may be affiliate links, disclosed on the page. Visits are counted anonymously: no cookies, no personal data. © AppPriceDB</footer>
+<footer><a href="../all/">Every page on this site</a> &middot; Prices checked 2026-11-30. Some outbound links may be affiliate links, disclosed on the page. Visits are counted anonymously: no cookies, no personal data. © AppPriceDB</footer>
 <script>
 (function(){
 var H="https://abacus.jasoncameron.dev/hit/apppricedb/";

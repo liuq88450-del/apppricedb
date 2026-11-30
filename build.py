@@ -244,6 +244,11 @@ page("pricing-index/index.html",
 
 changelog_body = """<h1>Changelog</h1>
 <p class="lede">What changed on this site, and what changed in the vendors' prices. Newest first.</p>
+<h2>2026-11-30</h2>
+<ul>
+<li><b>Correction to our own data:</b> Recharge does publish a processing rate for the $499 tier — 1.25% + 20¢ — and our page said it did not. Fixed, logged on the corrections page.</li>
+<li><b>Re-checks: Klaviyo, Gorgias, Vitals, Weglot, Postscript, Searchanise</b> (see the 2026-11-29 entries below).</li>
+</ul>
 <h2>2026-11-29</h2>
 <ul>
 <li><b>Re-checks: Weglot, Postscript, Searchanise (read again 2026-11-29).</b> Weglot's four published tiers are unchanged but <b>Advanced (€299/$329) and Extended (€699/$769)</b> have been added, with Enterprise on request. Postscript's plan fees are unchanged and the page now publishes per-message rates (SMS $0.009/$0.008/$0.007, MMS $0.045/$0.030/$0.024) plus average US carrier fees, which makes one US SMS about $0.0134 on Starter rather than $0.009. Searchanise's six tiers and 1,500 to 300,000 product limits all match, and an <b>Enterprise tier covering 2,000,000 products</b> has appeared.</li>
@@ -484,6 +489,11 @@ page("guides/hidden-app-fees/index.html",
 # --- corrections log (public honesty page) ---
 corr_body = """<h1>Corrections</h1>
 <p class="lede">Pages get things wrong. This is the record of what we got wrong on this site and when we fixed it.</p>
+<h2>2026-11-30</h2>
+<ul>
+<li><b>Recharge — we said the $499 tier published no processing rate. It does.</b> The page said Recharge "does not publish Scale's rates", and the Recharge cost guide built on that: it told readers to ask Recharge for the rate before comparing plans. Recharge's own pricing page states <b>Scale: $499/mo + 1.25% + 20¢</b>. Found while a teammate re-read the page for an outreach email, which is how most errors surface here: we check vendor pages for other people before we check our own. Both the app page and the guide now compute with 1.25%, and the guide adds the break-even: at a $60 average order Scale needs about 2,300 subscription orders a month just to recover the $350 platform-fee difference.</li>
+<li><b>What we changed so it does not recur:</b> our stale-price scanner now carries a rule for Recharge's percentage rate, and every re-check pass ends by running it against our own pages before it is run against anyone else's.</li>
+</ul>
 <h2>2026-11-28</h2>
 <ul>
 <li><b>Yotpo cost guide — a wrong headline, caught by an outside reviewer.</b> The first version said a store at 1,001 orders "is on Pro whether it picked it or not", and that one extra order costs $170 a month. Yotpo's own documentation shows a third route we missed: <b>Reviews Booster</b>, available on Starter and Pro, which charges the plan fee plus a per-order rate for orders over the limit (up to a cap you set). The $170 step is the cost of upgrading, not a charge forced on you. The page now states all three routes.</li>
