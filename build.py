@@ -1655,6 +1655,17 @@ u_body = """<h1>You uninstalled the app and still got charged. Shopify's own rul
 <li><strong>Tier-based:</strong> Klaviyo bills on active profiles at cycle end (10,000 profiles $150/mo, 10,500 $175/mo). Uninstalling mid-cycle does not change the count that has already been recorded for that cycle.</li>
 <li><strong>Flat:</strong> Judge.me is $15/mo flat. A mistaken cycle here costs $15, which is why nobody disputes it &mdash; and why the same mistake on a usage app costs a hundred times more.</li>
 </ul>
+<h2>Which of the three it is, in 60 seconds</h2>
+<ul>
+<li>Open the Shopify bill and find the app's line. Note the date, the amount and the period it covers. If it is there, it is mechanism one or two.</li>
+<li>Open the card statement. If the same amount appears there but not on the Shopify bill, the app bills outside Shopify, which is mechanism three &mdash; and no amount of emailing Shopify will find it.</li>
+<li>Compare the charge date with the app's own cycle. Many apps bill every 30 days from the install date, not on the 1st of the month, so a charge landing days after an uninstall can still be the previous period's bill.</li>
+<li>Write down your uninstall date. Everything after that date is disputable; everything before it is not, unless the app charged twice for one period.</li>
+</ul>
+<h2>What a refund request should contain</h2>
+<p>Four items, in one short message to the app's support address: the charge date and amount; the billing reference from the Shopify bill; your install and uninstall dates; and the specific outcome you want (a refund, or a corrected invoice). Apps refund on their own terms &mdash; Shopify does not refund app charges for them &mdash; so a request naming one charge and one remedy is far more likely to be settled than a general complaint.</p>
+<h2>When it is not a mistake</h2>
+<p>Three cases that look wrong and are not: the billing period had already started before you uninstalled, so the fee for that period stands; the app bills on its own 30-day cycle that does not line up with the calendar; or the charge is a usage-based one for activity inside the period you used the app. In all three the money is legitimately owed, and the only thing worth doing is stopping the next charge.</p>
 <h2>What to do, in order</h2>
 <ol>
 <li>In the Shopify admin, open <strong>Settings &gt; Apps</strong> and look at current charges. Decide whether the charge is pending or paid &mdash; the remedy differs.</li>
@@ -1698,6 +1709,17 @@ __ROWS__
 <li>At <strong>5,000 orders</strong> it is $5,649, or <strong>1.88%</strong> &mdash; and it never falls below about 1.83%, which is 1.50% plus the 20 cents expressed against a $60 order.</li>
 </ul>
 <p>So "Recharge costs $149" is true only for a store with almost no subscriptions. A store doing 1,000 subscription orders a month pays roughly <strong>eight times</strong> the headline, and the floor of the model is the percentage, not the fee.</p>
+<h2>Which orders the percentage actually applies to</h2>
+<p>The 1.50% is charged on the subscription transactions Recharge processes, not on your whole store's revenue. A store doing 2,000 orders a month where only 800 are subscriptions is billed the percentage on those 800. That distinction is the difference between a plausible number and a wrong one: applying 1.50% to $120,000 of total revenue would overstate the fee by more than double in that example.</p>
+<h2>The bill at 500, 2,000 and 5,000 subscription orders</h2>
+<ul>
+<li><strong>500 orders at a $60 average:</strong> $30,000 processed, percentage fee $450, plus $149 platform and $100 in 20c charges: about <strong>$699</strong>.</li>
+<li><strong>2,000 orders at $60:</strong> $120,000 processed, percentage fee $1,800, plus $149 and $400: about <strong>$2,349</strong>.</li>
+<li><strong>5,000 orders at $60:</strong> $300,000 processed. On Scale, 1.25% is $3,750, plus $499 and $1,000 in 20c charges: about <strong>$5,249</strong>. On Starter the same volume would be $5,649, so the plan switch saves $400.</li>
+</ul>
+<p>Note the shape: the platform fee is a rounding error in all three, and the percentage alone is 64% to 77% of the total. That is why negotiating the percentage matters more than negotiating the plan fee.</p>
+<h2>Two charges people mistake for Recharge fees</h2>
+<p>SMS is billed separately at $0.03 per segment in the US and Canada and $0.06 internationally, and it is not part of the percentage. The other frequent confusion is the line item for transaction fees charged by Shopify itself rather than by Recharge: if a bill shows two fee lines around the same order, one of them is not Recharge's.</p>
 <h2>When the $499 plan makes sense</h2>
 <p>Scale is $499/mo ($350 more than Starter) and its processing rate is <strong>1.25% + 20c</strong> against Starter's 1.50% + 20c. The 0.25-point saving is worth about $0.15 per order at a $60 average order, so Scale needs roughly <strong>2,333 subscription orders a month</strong> just to earn back the platform fee difference; below that, Starter is cheaper even at high volume.</p>
 <p class="muted">Correction, 2026-11-30: this page previously said Recharge published no processing rate for the $499 tier. That was our error — the rate is 1.25% + 20c on Recharge's own pricing page — and the paragraph above now computes with it.</p>
