@@ -1,0 +1,109 @@
+{
+ "name": "AppPriceDB answers",
+ "description": "Dated answers to the questions Shopify merchants actually ask about app pricing. Every figure read from the vendor's own pricing page; check date attached.",
+ "license": "CC BY 4.0 (attribution: apppricedb.com)",
+ "generated": "2026-11-30",
+ "count": 20,
+ "answers": [
+  {
+   "question": "How much does Gorgias cost at 2,000 tickets a month?",
+   "answer": "Gorgias Pro is $360/mo and includes 2,000 tickets, so the plan fee is the whole bill at that volume; above it, tickets are $0.36 each. Source: gorgias.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/gorgias/"
+  },
+  {
+   "question": "How much does Recharge cost at 1,000 subscription orders a month?",
+   "answer": "About $1,249: $149 platform fee plus 1.50% of the transaction value plus 20c per transaction. At a $60 average order that is $900 in percentage fees and $200 in per-transaction fees. Source: getrecharge.com/pricing, checked 2026-11-30.",
+   "source_page": "https://apppricedb.com/apps/recharge/"
+  },
+  {
+   "question": "What does Klaviyo cost at 10,000 active profiles?",
+   "answer": "Klaviyo steps its Email plan by profile band; the published ladder goes to 150,000 profiles and the calculator returns the exact step for your count. Source: klaviyo.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/guides/klaviyo-cost-at-volume/"
+  },
+  {
+   "question": "What does Omnisend cost at 5,000 contacts?",
+   "answer": "Omnisend Standard at 4,501-5,000 billable contacts is $81/mo with a 60,000-email allowance; Pro is $90/mo with unlimited email. Billable means subscribers plus non-subscribers who received an automated message. Source: omnisend.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/omnisend/"
+  },
+  {
+   "question": "Is Judge.me really $15 a month at any volume?",
+   "answer": "Yes. Judge.me's paid plan is a flat $15/mo with no order-volume tiers, which makes it the cheapest paid review app above roughly 200 orders a month. Source: judge.me/pricing, checked 2026-11-11.",
+   "source_page": "https://apppricedb.com/apps/judge.me/"
+  },
+  {
+   "question": "What does Yotpo cost at 1,000 orders a month?",
+   "answer": "Yotpo Reviews on Starter is $129/mo up to 1,000 orders; at 1,001 orders Starter is unavailable and the plan moves to Pro at $299/mo. Source: yotpo.com/pricing (order selector data), checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/guides/yotpo-cost-by-orders/"
+  },
+  {
+   "question": "Which Shopify apps charge a percentage of revenue?",
+   "answer": "Recharge charges 1.50% + 20c per subscription transaction on Starter and 1.25% + 20c on Scale, on top of a monthly fee. It is the only percentage-billed app in our index, which is why it dominates many bills. Source: getrecharge.com/pricing, checked 2026-11-30.",
+   "source_page": "https://apppricedb.com/guides/apps-that-charge-a-percentage/"
+  },
+  {
+   "question": "Can I be charged after uninstalling a Shopify app?",
+   "answer": "Yes, in three ways: a charge for a billing period that had already started, an app billing on its own 30-day cycle, or an app billing outside Shopify (Stripe etc.) so the charge never appears on your Shopify bill. Source: Shopify's app charges help page.",
+   "source_page": "https://apppricedb.com/guides/uninstalled-app-still-charged/"
+  },
+  {
+   "question": "Why does my Shopify app bill not match the calendar month?",
+   "answer": "Apps bill on their own cycles, often 30 days from install, and usage-based apps bill for the period in which usage happened rather than the calendar month. Source: vendor billing documentation.",
+   "source_page": "https://apppricedb.com/guides/why-shopify-months-dont-close/"
+  },
+  {
+   "question": "How do I check whether I was overcharged for a Shopify app?",
+   "answer": "Compare three things: the band you are billed on against the vendor's published bands for your volume, the cycle dates against your plan changes, and the fee lines against published overage rates. Our five-minute check walks through it.",
+   "source_page": "https://apppricedb.com/overcharged/"
+  },
+  {
+   "question": "What does Vitals cost at 5,000 orders a month?",
+   "answer": "$179/mo. Vitals prices by order volume and its 5,001+ band is $299/mo with no lower rate above that. Source: vitals.app/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/guides/vitals-cost-at-volume/"
+  },
+  {
+   "question": "What does Smile.io cost at 3,000 orders a month?",
+   "answer": "Smile.io's published ladder ends at $999/mo for up to 7,500 orders, so at 3,000 orders you are on that $999 band; above 7,500 it is a quote. Source: smile.io/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/smile.io/"
+  },
+  {
+   "question": "What does Okendo cost at 500 orders a month?",
+   "answer": "Okendo in the 201-1,500 order band: Platform $417/mo, or a single product such as Reviews at $119/mo, or a three-product bundle from $194/mo. Platform and bundles normally require an annual term. Source: okendo.io/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/guides/okendo-cost-by-orders/"
+  },
+  {
+   "question": "What is the cheapest Shopify review app at 5,000 orders?",
+   "answer": "Judge.me at $15/mo flat. Fera's top published band ends at 5,000 orders and Yotpo's at 5,999, above which both are quote-only. Source: vendor pricing pages, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/guides/review-app-cost/"
+  },
+  {
+   "question": "How much do Shopify apps cost in total for a store doing 1,000 orders a month?",
+   "answer": "In our default scenario (Klaviyo, Gorgias, Judge.me, Tidio and Recharge at a $60 average order) the stack came to about $1,623/mo, of which Recharge was $1,249. Source: our calculator, built on vendor prices checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/calculator/"
+  },
+  {
+   "question": "Do Shopify apps charge for uninstalled stores after the trial?",
+   "answer": "A trial ends and the paid period can begin automatically if the app's cycle started during the trial; uninstalling before the cycle ends does not refund the period. Check the app's own cycle date rather than the calendar. Source: Shopify app charges help page.",
+   "source_page": "https://apppricedb.com/guides/uninstalled-app-still-charged/"
+  },
+  {
+   "question": "How much does Tidio cost for 5 human agents?",
+   "answer": "Tidio prices per conversation quota, not per agent: the entry paid quota is 100 conversations a month, and each agent seat is included in most plans. The calculator returns the bill for your quota. Source: tidio.com/pricing, checked 2026-11-27.",
+   "source_page": "https://apppricedb.com/guides/tidio-cost-at-volume/"
+  },
+  {
+   "question": "What does Postscript cost for 1,000 SMS a month?",
+   "answer": "Postscript Starter is $0/mo with a $49 monthly minimum, plus about $0.0134 per US SMS ($0.009 message rate plus $0.00435 average carrier fee), so 1,000 texts lands near $62/mo. Source: postscript.io/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/postscript/"
+  },
+  {
+   "question": "Does Weglot count words per month or in total?",
+   "answer": "Total translated words, not per month: the allowance is a running total rather than a figure that resets each billing cycle, so the plan caps the size of the site rather than its traffic. Source: weglot.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/guides/weglot-cost-by-words/"
+  },
+  {
+   "question": "Which Shopify apps go to a quote above a certain volume?",
+   "answer": "Yotpo above 5,999 orders, Smile.io above 7,500, Fera above 5,000, Okendo above 10,000, Searchanise above 2,000,000 products, Weglot Enterprise, Recharge above its Custom threshold, and Gorgias Enterprise above 5,000 tickets. Source: vendor pricing pages, checked November 2026.",
+   "source_page": "https://apppricedb.com/pricing-index/"
+  }
+ ]
+}

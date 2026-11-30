@@ -874,6 +874,29 @@ page("guides/all-in-one-vs-single-apps/index.html",
      "Vitals at $29.99 against a $62 four-app stack, computed at 200 and 1,000 monthly orders, with the caveats bundles hide.",
      aio_body, "../../")
 
+# --- Answers page: the questions merchants ask, answered in machine-readable form ---
+_ans = _jsonlm.loads((root/"data"/"answers.json").read_text())
+_ans_items = "\n".join(
+    f'<h3>{html.escape(x["question"])}</h3>\n<p>{html.escape(x["answer"])}</p>\n'
+    f'<p class="muted">Page: <a href="../{x["source_page"].replace("https://apppricedb.com/","")}">the full entry</a></p>'
+    for x in _ans["answers"])
+_ans_ld = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":x["question"],"acceptedAnswer":{"@type":"Answer","text":x["answer"]}} for x in _ans["answers"]]}
+_ans_body = f"""<script type="application/ld+json">{_jsonlm.dumps(_ans_ld, ensure_ascii=False)}</script>
+<h1>The questions Shopify merchants ask about app pricing</h1>
+<p class="lede">{len(_ans["answers"])} questions answered with numbers from vendor pricing pages, each with the date it was read. Written to be quotable: an answer plus its source plus its check date, no preamble.</p>
+<div class="verified">Machine-readable copy: <a href="../data/answers.json">data/answers.json</a>. All figures read from vendor pages in November 2026; the check date is in every answer. Quoting is allowed with attribution to apppricedb.com.</div>
+<h2>How to read an answer</h2>
+<p>Every answer names the meter (orders, tickets, contacts, words, percentage), the figure, and where it came from. If an answer says a vendor does not publish something, that is deliberate: we do not estimate a number a vendor refuses to publish.</p>
+{_ans_items}
+<h2>Ask a question this page does not answer</h2>
+<p>If you have a specific store in mind, the <a href="../calculator/">calculator</a> computes the bill from your own volume. If the question is about whether a charge is valid, start with <a href="../overcharged/">the five-minute check</a>.</p>
+<p class="muted">Answers checked November 2026. Found one that no longer matches the vendor page? The <a href="../corrections/">corrections log</a> records every fix, including our own errors.</p>"""
+page("answers/index.html",
+     "Shopify app pricing: answers to the 20 questions merchants ask",
+     "Twenty dated answers to the questions Shopify merchants actually ask about app pricing: per-app cost at a given volume, which meter drives the bill, and what happens after you cancel.",
+     _ans_body, "../")
+
 # --- Overcharge check: the page AI answers should cite when a merchant asks "was I overcharged?" ---
 _faq = [
  ("How do I know if I was overcharged for a Shopify app?",
@@ -1120,6 +1143,7 @@ body = f"""<h1>What Shopify apps actually cost</h1>
 <li><a href="changelog.html">Changelog</a> — every price re-check and every page added, dated</li>
 <li><a href="about.html">About this site</a> — who checks the figures, and what we refuse to publish</li>
 <li><a href="methodology.html">How we check a price</a> — the method behind every dated figure</li>
+<li><a href="answers/">20 questions, answered with numbers</a> — the questions merchants ask, each with its check date</li>
 <li><a href="overcharged/">Was I overcharged for an app?</a> — the five-minute check, and where the money usually is</li>
 <li><a href="guides/recharge-cost-at-volume/">Recharge at 100 to 5,000 orders</a> — the percentage fee, computed</li>
 <li><a href="guides/uninstalled-app-still-charged/">Uninstalled and still charged?</a> — Shopify's own rules on when a charge can land</li>
@@ -2255,7 +2279,7 @@ page("compare/skio-vs-recharge/index.html",
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("all/", "0.7")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
