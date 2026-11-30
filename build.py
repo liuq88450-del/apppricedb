@@ -246,6 +246,7 @@ changelog_body = """<h1>Changelog</h1>
 <p class="lede">What changed on this site, and what changed in the vendors' prices. Newest first.</p>
 <h2>2026-11-30</h2>
 <ul>
+<li><b>Smile.io:</b> Growth charges $20 per extra 100 orders past 2,500 instead of forcing the $999 Plus tier (which is annual billing). The Smile.io vs LoyaltyLion conclusion is corrected: Smile.io is cheaper at every published volume, not just below 2,501 orders.</li>
 <li><b>Correction to our own data:</b> Recharge does publish a processing rate for the $499 tier — 1.25% + 20¢ — and our page said it did not. Fixed, logged on the corrections page.</li>
 <li><b>Re-checks: Klaviyo, Gorgias, Vitals, Weglot, Postscript, Searchanise</b> (see the 2026-11-29 entries below).</li>
 </ul>
@@ -491,6 +492,7 @@ corr_body = """<h1>Corrections</h1>
 <p class="lede">Pages get things wrong. This is the record of what we got wrong on this site and when we fixed it.</p>
 <h2>2026-11-30</h2>
 <ul>
+<li><b>Smile.io — we treated an overage as a forced upgrade, and it changed a whole conclusion.</b> Our Smile.io vs LoyaltyLion page said Smile.io jumps from $199 to $999 at 2,501 orders, and concluded that LoyaltyLion is cheaper above 2,500 orders. Smile.io's own price table says otherwise: Growth covers 2,500 orders and then charges <b>$20 per additional 100 orders</b>, and the $999 tier is Smile Plus on annual billing. Recomputed, Smile.io is cheaper at every published volume: $299 against $449 at 3,000 orders, $499 against $549 at 4,000. The comparison headline, its table notes and two other pages that repeated the claim are corrected, and the Q&amp;A answer in <a href="../data/answers.json">data/answers.json</a> was fixed at the source.</li>
 <li><b>Yotpo — we repeated our own old mistake in two new pages.</b> The pages <a href="../answers/">answers</a> and <a href="../overcharged/">overcharged</a> said a store at 1,001 orders has to move to Pro at $299. That was corrected here on 2026-11-28 and the new pages were written without checking the corrected version: <b>Reviews Booster</b> lets a store stay on Starter and pay per extra order, so the upgrade is a choice, not a forced step. Both pages are fixed, and the Yotpo answer in <a href="../data/answers.json">data/answers.json</a> was corrected at the source so a rebuild cannot reintroduce it. Caught by an outside reviewer before anyone reported it.</li>
 <li><b>Recharge — we said the $499 tier published no processing rate. It does.</b> The page said Recharge "does not publish Scale's rates", and the Recharge cost guide built on that: it told readers to ask Recharge for the rate before comparing plans. Recharge's own pricing page states <b>Scale: $499/mo + 1.25% + 20¢</b>. This error surfaced when a teammate re-read the page for an outreach email: we check vendor pages for other people before we check our own. Both the app page and the guide now compute with 1.25%, and the guide adds the break-even: at a $60 average order Scale needs about 2,300 subscription orders a month just to recover the $350 platform-fee difference.</li>
 <li><b>What we changed so it does not recur:</b> our stale-price scanner now carries a rule for Recharge's percentage rate, and a re-check pass now starts with our own pages before it moves to anyone else's.</li>
@@ -929,7 +931,7 @@ _over_body = f"""<script type="application/ld+json">{json.dumps(_faq_ld, ensure_
 <h2>Where the money usually is</h2>
 <ul>
 <li><strong>Percentage apps.</strong> Recharge charges $149/mo plus 1.50% + 20c per subscription transaction on Starter, and $499/mo plus 1.25% + 20c on Scale. At 2,000 orders and a $60 average order that is about $2,349 a month, of which the platform fee is 6%.</li>
-<li><strong>Order-band apps.</strong> One order over a boundary can cost hundreds: Smile.io moves from $199 to $999 between 2,500 and 2,501 orders. Yotpo is the exception worth knowing: at 1,001 orders its Starter band stops being published, but Reviews Booster lets a store stay on Starter and pay per extra order (a rate Yotpo does not publish) instead of jumping to Pro at $299.</li>
+<li><strong>Order-band apps.</strong> One order over a boundary can cost hundreds: Smile.io's Growth plan charges $20 per additional 100 orders past 2,500, so crossing a boundary there costs $20, not hundreds &mdash; while its $999 Plus tier is annual billing. Yotpo is the exception worth knowing: at 1,001 orders its Starter band stops being published, but Reviews Booster lets a store stay on Starter and pay per extra order (a rate Yotpo does not publish) instead of jumping to Pro at $299.</li>
 <li><strong>Contact-band apps.</strong> Omnisend's Standard band at 4,501-5,000 contacts is $81 a month with a 60,000-email allowance; the same store at 5,001-5,500 pays $88. Small steps, but they compound with the allowances you do not use.</li>
 <li><strong>Charges after exit.</strong> The period already begun is not refunded, and apps that bill outside Shopify leave no line on the Shopify invoice to dispute.</li>
 </ul>
@@ -949,7 +951,7 @@ _plus_rows = [
     ("Vitals", "$179", "$299", "$299", "top tier is 5,001+ with no upper cap, so the price stops rising"),
     ("LoyaltyLion", "$649", "$1,149", "$2,649", "$199 includes 500 orders, then $50 per additional 500"),
     ("Yotpo Reviews", "$379", "quote", "quote", "last published band is 5,001-5,999 at $429"),
-    ("Smile.io", "$999", "quote", "quote", "last published band is up to 7,500 orders at $999"),
+    ("Smile.io", "$699", "$1,124", "$1,874", "Growth $199 to 2,500 orders, then $20 per 100; Plus $999 (annual billing) from 7,500 with $5 per 100"),
     ("Fera", "$199", "quote", "quote", "last published band ends at 5,000 orders"),
 ]
 _plus_html = "\n".join(
@@ -2139,9 +2141,13 @@ page("audit/index.html",
 
 # --- loyalty apps: Smile.io vs LoyaltyLion by order volume (both read 2026-11-29) ---
 def _smile(o):
-    for cap, price in [(200, 0), (500, 15), (1000, 79), (2500, 199), (7500, 999)]:
-        if o <= cap: return price
-    return None
+    import math as _m
+    if o <= 200: return 0
+    if o <= 500: return 15
+    if o <= 1000: return 79
+    if o <= 2500: return 199
+    if o <= 7500: return 199 + 20 * _m.ceil((o - 2500) / 100)   # Growth: $20 per extra 100 orders
+    return 999 + 5 * _m.ceil((o - 7500) / 100)                  # Plus: $5 per extra 100 orders
 def _ll(o):
     if o <= 500: return 199
     if o > 4000: return None
@@ -2158,22 +2164,22 @@ for o in (200, 500, 1000, 2000, 2500, 3000, 4000):
     loy_rows.append(f"<tr><td>{o:,}</td>{fa}{fb}<td>{win}</td></tr>")
 loy_table = "\n".join(loy_rows)
 
-loy_body = """<h1>Smile.io vs LoyaltyLion: the cheaper loyalty app flips at 2,501 orders</h1>
-<p class="lede">Both loyalty apps price by monthly order volume, but their ladders are shaped differently: one starts free and jumps at the top, the other starts at $199 and climbs $50 at a time. That makes the answer depend on a single number, and the flip is sharp.</p>
-<div class="verified">Smile.io plans read from its rendered pricing page on __DATE__ (Free to 200 orders, $15 to 500, $79 to 1,000, $199 to 2,500, $999 to 7,500, then a quote). LoyaltyLion read from its pricing page on 2026-11-21: $199 Classic includes 500 orders, $50 per additional 500, custom quote above 4,000.</div>
+loy_body = """<h1>Smile.io vs LoyaltyLion: Smile.io is cheaper at every published volume</h1>
+<p class="lede">Both loyalty apps price by monthly order volume. One starts free and adds $20 per extra 100 orders after 2,500; the other starts at $199 and climbs $50 per extra 500. Because the first allows overage instead of forcing an upgrade, it is the cheaper of the two across the whole published range &mdash; and the gap widens at the bottom.</p>
+<div class="verified">Smile.io read from its pricing page (reviewed there 2026-09-25) and re-read on __DATE__: Free to 200 orders, $15 to 500, $79 to 1,000, $199 (Growth) to 2,500 with <b>$20 per additional 100 orders</b>, Smile Plus $999 (annual billing) to 7,500 with $5 per additional 100 orders, Enterprise custom. LoyaltyLion read 2026-11-21: Classic $199 includes 500 orders, $50 per additional 500, custom quote above 4,000.</div>
 <h2>Cost at the same order volume</h2>
 <table><thead><tr><th>Orders / month</th><th>Smile.io</th><th>LoyaltyLion</th><th>Cheaper</th></tr></thead><tbody>
 __ROWS__
 </tbody></table>
-<h2>Why the flip is so sharp</h2>
-<p>Smile.io's price is flat inside a band and then jumps by hundreds of dollars: $199 covers everything up to 2,500 orders, and the next tier above that is <strong>$999</strong>. LoyaltyLion moves in $50 steps, so at 2,501 orders it is $449 and rising steadily.</p>
-<p>The crossover is therefore not gradual. At <strong>2,500 orders Smile.io is $199 and LoyaltyLion is $399</strong>. At <strong>2,501 orders Smile.io is $999 and LoyaltyLion is $449</strong> &mdash; one order a month costs $550 a month, or $6,600 a year, on Smile.io's ladder.</p>
+<h2>Why there is no flip</h2>
+<p>Smile.io's Growth plan covers 2,500 orders and then charges <strong>$20 per additional 100 orders</strong> instead of forcing an upgrade, so the price climbs smoothly: $219 at 2,600 orders, $299 at 3,000, $499 at 4,000. LoyaltyLion charges $199 for 500 orders and then $50 per extra 500, which is a steeper slope: $449 at 3,000 and $549 at 4,000.</p>
+<p>Put together, the crossover never arrives inside LoyaltyLion's published range. At <strong>3,000 orders Smile.io is $299 against $449</strong>; at <strong>4,000 orders it is $499 against $549</strong>. Above 4,000 LoyaltyLion is a quote while Smile.io keeps publishing numbers up to 7,500 on Growth and $999 on Plus beyond that.</p>
 <h2>What that means in practice</h2>
 <ul>
-<li><strong>Up to 2,500 orders:</strong> Smile.io is cheaper at every band, and free under 200 orders. The gap is largest at the bottom: $15 against $199 at 500 orders.</li>
-<li><strong>2,501 to 4,000 orders:</strong> LoyaltyLion is cheaper, by $550 a month at the start and less as the gap closes.</li>
-<li><strong>Above 4,000 orders:</strong> both vendors move to a quote, so published prices stop being useful and the only honest number is the one they give you in writing.</li>
-<li><strong>Watch the boundary month, not the average.</strong> A store averaging 2,400 orders that has one 2,600-order month pays the top band for that cycle on Smile.io.</li>
+<li><strong>At every published volume:</strong> Smile.io is cheaper, and free under 200 orders. The gap is widest at the bottom: $15 against $199 at 500 orders.</li>
+<li><strong>Above 4,000 orders:</strong> LoyaltyLion stops publishing, Smile.io does not. On price alone that is a reason to stay on Smile.io until a quote says otherwise.</li>
+<li><strong>One correction worth knowing:</strong> an earlier version of this page said Smile.io jumped from $199 to $999 at 2,501 orders. It does not &mdash; the overage rate means the price rises by $20 per 100 orders, and the $999 tier is Smile Plus on annual billing. The wrong version made LoyaltyLion look cheaper above 2,500 orders, which is why the conclusion here changed.</li>
+<li><strong>Watch the granularity, not a cliff.</strong> Smile.io bills extra orders per 100, so a month that runs 1 order over still pays for a full 100-order block.</li>
 </ul>
 <h2>Two things this comparison does not settle</h2>
 <ul>
@@ -2184,7 +2190,7 @@ __ROWS__
 loy_body = loy_body.replace("__ROWS__", loy_table).replace("__DATE__", "2026-11-29").replace("__P__", "../../")
 page("compare/smile-vs-loyaltylion/index.html",
      "Smile.io vs LoyaltyLion: loyalty app cost by order volume (%s)" % checked,
-     "Loyalty app prices at the same order volume: Smile.io's free start and $999 top band against LoyaltyLion's $199 start and $50 steps. The cheaper option flips at 2,501 orders, where Smile.io steps up $550 a month.",
+     "Loyalty app prices at the same order volume: Smile.io's free start and $20 per 100 extra orders after 2,500, against LoyaltyLion's $199 start and $50 per 500. Smile.io is cheaper at every published volume.",
      loy_body, "../../")
 
 
@@ -2308,7 +2314,7 @@ _guide_meta = [
     ("guides/judge-me-worth-15-dollars/", "Is Judge.me worth $15?", "Three review apps, three pricing models, and the one volume window where $15 loses."),
     ("guides/upsell-cost-by-orders/", "Upsell.com tiers and the billing contradiction", "Published tiers, the order-or-revenue cap, and why the page disagrees with itself."),
     ("guides/referralcandy-cost-by-referral-revenue/", "ReferralCandy cost by referral revenue", "Three crossover points where the next plan becomes cheaper."),
-    ("compare/smile-vs-loyaltylion/", "Smile.io vs LoyaltyLion at the same volume", "The cheaper loyalty app flips at 2,501 orders."),
+    ("compare/smile-vs-loyaltylion/", "Smile.io vs LoyaltyLion at the same volume", "Smile.io is cheaper at every published volume, because overage beats a forced upgrade."),
 ]
 for _u, _t, _d in _guide_meta:
     _feed_items.append((checked, "https://apppricedb.com/" + _u, _t, _d))
