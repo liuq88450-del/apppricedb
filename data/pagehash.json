@@ -209,7 +209,7 @@
  },
  "changelog.html": {
   "d": "2026-12-02",
-  "h": "f861df6a71d8b117"
+  "h": "338ca2f98f1c16d0"
  },
  "changes/": {
   "d": "2026-12-02",
@@ -268,12 +268,12 @@
   "h": "b302f71ed3790cbf"
  },
  "guides/all-in-one-vs-single-apps/": {
-  "d": "2026-11-29",
-  "h": "c82d48294e7e38fc"
+  "d": "2026-12-02",
+  "h": "d66fd09b471816aa"
  },
  "guides/all-in-one-vs-single-apps/index.html": {
-  "d": "2026-11-29",
-  "h": "af1207200516db4d"
+  "d": "2026-12-02",
+  "h": "844b427cda280677"
  },
  "guides/app-audit-checklist/": {
   "d": "2026-11-29",
@@ -356,12 +356,12 @@
   "h": "7c8f16a9d36217bb"
  },
  "guides/judge-me-worth-15-dollars/": {
-  "d": "2026-11-29",
-  "h": "13e23c12a61bd312"
+  "d": "2026-12-02",
+  "h": "fc1a742fa5e49a85"
  },
  "guides/judge-me-worth-15-dollars/index.html": {
-  "d": "2026-11-29",
-  "h": "4e2167d51f0df4ba"
+  "d": "2026-12-02",
+  "h": "cd840e9286303086"
  },
  "guides/klaviyo-cost-at-volume/": {
   "d": "2026-11-29",
@@ -380,12 +380,12 @@
   "h": "c8c03c4466d31ede"
  },
  "guides/okendo-cost-by-orders/": {
-  "d": "2026-11-29",
-  "h": "df06a0c122781cb0"
+  "d": "2026-12-02",
+  "h": "e71d0cca9a585048"
  },
  "guides/okendo-cost-by-orders/index.html": {
-  "d": "2026-11-29",
-  "h": "a7ab7273222a3f39"
+  "d": "2026-12-02",
+  "h": "faf60405ed00060a"
  },
  "guides/omnisend-cost-at-volume/": {
   "d": "2026-11-29",
@@ -404,12 +404,12 @@
   "h": "59a5d5d211daa078"
  },
  "guides/postscript-cost-at-volume/": {
-  "d": "2026-11-29",
-  "h": "04bf855668e7f0c6"
+  "d": "2026-12-02",
+  "h": "1bbcbf955a8fc4d6"
  },
  "guides/postscript-cost-at-volume/index.html": {
-  "d": "2026-11-29",
-  "h": "0841a1ccbeeab156"
+  "d": "2026-12-02",
+  "h": "e44ff9fe741247af"
  },
  "guides/pushowl-cost-at-volume/": {
   "d": "2026-11-29",
@@ -452,12 +452,12 @@
   "h": "536009c3169d1401"
  },
  "guides/shopify-plus-app-cost/": {
-  "d": "2026-11-30",
-  "h": "021dbdf9bfe61fd5"
+  "d": "2026-12-02",
+  "h": "fe0860f374f3d991"
  },
  "guides/shopify-plus-app-cost/index.html": {
-  "d": "2026-11-30",
-  "h": "c7c5577e810e0737"
+  "d": "2026-12-02",
+  "h": "1863d6f260c34ab2"
  },
  "guides/starter-stack-cost/": {
   "d": "2026-11-29",
@@ -476,12 +476,12 @@
   "h": "c785418e9bbbd3a1"
  },
  "guides/tidio-cost-at-volume/": {
-  "d": "2026-11-29",
-  "h": "017442f32ad2c93f"
+  "d": "2026-12-02",
+  "h": "e3b30e69e51ec57e"
  },
  "guides/tidio-cost-at-volume/index.html": {
-  "d": "2026-11-29",
-  "h": "44e90c382170aa42"
+  "d": "2026-12-02",
+  "h": "74400d7f8b90487f"
  },
  "guides/uninstalled-app-still-charged/": {
   "d": "2026-11-30",
