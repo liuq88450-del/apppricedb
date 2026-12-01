@@ -1,0 +1,612 @@
+{
+ "checked": "2026-12-02",
+ "apps": {
+  "klaviyo": {
+   "name": "Klaviyo",
+   "billing_unit": "active profiles (contacts who can receive marketing email)",
+   "checked": "2026-11-29",
+   "plans": [
+    {
+     "name": "Free",
+     "price": "$0",
+     "includes": "250 active profiles, 500 email sends/month, $5 of mobile-message credit, $10 Composer credit, 10 Customer Agent conversations, 10 Helpdesk tickets/month"
+    },
+    {
+     "name": "Email",
+     "price": "from $20/mo",
+     "includes": "500 active profiles, 49 published steps up to 150,000 profiles ($1,955/mo); SMS and MMS are an add-on"
+    },
+    {
+     "name": "Marketing",
+     "price": "from $25/mo",
+     "includes": "500 profiles plus marketing channels (email, SMS and more); the full ladder is not published"
+    }
+   ]
+  },
+  "gorgias": {
+   "name": "Gorgias",
+   "billing_unit": "support tickets per month",
+   "checked": "2026-11-29",
+   "plans": [
+    {
+     "name": "Starter",
+     "price": "$10/mo",
+     "includes": "50 tickets/month, ticket overage $0.40, 30 AI interactions included"
+    },
+    {
+     "name": "Basic",
+     "price": "$60/mo (annual: $50)",
+     "includes": "300 tickets/month, overage $0.40, 30 AI interactions included"
+    },
+    {
+     "name": "Pro",
+     "price": "$360/mo (annual: $300)",
+     "includes": "2,000 tickets/month, overage $0.36, 190 AI interactions included"
+    },
+    {
+     "name": "Advanced",
+     "price": "$900/mo (annual: $750)",
+     "includes": "5,000 tickets/month, overage $0.36, 530 AI interactions included"
+    },
+    {
+     "name": "Enterprise",
+     "price": "quote",
+     "includes": "above 5,000 tickets/month; no published price"
+    }
+   ]
+  },
+  "vitals": {
+   "name": "Vitals",
+   "billing_unit": "monthly orders in the store",
+   "checked": "2026-12-01",
+   "plans": [
+    {
+     "name": "Starter",
+     "price": "$29.99/mo",
+     "includes": "up to 200 orders/month; all 40+ apps at every tier; trial: 7 days from the App Store, 40 days through the affiliate link"
+    },
+    {
+     "name": "Growth",
+     "price": "$79/mo",
+     "includes": "201-1,000 orders/month"
+    },
+    {
+     "name": "Pro",
+     "price": "$179/mo",
+     "includes": "1,001-5,000 orders/month"
+    },
+    {
+     "name": "Enterprise",
+     "price": "$299/mo",
+     "includes": "5,001+ orders/month"
+    }
+   ]
+  },
+  "judge.me": {
+   "name": "Judge.me",
+   "billing_unit": "flat monthly fee (not order or review volume)",
+   "checked": "2026-11-13",
+   "plans": [
+    {
+     "name": "Free",
+     "price": "$0",
+     "includes": "Unlimited review requests, photo and video reviews, SEO rich snippets"
+    },
+    {
+     "name": "Awesome",
+     "price": "$15/mo",
+     "includes": "Customisable email editor, automatic review reminders, Google Shopping integration, full widget customisation"
+    }
+   ]
+  },
+  "upsell.com": {
+   "name": "Upsell.com (formerly ReConvert)",
+   "billing_unit": "order volume, with plan names tied to store size",
+   "checked": "2026-11-21",
+   "plans": [
+    {
+     "name": "Growth",
+     "price": "starts free",
+     "includes": "Launch to 2,000 orders"
+    },
+    {
+     "name": "Scale",
+     "price": "$299/mo ($249/mo billed annually)",
+     "includes": "Growing brands"
+    },
+    {
+     "name": "Elite",
+     "price": "$899/mo ($749/mo billed annually)",
+     "includes": "High-volume merchants"
+    },
+    {
+     "name": "Enterprise",
+     "price": "custom quote",
+     "includes": "20,000+ orders / custom needs"
+    }
+   ]
+  },
+  "weglot": {
+   "name": "Weglot",
+   "billing_unit": "translated words, shown as fixed plans",
+   "checked": "2026-11-29",
+   "plans": [
+    {
+     "name": "Free",
+     "price": "€0 / $0",
+     "includes": "14-day trial of the paid product, 2,000 translated words"
+    },
+    {
+     "name": "Starter",
+     "price": "€15/mo ($17), €150/yr ($170)",
+     "includes": "entry plan; the word allowance is a running total, not a monthly allowance"
+    },
+    {
+     "name": "Business",
+     "price": "€29/mo ($32), €290/yr ($320)",
+     "includes": "small stores going multilingual"
+    },
+    {
+     "name": "Pro",
+     "price": "€79/mo ($87), €790/yr ($870)",
+     "includes": "higher translation volume"
+    },
+    {
+     "name": "Advanced",
+     "price": "€299/mo ($329), €2,990/yr ($3,290)",
+     "includes": "added November 2026; the largest published ladder step before Extended"
+    },
+    {
+     "name": "Extended",
+     "price": "€699/mo ($769), €6,990/yr ($7,690)",
+     "includes": "added November 2026"
+    },
+    {
+     "name": "Enterprise",
+     "price": "price on request",
+     "includes": "no published price"
+    }
+   ]
+  },
+  "postscript": {
+   "name": "Postscript",
+   "billing_unit": "flat plan fee plus a monthly minimum spend and per-message rates",
+   "checked": "2026-11-29",
+   "plans": [
+    {
+     "name": "Starter",
+     "price": "$0/mo + $49 monthly minimum spend",
+     "includes": "2 opt-in keywords, branded short-link subdomain; SMS $0.009, MMS $0.045 per message"
+    },
+    {
+     "name": "Growth",
+     "price": "$100/mo",
+     "includes": "unlimited opt-in keywords, live chat and email support; SMS $0.008, MMS $0.030 per message"
+    },
+    {
+     "name": "Professional",
+     "price": "$500/mo",
+     "includes": "carrier fees, dedicated toll-free number, onboarding; SMS $0.007, MMS $0.024 per message"
+    },
+    {
+     "name": "Postscript AI",
+     "price": "$699/mo",
+     "includes": "bundle of all Postscript AI products; per-message rates still apply"
+    },
+    {
+     "name": "Enterprise",
+     "price": "contact us",
+     "includes": "no published price"
+    }
+   ]
+  },
+  "yotpo": {
+   "name": "Yotpo",
+   "billing_unit": "product line plus monthly order volume",
+   "checked": "2026-11-11",
+   "plans": [
+    {
+     "name": "Reviews & UGC",
+     "price": "free up to 50 monthly orders, paid from $15/mo",
+     "includes": "Review collection and display"
+    },
+    {
+     "name": "Loyalty & Referrals",
+     "price": "free plan, paid tiers from $199/mo",
+     "includes": "Points, referrals and VIP tiers"
+    },
+    {
+     "name": "Discover",
+     "price": "custom quote",
+     "includes": "Yotpo's discovery/shopping product"
+    }
+   ]
+  },
+  "help-scout": {
+   "name": "Help Scout",
+   "billing_unit": "user seats, plus paid add-ons for extra inboxes and docs sites",
+   "checked": "2026-11-13",
+   "plans": [
+    {
+     "name": "Free",
+     "price": "$0",
+     "includes": "Core shared inbox for a very small team"
+    },
+    {
+     "name": "Standard",
+     "price": "$25 per user/mo",
+     "includes": "Multiple inboxes, live chat and SMS, one basic SLA, AI inbox assistant"
+    },
+    {
+     "name": "Plus",
+     "price": "$45 per user/mo",
+     "includes": "Advanced workflows, two advanced SLAs, customer portal, unlimited AI drafts"
+    },
+    {
+     "name": "Pro",
+     "price": "$75 per user/mo",
+     "includes": "Unlimited workflows and SLA policies, highest scale and security tier"
+    }
+   ]
+  },
+  "fera.ai": {
+   "name": "Fera",
+   "billing_unit": "monthly order volume, with every feature included at every tier",
+   "checked": "2026-11-21",
+   "plans": [
+    {
+     "name": "Startup",
+     "price": "$9/mo",
+     "includes": "Up to 200 orders/mo, unlimited reviews, unlimited users, AI review moderation"
+    },
+    {
+     "name": "Small",
+     "price": "$29/mo",
+     "includes": "Up to 2,000 orders/mo, plus AI review replies"
+    },
+    {
+     "name": "Medium",
+     "price": "$99/mo",
+     "includes": "Up to 20,000 orders/mo, plus product grouping"
+    },
+    {
+     "name": "Semi-large",
+     "price": "$199/mo",
+     "includes": "Up to 50,000 orders/mo, all features"
+    },
+    {
+     "name": "Large",
+     "price": "$299/mo",
+     "includes": "Up to 100,000 orders/mo, all features"
+    }
+   ]
+  },
+  "loyaltylion": {
+   "name": "LoyaltyLion",
+   "billing_unit": "monthly order volume (the Classic base price covers 500 orders/month)",
+   "checked": "2026-11-21",
+   "plans": [
+    {
+     "name": "Classic",
+     "price": "$199/mo",
+     "includes": "500 orders/month, branded loyalty page built for you, pre-built earning rules, Klaviyo integration, dedicated onboarding support"
+    },
+    {
+     "name": "Advanced",
+     "price": "custom quote",
+     "includes": "All of Classic plus VIP tiers, points on product pages, enhanced Shopify POS, translations for 130+ languages, performance reviews twice a year on request"
+    },
+    {
+     "name": "Plus",
+     "price": "custom quote",
+     "includes": "All of Advanced plus AI-recommended rewards, discounts and send timing, Advanced Klaviyo Events, automated LoyaltyLion Flows, quarterly strategic advice"
+    }
+   ]
+  },
+  "recharge": {
+   "name": "Recharge",
+   "billing_unit": "monthly plan fee plus a percentage and a fixed fee on every transaction",
+   "checked": "2026-11-30",
+   "plans": [
+    {
+     "name": "Starter",
+     "price": "$149/mo + 1.50% + $0.20 per transaction",
+     "includes": "subscription widget, no-code customer portal, upsell and cross-sell, cancellation prevention, failed payment recovery"
+    },
+    {
+     "name": "Scale",
+     "price": "$499/mo + 1.25% + $0.20 per transaction",
+     "includes": "benchmarks, scalable transaction rates for growing brands"
+    },
+    {
+     "name": "Custom",
+     "price": "volume-based rates",
+     "includes": "high-volume brands; processing rate set by quote"
+    }
+   ]
+  },
+  "tidio": {
+   "name": "Tidio",
+   "billing_unit": "AI + human conversations per month (both draw on one pool)",
+   "checked": "2026-11-27",
+   "plans": [
+    {
+     "name": "Starter AI",
+     "price": "from $33/mo on annual billing ($390/yr)",
+     "includes": "50 AI + human conversations/month, live chat and ticketing, Lyro for chat and email, basic analytics, 7-day free trial"
+    },
+    {
+     "name": "Growth AI",
+     "price": "from $63/mo on annual billing ($750/yr)",
+     "includes": "100 conversations to start, scalable up to 1,000; advanced analytics, routing workflows, user permissions, native Shopify actions"
+    },
+    {
+     "name": "Plus AI",
+     "price": "from $300/mo plus monthly usage",
+     "includes": "Custom conversation volume, dedicated success manager, departments, multiproject, OpenAPI, custom branding; contact sales"
+    }
+   ]
+  },
+  "searchanise": {
+   "name": "Searchanise",
+   "billing_unit": "number of active products in your Shopify catalog",
+   "checked": "2026-12-01",
+   "plans": [
+    {
+     "name": "Free",
+     "price": "$0",
+     "includes": "Free for development and standard store types"
+    },
+    {
+     "name": "Basic",
+     "price": "$16/mo annual, $19/mo monthly",
+     "includes": "Up to 1,500 products"
+    },
+    {
+     "name": "Essential",
+     "price": "$33/mo annual, $39/mo monthly",
+     "includes": "Up to 7,500 products"
+    },
+    {
+     "name": "Advanced",
+     "price": "$74/mo annual, $89/mo monthly",
+     "includes": "Up to 15,000 products"
+    },
+    {
+     "name": "Growth",
+     "price": "$116/mo annual, $139/mo monthly",
+     "includes": "Up to 30,000 products"
+    },
+    {
+     "name": "Pro",
+     "price": "$174/mo annual, $209/mo monthly",
+     "includes": "Up to 50,000 products"
+    },
+    {
+     "name": "Premium",
+     "price": "$291/mo annual, $349/mo monthly",
+     "includes": "Up to 300,000 products"
+    },
+    {
+     "name": "Enterprise",
+     "price": "$416/mo annual, $499/mo monthly",
+     "includes": "up to 2,000,000 products; verified on the pricing page (monthly and annual figures both published)"
+    }
+   ]
+  },
+  "smile.io": {
+   "name": "Smile.io",
+   "billing_unit": "monthly order volume (paid, unpaid and refunded orders all count)",
+   "checked": "2026-11-29",
+   "plans": [
+    {
+     "name": "Free",
+     "price": "$0",
+     "includes": "Up to 200 orders/mo, points and referral basics"
+    },
+    {
+     "name": "Essential",
+     "price": "$15/mo",
+     "includes": "Up to 500 orders/mo"
+    },
+    {
+     "name": "Standard",
+     "price": "$79/mo",
+     "includes": "Up to 1,000 orders/mo"
+    },
+    {
+     "name": "Growth",
+     "price": "$199/mo",
+     "includes": "Up to 2,500 orders/mo, extra orders $20 per 100"
+    },
+    {
+     "name": "Smile Plus",
+     "price": "$999/mo (annual billing)",
+     "includes": "Up to 7,500 orders/mo, extra orders $5 per 100"
+    },
+    {
+     "name": "Enterprise",
+     "price": "custom quote",
+     "includes": "Above 7,500 orders/mo"
+    }
+   ]
+  },
+  "loox": {
+   "name": "Loox",
+   "billing_unit": "orders per 30-day cycle, with a separate monthly email quota",
+   "checked": "2026-11-29",
+   "plans": [
+    {
+     "name": "Beginner",
+     "price": "$0",
+     "includes": "Up to 500 fulfilled orders in total, 2,000 review-request emails/mo"
+    },
+    {
+     "name": "Convert",
+     "price": "$49.99/mo",
+     "includes": "300 orders per 30-day cycle, extra orders $50 per 300"
+    },
+    {
+     "name": "Unlimited",
+     "price": "$299.99/mo",
+     "includes": "No order cap"
+    }
+   ]
+  },
+  "referralcandy": {
+   "name": "ReferralCandy",
+   "billing_unit": "flat monthly fee plus a percentage of the revenue referrals generate",
+   "checked": "2026-11-29",
+   "plans": [
+    {
+     "name": "Basic",
+     "price": "$39/mo + 10.5% of referral sales",
+     "includes": "Referral tracking, rewards, one shop"
+    },
+    {
+     "name": "Grow",
+     "price": "$79/mo + 3.5% of referral sales",
+     "includes": "Higher volume, lower success fee"
+    },
+    {
+     "name": "Scale",
+     "price": "$249/mo + 1.5% of referral sales",
+     "includes": "Multi-shop and larger programmes"
+    },
+    {
+     "name": "Enterprise",
+     "price": "$799/mo + 0.25% of referral sales",
+     "includes": "Custom rollout"
+    }
+   ]
+  },
+  "omnisend": {
+   "name": "Omnisend",
+   "billing_unit": "billable contacts (subscribers plus non-subscribers who received an automated message)",
+   "checked": "2026-11-29",
+   "plans": [
+    {
+     "name": "Free",
+     "price": "$0",
+     "includes": "up to 250 billable contacts, 500 emails and 500 web pushes per month"
+    },
+    {
+     "name": "Standard",
+     "price": "from $16/mo",
+     "includes": "251-500 billable contacts, 6,000 emails per 30-day cycle (12x the band ceiling); no SMS for new subscribers"
+    },
+    {
+     "name": "Pro",
+     "price": "from $59/mo",
+     "includes": "flat $59 up to 2,000 contacts, unlimited email under a 60x fair-use cap, SMS sold separately"
+    },
+    {
+     "name": "Custom",
+     "price": "quote",
+     "includes": "150,001+ contacts or special needs; no published price"
+    }
+   ]
+  },
+  "pushowl": {
+   "name": "PushOwl (Brevo PushOwl)",
+   "billing_unit": "usage: notifications successfully delivered, emails sent and SMS credits (subscriber count is unlimited and unbilled)",
+   "checked": "2026-11-29",
+   "plans": [
+    {
+     "name": "basic bundle",
+     "price": "$0",
+     "includes": "500 notifications delivered per month; welcome, back-in-stock and price-drop automation only"
+    },
+    {
+     "name": "plus bundle",
+     "price": "from $19/mo",
+     "includes": "10,000 delivered notifications; adds cart recovery, shipping notifications. $38 at 20k, $57 at 30k"
+    },
+    {
+     "name": "power bundle",
+     "price": "from $79/mo",
+     "includes": "25,000 delivered notifications plus full automations and segmentation; $149 at 50k up to $999 at 500k"
+    },
+    {
+     "name": "Email (metered)",
+     "price": "from $0",
+     "includes": "500 emails free per month, $19 at 5,000, rising to $300 at 250,000; no per-email rate, you buy the next rung"
+    },
+    {
+     "name": "SMS (metered)",
+     "price": "from $7.50",
+     "includes": "750 credits for $7.50, $180 for 20,000; credits per message vary by country and length"
+    }
+   ]
+  },
+  "okendo": {
+   "name": "Okendo",
+   "billing_unit": "monthly order volume (not contacts, not reviews, not sends)",
+   "checked": "2026-11-29",
+   "plans": [
+    {
+     "name": "Platform 0-200 orders",
+     "price": "$105/mo",
+     "includes": "all five products; list price $175, shown at 40% off; annual term normally required"
+    },
+    {
+     "name": "Platform 201-1,500 orders",
+     "price": "$417/mo",
+     "includes": "all five products; list price $695"
+    },
+    {
+     "name": "Platform 1,501-3,500 orders",
+     "price": "$933/mo",
+     "includes": "all five products; list price $1,555"
+    },
+    {
+     "name": "Platform 3,501-10,000 orders",
+     "price": "$1,497/mo",
+     "includes": "all five products; list price $2,495"
+    },
+    {
+     "name": "Single products",
+     "price": "from $19/mo",
+     "includes": "Reviews, Quizzes, Referrals and Surveys at $19 up to 200 orders, Loyalty at $99; monthly or annual term"
+    },
+    {
+     "name": "Bundles (3 products)",
+     "price": "from $40/mo",
+     "includes": "Reviews+Referrals+Surveys $40, Reviews+Quizzes+Surveys $40, Reviews+Loyalty+Surveys $96, all at 0-200 orders; annual term normally required"
+    },
+    {
+     "name": "10,001+ orders",
+     "price": "quote",
+     "includes": "no published price; a fixed-fee unlimited tier exists but is quoted"
+    }
+   ]
+  },
+  "skio": {
+   "name": "Skio",
+   "billing_unit": "monthly plan fee plus a percentage and a per-transaction fee on orders that involve a subscription",
+   "checked": "2026-11-30",
+   "plans": [
+    {
+     "name": "Scale (annual billing)",
+     "price": "$499/mo + 1.25% + $0.20 per transaction",
+     "includes": "Subscription app; annual billing rate"
+    },
+    {
+     "name": "Scale (monthly billing)",
+     "price": "$599/mo + 1.25% + $0.20 per transaction",
+     "includes": "Same plan, billed monthly"
+    },
+    {
+     "name": "Rewards (add-on)",
+     "price": "$549/mo",
+     "includes": "Sold separately, not included in Scale"
+    },
+    {
+     "name": "Enterprise",
+     "price": "custom quote",
+     "includes": "Above Scale"
+    }
+   ]
+  }
+ }
+}

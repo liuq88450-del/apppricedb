@@ -1,0 +1,53 @@
+{
+ "changes": [
+  {
+   "date": "2026-11-27",
+   "app": "Recharge",
+   "what": "Starter rose from $99 to $149/mo, processing from 1.49% + 19c to 1.50% + 20c",
+   "source": "getrecharge.com/pricing",
+   "note": "Our first snapshot (2026-11-06) already showed the new price, so the change predates our record; the new figures are what we verify."
+  },
+  {
+   "date": "2026-11-29",
+   "app": "Klaviyo",
+   "what": "The $35 Email + SMS plan was retired; Marketing from $25/mo for 500 profiles replaces it",
+   "source": "klaviyo.com/pricing",
+   "note": "The Email ladder itself is unchanged across all 49 steps."
+  },
+  {
+   "date": "2026-11-29",
+   "app": "Gorgias",
+   "what": "Advanced added at $900/mo ($750 annual) for 5,000 tickets; the 5,000-ticket band moved off Enterprise, which is now quote-only",
+   "source": "gorgias.com/pricing",
+   "note": "Starter, Basic and Pro are unchanged."
+  },
+  {
+   "date": "2026-11-29",
+   "app": "Weglot",
+   "what": "Advanced (EUR 299 / $329) and Extended (EUR 699 / $769) added above Pro",
+   "source": "weglot.com/pricing",
+   "note": "The four older tiers are unchanged."
+  },
+  {
+   "date": "2026-12-01",
+   "app": "Searchanise",
+   "what": "Enterprise confirmed as a published plan: $499/mo monthly, $416/mo annual, up to 2,000,000 products",
+   "source": "searchanise.io/pricing",
+   "note": "Some third-party sites list $899; that figure is not on Searchanise's page."
+  },
+  {
+   "date": "2026-12-01",
+   "app": "Smile.io",
+   "what": "Growth overage clarified: 2,500 orders included, then $20 per additional 100 orders; Smile Plus is $999 on annual billing",
+   "source": "smile.io/pricing",
+   "note": "We had previously read the $20-per-100 overage as a jump to the $999 tier — that was our error, not theirs."
+  },
+  {
+   "date": "2026-11-30",
+   "app": "Recharge",
+   "what": "Scale confirmed at $499/mo with 1.25% + 20c per transaction",
+   "source": "getrecharge.com/pricing",
+   "note": "Our page had said this rate was not published; that was our error."
+  }
+ ]
+}

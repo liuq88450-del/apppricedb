@@ -485,8 +485,19 @@ for slug, a in apps.items():
         if slug in snap.get("apps", {}):
             prices.append((date, [pl["price"] for pl in snap["apps"][slug]["plans"]]))
     changed = len({tuple(v) for _, v in prices}) > 1
-    status = "changed" if changed else "unchanged since first record"
+    lg_ = ledger.get(slug) or {}
+    nch = lg_.get("changes", 0)
+    if nch:
+        status = f"changed {nch} time" + ("s" if nch != 1 else "") + f" (last {lg_.get('last', a.get('checked', checked))})"
+    elif changed:
+        status = "changed"
+    else:
+        status = "unchanged since first record"
     change_rows.append(f"<tr><td><a href=\"../apps/{slug}/\">{html.escape(a['name'])}</a></td><td>{html.escape(a['billing_unit'])}</td><td>{a.get('checked', checked)}</td><td>{status}</td><td>{len(prices)}</td></tr>")
+_chg = json.loads((root/"data"/"price-changes.json").read_text())["changes"]
+_chg_rows = "\n".join(
+    f"<tr><td>{c['date']}</td><td>{html.escape(c['app'])}</td><td>{html.escape(c['what'])}</td><td class=\"muted\">{html.escape(c['note'])}</td></tr>"
+    for c in sorted(_chg, key=lambda x: x["date"], reverse=True))
 changes_body = f"""<h1>Price-change archive</h1>
 <p class="lede">Review sites publish today's price and move on. This page keeps every snapshot we take, so a price increase is visible instead of quietly rewritten.</p>
 <div class="verified">Archive started {first_date}. {len(apps)} apps tracked, {len(snapshots)} snapshot(s). Every entry below was read from the vendor's own pricing page on the date of the snapshot.</div>
@@ -494,6 +505,12 @@ changes_body = f"""<h1>Price-change archive</h1>
 <table><thead><tr><th>App</th><th>Billed by</th><th>Last checked</th><th>Status</th><th>Snapshots</th></tr></thead><tbody>
 {chr(10).join(change_rows)}
 </tbody></table>
+<h2>What changed, and when</h2>
+<p>Each row is a price or plan-structure change we have verified against the vendor page, with the date we recorded it. Where the change predates our first snapshot, the row says so rather than implying we caught it on day one.</p>
+<table><thead><tr><th>Recorded</th><th>App</th><th>What changed</th><th>Note</th></tr></thead><tbody>
+{_chg_rows}
+</tbody></table>
+<p class="muted">Source for every row is the vendor's own pricing page, linked from that app's page. If a change here is wrong, the corrections log records the fix.</p>
 <h2>Why this page exists</h2>
 <ul>
 <li>Affiliate sites have little incentive to publish a price rise: it hurts the sale. A dated archive has no such conflict, which is why price-increase logs are rare and usually kept as blog posts rather than as a queryable record.</li>

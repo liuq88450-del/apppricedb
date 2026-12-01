@@ -251,6 +251,21 @@
    "app": "Gorgias",
    "type": "overage",
    "detail": "Ticket overage bills per ticket ($0.40 on Starter/Basic, $0.36 on Pro/Advanced) instead of forcing a plan change, so a busy month raises the bill rather than the tier"
+  },
+  {
+   "app": "Klaviyo",
+   "type": "volume_band",
+   "detail": "Email plan steps through 49 profile bands up to 150,000 profiles; Marketing (from $25/mo for 500 profiles) replaces the retired $35 Email + SMS tier and its full ladder is not published"
+  },
+  {
+   "app": "Weglot",
+   "type": "volume_band",
+   "detail": "Priced by total translated words and the allowance is a running total rather than a monthly quota, so the plan caps site size, not traffic"
+  },
+  {
+   "app": "Postscript",
+   "type": "metered_addon",
+   "detail": "Per-message rates sit on top of the plan fee, and average US carrier fees ($0.00435 per SMS, $0.00832 per MMS) are charged in addition, so one US SMS on Starter costs about $0.0134 rather than $0.009"
   }
  ]
 }
