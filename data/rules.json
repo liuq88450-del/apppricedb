@@ -236,6 +236,21 @@
    "app": "Smile.io",
    "type": "overage",
    "detail": "Growth: 2,500 orders included, then $20 per additional 100 orders; Smile Plus $999 (annual billing) includes 7,500 then $5 per 100. How a partial block rounds is not published, so a bill just over a boundary cannot be computed exactly."
+  },
+  {
+   "app": "Judge.me",
+   "type": "volume_band",
+   "detail": "No volume bands at all: one flat $15/mo paid plan regardless of order count, which is why it wins every volume comparison above roughly 200 orders"
+  },
+  {
+   "app": "Loox",
+   "type": "overage",
+   "detail": "Photo reviews are priced by orders in a band, and extra capacity is bought in blocks of 300 orders for $50 rather than billed per order; the top published plan is $299.99"
+  },
+  {
+   "app": "Gorgias",
+   "type": "overage",
+   "detail": "Ticket overage bills per ticket ($0.40 on Starter/Basic, $0.36 on Pro/Advanced) instead of forcing a plan change, so a busy month raises the bill rather than the tier"
   }
  ]
 }

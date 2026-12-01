@@ -176,6 +176,50 @@ def page(path, title, desc, body, p="", read_date=None):
     PAGE_TITLES[path.replace("index.html", "").rstrip("/")] = title
     print("wrote", path)
 
+def _vol_cost(slug, vol):
+    """按公开费率算的三档月费（只覆盖以"月订单量"计费的应用）。"""
+    import math as _m
+    if slug == "judge.me": return 15.0
+    if slug == "vitals":
+        return 29.99 if vol <= 200 else 79.0 if vol <= 1000 else 179.0 if vol <= 5000 else 299.0
+    if slug == "yotpo":
+        for cap, pr in [(50,15),(100,24),(250,59),(500,89),(1000,129),(2000,299),(3000,329),(5000,379),(5999,429)]:
+            if vol <= cap: return float(pr)
+        return None
+    if slug == "fera.ai":
+        for cap, pr in [(200,9),(2000,29),(20000,99),(50000,199),(100000,299)]:
+            if vol <= cap: return float(pr)
+        return None
+    if slug == "smile.io":
+        if vol <= 200: return 0.0
+        if vol <= 500: return 15.0
+        if vol <= 1000: return 79.0
+        if vol <= 2500: return 199.0
+        if vol <= 7500: return 199.0 + 20*_m.ceil((vol-2500)/100)
+        return 999.0 + 5*_m.ceil((vol-7500)/100)
+    if slug == "loyaltylion":
+        if vol > 4000: return None
+        return 199.0 if vol <= 500 else 199.0 + 50*_m.ceil((vol-500)/500)
+    if slug == "okendo":
+        plat = [(200,105),(1500,417),(3500,933),(10000,1497)]
+        for cap, pr in plat:
+            if vol <= cap: return float(pr)
+        return None
+    return None
+
+def _vol_block(slug):
+    rows=[]
+    for vol in (500, 1000, 2500):
+        c=_vol_cost(slug, vol)
+        rows.append((vol, c))
+    if all(c is None for _, c in rows): return ""
+    trs="".join(
+        f"<tr><td>{v:,}</td><td>{'quote' if c is None else ('$%.2f' % c if c < 100 else '$%s' % format(int(round(c)), ','))}</td></tr>"
+        for v, c in rows)
+    return f"""<h2>What this comes to at your order volume</h2>
+<table><thead><tr><th>Monthly orders</th><th>Monthly bill</th></tr></thead><tbody>{trs}</tbody></table>
+<p class="muted">Our arithmetic on the published bands, at a 1,000-order reference point. Where a vendor stops publishing a price the cell says quote; where a partial band rounds is not published, so treat figures just above a boundary as approximate. Checked {'__DATE__'}.</p>"""
+
 _GUIDE_FOR_APP = {}
 for _gpath, _links in GUIDE_APP_LINKS.items():
     for _aslug, _n in _links:
@@ -208,6 +252,7 @@ for slug, a in apps.items():
         extra_link = f'<p>Order volume is the only meter, and one order over a band boundary is expensive. Every band, bundle and single product: <a href="{BASE}/guides/okendo-cost-by-orders/">Okendo cost by monthly order volume</a>.</p>'
     if slug == "tidio":
         extra_link = f'<p>The entry price above is only the 50-conversation case. Every quota, with AI and with human agents, is on one page: <a href="{BASE}/guides/tidio-cost-at-volume/">Tidio cost at every conversation quota</a>.</p>'
+    _vb = _vol_block(slug).replace("__DATE__", a.get("checked", checked))
     _bk = ""
     _gs = _GUIDE_FOR_APP.get(slug, [])
     if _gs:
@@ -227,7 +272,7 @@ for slug, a in apps.items():
 <table><thead><tr><th>Plan</th><th>Price</th><th>What is included</th></tr></thead><tbody>
 {rows}
 </tbody></table>
-<h2>What the price tag hides</h2>
+{_vb}<h2>What the price tag hides</h2>
 <ul>
 {notes}
 </ul>
