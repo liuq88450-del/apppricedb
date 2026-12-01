@@ -985,6 +985,19 @@ _over_body = f"""<script type="application/ld+json">{json.dumps(_faq_ld, ensure_
 <li><strong>Check the dates, not just the amount.</strong> Apps bill on their own 30-day cycle, so a charge can land after a plan change or an uninstall for a period that had already started.</li>
 <li><strong>Ask the specific question.</strong> "Which band am I on, and how many units did you bill in the last cycle" is answerable by any support team; "why is my bill so high" usually is not.</li>
 </ol>
+<h2>The overage rates, one table</h2>
+<p>Most overcharges are a meter running past its allowance, and every one of these rates is published, which makes them checkable line by line.</p>
+<table><thead><tr><th>App</th><th>Meter</th><th>What is included</th><th>What happens past it</th></tr></thead><tbody>
+<tr><td>Gorgias</td><td>Tickets / month</td><td>50 / 300 / 2,000 / 5,000 by plan</td><td>$0.40 per ticket on Starter and Basic, $0.36 on Pro and Advanced</td></tr>
+<tr><td>Tidio</td><td>Conversations / month</td><td>100 at the entry paid quota</td><td>Move to the next quota band; no per-conversation rate published</td></tr>
+<tr><td>Recharge</td><td>% of subscription transaction value</td><td>Starter $149/mo, Scale $499/mo</td><td>1.50% + 20c per transaction on Starter, 1.25% + 20c on Scale</td></tr>
+<tr><td>Klaviyo</td><td>Active profiles</td><td>250 on the free plan</td><td>Steps to the next profile band; 49 bands up to 150,000</td></tr>
+<tr><td>Omnisend</td><td>Billable contacts</td><td>250 free, then 63 priced bands</td><td>Moves up a contact band; no per-email overage rate</td></tr>
+<tr><td>Smile.io</td><td>Orders / month</td><td>2,500 on Growth ($199)</td><td>$20 per additional 100 orders; Smile Plus is $999 on annual billing</td></tr>
+<tr><td>Yotpo</td><td>Orders / month</td><td>1,000 on Starter ($129)</td><td>Reviews Booster charges per extra order (rate not published) or move to Pro $299</td></tr>
+<tr><td>Vitals</td><td>Orders / month</td><td>By band, up to 5,001+ at $299</td><td>No metered fees; the top band has no upper limit</td></tr>
+</tbody></table>
+<p class="muted">All rates read from vendor pricing or billing documentation, checked November–December 2026; each app page carries the exact check date. Where a row says a rate is not published, no number is given.</p>
 <h2>Where the money usually is</h2>
 <ul>
 <li><strong>Percentage apps.</strong> Recharge charges $149/mo plus 1.50% + 20c per subscription transaction on Starter, and $499/mo plus 1.25% + 20c on Scale. At 2,000 orders and a $60 average order that is about $2,349 a month, of which the platform fee is 6%.</li>
