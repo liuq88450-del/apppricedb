@@ -491,7 +491,7 @@
     {
      "name": "Enterprise",
      "price": "$416/mo annual, $499/mo monthly",
-     "includes": "up to 2,000,000 products; the price sits outside the plan cards, so we flag it as read but not click-verified"
+     "includes": "up to 2,000,000 products; verified on the pricing page (monthly and annual figures both published)"
     }
    ],
    "notes": [
@@ -499,10 +499,10 @@
     "The plan is driven by active products; the pricing page itself does not say whether channel assignment or tags change the count, so check that against the app before assuming headroom. Draft or hidden products do not push you up a tier, but the moment you switch a collection live they might.",
     "Annual billing saves up to 17% and the page offers a free site search audit with an annual subscription.",
     "14-day free trial with no card required.",
-    "An Enterprise tier covering up to 2,000,000 products was added to the page; its $416/$499 figures appear outside the plan cards and could not be confirmed by selecting the tier, so treat them as read, not verified.",
-    "Annual billing saves 15.4% to 16.9% depending on the tier, which is what the page rounds to 'up to 17%'."
+    "Annual billing saves 15.4% to 16.9% depending on the tier, which is what the page rounds to 'up to 17%'.",
+    "Enterprise is a published plan, not a custom quote: $499/month billed monthly, $416/month billed annually, up to 2,000,000 products (verified on the pricing page 2026-12-01). Some third-party sites list Enterprise at $899; that figure does not appear on Searchanise's page."
    ],
-   "checked": "2026-11-29",
+   "checked": "2026-12-01",
    "affiliate_url": "https://searchanise.io?fpr=youquan-43bdb8"
   },
   "smile.io": {
