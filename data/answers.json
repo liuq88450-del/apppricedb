@@ -2,8 +2,8 @@
  "name": "AppPriceDB answers",
  "description": "Dated answers to the questions Shopify merchants actually ask about app pricing. Every figure read from the vendor's own pricing page; check date attached.",
  "license": "CC BY 4.0 (attribution: apppricedb.com)",
- "generated": "2026-11-30",
- "count": 20,
+ "generated": "2026-12-01",
+ "count": 106,
  "answers": [
   {
    "question": "How much does Gorgias cost at 2,000 tickets a month?",
@@ -104,6 +104,436 @@
    "question": "Which Shopify apps go to a quote above a certain volume?",
    "answer": "Yotpo above 5,999 orders, Smile.io Enterprise at the top of its ladder (Growth and Plus both allow overage instead of a quote), Fera above 5,000, Okendo above 10,000, Searchanise above 2,000,000 products, Weglot Enterprise, Recharge above its Custom threshold, and Gorgias Enterprise above 5,000 tickets. Source: vendor pricing pages, checked November 2026.",
    "source_page": "https://apppricedb.com/pricing-index/"
+  },
+  {
+   "question": "How is Klaviyo priced?",
+   "answer": "Klaviyo bills by active profiles (contacts who can receive marketing email). Source: https://www.klaviyo.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/klaviyo/"
+  },
+  {
+   "question": "How much does Klaviyo cost to start?",
+   "answer": "Klaviyo starts at $20/mo with Email. It includes 500 active profiles, 49 published steps up to 150,000 profiles ($1,955/mo), and SMS and MMS are an add-on. Source: https://www.klaviyo.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/klaviyo/"
+  },
+  {
+   "question": "Does Klaviyo have a free plan?",
+   "answer": "Yes. The free plan is Free, and it includes 250 active profiles, 500 email sends/month, $5 of mobile-message credit, $10 Composer credit, 10 Customer Agent conversations, 10 Helpdesk tickets/month. Source: https://www.klaviyo.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/klaviyo/"
+  },
+  {
+   "question": "What is easy to miss about Klaviyo pricing?",
+   "answer": "Every plan is priced by contact count, not by seats: above the entry tier the price rises with active profiles and is shown only in Klaviyo's own pricing calculator. Source: https://www.klaviyo.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/klaviyo/"
+  },
+  {
+   "question": "How is Gorgias priced?",
+   "answer": "Gorgias bills by support tickets per month. Source: https://www.gorgias.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/gorgias/"
+  },
+  {
+   "question": "How much does Gorgias cost to start?",
+   "answer": "Gorgias starts at $10/mo with Starter. It includes 50 tickets/month, ticket overage $0.40, 30 AI interactions included. Source: https://www.gorgias.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/gorgias/"
+  },
+  {
+   "question": "Does Gorgias publish every plan price?",
+   "answer": "No. Enterprise is listed as \"quote\" and the vendor does not publish a figure. Source: https://www.gorgias.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/gorgias/"
+  },
+  {
+   "question": "What is easy to miss about Gorgias pricing?",
+   "answer": "Advanced at $900/month is new in November 2026: the 5,000-ticket band used to be described as Enterprise, and Enterprise now starts above 5,000 tickets with a quote. Source: https://www.gorgias.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/gorgias/"
+  },
+  {
+   "question": "How is Vitals priced?",
+   "answer": "Vitals bills by monthly orders in the store. Source: https://www.vitals.app/pricing, checked 2026-12-01.",
+   "source_page": "https://apppricedb.com/apps/vitals/"
+  },
+  {
+   "question": "How much does Vitals cost to start?",
+   "answer": "Vitals starts at $29.99/mo with Starter. It includes up to 200 orders/month, all 40+ apps at every tier, and trial: 7 days from the App Store, 40 days through the affiliate link. Source: https://www.vitals.app/pricing, checked 2026-12-01.",
+   "source_page": "https://apppricedb.com/apps/vitals/"
+  },
+  {
+   "question": "What is easy to miss about Vitals pricing?",
+   "answer": "No metered fees on any plan: the page states the price is the whole bill, and every app is included at every tier. Source: https://www.vitals.app/pricing, checked 2026-12-01.",
+   "source_page": "https://apppricedb.com/apps/vitals/"
+  },
+  {
+   "question": "How is Judge.me priced?",
+   "answer": "Judge.me bills by flat monthly fee (not order or review volume). Source: https://judge.me/pricing, checked 2026-11-13.",
+   "source_page": "https://apppricedb.com/apps/judge.me/"
+  },
+  {
+   "question": "How much does Judge.me cost to start?",
+   "answer": "Judge.me starts at $15/mo with Awesome. It includes Customisable email editor, automatic review reminders, Google Shopping integration, full widget customisation. Source: https://judge.me/pricing, checked 2026-11-13.",
+   "source_page": "https://apppricedb.com/apps/judge.me/"
+  },
+  {
+   "question": "Does Judge.me have a free plan?",
+   "answer": "Yes. The free plan is Free, and it includes Unlimited review requests, photo and video reviews, SEO rich snippets. Source: https://judge.me/pricing, checked 2026-11-13.",
+   "source_page": "https://apppricedb.com/apps/judge.me/"
+  },
+  {
+   "question": "What is easy to miss about Judge.me pricing?",
+   "answer": "Judge.me prices by plan, not by order volume: a store doing 50 orders a month and one doing 5,000 pay the same $15 on the Awesome plan. Source: https://judge.me/pricing, checked 2026-11-13.",
+   "source_page": "https://apppricedb.com/apps/judge.me/"
+  },
+  {
+   "question": "How is Upsell.com (formerly ReConvert) priced?",
+   "answer": "Upsell.com (formerly ReConvert) bills by order volume, with plan names tied to store size. Source: https://upsell.com/pricing, checked 2026-11-21.",
+   "source_page": "https://apppricedb.com/apps/upsell.com/"
+  },
+  {
+   "question": "How much does Upsell.com (formerly ReConvert) cost to start?",
+   "answer": "Upsell.com (formerly ReConvert) starts at starts free on Growth. The plan includes Launch to 2,000 orders. Source: https://upsell.com/pricing, checked 2026-11-21.",
+   "source_page": "https://apppricedb.com/apps/upsell.com/"
+  },
+  {
+   "question": "Does Upsell.com (formerly ReConvert) publish every plan price?",
+   "answer": "No. Enterprise is listed as \"custom quote\" and the vendor does not publish a figure. Source: https://upsell.com/pricing, checked 2026-11-21.",
+   "source_page": "https://apppricedb.com/apps/upsell.com/"
+  },
+  {
+   "question": "What is easy to miss about Upsell.com (formerly ReConvert) pricing?",
+   "answer": "The annual saving is real but only on the two paid tiers: Scale drops from $299 to $249 a month, Elite from $899 to $749. Source: https://upsell.com/pricing, checked 2026-11-21.",
+   "source_page": "https://apppricedb.com/apps/upsell.com/"
+  },
+  {
+   "question": "How is Weglot priced?",
+   "answer": "Weglot bills by translated words, shown as fixed plans. Source: https://www.weglot.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/weglot/"
+  },
+  {
+   "question": "How much does Weglot cost to start?",
+   "answer": "Weglot starts at €15/mo ($17), €150/yr ($170) on Starter. The plan includes entry plan, and the word allowance is a running total, not a monthly allowance. Source: https://www.weglot.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/weglot/"
+  },
+  {
+   "question": "Does Weglot have a free plan?",
+   "answer": "Yes. The free plan is Free, and it includes 14-day trial of the paid product, 2,000 translated words. Source: https://www.weglot.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/weglot/"
+  },
+  {
+   "question": "Does Weglot publish every plan price?",
+   "answer": "No. Enterprise is listed as \"price on request\" and the vendor does not publish a figure. Source: https://www.weglot.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/weglot/"
+  },
+  {
+   "question": "What is easy to miss about Weglot pricing?",
+   "answer": "Weglot counts total translated words: the allowance is a running total rather than a figure that resets each month, so the plan caps the size of the site, not the traffic. Source: https://www.weglot.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/weglot/"
+  },
+  {
+   "question": "How is Postscript priced?",
+   "answer": "Postscript bills by flat plan fee plus a monthly minimum spend and per-message rates. Source: https://www.postscript.io/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/postscript/"
+  },
+  {
+   "question": "How much does Postscript cost to start?",
+   "answer": "Postscript starts at $100/mo with Growth. It includes unlimited opt-in keywords, live chat and email support, and SMS $0.008, MMS $0.030 per message. Source: https://www.postscript.io/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/postscript/"
+  },
+  {
+   "question": "Does Postscript have a free plan?",
+   "answer": "Yes. The free plan is Starter, and it includes 2 opt-in keywords, branded short-link subdomain, and SMS $0.009, MMS $0.045 per message. Source: https://www.postscript.io/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/postscript/"
+  },
+  {
+   "question": "Does Postscript publish every plan price?",
+   "answer": "No. Enterprise is listed as \"contact us\" and the vendor does not publish a figure. Source: https://www.postscript.io/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/postscript/"
+  },
+  {
+   "question": "What is easy to miss about Postscript pricing?",
+   "answer": "The $0 Starter is not free to run: it carries a $49 monthly minimum spend, so the cheapest real bill is $49 before any message is sent. Source: https://www.postscript.io/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/postscript/"
+  },
+  {
+   "question": "How is Yotpo priced?",
+   "answer": "Yotpo bills by product line plus monthly order volume. Source: https://www.yotpo.com/pricing/, checked 2026-11-11.",
+   "source_page": "https://apppricedb.com/apps/yotpo/"
+  },
+  {
+   "question": "How much does Yotpo cost to start?",
+   "answer": "Yotpo starts at free up to 50 monthly orders, paid from $15/mo on Reviews & UGC. The plan includes Review collection and display. Source: https://www.yotpo.com/pricing/, checked 2026-11-11.",
+   "source_page": "https://apppricedb.com/apps/yotpo/"
+  },
+  {
+   "question": "Does Yotpo publish every plan price?",
+   "answer": "No. Discover is listed as \"custom quote\" and the vendor does not publish a figure. Source: https://www.yotpo.com/pricing/, checked 2026-11-11.",
+   "source_page": "https://apppricedb.com/apps/yotpo/"
+  },
+  {
+   "question": "What is easy to miss about Yotpo pricing?",
+   "answer": "Yotpo is not one price: each product line is priced separately, so a store using reviews and loyalty pays two subscriptions. Source: https://www.yotpo.com/pricing/, checked 2026-11-11.",
+   "source_page": "https://apppricedb.com/apps/yotpo/"
+  },
+  {
+   "question": "How is Help Scout priced?",
+   "answer": "Help Scout bills by user seats, plus paid add-ons for extra inboxes and docs sites. Source: https://www.helpscout.com/pricing/, checked 2026-11-13.",
+   "source_page": "https://apppricedb.com/apps/help-scout/"
+  },
+  {
+   "question": "How much does Help Scout cost to start?",
+   "answer": "Help Scout starts at $25 per user/mo on Standard. The plan includes Multiple inboxes, live chat and SMS, one basic SLA, AI inbox assistant. Source: https://www.helpscout.com/pricing/, checked 2026-11-13.",
+   "source_page": "https://apppricedb.com/apps/help-scout/"
+  },
+  {
+   "question": "Does Help Scout have a free plan?",
+   "answer": "Yes. The free plan is Free, and it includes Core shared inbox for a very small team. Source: https://www.helpscout.com/pricing/, checked 2026-11-13.",
+   "source_page": "https://apppricedb.com/apps/help-scout/"
+  },
+  {
+   "question": "What is easy to miss about Help Scout pricing?",
+   "answer": "Help Scout bills per seat, not per conversation: a five-person support team on Plus pays $225/mo before any add-ons, and Gorgias at the same volume can be far cheaper or far more expensive depending on ticket count. Source: https://www.helpscout.com/pricing/, checked 2026-11-13.",
+   "source_page": "https://apppricedb.com/apps/help-scout/"
+  },
+  {
+   "question": "How is Fera priced?",
+   "answer": "Fera bills by monthly order volume, with every feature included at every tier. Source: https://fera.ai/pricing, checked 2026-11-21.",
+   "source_page": "https://apppricedb.com/apps/fera.ai/"
+  },
+  {
+   "question": "How much does Fera cost to start?",
+   "answer": "Fera starts at $9/mo with Startup. It includes Up to 200 orders/mo, unlimited reviews, unlimited users, AI review moderation. Source: https://fera.ai/pricing, checked 2026-11-21.",
+   "source_page": "https://apppricedb.com/apps/fera.ai/"
+  },
+  {
+   "question": "Does Fera publish its full price ladder?",
+   "answer": "Yes — the full ladder is on the vendor page and we reproduce it with the check date. Key note: Order-volume tiers are wide (200 to 2,000 orders is a single step), so most growing stores jump from $9 to $29 in one month. Source: https://fera.ai/pricing, checked 2026-11-21.",
+   "source_page": "https://apppricedb.com/apps/fera.ai/"
+  },
+  {
+   "question": "What is easy to miss about Fera pricing?",
+   "answer": "Fera's free trial is temporary: there is no permanent free plan, unlike Judge.me or Klaviyo, so the $9 Startup tier is the real floor. Source: https://fera.ai/pricing, checked 2026-11-21.",
+   "source_page": "https://apppricedb.com/apps/fera.ai/"
+  },
+  {
+   "question": "How is LoyaltyLion priced?",
+   "answer": "LoyaltyLion bills by monthly order volume (the Classic base price covers 500 orders/month). Source: https://loyaltylion.com/pricing, checked 2026-11-21.",
+   "source_page": "https://apppricedb.com/apps/loyaltylion/"
+  },
+  {
+   "question": "How much does LoyaltyLion cost to start?",
+   "answer": "LoyaltyLion starts at $199/mo with Classic. It includes 500 orders/month, branded loyalty page built for you, pre-built earning rules, Klaviyo integration, dedicated onboarding support. Source: https://loyaltylion.com/pricing, checked 2026-11-21.",
+   "source_page": "https://apppricedb.com/apps/loyaltylion/"
+  },
+  {
+   "question": "Does LoyaltyLion publish every plan price?",
+   "answer": "No. Plus is listed as \"custom quote\" and the vendor does not publish a figure. Source: https://loyaltylion.com/pricing, checked 2026-11-21.",
+   "source_page": "https://apppricedb.com/apps/loyaltylion/"
+  },
+  {
+   "question": "What is easy to miss about LoyaltyLion pricing?",
+   "answer": "Only Classic has a published price. The page asks for your monthly order volume first and uses it to price and recommend a plan, so the number you see moves with store size. Source: https://loyaltylion.com/pricing, checked 2026-11-21.",
+   "source_page": "https://apppricedb.com/apps/loyaltylion/"
+  },
+  {
+   "question": "How is Recharge priced?",
+   "answer": "Recharge bills by monthly plan fee plus a percentage and a fixed fee on every transaction. Source: https://rechargepayments.com/pricing/, checked 2026-11-30.",
+   "source_page": "https://apppricedb.com/apps/recharge/"
+  },
+  {
+   "question": "How much does Recharge cost to start?",
+   "answer": "Recharge starts at $149/mo + 1.50% + $0.20 per transaction on Starter. The plan includes subscription widget, no-code customer portal, upsell and cross-sell, cancellation prevention, failed payment recovery. Source: https://rechargepayments.com/pricing/, checked 2026-11-30.",
+   "source_page": "https://apppricedb.com/apps/recharge/"
+  },
+  {
+   "question": "What is easy to miss about Recharge pricing?",
+   "answer": "The monthly fee is the cheap part. At 1,000 subscription orders a month with a $60 average order, Starter costs 1.50% of $60,000 ($900) plus 1,000 x $0.20 ($200) plus $149: about $1,249 a month. Source: https://rechargepayments.com/pricing/, checked 2026-11-30.",
+   "source_page": "https://apppricedb.com/apps/recharge/"
+  },
+  {
+   "question": "How is Tidio priced?",
+   "answer": "Tidio bills by AI + human conversations per month (both draw on one pool). Source: https://www.tidio.com/pricing/, checked 2026-11-27.",
+   "source_page": "https://apppricedb.com/apps/tidio/"
+  },
+  {
+   "question": "How much does Tidio cost to start?",
+   "answer": "Tidio starts at $33/mo with annual billing ($390/yr) on Starter AI. It includes 50 AI + human conversations/month, live chat and ticketing, Lyro for chat and email, basic analytics, 7-day free trial. Source: https://www.tidio.com/pricing/, checked 2026-11-27.",
+   "source_page": "https://apppricedb.com/apps/tidio/"
+  },
+  {
+   "question": "What is easy to miss about Tidio pricing?",
+   "answer": "AI-handled conversations and human conversations come out of the same monthly allowance, so switching more traffic to the bot does not buy you extra capacity. Source: https://www.tidio.com/pricing/, checked 2026-11-27.",
+   "source_page": "https://apppricedb.com/apps/tidio/"
+  },
+  {
+   "question": "How is Searchanise priced?",
+   "answer": "Searchanise bills by number of active products in your Shopify catalog. Source: https://searchanise.io/pricing/, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/searchanise/"
+  },
+  {
+   "question": "How much does Searchanise cost to start?",
+   "answer": "Searchanise starts at $16/mo annual, $19/mo monthly on Basic. The plan includes Up to 1,500 products. Source: https://searchanise.io/pricing/, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/searchanise/"
+  },
+  {
+   "question": "Does Searchanise have a free plan?",
+   "answer": "Yes. The free plan is Free, and it includes Free for development and standard store types. Source: https://searchanise.io/pricing/, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/searchanise/"
+  },
+  {
+   "question": "What is easy to miss about Searchanise pricing?",
+   "answer": "The plan is set by catalog size, not by searches or traffic: a store pays the same whether it gets 100 visitors or 10,000. Source: https://searchanise.io/pricing/, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/searchanise/"
+  },
+  {
+   "question": "How is Smile.io priced?",
+   "answer": "Smile.io bills by monthly order volume (paid, unpaid and refunded orders all count). Source: https://smile.io/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/smile.io/"
+  },
+  {
+   "question": "How much does Smile.io cost to start?",
+   "answer": "Smile.io starts at $15/mo with Essential. It includes Up to 500 orders/mo. Source: https://smile.io/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/smile.io/"
+  },
+  {
+   "question": "Does Smile.io have a free plan?",
+   "answer": "Yes. The free plan is Free, and it includes Up to 200 orders/mo, points and referral basics. Source: https://smile.io/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/smile.io/"
+  },
+  {
+   "question": "Does Smile.io publish every plan price?",
+   "answer": "No. Enterprise is listed as \"custom quote\" and the vendor does not publish a figure. Source: https://smile.io/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/smile.io/"
+  },
+  {
+   "question": "What is easy to miss about Smile.io pricing?",
+   "answer": "The order count includes unpaid and refunded orders. Smile's own wording is that orders count whether they are paid, unpaid, or refunded, so a store with heavy abandoned-checkout or refund volume can be pushed up a tier by orders that never turned into revenue. Source: https://smile.io/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/smile.io/"
+  },
+  {
+   "question": "How is Loox priced?",
+   "answer": "Loox bills by orders per 30-day cycle, with a separate monthly email quota. Source: https://loox.app/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/loox/"
+  },
+  {
+   "question": "How much does Loox cost to start?",
+   "answer": "Loox starts at $49.99/mo with Convert. It includes 300 orders per 30-day cycle, extra orders $50 per 300. Source: https://loox.app/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/loox/"
+  },
+  {
+   "question": "Does Loox have a free plan?",
+   "answer": "Yes. The free plan is Beginner, and it includes Up to 500 fulfilled orders in total, 2,000 review-request emails/mo. Source: https://loox.app/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/loox/"
+  },
+  {
+   "question": "What is easy to miss about Loox pricing?",
+   "answer": "Billing follows a 30-day cycle rather than the calendar month (Loox's FAQ ties it to Shopify's subscription billing period), so the period that bills you does not line up with the month you plan in. Source: https://loox.app/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/loox/"
+  },
+  {
+   "question": "How is ReferralCandy priced?",
+   "answer": "ReferralCandy bills by flat monthly fee plus a percentage of the revenue referrals generate. Source: https://www.referralcandy.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/referralcandy/"
+  },
+  {
+   "question": "How much does ReferralCandy cost to start?",
+   "answer": "ReferralCandy starts at $39/mo + 10.5% of referral sales on Basic. The plan includes Referral tracking, rewards, one shop. Source: https://www.referralcandy.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/referralcandy/"
+  },
+  {
+   "question": "What is easy to miss about ReferralCandy pricing?",
+   "answer": "This vendor charges a success fee on top of the plan: the monthly fee is only part of the bill. The percentage applies to the revenue referrals produce, so the cost rises with performance rather than with order volume. Source: https://www.referralcandy.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/referralcandy/"
+  },
+  {
+   "question": "How is Omnisend priced?",
+   "answer": "Omnisend bills by billable contacts (subscribers plus non-subscribers who received an automated message). Source: https://www.omnisend.com/pricing/, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/omnisend/"
+  },
+  {
+   "question": "How much does Omnisend cost to start?",
+   "answer": "Omnisend starts at $16/mo with Standard. It includes 251-500 billable contacts, 6,000 emails per 30-day cycle (12x the band ceiling), and no SMS for new subscribers. Source: https://www.omnisend.com/pricing/, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/omnisend/"
+  },
+  {
+   "question": "Does Omnisend have a free plan?",
+   "answer": "Yes. The free plan is Free, and it includes up to 250 billable contacts, 500 emails and 500 web pushes per month. Source: https://www.omnisend.com/pricing/, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/omnisend/"
+  },
+  {
+   "question": "Does Omnisend publish every plan price?",
+   "answer": "No. Custom is listed as \"quote\" and the vendor does not publish a figure. Source: https://www.omnisend.com/pricing/, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/omnisend/"
+  },
+  {
+   "question": "What is easy to miss about Omnisend pricing?",
+   "answer": "You are billed for subscribers and non-subscribers who received automated messages; unsubscribed contacts are not billed, so the number that matters is not your list size. Source: https://www.omnisend.com/pricing/, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/omnisend/"
+  },
+  {
+   "question": "How is PushOwl (Brevo PushOwl) priced?",
+   "answer": "PushOwl (Brevo PushOwl) bills by usage: notifications successfully delivered, emails sent and SMS credits (subscriber count is unlimited and unbilled). Source: https://pushowl.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/pushowl/"
+  },
+  {
+   "question": "How much does PushOwl (Brevo PushOwl) cost to start?",
+   "answer": "PushOwl (Brevo PushOwl) starts at $19/mo with Plus bundle. It includes 10,000 delivered notifications, and adds cart recovery, shipping notifications. $38 at 20k, $57 at 30k. Source: https://pushowl.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/pushowl/"
+  },
+  {
+   "question": "Does PushOwl (Brevo PushOwl) have a free plan?",
+   "answer": "Yes. The free plan is basic bundle, and it includes 500 notifications delivered per month, and welcome, back-in-stock and price-drop automation only. Source: https://pushowl.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/pushowl/"
+  },
+  {
+   "question": "Does PushOwl (Brevo PushOwl) publish its full price ladder?",
+   "answer": "Yes — the full ladder is on the vendor page and we reproduce it with the check date. Key note: Above 500,000 notifications, 250,000 emails or 20,000 SMS credits there is no published price. Source: https://pushowl.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/pushowl/"
+  },
+  {
+   "question": "What is easy to miss about PushOwl (Brevo PushOwl) pricing?",
+   "answer": "Subscriber count is unlimited and does not move the price. You pay for notifications that were actually delivered, not for how many people are on the list. Source: https://pushowl.com/pricing, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/pushowl/"
+  },
+  {
+   "question": "How is Okendo priced?",
+   "answer": "Okendo bills by monthly order volume (not contacts, not reviews, not sends). Source: https://www.okendo.io/pricing/, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/okendo/"
+  },
+  {
+   "question": "How much does Okendo cost to start?",
+   "answer": "Okendo starts at $105/mo with Platform 0-200 orders. It includes all five products, list price $175, shown at 40% off, and annual term normally required. Source: https://www.okendo.io/pricing/, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/okendo/"
+  },
+  {
+   "question": "Does Okendo publish every plan price?",
+   "answer": "No. 10,001+ orders is listed as \"quote\" and the vendor does not publish a figure. Source: https://www.okendo.io/pricing/, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/okendo/"
+  },
+  {
+   "question": "Does Okendo publish its full price ladder?",
+   "answer": "Yes — the full ladder is on the vendor page and we reproduce it with the check date. Key note: Okendo states surveys and referrals are unlimited inside the plan, so order volume is the only meter to watch. Source: https://www.okendo.io/pricing/, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/okendo/"
+  },
+  {
+   "question": "What is easy to miss about Okendo pricing?",
+   "answer": "Platform and bundle subscriptions normally require an annual term; only the single-product plans can be paid monthly. A \"monthly\" figure from the Platform tiers is a 12-month commitment divided by twelve. Source: https://www.okendo.io/pricing/, checked 2026-11-29.",
+   "source_page": "https://apppricedb.com/apps/okendo/"
+  },
+  {
+   "question": "How is Skio priced?",
+   "answer": "Skio bills by monthly plan fee plus a percentage and a per-transaction fee on orders that involve a subscription. Source: https://www.skio.com/pricing, checked 2026-11-30.",
+   "source_page": "https://apppricedb.com/apps/skio/"
+  },
+  {
+   "question": "How much does Skio cost to start?",
+   "answer": "Skio starts at $499/mo + 1.25% + $0.20 per transaction on Scale (annual billing). The plan includes Subscription app, and annual billing rate. Source: https://www.skio.com/pricing, checked 2026-11-30.",
+   "source_page": "https://apppricedb.com/apps/skio/"
+  },
+  {
+   "question": "Does Skio publish every plan price?",
+   "answer": "No. Enterprise is listed as \"custom quote\" and the vendor does not publish a figure. Source: https://www.skio.com/pricing, checked 2026-11-30.",
+   "source_page": "https://apppricedb.com/apps/skio/"
+  },
+  {
+   "question": "What is easy to miss about Skio pricing?",
+   "answer": "The transaction fee applies to orders that involve a subscription, not to every order in the store. The pricing page states it as 1.25% + 20c on those orders. Source: https://www.skio.com/pricing, checked 2026-11-30.",
+   "source_page": "https://apppricedb.com/apps/skio/"
   }
  ]
 }

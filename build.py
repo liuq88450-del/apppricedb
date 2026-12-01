@@ -908,7 +908,7 @@ _ans_body = f"""<script type="application/ld+json">{_jsonlm.dumps(_ans_ld, ensur
 <p>If you have a specific store in mind, the <a href="../calculator/">calculator</a> computes the bill from your own volume. If the question is about whether a charge is valid, start with <a href="../overcharged/">the five-minute check</a>.</p>
 <p class="muted">Answers checked November 2026. Found one that no longer matches the vendor page? The <a href="../corrections/">corrections log</a> records every fix, including our own errors.</p>"""
 page("answers/index.html",
-     "Shopify app pricing: answers to the 20 questions merchants ask",
+     "Shopify app pricing: answers to the questions merchants ask",
      "Twenty dated answers to the questions Shopify merchants actually ask about app pricing: per-app cost at a given volume, which meter drives the bill, and what happens after you cancel.",
      _ans_body, "../")
 
