@@ -328,7 +328,7 @@ changelog_body = """<h1>Changelog</h1>
 </ul>
 <h2>2026-11-06</h2>
 <ul>
-<li><b>Klaviyo</b> — verified three tiers: Free $0, Email from $20/mo, and (until Nov 2026) Email + SMS from $35/mo.</li>
+<li><b>Klaviyo</b> — verified: Free $0, Email from $20/mo, Marketing from $25/mo (both at 500 profiles), and the $35 Email + SMS plan that ran until Nov 2026, now retired.</li>
 <li><b>Gorgias</b> — verified four tiers ($10 / $60 / $360 / custom), ticket overage $0.40 and $0.36, AI interactions $0.90–$1.00 each.</li>
 <li><b>Vitals</b> — verified four order-volume tiers ($29.99 / $79 / $179 / $299).</li>
 <li><b>Judge.me</b> — verified flat pricing: Free $0, Awesome $15/mo, no volume tiers.</li>
@@ -926,17 +926,17 @@ page("guides/app-audit-checklist/index.html", "How to audit a Shopify app bill: 
 # --- all-in-one vs single-purpose guide ---
 aio_rows = [
  ("Vitals", "40+ bundled apps", "$29.99 at up to 200 orders", "$79 at 201–1,000 orders", "One bill, one vendor, shallower depth per feature"),
- ("Four single-purpose apps", "Klaviyo + Judge.me + Gorgias + Weglot", "$62 at entry tiers", "$62 until you outgrow a tier", "Deeper features, four bills, four renewals"),
+ ("Four single-purpose apps", "Klaviyo + Judge.me + Gorgias + Weglot", "$62 at entry tiers (Gorgias Starter includes 50 tickets)", "$112 once tickets pass 50 (Gorgias moves to Basic $60)", "Deeper features, four bills, four renewals"),
 ]
 aio_table = "".join(f"<tr><td><strong>{a}</strong></td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td></tr>" for a,b,c,d,e in aio_rows)
 aio_body = f"""<h1>All-in-one app vs four single-purpose apps: which costs less</h1>
 <p class="lede">A bundle looks cheaper per feature and is not a replacement for deep tools. The honest comparison is total bill against total capability, at your order volume.</p>
-<div class="verified">Prices checked {checked}: Vitals $29.99 (up to 200 orders) / $79 (201–1,000); Klaviyo Email from $20, Judge.me $15, Gorgias Starter $10, Weglot Starter $17. Entry tiers only — every line in the right column rises with volume or contacts.</div>
+<div class="verified">Prices checked {checked}: Vitals $29.99 (up to 200 orders) / $79 (201–1,000); Klaviyo Email from $20, Judge.me $15, Gorgias Starter $10 (50 tickets, $0.40 overage), Weglot Starter $17. Entry tiers only — every line in the right column rises with volume, contacts or tickets.</div>
 <table><thead><tr><th>Option</th><th>What you get</th><th>Entry volume</th><th>At 1,000 orders</th><th>Trade-off</th></tr></thead><tbody>{aio_table}</tbody></table>
 <h2>The arithmetic</h2>
 <ul>
 <li>At under 200 orders a month, Vitals at $29.99 is less than half the $62 of four single-purpose entry plans. That is a real saving and the reason bundles sell.</li>
-<li>At 201–1,000 orders the two lines are $79 against $62 — the bundle is now more expensive than the four apps, because the single-purpose entry tiers have not moved yet.</li>
+<li>At 201–1,000 orders the two lines are $79 against $62 — but only while monthly support tickets stay under 50. Gorgias Starter includes 50 tickets and charges $0.40 each above that, so a store at 1,000 orders that opens 300 tickets pays $60 on Gorgias (Basic) and the stack becomes $112, not $62. Ticket volume, not order volume, is what moves that line.</li>
 <li>The bundle covers many jobs shallowly; email deliverability, helpdesk automation and translation quality are where single-purpose tools earn their extra cost. If a store leans on any one of those, the bundle is the expensive choice even when the invoice is smaller.</li>
 <li>Compare like for like: price the bundle against the sum of the apps it actually replaces, not against one app, and price the single-purpose stack at the tiers your real volume puts you in.</li>
 </ul>
@@ -1060,7 +1060,7 @@ _plus_body = f"""<h1>What Shopify apps cost at Shopify Plus volume</h1>
 </tbody></table>
 <h2>What this tells you at Plus volume</h2>
 <ul>
-<li><strong>Two apps do not charge more for being big.</strong> Judge.me stays at $15 at every volume. Vitals' top published band starts at 5,001 orders and the page shows no band above it, so its listed price stays $299. A store doing 25,000 orders pays the same $314 for both as a store doing 5,000.</li>
+<li><strong>Two apps do not charge more for being big.</strong> Judge.me stays at $15 at every volume. Vitals' top published band starts at 5,001 orders and the page shows no band above it, so its listed price stays $299. A store doing 25,000 orders pays $314 for the two together, the same as one doing 5,001; the line only moves once, when Vitals crosses into its 5,001+ band and goes from $179 to $299.</li>
 <li><strong>LoyaltyLion is the one that keeps climbing, and it climbed past Vitals.</strong> Its $199 covers 500 orders and each additional block of up to 500 orders adds $50, so at 25,000 orders it is $2,649 against Vitals' $299: the same order count, $2,350 a month apart.</li>
 <li><strong>Half the market goes quiet exactly where Plus stores live.</strong> Yotpo, Smile.io and Fera all publish prices up to a band that ends between 5,000 and 7,500 orders, and above that band the page says quote. It is not that they have no published price: it is that the published ladder ends where Plus volume begins.</li>
 <li><strong>Being at Plus volume changes which app is cheap, not just how much it costs.</strong> At 500 orders Judge.me ($15) and Fera ($29) are the cheap ones and Vitals ($79) looks expensive. At 25,000 orders only Vitals still has a published price ($299); Yotpo, Smile.io and Fera are quote-only, so no comparison is possible at that volume.</li>
@@ -1197,7 +1197,7 @@ _ok_body = f"""<h1>Okendo cost by monthly order volume</h1>
 <p class="muted">The yearly column is arithmetic on the discounted figure, not a published annual price: Okendo's FAQ says Platform and bundle subscriptions normally require an annual term, so if that is how the discount is earned, the commitment is twelve times the per-month figure. Okendo's page shows the discount without stating the term, so treat the yearly column as the cost if you sign for a year.</p>
 <h2>What this tells you</h2>
 <ul>
-<li><strong>Buying all five products when you need one is the expensive mistake.</strong> At up to 200 orders a month, Reviews alone is $19 and the Platform is $105 — 5.5 times the price for products the store may never switch on. At 201-1,500 orders it is $119 against $417, a $298 monthly gap, or $3,576 a year.</li>
+<li><strong>Buying all five products when you need one is the expensive mistake.</strong> At up to 200 orders a month, Reviews alone is $19 and the Platform is $105 — 5.5 times the price for products the store may never switch on. At 201-1,500 orders it is $119 against $417, a $298 monthly gap, or $3,576 over twelve months if you keep both that long (the $417 is Platform's annual-billing rate; the $119 is the monthly single-product price).</li>
 <li><strong>One order over a boundary costs a lot.</strong> 200 orders a month means Reviews at $19; 201 orders means $119. The bands are wide, so the cost of growth arrives in steps, not gradually.</li>
 <li><strong>The bundle discount is real and rounds to 30%.</strong> At 201-1,500 orders the three single products cost ${_by['Reviews']['b1']:,.0f} + ${_by['Referrals']['b1']:,.0f} + ${_by['Surveys']['b1']:,.0f} = ${_sum0:,.0f}; the bundle for the same three is ${_b0['b1']:,.0f}, which is 30.0% less. Every bundle is 30.0% less at the three higher bands; in the 0-200 band rounding makes it 29.8-29.9%, because three $19 products sum to $57 and the bundle is $40.</li>
 <li><strong>Annual terms change the comparison.</strong> Platform and bundles are normally annual; single products can be monthly. A store comparing $417 a month with $119 a month is comparing a 12-month commitment with a cancellable plan, so the honest comparison is $5,004 against $1,428 a year.</li>
@@ -1542,7 +1542,7 @@ td_faq_script = f'<script type="application/ld+json">{_j.dumps(td_faq_ld, ensure
 
 td_body = td_faq_script + f"""<h1>Tidio cost at every conversation quota: AI versus human agents</h1>
 <p class="lede">Tidio hides its prices behind a quota slider, one combination at a time. Here is the whole grid: seven quotas, both modes, monthly and annual billing, on one page.</p>
-<div class="verified">Read from <a href="https://www.tidio.com/pricing/" rel="nofollow noopener" target="_blank">tidio.com/pricing</a> on {checked}. Monthly billing is the per-month price; the annual column is the same plan billed yearly, which Tidio prices at ten months (two months free). We checked these figures against the two prices the page shows without any clicking: 50 AI conversations displays $33/mo billed annually ($390/yr) and 100 displays $63/mo billed annually ($750/yr). Nothing below is estimated.</div>
+<div class="verified">Read from <a href="https://www.tidio.com/pricing/" rel="nofollow noopener" target="_blank">tidio.com/pricing</a> on {checked}. Monthly billing is the per-month price; the annual column is the same plan billed yearly, which Tidio prices at ten months (two months free). We checked these figures against the two prices the page shows without any clicking: 50 AI conversations displays $33/mo billed annually ($390/yr) and 100 displays $63/mo billed annually ($750/yr). Those monthly figures are Tidio's own rounding of ten-months pricing ($390 is $32.50 a month, $750 is $62.50); the yearly total is the number we use. Nothing below is estimated.</div>
 <h2>The grid</h2>
 <table><thead><tr><th>Conversations / month</th><th>With Lyro AI (monthly)</th><th>With Lyro AI (annual, per month)</th><th>Human only (monthly)</th><th>Human only (annual, per month)</th><th>AI costs</th></tr></thead><tbody>
 {td_ladder}
@@ -1652,7 +1652,7 @@ ps_body = ps_script + f"""<h1>Postscript cost at 1,000 to 500,000 texts a month<
 <ul>
 <li><strong>Starter to Growth: 100,000 texts a month.</strong> Growth costs $100 more per month but saves $0.001 per message. $100 / $0.001 = 100,000 messages before the lower rate repays the fee.</li>
 <li><strong>Growth to Professional: 400,000 texts a month.</strong> $400 more per month at $0.001 saved per message.</li>
-<li><strong>Below ~5,400 texts the Starter minimum is dead money.</strong> 5,400 x $0.009 is $48.60, so anything under that pays the $49 floor anyway. At 1,000 texts the real cost is $53: the floor plus carrier fees, not $9.</li>
+<li><strong>Below ~5,400 texts the Starter minimum is dead money.</strong> 5,400 x $0.009 is $48.60, so anything under that pays the $49 floor anyway. At 1,000 texts the real cost is $53.35: the $49 floor plus $4.35 of carrier fees, not $9.</li>
 </ul>
 <p>This is the opposite of most SaaS pricing, where the bigger plan is cheaper from a low volume. Here the entry plan has no fee at all, so it stays cheapest for a long way up, and the discounts only start to matter at six-figure sending.</p>
 <h2>What the per-message rate hides</h2>
@@ -2124,7 +2124,7 @@ __ROWS__
 <h2>The answer, plainly</h2>
 <ul>
 <li><strong>200 orders or fewer:</strong> Fera at $9 is the only one that beats Judge.me's $15. That is the one window where Judge.me is not the cheapest on price.</li>
-<li><strong>200 to 5,000 orders:</strong> Judge.me at $15 flat wins by a wide margin. At 1,000 orders it is $15 against $29 (Fera) and $129 (Yotpo) &mdash; Yotpo costs 8.6 times more.</li>
+<li><strong>201 to 5,000 orders:</strong> Judge.me at $15 flat wins by a wide margin (at exactly 200 orders Fera is still $9, so Judge.me only takes the lead once Fera steps up to $29). At 1,000 orders it is $15 against $29 (Fera) and $129 (Yotpo) &mdash; Yotpo costs 8.6 times more.</li>
 <li><strong>Above 5,000 orders:</strong> Yotpo's published bands stop at 5,999 and become a quote, while Judge.me stays at $15. On published prices the gap widens with volume; whether that matters depends on features this page does not compare.</li>
 </ul>
 <h2>Why the flat fee is the whole argument</h2>
