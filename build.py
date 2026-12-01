@@ -1727,7 +1727,7 @@ san_faq = [
     ("How much does Searchanise cost for 7,500 products?",
      "$39 per month billed monthly, or $33 if billed annually. That is the Essential tier, which covers up to 7,500 products."),
     ("Is Searchanise cheaper by the year?",
-     "Yes. Annual billing is roughly 16-17% below monthly on every paid tier: Basic $16 against $19, Essential $33 against $39, Advanced $74 against $89, Growth $116 against $139, Pro $174 against $209, Premium $291 against $349."),
+     "Yes. Annual billing is 15.4% to 16.9% below monthly depending on the tier, which Searchanise rounds to \"up to 17%\": Basic $16 against $19, Essential $33 against $39, Advanced $74 against $89, Growth $116 against $139, Pro $174 against $209, Premium $291 against $349."),
     ("Which Searchanise step is the worst value?",
      "Moving from 7,500 to 15,000 products. It adds $50 a month for 7,500 more products, about $6.67 per 1,000 more products, while the step below adds products at $3.33 per 1,000 and the step above at $3.33 as well."),
     ("Does Searchanise charge by products or by searches?",
