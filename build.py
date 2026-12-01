@@ -176,6 +176,11 @@ def page(path, title, desc, body, p="", read_date=None):
     PAGE_TITLES[path.replace("index.html", "").rstrip("/")] = title
     print("wrote", path)
 
+_GUIDE_FOR_APP = {}
+for _gpath, _links in GUIDE_APP_LINKS.items():
+    for _aslug, _n in _links:
+        _GUIDE_FOR_APP.setdefault(_aslug, []).append(_gpath.replace("index.html", ""))
+
 for slug, a in apps.items():
     p = "../../"
     rows = "\n".join(
@@ -203,6 +208,11 @@ for slug, a in apps.items():
         extra_link = f'<p>Order volume is the only meter, and one order over a band boundary is expensive. Every band, bundle and single product: <a href="{BASE}/guides/okendo-cost-by-orders/">Okendo cost by monthly order volume</a>.</p>'
     if slug == "tidio":
         extra_link = f'<p>The entry price above is only the 50-conversation case. Every quota, with AI and with human agents, is on one page: <a href="{BASE}/guides/tidio-cost-at-volume/">Tidio cost at every conversation quota</a>.</p>'
+    _bk = ""
+    _gs = _GUIDE_FOR_APP.get(slug, [])
+    if _gs:
+        _items = ", ".join(f'<a href="{p}{g}">{g.split("/")[-1].replace("-", " ")}</a>' for g in sorted(_gs)[:4])
+        _bk = f'<p class="muted">Checked in detail: {_items} &mdash; the full ladder or the worked comparison behind this page.</p>\n'
     lg = ledger.get(slug)
     record = ""
     if lg and lg["checks"] > 1:
@@ -221,7 +231,7 @@ for slug, a in apps.items():
 <ul>
 {notes}
 </ul>
-<h2>How to read this</h2>
+{_bk}<h2>How to read this</h2>
 <p>Start from the billing unit, not the headline price. If your store sits above the entry tier, the number that matters is the next tier up, which is why we publish the unit rather than a single "starting at" figure.</p>
 <p class="muted">Found an error? Send the vendor page showing the right figure. Our own mistakes are logged in the <a href="{p}corrections/">corrections log</a>.</p>"""
     page(f"apps/{slug}/index.html",
