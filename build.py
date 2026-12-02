@@ -2463,6 +2463,8 @@ console.log(data.apps.gorgias.checked, data.apps.gorgias.plans.length);</code></
 <li>Included allowances and overage rates are separate fields on purpose: the plan fee and the meter behind it are different facts.</li>
 <li>Dates are ISO 8601. A record without a checked date is a record you should not trust.</li>
 </ul>
+<h2>Put a table on your own site</h2>
+<p>There is a one-snippet widget that renders any app table from this data and keeps the checked date visible: <a href="../embed/">the embed widget</a>.</p>
 <h2>Cite this</h2>
 <p>AppPriceDB (2026). <em>Shopify app pricing data set</em>. Retrieved from <a href="https://apppricedb.com/api/">https://apppricedb.com/api/</a>.</p>
 <p>If you build something with it, tell us and we will list it here. If a figure is wrong, the <a href="../corrections/">corrections log</a> records every fix, including our own errors.</p>"""
@@ -2471,11 +2473,38 @@ page("api/index.html",
      "Static JSON with CORS and no key: 21 apps with plans and checked dates, 54 billing rules, 109 dated answers and a price-change log. CC BY 4.0.",
      api_body, "../", read_date="2026-12-02")
 
+# --- embed widget docs ---
+embed_body = """<h1>Embed a price table on your site</h1>
+<p class="lede">One div and one script tag. The table is rendered from our public JSON, so when we re-check a vendor the numbers in your page update by themselves, and the checked date stays visible.</p>
+<div class="verified">Free to use, including on commercial pages. The widget prints an attribution link back to the app page, which is the only condition. Data licence: CC BY 4.0.</div>
+<h2>The snippet</h2>
+<pre><code>&lt;div class="apppricedb-widget" data-app="gorgias"&gt;&lt;/div&gt;
+&lt;script src="https://apppricedb.com/embed/widget.js" async&gt;&lt;/script&gt;</code></pre>
+<p>Change <code>data-app</code> to any slug we cover: <code>gorgias</code>, <code>klaviyo</code>, <code>recharge</code>, <code>yotpo</code>, <code>vitals</code>, <code>judge.me</code>, <code>weglot</code>, <code>postscript</code>, <code>searchanise</code>, <code>omnisend</code>, <code>okendo</code>, <code>smile.io</code>, <code>loyaltylion</code>, <code>help-scout</code>, <code>tidio</code>, <code>recharge</code>, <code>skio</code>, <code>upsell.com</code>, <code>fera.ai</code>, <code>loox</code>, <code>pushowl</code>, <code>referralcandy</code>.</p>
+<p>Several tables on one page work: repeat the div, keep the script tag once.</p>
+<h2>What it renders</h2>
+<div class="apppricedb-widget" data-app="gorgias"></div>
+<script src="../embed/widget.js" async></script>
+<h2>Why it updates itself</h2>
+<p>The script fetches <a href="../data/apps.json">/data/apps.json</a> in the visitor's browser. Every app record carries the date we read the vendor's page, so the table shows the check date rather than a hard-coded copy that silently rots. If a vendor changes a price, the widget shows the new one after we re-check — and the app page records what changed.</p>
+<h2>Limits, stated plainly</h2>
+<ul>
+<li>It renders plan price and what is included. It does not compute your bill; for that use the <a href="../calculator/">calculator</a>.</li>
+<li>If our JSON is unreachable from the visitor's network the table does not render; the widget says so rather than showing stale numbers.</li>
+<li>No tracking script, no cookie, no identifier: it is a single <code>fetch</code> of a static file.</li>
+</ul>
+<h2>Full documentation</h2>
+<p>Field-by-field documentation, licence and citation format: <a href="../api/">the free JSON API</a>. Aggregates across all apps: <a href="../stats/">pricing statistics</a>.</p>"""
+page("embed/index.html",
+     "Embed a Shopify app price table on your site",
+     "One div and one script tag: an app price table rendered from AppPriceDB's public JSON, with the vendor check date printed and an attribution link. Free, CC BY 4.0.",
+     embed_body, "../", read_date="2026-12-02")
+
 # --- sitemap ---
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("stats/", "0.8"), ("api/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("stats/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

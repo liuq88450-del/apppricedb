@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Embed a Shopify app price table on your site</title>
+<meta name="description" content="One div and one script tag: an app price table rendered from AppPriceDB&#x27;s public JSON, with the vendor check date printed and an attribution link. Free, CC">
+<link rel="canonical" href="https://apppricedb.com/embed/">
+<link rel="alternate" type="application/rss+xml" title="AppPriceDB" href="https://apppricedb.com/feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Embed a Shopify app price table on your site", "description": "One div and one script tag: an app price table rendered from AppPriceDB's public JSON, with the vendor check date printed and an attribution link. Free, CC", "dateModified": "2026-12-02", "datePublished": "2026-12-02", "author": {"@type": "Organization", "name": "AppPriceDB", "url": "https://apppricedb.com/"}, "publisher": {"@type": "Organization", "name": "AppPriceDB", "url": "https://apppricedb.com/"}, "mainEntityOfPage": "https://apppricedb.com/embed/", "isAccessibleForFree": true}</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">AppPriceDB</a>
+  <a href="../calculator/">Calculator</a> <a href="../audit/">Audit</a>
+  <a href="../pricing-index/">Pricing index</a>
+  <a href="../methodology.html">Method</a>
+  <a href="../changelog.html">Changelog</a>
+  <a href="../about.html">About</a>
+</header>
+<main>
+<h1>Embed a price table on your site</h1>
+<p class="lede">One div and one script tag. The table is rendered from our public JSON, so when we re-check a vendor the numbers in your page update by themselves, and the checked date stays visible.</p>
+<div class="verified">Free to use, including on commercial pages. The widget prints an attribution link back to the app page, which is the only condition. Data licence: CC BY 4.0.</div>
+<h2>The snippet</h2>
+<pre><code>&lt;div class="apppricedb-widget" data-app="gorgias"&gt;&lt;/div&gt;
+&lt;script src="https://apppricedb.com/embed/widget.js" async&gt;&lt;/script&gt;</code></pre>
+<p>Change <code>data-app</code> to any slug we cover: <code>gorgias</code>, <code>klaviyo</code>, <code>recharge</code>, <code>yotpo</code>, <code>vitals</code>, <code>judge.me</code>, <code>weglot</code>, <code>postscript</code>, <code>searchanise</code>, <code>omnisend</code>, <code>okendo</code>, <code>smile.io</code>, <code>loyaltylion</code>, <code>help-scout</code>, <code>tidio</code>, <code>recharge</code>, <code>skio</code>, <code>upsell.com</code>, <code>fera.ai</code>, <code>loox</code>, <code>pushowl</code>, <code>referralcandy</code>.</p>
+<p>Several tables on one page work: repeat the div, keep the script tag once.</p>
+<h2>What it renders</h2>
+<div class="apppricedb-widget" data-app="gorgias"></div>
+<script src="../embed/widget.js" async></script>
+<h2>Why it updates itself</h2>
+<p>The script fetches <a href="../data/apps.json">/data/apps.json</a> in the visitor's browser. Every app record carries the date we read the vendor's page, so the table shows the check date rather than a hard-coded copy that silently rots. If a vendor changes a price, the widget shows the new one after we re-check — and the app page records what changed.</p>
+<h2>Limits, stated plainly</h2>
+<ul>
+<li>It renders plan price and what is included. It does not compute your bill; for that use the <a href="../calculator/">calculator</a>.</li>
+<li>If our JSON is unreachable from the visitor's network the table does not render; the widget says so rather than showing stale numbers.</li>
+<li>No tracking script, no cookie, no identifier: it is a single <code>fetch</code> of a static file.</li>
+</ul>
+<h2>Full documentation</h2>
+<p>Field-by-field documentation, licence and citation format: <a href="../api/">the free JSON API</a>. Aggregates across all apps: <a href="../stats/">pricing statistics</a>.</p>
+</main>
+<footer><a href="../all/">Every page on this site</a> &middot; Prices checked 2026-11-27. Some outbound links may be affiliate links, disclosed on the page. Visits are counted anonymously: no cookies, no personal data. © AppPriceDB</footer>
+<script>
+(function(){
+var H="https://abacus.jasoncameron.dev/hit/apppricedb/";
+function hit(k){try{(new Image()).src=H+k+"?r="+Date.now()+Math.random().toString(36).slice(2,7);}catch(e){}}
+function host(u){var m=/^https?:\/\/([^\/?#]+)/i.exec(u||"");return m?m[1].toLowerCase().replace(/^www\./,"").replace(/:\d+$/,""):"";}
+try{
+ var ua=navigator.userAgent||"";
+ var d=new Date(Date.now()+28800000).toISOString().slice(0,10);
+ var bm=/googlebot|bingbot|yandexbot|duckduckbot|baiduspider|applebot|petalbot|gptbot|ccbot/i.exec(ua);
+ if(bm){hit("b-"+d+"-"+bm[0].toLowerCase());return;}
+ if(/bot|crawl|spider|slurp|headless|monitor|lighthouse|preview/i.test(ua))return;
+ var dnt=navigator.doNotTrack||window.doNotTrack;if(dnt===1||dnt==="1"||dnt==="yes")return;
+ hit("v-"+d);
+ var p=location.pathname.replace(/index\.html$/,"").replace(/^\/+|\/+$/g,"");
+ hit("p-"+d+"-"+(p?p.replace(/[^a-zA-Z0-9]+/g,"-").slice(0,40):"home"));
+ var b="direct";
+ try{
+  var r=host(document.referrer);
+  var me=host("https://"+location.hostname);
+  if(r&&r.indexOf(me)<0){
+   var M=[["google","google"],["bing","bing"],["duckduckgo","duckduckgo"],["yahoo","yahoo"],["yandex","yandex"],["baidu","baidu"],["ecosia","ecosia"],["search.brave","brave"],["startpage","startpage"],["reddit","reddit"],["facebook","facebook"],["linkedin","linkedin"],["pinterest","pinterest"],["x.com","x"],["twitter","x"],["t.co","x"],["quora","quora"],["youtube","youtube"],["medium","medium"],["shopify","shopify"],["googlemail","email"],["mail.","email"]];
+   b="other";
+   for(var i=0;i<M.length;i++){if(r.indexOf(M[i][0])>=0){b=M[i][1];break;}}
+  }
+ }catch(e){}
+ hit("s-"+d+"-"+b);
+ document.addEventListener("click",function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a[rel~="sponsored"]'):null;
+  if(!a)return;
+  var h="unknown";
+  h=host(a.href).replace(/[^a-z0-9.]/g,"")||"unknown";
+  hit("a-"+d+"-"+h);
+ },true);
+}catch(e){}
+})();
+</script>
+</body>
+</html>
