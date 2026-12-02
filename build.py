@@ -409,7 +409,8 @@ vs_body = f"""<h1>Gorgias vs Help Scout: cheaper at your team size and ticket vo
 <li>Gorgias wins at low volume and large teams: at 100 tickets it costs a quarter of a three-person Help Scout bill.</li>
 <li>Neither number is final: Gorgias charges AI interactions on top, and Help Scout charges extra inboxes ($10/mo) and docs sites ($20/mo).</li>
 </ul>
-<p class="muted">Arithmetic is ours; inputs are the vendors'. If a vendor changes a price, this table is wrong until we update it.</p>"""
+<p class="muted">Arithmetic is ours; inputs are the vendors'. If a vendor changes a price, this table is wrong until we update it.</p>
+<p class="cta"><strong>Decided on Gorgias?</strong> <a class="btn" href="https://partner.gorgias.com/7qerqe0tjw05-c509r" rel="sponsored nofollow noopener" target="_blank">Start Gorgias free &rarr;</a> <a class="btn" href="https://partner.gorgias.com/clgtod31f0ev" rel="sponsored nofollow noopener" target="_blank">Book a demo &rarr;</a> <span class="muted">Affiliate links: we may earn a commission, the price you pay is the same. If you already subscribe, change or cancel in your own Shopify admin &mdash; clicking here does not change an existing subscription or its billing.</span></p>"""
 page("compare/gorgias-vs-help-scout/index.html",
      "Gorgias vs Help Scout: cost by team size and ticket volume",
      "A verified cost comparison of Gorgias (per ticket) and Help Scout (per seat), with the points where the cheaper option flips.",
@@ -1035,7 +1036,8 @@ _over_body = f"""<script type="application/ld+json">{json.dumps(_faq_ld, ensure_
 <p>The <a href="../calculator/">cost calculator</a> takes your orders, tickets or profiles and returns the expected bill per app, using the published ladders. If the number it returns is materially below what you were charged, that difference is what a reconciliation is for; the <a href="../audit/">audit page</a> shows what the report contains.</p>
 <h2>Common questions</h2>
 {_faq_html}
-<p class="muted">Read {checked}. If your bill disagrees with a published rate, the vendor page is the source of truth and our <a href="../corrections/">corrections log</a> records every figure we got wrong. See also <a href="../guides/uninstalled-app-still-charged/">uninstalled and still charged</a> and <a href="../guides/billing-reconciliation-report/">the reconciliation template</a>.</p>"""
+<p class="muted">Read {checked}. If your bill disagrees with a published rate, the vendor page is the source of truth and our <a href="../corrections/">corrections log</a> records every figure we got wrong. See also <a href="../guides/uninstalled-app-still-charged/">uninstalled and still charged</a> and <a href="../guides/billing-reconciliation-report/">the reconciliation template</a>.</p>
+<p class="cta"><strong>If the check shows Gorgias is the app, start the plan that matches your ticket volume.</strong> <a class="btn" href="https://partner.gorgias.com/7qerqe0tjw05-c509r" rel="sponsored nofollow noopener" target="_blank">Start Gorgias free &rarr;</a> <a class="btn" href="https://partner.gorgias.com/clgtod31f0ev" rel="sponsored nofollow noopener" target="_blank">Book a demo &rarr;</a> <span class="muted">Affiliate links: we may earn a commission, the price you pay is the same. If you already subscribe, change or cancel in your own Shopify admin &mdash; clicking here does not change an existing subscription or its billing.</span></p>"""
 page("overcharged/index.html",
      "Was I overcharged for a Shopify app? A five-minute check",
      "A five-minute check for overcharged Shopify app bills: which band you should be on, the meters that run past the plan fee, and the dates that decide whether a charge is valid.",
