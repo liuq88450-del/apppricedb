@@ -287,9 +287,19 @@ for slug, a in apps.items():
 {_bk}<h2>How to read this</h2>
 <p>Start from the billing unit, not the headline price. If your store sits above the entry tier, the number that matters is the next tier up, which is why we publish the unit rather than a single "starting at" figure.</p>
 <p class="muted">Found an error? Send the vendor page showing the right figure. Our own mistakes are logged in the <a href="{p}corrections/">corrections log</a>.</p>"""
+    import re as _re2
+    _app_date = a.get("checked", checked)
+    _prices = [float(m2.group(1).replace(",", "")) for m2 in
+               (_re2.search(r"\$\s?([\d,]+(?:\.\d+)?)", pl["price"]) for pl in a["plans"]) if m2]
+    _has_quote = any("quote" in pl["price"].lower() for pl in a["plans"])
+    if _prices:
+        _fmt = lambda v: f"{v:,.0f}" if abs(v - round(v)) < 0.005 else f"{v:,.2f}"
+        _span = f"Plans ${_fmt(min(_prices))} to ${_fmt(max(_prices))}" + (" then quote" if _has_quote else "")
+    else:
+        _span = "Plans by quote"
     page(f"apps/{slug}/index.html",
-         f"{a['name']} pricing ({checked}) — plans, limits and overage",
-         f"{a['name']} pricing checked {checked}: billed by {a['billing_unit']}, with plan prices and what the price tag hides.",
+         f"{a['name']} pricing 2026: plans, limits and overage",
+         f"{a['name']} pricing checked {_app_date}: billed by {a['billing_unit']}. {_span}, plus the fees the price tag hides.",
          body, p)
 
 rows = []
@@ -1509,7 +1519,7 @@ kv_body = faq_script + f"""<h1>Klaviyo cost at 10,000 to 150,000 contacts: every
 {faq_html}"""
 
 page("guides/klaviyo-cost-at-volume/index.html",
-     "Klaviyo cost at 10k to 150k contacts (%s) - full 49-step price ladder" % checked,
+     "Klaviyo cost: all 49 price steps to 150,000 contacts %s" % checked,
      "Every step of Klaviyo's Profiles + Email price ladder, from 500 to 150,000 active profiles, read from the vendor pricing page on %s, with the steps where the price jumps hardest." % checked,
      kv_body, "../../")
 
@@ -1617,7 +1627,7 @@ calc_data = {
 calc_body = (root/"data/calculator-body.html").read_text()
 calc_body = calc_body.replace("__DATA__", _j.dumps(calc_data)).replace("__CHECKED__", checked)
 page("calculator/index.html",
-     "Shopify app cost calculator (%s) - what your stack costs at your volume" % checked,
+     "Shopify app cost calculator: stack cost at your volume (%s)" % checked,
      "Enter orders, contacts, tickets and catalogue size: this adds up what fourteen Shopify apps charge at that volume, from each vendor's published formula, and shows the next step boundary.",
      calc_body, "../../")
 
