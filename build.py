@@ -756,6 +756,8 @@ data_body += f"""
 {_okd_rows}
 </tbody></table>
 <p class="muted">Read {_okd_checked}. Platform and bundle rows are the discounted figures Okendo shows; its FAQ says those normally require an annual term, while single products can be monthly. Above 10,000 orders every row is quoted, so no figure is given.</p>
+<h2>Use it in code</h2>
+<p>The same data is served as JSON with CORS enabled and no key, so a script or a browser can read it directly: <a href="../api/">the free JSON API</a> lists every file and field. If you want the summary rather than the files, <a href="../stats/">the statistics page</a> gives the aggregates and the citation block.</p>
 <h2>Cite it</h2>
 <p>You may quote any figure here, including in a paid article, as long as the sentence keeps the number, the check date and this site's name. Copy one of these:</p>
 <pre>AppPriceDB (checked {checked}). "Klaviyo cost at 10,000 to 150,000 contacts." https://apppricedb.com/guides/klaviyo-cost-at-volume/</pre>
@@ -2399,11 +2401,81 @@ page("compare/skio-vs-recharge/index.html",
      "Skio vs Recharge: when the lower percentage pays back the plan fee (2026-11-30)",
      "Skio charges 1.25% against Recharge's 1.50%, but a plan fee four times higher. The break-even is $140k (annual billing) or $180k (monthly) of subscription sales a month; below that Recharge is cheaper.",
      _sk_body, "../../", read_date="2026-11-30")
+# --- statistics page (data set summary, built from our own records) ---
+stats_body = """<h1>Shopify app pricing statistics: what 21 verified pricing pages show</h1>
+<p class="lede">Every figure here is computed from our own record of vendor pricing pages, each read from the vendor's site with the date stored on the app page. Nothing is estimated and nothing is a survey: it is arithmetic on published prices.</p>
+<div class="verified">Data set: 21 apps, 54 billing rules, 8 recorded price changes, maintained since 2026-11-06. Cite as: AppPriceDB, "Shopify app pricing statistics", apppricedb.com/stats/, checked <span class="date">2026-12-02</span>.</div>
+<h2>1. What each app's price is metered on</h2>
+<table><thead><tr><th>Meter</th><th>Apps</th><th>Who</th></tr></thead><tbody>
+<tr><td>Monthly order volume</td><td>8</td><td>Vitals, Judge.me, Upsell.com, Fera, LoyaltyLion, Smile.io, Okendo, Loox</td></tr>
+<tr><td>Percentage of transaction value</td><td>3</td><td>Recharge, Skio, ReferralCandy</td></tr>
+<tr><td>Active profiles or contacts</td><td>2</td><td>Klaviyo, Omnisend</td></tr>
+<tr><td>Support tickets / conversations / seats</td><td>3</td><td>Gorgias, Tidio, Help Scout</td></tr>
+<tr><td>Translated words, catalogue size, messages, sends</td><td>5</td><td>Weglot, Searchanise, Yotpo, Postscript, PushOwl</td></tr>
+</tbody></table>
+<p>Eight of 21 apps move on order volume, which is the meter a merchant can least control month to month. Only three charge a share of revenue, and those are the ones whose bill can outgrow the plan fee itself.</p>
+<h2>2. How far the price can travel within one app</h2>
+<p>Across the 19 apps that publish two or more paid tiers, the top published price is a <strong>median 10.0 times</strong> the entry price. The widest spans:</p>
+<table><thead><tr><th>App</th><th>First paid tier</th><th>Top published tier</th><th>Span</th></tr></thead><tbody><tr><td>Gorgias</td><td>$10</td><td>$900</td><td>&times;90</td></tr><tr><td>Okendo</td><td>$19</td><td>$1,497</td><td>&times;79</td></tr><tr><td>Smile.io</td><td>$15</td><td>$999</td><td>&times;67</td></tr><tr><td>Weglot</td><td>$17</td><td>$769</td><td>&times;45</td></tr><tr><td>Fera</td><td>$9</td><td>$299</td><td>&times;33</td></tr><tr><td>Searchanise</td><td>$16</td><td>$416</td><td>&times;26</td></tr><tr><td>ReferralCandy</td><td>$39</td><td>$799</td><td>&times;20</td></tr><tr><td>Yotpo</td><td>$15</td><td>$199</td><td>&times;13</td></tr>
+</tbody></table>
+<p>Gorgias spans &times;90 from its $10 Starter tier to the $900 Advanced tier. A "from $10" headline and a $900 invoice describe the same product, which is why a single "starting at" figure is close to useless for budgeting.</p>
+<h2>3. How often the prices actually change</h2>
+<p>In the 25 days since we started recording (2026-11-06 to 2026-12-02), we logged <strong>8 changes across 6 of the 21 apps</strong> we track. One of those changes retired a plan entirely (Klaviyo's $35 Email + SMS tier) and one added a tier at the top (Gorgias Advanced at $900).</p>
+<p>The practical consequence: a price list more than a month old has a material chance of being wrong, and a list without a checked date cannot tell you whether it is wrong.</p>
+<h2>4. What the plan fee hides</h2>
+<p>Our rules library holds <strong>54 rules</strong> across 17 apps covering the charges that never appear in a headline price: 12 metered add-ons, 7 overage rates, 6 annual-discount structures, 3 trial patterns and 2 minimum-spend floors. Postscript, for example, has a $0 plan with a $49 monthly minimum spend, and Gorgias bills automated AI interactions per interaction at a rate that differs by plan.</p>
+<h2>5. What this data cannot tell you</h2>
+<ul>
+<li>It is list price. Negotiated, partner and enterprise pricing is not public and we do not guess it.</li>
+<li>It is monthly-billing list price unless a page says otherwise; annual discounts are recorded separately and are not applied here.</li>
+<li>Where a vendor stops publishing a price, our tables say quote rather than extrapolate.</li>
+</ul>
+<h2>Cite this</h2>
+<p>AppPriceDB (2026). <em>Shopify app pricing statistics</em>. Retrieved from <a href="https://apppricedb.com/stats/">https://apppricedb.com/stats/</a>. Data checked 21 apps on 2026-12-02; free to reuse with a link back.</p>"""
+page("stats/index.html",
+     "Shopify app pricing statistics: 21 verified pricing pages",
+     "What 21 Shopify apps charge, measured from their own pricing pages: which meter drives each price, how far a price spans between tiers, how often prices change, and what the plan fee hides.",
+     stats_body, "../", read_date="2026-12-02")
+
+# --- data API docs ---
+api_body = """<h1>Free JSON API: Shopify app prices, rules and answers</h1>
+<p class="lede">Static JSON files, CORS enabled, no key, no sign-up. Read them straight from browser JavaScript or a script. They change only when we re-check a vendor, so cache what you fetch.</p>
+<div class="verified">Licence: CC BY 4.0. Credit AppPriceDB and link to <a href="https://apppricedb.com/">https://apppricedb.com/</a>. Every app file carries its own checked date. Prices are list prices on monthly billing unless a vendor page says otherwise.</div>
+<h2>Endpoints</h2>
+<table><thead><tr><th>File</th><th>What it holds</th><th>Records</th></tr></thead><tbody>
+<tr><td><a href="../data/apps.json">/data/apps.json</a></td><td>One object per app: category, billing unit, plans with prices and what each includes, notes on the charges the plan fee hides, the vendor's pricing URL and the date we checked it</td><td>21 apps</td></tr>
+<tr><td><a href="../data/rules.json">/data/rules.json</a></td><td>The billing rules behind the bills: volume bands, metered add-ons, overage rates, annual discounts, minimum spends, trial patterns</td><td>54 rules, 17 apps</td></tr>
+<tr><td><a href="../data/answers.json">/data/answers.json</a></td><td>Answers to the questions merchants ask, each naming the meter, the figure and the checked date</td><td>109 answers</td></tr>
+<tr><td><a href="../data/price-changes.json">/data/price-changes.json</a></td><td>Dated log of what changed at each vendor, including the changes that were our own corrections</td><td>8 entries</td></tr>
+<tr><td><a href="../data/prices.json">/data/prices.json</a></td><td>Flat list of plan prices for spreadsheet use</td><td>all plans</td></tr>
+</tbody></table>
+<h2>Example</h2>
+<pre><code>const res = await fetch("https://apppricedb.com/data/apps.json");
+const data = await res.json();
+// data.apps.gorgias.plans — each plan's price and what it includes
+// data.apps.gorgias.checked — the date those figures were read
+console.log(data.apps.gorgias.checked, data.apps.gorgias.plans.length);</code></pre>
+<h2>What the files say, and what they do not</h2>
+<ul>
+<li>An empty field means the vendor did not state it, not that the answer is zero.</li>
+<li>Where a vendor stops publishing a price the value says quote. We do not extrapolate an enterprise rate.</li>
+<li>Money is in the currency the vendor publishes; we do not convert it.</li>
+<li>Included allowances and overage rates are separate fields on purpose: the plan fee and the meter behind it are different facts.</li>
+<li>Dates are ISO 8601. A record without a checked date is a record you should not trust.</li>
+</ul>
+<h2>Cite this</h2>
+<p>AppPriceDB (2026). <em>Shopify app pricing data set</em>. Retrieved from <a href="https://apppricedb.com/api/">https://apppricedb.com/api/</a>.</p>
+<p>If you build something with it, tell us and we will list it here. If a figure is wrong, the <a href="../corrections/">corrections log</a> records every fix, including our own errors.</p>"""
+page("api/index.html",
+     "Free JSON API: Shopify app prices, billing rules and answers",
+     "Static JSON with CORS and no key: 21 apps with plans and checked dates, 54 billing rules, 109 dated answers and a price-change log. CC BY 4.0.",
+     api_body, "../", read_date="2026-12-02")
+
 # --- sitemap ---
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("stats/", "0.8"), ("api/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
