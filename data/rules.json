@@ -286,6 +286,11 @@
    "app": "Loop Subscriptions",
    "type": "metered_addon",
    "detail": "Paid plans charge a percentage of subscription transaction volume (1.0% Starter, 0.75% Pro) with no flat per-order fee, but the plan cards also list a per-loyalty-order charge (15¢ Starter, 10¢ Pro) without defining which orders count"
+  },
+  {
+   "app": "Seal Subscriptions",
+   "type": "volume_band",
+   "detail": "Billed by total active subscriptions with a 0% transaction fee at every published tier (50 / 500 / 2,000 / 50,000), so unlike percentage-based subscription apps the bill does not grow with order value"
   }
  ]
 }

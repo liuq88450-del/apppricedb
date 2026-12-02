@@ -1,7 +1,7 @@
 {
  "": {
   "d": "2026-12-02",
-  "h": "4a67af1b854332f4"
+  "h": "5642f922d880827f"
  },
  "about.html": {
   "d": "2026-11-29",
@@ -9,11 +9,11 @@
  },
  "all/": {
   "d": "2026-12-02",
-  "h": "002be5150304e1b5"
+  "h": "dfbd8e778e5b42a0"
  },
  "all/index.html": {
   "d": "2026-12-02",
-  "h": "f7bfef96008d4d4e"
+  "h": "dddd52e6bb9e97d1"
  },
  "answers/": {
   "d": "2026-12-02",
@@ -25,11 +25,11 @@
  },
  "api/": {
   "d": "2026-12-02",
-  "h": "4023616deaf9703c"
+  "h": "467ee2aa086a7c72"
  },
  "api/index.html": {
   "d": "2026-12-02",
-  "h": "64669c24b230778b"
+  "h": "0351c9c71a8da18e"
  },
  "apps/fera.ai/": {
   "d": "2026-12-02",
@@ -143,6 +143,14 @@
   "d": "2026-12-02",
   "h": "ba9dd8446c86fd46"
  },
+ "apps/seal/": {
+  "d": "2026-12-02",
+  "h": "b4f58253b4bb643d"
+ },
+ "apps/seal/index.html": {
+  "d": "2026-12-02",
+  "h": "d80cad8f90d8c6ff"
+ },
  "apps/searchanise/": {
   "d": "2026-12-02",
   "h": "bbe2347c6cbfd6b8"
@@ -229,11 +237,11 @@
  },
  "changes/": {
   "d": "2026-12-02",
-  "h": "98a123d17a137c86"
+  "h": "70f8ae8237be8c14"
  },
  "changes/index.html": {
   "d": "2026-12-02",
-  "h": "3b325006fdf05821"
+  "h": "4675f32e2d023a80"
  },
  "compare/gorgias-vs-help-scout/": {
   "d": "2026-12-02",
@@ -269,11 +277,11 @@
  },
  "compare/subscription-app-cost/": {
   "d": "2026-12-02",
-  "h": "a3f25a2065ca42c9"
+  "h": "b07ecf69386401da"
  },
  "compare/subscription-app-cost/index.html": {
   "d": "2026-12-02",
-  "h": "dc36db3807f00bde"
+  "h": "1438d1bccaba35c2"
  },
  "corrections/": {
   "d": "2026-12-02",
@@ -285,11 +293,11 @@
  },
  "data/": {
   "d": "2026-12-02",
-  "h": "a3eb28b336ce8789"
+  "h": "3805672cdc31d846"
  },
  "data/index.html": {
   "d": "2026-12-02",
-  "h": "402cd25797979720"
+  "h": "2849de62b5dbd8bb"
  },
  "embed/": {
   "d": "2026-12-02",
@@ -341,11 +349,11 @@
  },
  "guides/billing-rules/": {
   "d": "2026-12-02",
-  "h": "d9206f639b1c1bb9"
+  "h": "48f8b20939ef83af"
  },
  "guides/billing-rules/index.html": {
   "d": "2026-12-02",
-  "h": "24ffdcc06d3b4608"
+  "h": "345b77104e4d2064"
  },
  "guides/fera-cost-at-volume/": {
   "d": "2026-12-02",
@@ -373,19 +381,19 @@
  },
  "guides/hidden-app-fees/": {
   "d": "2026-12-02",
-  "h": "8d5547625f37c090"
+  "h": "07e69b70792dd082"
  },
  "guides/hidden-app-fees/index.html": {
   "d": "2026-12-02",
-  "h": "2a4ac401830458d2"
+  "h": "f884ceb35c0a4a9f"
  },
  "guides/how-shopify-apps-bill/": {
   "d": "2026-12-02",
-  "h": "664f3793df7469e8"
+  "h": "3437c194010eb566"
  },
  "guides/how-shopify-apps-bill/index.html": {
   "d": "2026-12-02",
-  "h": "5a7894d61140ab26"
+  "h": "aa65eb78768aa4ce"
  },
  "guides/judge-me-worth-15-dollars/": {
   "d": "2026-12-02",
@@ -565,7 +573,7 @@
  },
  "index.html": {
   "d": "2026-12-02",
-  "h": "6cbb323c8b9e19f2"
+  "h": "d7fb25f845181698"
  },
  "methodology.html": {
   "d": "2026-11-29",
@@ -581,19 +589,19 @@
  },
  "pricing-index/": {
   "d": "2026-12-02",
-  "h": "ec125943d5e4186c"
+  "h": "a94d7ec6411d9049"
  },
  "pricing-index/index.html": {
   "d": "2026-12-02",
-  "h": "875394ab60f990c5"
+  "h": "252e03d68892d383"
  },
  "stats/": {
   "d": "2026-12-02",
-  "h": "151b4944ad9926c0"
+  "h": "0daa97781a5da332"
  },
  "stats/index.html": {
   "d": "2026-12-02",
-  "h": "b0e7b27c2bb51ccd"
+  "h": "52144b431cb401d2"
  },
  "watch/": {
   "d": "2026-12-02",

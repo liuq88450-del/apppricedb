@@ -88,7 +88,7 @@ GUIDE_APP_LINKS = {
     "guides/tidio-cost-at-volume/index.html": [("tidio", "Tidio")],
     "guides/gorgias-cost-at-volume/index.html": [("gorgias", "Gorgias")],
     "guides/upsell-cost-by-orders/index.html": [("upsell.com", "Upsell.com")],
-    "compare/subscription-app-cost/index.html": [("recharge", "Recharge"), ("skio", "Skio"), ("loop", "Loop")],
+    "compare/subscription-app-cost/index.html": [("recharge", "Recharge"), ("skio", "Skio"), ("loop", "Loop"), ("seal", "Seal Subscriptions")],
     "guides/fera-cost-at-volume/index.html": [("fera.ai", "Fera")],
     "guides/okendo-cost-by-orders/index.html": [("okendo", "Okendo")],
     "guides/omnisend-cost-at-volume/index.html": [("omnisend", "Omnisend")],
@@ -2531,22 +2531,24 @@ for _o in (500, 1000, 2000, 5000):
     _ska = _rc(_o, 499, 1.25, 0.20)
     _lst = 99 + 0.010 * _o * _AOV
     _lpr = 399 + 0.0075 * _o * _AOV
-    _sub_rows.append((_o, _rst, min(_rst, _rsc), _skm, _ska, _lst, _lpr))
+    _seal = 0.0 if _o <= 50 else (24.95 if _o <= 500 else (89.95 if _o <= 2000 else 199.0))
+    _sub_rows.append((_o, _rst, min(_rst, _rsc), _skm, _ska, _lst, _lpr, _seal))
 _sub_tbl = "".join(
-    f"<tr><td>{o:,}</td><td>${rst:,.0f}</td><td>${rbest:,.0f}</td><td>${skm:,.0f}</td><td>${ska:,.0f}</td><td>${lst:,.0f}</td><td>${lpr:,.0f}</td></tr>"
-    for o, rst, rbest, skm, ska, lst, lpr in _sub_rows)
-sub_body = f"""<h1>Subscription app costs: Recharge vs Skio vs Loop at the same order volume</h1>
+    f"<tr><td>{o:,}</td><td>${rst:,.0f}</td><td>${rbest:,.0f}</td><td>${skm:,.0f}</td><td>${ska:,.0f}</td><td>${lst:,.0f}</td><td>${lpr:,.0f}</td><td>${seal:,.2f}</td></tr>"
+    for o, rst, rbest, skm, ska, lst, lpr, seal in _sub_rows)
+sub_body = f"""<h1>Subscription app costs: Recharge vs Skio vs Loop vs Seal at the same order volume</h1>
 <p class="lede">All three charge a monthly fee plus a percentage of subscription volume, so the plan fee tells you almost nothing. Computed at a $60 average order, monthly billing, every order a subscription order.</p>
-<div class="verified">Inputs read from each vendor's own pricing page: Recharge Starter $149 + 1.50% + 20¢, Recharge Scale $499 + 1.25% + 20¢ (checked 2026-12-02); Skio Scale $599 monthly / $499 annual + 1.25% + 20¢ (checked 2026-11-30); Loop Starter $99 + 1.0%, Loop Pro $399 + 0.75% (checked 2026-12-02). The arithmetic is ours.</div>
+<div class="verified">Inputs read from each vendor's own pricing page: Recharge Starter $149 + 1.50% + 20¢, Recharge Scale $499 + 1.25% + 20¢ (checked 2026-12-02); Skio Scale $599 monthly / $499 annual + 1.25% + 20¢ (checked 2026-11-30); Loop Starter $99 + 1.0%, Loop Pro $399 + 0.75% (checked 2026-12-02); Seal Subscriptions $0 / $24.95 / $89.95 / $199 by active subscriptions with a 0% transaction fee (checked 2026-12-02). The arithmetic is ours.</div>
 <h2>The same store on all three</h2>
-<table><thead><tr><th>Subscription orders / month</th><th>Recharge Starter</th><th>Recharge (cheapest plan)</th><th>Skio monthly</th><th>Skio annual</th><th>Loop Starter</th><th>Loop Pro</th></tr></thead><tbody>
+<table><thead><tr><th>Subscription orders / month</th><th>Recharge Starter</th><th>Recharge (cheapest plan)</th><th>Skio monthly</th><th>Skio annual</th><th>Loop Starter</th><th>Loop Pro</th><th>Seal (0% fee)</th></tr></thead><tbody>
 {_sub_tbl}
 </tbody></table>
 <p>Every column includes the percentage and the per-transaction fee, not just the plan fee. At 2,000 orders a $60 order book is $120,000 of subscription volume, and Recharge Starter takes $1,800 of it in percentage fees plus $400 in per-transaction fees on top of the $149 plan fee.</p>
 <h2>Three findings that change the decision</h2>
 <ul>
 <li><strong>Recharge Scale and Skio's annual rate are the same price.</strong> Both are $499/mo + 1.25% + 20¢. On published list prices there is nothing between them, so the choice has to be made on features, migration cost or support, not on price. Anyone quoting one of them as cheaper at Scale volume is comparing different billing terms.</li>
-<li><strong>Loop is cheaper at every volume in this table on published prices.</strong> It charges no per-transaction fee, so its bill is a flat fee plus a percentage: at 5,000 orders Loop Pro is about $2,649 against Recharge Starter's $5,649. The gap is the 20¢ per transaction plus the larger percentage.</li>
+<li><strong>Seal charges no percentage at all, and that changes the ranking.</strong> Its published plans are $0, $24.95, $89.95 and $199 by number of active subscriptions, with a 0% transaction fee at every tier. At 2,000 orders a month that is about $90 against Recharge Starter’s $2,349. The assumption is stated below: one order per active subscription.</li>
+<li><strong>Loop is cheaper than the percentage-based apps at every volume in this table.</strong> It charges no per-transaction fee, so its bill is a flat fee plus a percentage: at 5,000 orders Loop Pro is about $2,649 against Recharge Starter's $5,649. The gap is the 20¢ per transaction plus the larger percentage.</li>
 <li><strong>Skio's headline percentage is not the comparison people think it is.</strong> Its 1.25% beats Recharge Starter's 1.50%, but Skio's plan fee is $599 monthly against $149, so at 500 orders Skio costs about $1,074 against $699 &mdash; the lower percentage only matters once the volume is large enough to repay the fee difference.</li>
 </ul>
 <h2>What this table leaves out, on purpose</h2>
@@ -2555,10 +2557,11 @@ sub_body = f"""<h1>Subscription app costs: Recharge vs Skio vs Loop at the same 
 <li>Loop's free plan covers up to 50 active subscriptions; below that it is $0 and beats both others outright.</li>
 <li>Payment processing is excluded, because all three sit on top of it rather than replacing it.</li>
 <li>Enterprise and custom rates are quote-only at all three and are not estimated here.</li>
+<li><strong>The Seal column assumes one active subscription per monthly order.</strong> Seal meters active subscriptions, not orders, so a store whose subscribers order every two months would need fewer subscriptions than orders and would pay a lower Seal tier; a store with several subscriptions per customer would pay more.</li>
 <li>Every order is assumed to involve a subscription. A store where only part of its orders are subscriptions pays less at Recharge and Skio, which charge only on subscription transactions.</li>
 </ul>
 <h2>Which to pick</h2>
-<p>If the bill is the deciding factor and your volume is published-volume, Loop's published prices are the lowest at every row above. If you need the Scale-tier feature set, Recharge Scale and Skio's annual plan are the same published price, so decide on migration and support. Check your own numbers with the <a href="../calculator/">calculator</a>, and see the per-app detail on <a href="../apps/recharge/">Recharge</a>, <a href="../apps/skio/">Skio</a> and <a href="../apps/loop/">Loop</a>.</p>
+<p>If the bill is the deciding factor, Seal's 0% transaction fee makes it the cheapest at every row in this table by a wide margin, provided its feature set covers what you need; among the percentage-based apps, Loop is the lowest at every row. If you need the Scale-tier feature set, Recharge Scale and Skio's annual plan are the same published price, so decide on migration and support. Check your own numbers with the <a href="../calculator/">calculator</a>, and see the per-app detail on <a href="../apps/recharge/">Recharge</a>, <a href="../apps/skio/">Skio</a>, <a href="../apps/loop/">Loop</a> and <a href="../apps/seal/">Seal</a>.</p>
 <p class="muted">Prices are as of the dates above. Vendors change them without notice; each app page carries the date we last read the vendor page, and every change we catch is logged in the <a href="../changes/">change log</a>.</p>"""
 page("compare/subscription-app-cost/index.html",
      "Recharge vs Skio vs Loop cost at 500 to 5,000 orders",
