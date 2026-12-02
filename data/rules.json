@@ -266,6 +266,21 @@
    "app": "Postscript",
    "type": "metered_addon",
    "detail": "Per-message rates sit on top of the plan fee, and average US carrier fees ($0.00435 per SMS, $0.00832 per MMS) are charged in addition, so one US SMS on Starter costs about $0.0134 rather than $0.009"
+  },
+  {
+   "app": "Gorgias",
+   "type": "metered_addon",
+   "detail": "Automated AI interactions are billed per interaction at a rate that changes with the plan ($1.00 Starter, $0.90 Basic, $0.90 Pro, $0.85 Advanced), so moving up a plan lowers the per-interaction rate as well as raising the included allowance"
+  },
+  {
+   "app": "Recharge",
+   "type": "billing_rule",
+   "detail": "The vendor's pricing page now lives at getrecharge.com; rechargepayments.com still resolves and redirects there, so a link that looks live can be pointing at the old domain and hiding a re-read"
+  },
+  {
+   "app": "Klaviyo",
+   "type": "plan_structure",
+   "detail": "Email (from $20/mo) and Marketing (from $25/mo) are two separate plans at the same 500-profile start, not two billing cycles of one plan; comparing them as monthly against annual is the most common misreading of that page"
   }
  ]
 }
