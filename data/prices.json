@@ -403,8 +403,8 @@
       "slug": "recharge",
       "category": "Subscriptions",
       "billing_unit": "monthly plan fee plus a percentage and a fixed fee on every transaction",
-      "checked": "2026-11-30",
-      "source": "https://rechargepayments.com/pricing/",
+      "checked": "2026-12-02",
+      "source": "https://getrecharge.com/pricing/",
       "plans": [
         {
           "name": "Starter",

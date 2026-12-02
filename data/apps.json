@@ -389,7 +389,7 @@
   "recharge": {
    "name": "Recharge",
    "category": "Subscriptions",
-   "source": "https://rechargepayments.com/pricing/",
+   "source": "https://getrecharge.com/pricing/",
    "billing_unit": "monthly plan fee plus a percentage and a fixed fee on every transaction",
    "plans": [
     {
@@ -415,7 +415,7 @@
     "SMS is metered separately at +$0.03 per segment in the US and Canada and +$0.06 internationally.",
     "Correction: until 2026-11-30 this page said Recharge published no processing rate for the $499 tier. That was wrong - its pricing page states 1.25% + 20c for Scale - and the figure is now on the page."
    ],
-   "checked": "2026-11-30"
+   "checked": "2026-12-02"
   },
   "tidio": {
    "name": "Tidio",
