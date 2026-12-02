@@ -320,6 +320,7 @@ page("pricing-index/index.html",
 
 changelog_body = """<h1>Changelog</h1>
 <p class="lede">What changed on this site, and what changed in the vendors' prices. Newest first.</p>
+<p class="muted">Want to be told instead of checking? <a href="../watch/">Subscribe to the change-only RSS feed</a> or poll the versioned JSON.</p>
 <h2>2026-12-02</h2>
 <ul>
 <li><b>Gorgias — we misread a four-column table as two billing modes, and reported it as the vendor contradicting itself.</b> Our Gorgias pages said automated AI interactions cost <b>$1.00 on monthly billing and $0.90 on annual</b>, and called the $0.85 figure in one table a contradiction on Gorgias's own page. The table's columns are the four plans, not two billing cycles: the rate is <b>$1.00 on Starter, $0.90 on Basic, $0.90 on Pro and $0.85 on Advanced</b>. Fixed in the app page, the cost guide, the billing-rules page, the hidden-fees page, the percentage page and <a href="../data/answers.json">data/answers.json</a>. Found by our own full-site audit, which is now a standing weekly pass.</li>
@@ -2479,6 +2480,8 @@ console.log(data.apps.gorgias.checked, data.apps.gorgias.plans.length);</code></
 <li>Included allowances and overage rates are separate fields on purpose: the plan fee and the meter behind it are different facts.</li>
 <li>Dates are ISO 8601. A record without a checked date is a record you should not trust.</li>
 </ul>
+<h2>Watch for changes</h2>
+<p>A change-only RSS feed and a version-stamped polling recipe are on <a href="../watch/">follow price changes</a>.</p>
 <h2>Put a table on your own site</h2>
 <p>There is a one-snippet widget that renders any app table from this data and keeps the checked date visible: <a href="../embed/">the embed widget</a>.</p>
 <h2>Cite this</h2>
@@ -2562,11 +2565,60 @@ page("compare/subscription-app-cost/index.html",
      "The same subscription order book priced on Recharge, Skio and Loop: plan fee plus percentage plus per-transaction fee, at 500 to 5,000 orders and a $60 average order.",
      sub_body, "../../", read_date="2026-12-02")
 
+# --- change-only RSS: one item per logged price change, for people who want to watch vendors ---
+import email.utils as _eu
+_ch = _jsonlm.loads((root / "data" / "price-changes.json").read_text())["changes"]
+_items = []
+for _c in _ch:
+    _d = _c["date"]
+    _stamp = _eu.format_datetime(_dtlm.datetime.fromisoformat(_d + "T08:00:00+00:00"))
+    _t = f'{_c["app"]}: {_c["what"]}'
+    _items.append(f'<item><title>{html.escape(_t)}</title>'
+                  f'<link>{BASE}/changes/</link><guid>{BASE}/changes/#{_c["date"]}-{html.escape(_c["app"].replace(" ", "-"))}</guid>'
+                  f'<pubDate>{_stamp}</pubDate>'
+                  f'<description>{html.escape(_c.get("note", ""))}</description></item>')
+(root / "feed-changes.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>'
+    f'<title>AppPriceDB - what changed at each Shopify app vendor</title><link>{BASE}/changes/</link>'
+    '<description>Every price, plan and billing-rule change we catch, with the date we logged it. Includes our own corrections.</description>'
+    '<language>en</language>' + "".join(_items) + "</channel></rss>", encoding="utf-8")
+
+_watch_rows = "".join(f"<tr><td>{c['date']}</td><td>{html.escape(c['app'])}</td><td>{html.escape(c['what'])}</td></tr>" for c in _ch)
+watch_body = f"""<h1>Follow Shopify app price changes</h1>
+<p class="lede">Vendors change plan bands, overage rates and whole plans without announcing it. Three ways to be told, none of which needs an account.</p>
+<h2>1. RSS: the change log only</h2>
+<p>Subscribe to <a href="../feed-changes.xml">/feed-changes.xml</a> in any RSS reader and you get one item per logged change, including the changes that were our own corrections. This is the narrowest feed: it does not include new pages.</p>
+<pre><code>{BASE}/feed-changes.xml</code></pre>
+<h2>2. RSS: everything we publish</h2>
+<p><a href="../feed.xml">/feed.xml</a> carries new and re-checked pages.</p>
+<h2>3. Poll the JSON yourself</h2>
+<p>The data is public and carries a version stamp. Cache the file and compare the stamp; when it changes, a figure moved.</p>
+<pre><code>const r = await fetch("https://apppricedb.com/data/apps.json");
+const d = await r.json();
+// d.checked is the data date; each app also carries its own checked date
+for (const [slug, app] of Object.entries(d.apps)) {{
+  if (app.checked === "2026-12-02") console.log("re-checked today:", slug);
+}}</code></pre>
+<p>The rules library is at <a href="../data/rules.json">/data/rules.json</a>, the change log at <a href="../data/price-changes.json">/data/price-changes.json</a>, and the full field documentation at <a href="../api/">the API page</a>.</p>
+<h2>Put the current prices on your own site</h2>
+<p>The <a href="../embed/">embed widget</a> renders any app's plans from our JSON and keeps the check date visible, so a page you publish does not silently go stale.</p>
+<h2>What we do not have yet</h2>
+<p>Email alerts are not live. It would need somewhere to store addresses and a way to send only when something actually changed; we are not going to collect addresses before that exists. RSS and the versioned JSON cover the same need today.</p>
+<h2>What is in the log right now</h2>
+<table><thead><tr><th>Date</th><th>App</th><th>What changed</th></tr></thead><tbody>
+{_watch_rows}
+</tbody></table>
+<p class="muted">Read the full record, including our own mistakes, on the <a href="../corrections/">corrections page</a>.</p>"""
+page("watch/index.html",
+     "Follow Shopify app price changes (RSS and JSON)",
+     "A change-only RSS feed, a full feed and a version-stamped JSON endpoint: three ways to be told when a Shopify app changes its plans or overage rates, with no account needed.",
+     watch_body, "../", read_date="2026-12-02")
+
 # --- sitemap ---
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("stats/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
