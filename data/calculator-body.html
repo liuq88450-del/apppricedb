@@ -113,9 +113,17 @@ function upsell(orders) {
 }
 
 function smile(orders) {
-  const T = D.smile, t = tierByOrders(T, orders);
-  if (t[1] === null) return {cost: null, note: 'above 7,500 orders: custom'};
-  return {cost: t[1], note: 'up to ' + t[0].toLocaleString() + ' orders/mo tier'};
+  // Bands that cannot overflow, then Growth and Plus which charge per extra 100 orders.
+  if (orders <= 200) return {cost: 0, note: 'Free: 200 orders/mo'};
+  if (orders <= 500) return {cost: 15, note: 'Essential: 500 orders/mo'};
+  if (orders <= 1000) return {cost: 79, note: 'Standard: 1,000 orders/mo'};
+  const growth = 199 + Math.ceil(Math.max(0, orders - 2500) / 100) * 20;
+  let plus = Infinity;
+  if (orders > 2500) plus = 999 + Math.ceil(Math.max(0, orders - 7500) / 100) * 5;
+  const useGrowth = growth <= plus;
+  const cost = useGrowth ? growth : plus;
+  const plan = useGrowth ? 'Growth ($199 + $20 per 100 orders over 2,500)' : 'Smile Plus ($999 + $5 per 100 orders over 7,500)';
+  return {cost: cost, note: plan + '. Assumes this month\'s orders count in full: Smile\'s pricing protection caps counted orders at 1.2x last month, so a spike can cost less.'};
 }
 function loox(orders) {
   const L = D.loox;

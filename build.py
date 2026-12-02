@@ -2635,9 +2635,15 @@ _smile_rows = "".join(
 smile_body = f"""<h1>Smile.io cost at your monthly order volume</h1>
 <p class="lede">Four published bands, then an overage rate that only Growth and Smile Plus charge. Computed from Smile.io's own pricing page, monthly billing unless stated.</p>
 <div class="verified">Read from <a href="https://www.smile.io/pricing" rel="nofollow noopener" target="_blank">smile.io/pricing</a> on 2026-12-03. Free covers 200 orders, Essential $15 covers 500, Standard $79 covers 1,000, Growth $199 covers 2,500 with $20 per additional 100 orders, Smile Plus $999 (annual billing) covers 7,500 with $5 per additional 100 orders. The arithmetic is ours.</div>
-<table><thead><tr><th>Monthly orders</th><th>Monthly cost</th><th>Plan you land on</th></tr></thead><tbody>
+<table><thead><tr><th>Orders counted toward usage</th><th>Monthly cost</th><th>Plan you land on</th></tr></thead><tbody>
 {_smile_rows}
 </tbody></table>
+<h2>The rule that can make the real bill lower: pricing protection</h2>
+<p>Smile counts at most <strong>1.2 times last month's orders</strong> toward your usage. On a spike month the extra volume above that cap is not billed at all &mdash; the rule applies year-round, on both order-limit plans and usage-based plans, according to Smile's help centre article <em>Understand pricing protection</em> (read 2026-12-03).</p>
+<p>Their worked example: on Growth, a store that did 2,000 orders last month and 3,000 this month has only 2,000 &times; 1.2 = <strong>2,400 orders counted</strong>, which is inside Growth's 2,500, so the bill stays <strong>$199</strong>, not $299.</p>
+<p>So this page's table has one assumption in it: <strong>every row assumes the month's orders are counted in full</strong>, which happens when volume is flat or has not risen by more than 20% over the previous month. For a spike, use the formula and the table together:</p>
+<pre><code>orders counted = min(orders this month, orders last month x 1.2)</code></pre>
+<p>At a steady 3,000 orders a month the bill is $299; at 3,000 after a 2,000 month it is $199. Both are published-rate arithmetic, not what Smile will invoice &mdash; the next bill is the only authority.</p>
 <h2>What the table shows</h2>
 <ul>
 <li><strong>Free, Essential and Standard cannot overflow.</strong> Smile.io's comparison table says "not included" for the additional order rate on those three plans, so a store that outgrows its band has to move up rather than pay overage. That is why 1,001 orders costs $199 the moment it crosses 1,000 on Standard, not a few dollars more.</li>
