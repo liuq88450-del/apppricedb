@@ -2296,7 +2296,7 @@ loy_table = "\n".join(loy_rows)
 
 loy_body = """<h1>Smile.io vs LoyaltyLion: Smile.io is cheaper at every published volume</h1>
 <p class="lede">Both loyalty apps price by monthly order volume. One starts free and adds $20 per extra 100 orders after 2,500; the other starts at $199 and climbs $50 per extra 500. Because the first allows overage instead of forcing an upgrade, it is the cheaper of the two across the whole published range &mdash; and the gap widens at the bottom.</p>
-<div class="verified">Smile.io read from its pricing page (reviewed there 2026-09-25) and re-read on __DATE__: Free to 200 orders, $15 to 500, $79 to 1,000, $199 (Growth) to 2,500 with <b>$20 per additional 100 orders</b>, Smile Plus $999 (annual billing) to 7,500 with $5 per additional 100 orders, Enterprise custom. LoyaltyLion read 2026-11-21: Classic $199 includes 500 orders, $50 per additional 500, custom quote above 4,000.</div>
+<div class="verified">Smile.io read from its pricing page (reviewed there 2026-09-25) and re-read on __DATE__: Free to 200 orders, $15 to 500, $79 to 1,000, $199 (Growth) to 2,500 with <b>$20 per additional 100 orders</b>, Smile Plus $999 (annual billing) to 7,500 with $5 per additional 100 orders, Enterprise custom. LoyaltyLion re-read 2026-12-03: Classic $199 includes 500 orders, then $50 per additional 500 in the slider's price map ($249 at 1,000 up to $549 at 4,000), custom quote above 4,000.</div>
 <h2>Cost at the same order volume</h2>
 <table><thead><tr><th>Orders / month</th><th>Smile.io</th><th>LoyaltyLion</th><th>Cheaper</th></tr></thead><tbody>
 __ROWS__

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://apppricedb.com/</loc><lastmod>2026-12-02</lastmod><priority>1.0</priority></url>
+  <url><loc>https://apppricedb.com/</loc><lastmod>2026-12-03</lastmod><priority>1.0</priority></url>
   <url><loc>https://apppricedb.com/pricing-index/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
   <url><loc>https://apppricedb.com/changelog.html</loc><lastmod>2026-12-03</lastmod><priority>0.5</priority></url>
   <url><loc>https://apppricedb.com/methodology.html</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
@@ -9,7 +9,7 @@
   <url><loc>https://apppricedb.com/compare/gorgias-vs-help-scout/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/guides/how-shopify-apps-bill/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/compare/judge-me-vs-fera/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://apppricedb.com/changes/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://apppricedb.com/changes/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/guides/hidden-app-fees/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/corrections/</loc><lastmod>2026-12-02</lastmod><priority>0.5</priority></url>
   <url><loc>https://apppricedb.com/data/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>
@@ -18,15 +18,15 @@
   <url><loc>https://apppricedb.com/guides/fera-cost-at-volume/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/guides/help-scout-cost-by-seats/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/guides/starter-stack-cost/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://apppricedb.com/guides/billing-rules/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://apppricedb.com/guides/billing-rules/</loc><lastmod>2026-12-03</lastmod><priority>0.9</priority></url>
   <url><loc>https://apppricedb.com/guides/apps-that-rise-with-growth/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/guides/app-audit-checklist/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
   <url><loc>https://apppricedb.com/guides/billing-reconciliation-report/</loc><lastmod>2026-11-29</lastmod><priority>0.9</priority></url>
   <url><loc>https://apppricedb.com/guides/all-in-one-vs-single-apps/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/guides/smile-cost-at-volume/</loc><lastmod>2026-12-03</lastmod><priority>0.9</priority></url>
-  <url><loc>https://apppricedb.com/stats/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://apppricedb.com/stats/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/watch/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
-  <url><loc>https://apppricedb.com/api/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://apppricedb.com/api/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/embed/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/guides/apps-that-charge-a-percentage/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
   <url><loc>https://apppricedb.com/guides/klaviyo-cost-at-volume/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
@@ -43,7 +43,7 @@
   <url><loc>https://apppricedb.com/guides/support-app-comparison/</loc><lastmod>2026-11-29</lastmod><priority>0.9</priority></url>
   <url><loc>https://apppricedb.com/compare/skio-vs-recharge/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
   <url><loc>https://apppricedb.com/compare/subscription-app-cost/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
-  <url><loc>https://apppricedb.com/compare/smile-vs-loyaltylion/</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://apppricedb.com/compare/smile-vs-loyaltylion/</loc><lastmod>2026-12-03</lastmod><priority>0.9</priority></url>
   <url><loc>https://apppricedb.com/audit/</loc><lastmod>2026-11-29</lastmod><priority>1.0</priority></url>
   <url><loc>https://apppricedb.com/guides/referralcandy-cost-by-referral-revenue/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
   <url><loc>https://apppricedb.com/guides/upsell-cost-by-orders/</loc><lastmod>2026-11-29</lastmod><priority>0.9</priority></url>
@@ -54,7 +54,7 @@
   <url><loc>https://apppricedb.com/guides/shopify-plus-app-cost/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
   <url><loc>https://apppricedb.com/overcharged/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
   <url><loc>https://apppricedb.com/answers/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
-  <url><loc>https://apppricedb.com/all/</loc><lastmod>2026-12-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://apppricedb.com/all/</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
   <url><loc>https://apppricedb.com/apps/klaviyo/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/apps/gorgias/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/apps/vitals/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
@@ -65,7 +65,7 @@
   <url><loc>https://apppricedb.com/apps/yotpo/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/apps/help-scout/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/apps/fera.ai/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
-  <url><loc>https://apppricedb.com/apps/loyaltylion/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://apppricedb.com/apps/loyaltylion/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/apps/recharge/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/apps/tidio/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/apps/searchanise/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>

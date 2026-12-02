@@ -291,6 +291,11 @@
    "app": "Seal Subscriptions",
    "type": "volume_band",
    "detail": "Billed by total active subscriptions with a 0% transaction fee at every published tier (50 / 500 / 2,000 / 50,000), so unlike percentage-based subscription apps the bill does not grow with order value"
+  },
+  {
+   "app": "LoyaltyLion",
+   "type": "volume_band",
+   "detail": "Classic is $199 at 500 orders and rises in $50 steps per 500 orders to $549 at 4,000; the band table ships inside the pricing slider's JavaScript rather than the visible HTML, so a page-text scrape sees only the $199 default. Above 4,000 orders it is a quote."
   }
  ]
 }
