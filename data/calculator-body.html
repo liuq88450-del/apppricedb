@@ -122,7 +122,9 @@ function smile(orders) {
   if (orders > 2500) plus = 999 + Math.ceil(Math.max(0, orders - 7500) / 100) * 5;
   const useGrowth = growth <= plus;
   const cost = useGrowth ? growth : plus;
-  const plan = useGrowth ? 'Growth ($199 + $20 per 100 orders over 2,500)' : 'Smile Plus ($999 + $5 per 100 orders over 7,500)';
+  const plan = useGrowth
+    ? 'Growth ($199 + $20 per 100 orders over 2,500)'
+    : 'Smile Plus at $999 per month on annual billing, plus $5 per 100 orders over 7,500. Smile publishes no monthly-billing price for Plus, so $999 is not available month to month.';
   return {cost: cost, note: plan + '. Assumes this month\'s orders count in full: Smile\'s pricing protection caps counted orders at 1.2x last month, so a spike can cost less.'};
 }
 function loox(orders) {
