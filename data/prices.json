@@ -795,6 +795,41 @@
         "Skio's percentage is lower than Recharge's 1.50%, but its plan fee is higher: $499-$599 a month against Recharge's $149. The percentage only wins back the difference at high processed volume.",
         "Rewards is a separate $549/month product rather than part of Scale, so the subscription bill and the loyalty bill are two lines."
       ]
+    },
+    {
+      "name": "Loop Subscriptions",
+      "slug": "loop",
+      "category": "Subscriptions",
+      "billing_unit": "monthly plan fee plus a percentage of subscription transaction volume",
+      "checked": "2026-12-02",
+      "source": "https://loopwork.co/pricing",
+      "plans": [
+        {
+          "name": "Free Forever",
+          "price": "$0",
+          "includes": "up to 50 active subscriptions"
+        },
+        {
+          "name": "Starter",
+          "price": "$99/mo + 1.0% of transaction volume",
+          "includes": "no per-order fee; a loyalty-order fee of 15¢ also appears on the plan card, and the page does not define which orders it applies to"
+        },
+        {
+          "name": "Pro",
+          "price": "$399/mo + 0.75% of transaction volume",
+          "includes": "no per-order fee; loyalty-order fee 10¢; dedicated CSM"
+        },
+        {
+          "name": "Enterprise",
+          "price": "quote",
+          "includes": "custom pricing"
+        }
+      ],
+      "notes": [
+        "Loop's own worked example: 10,000 subscription orders a month at a $50 average order is about $4,149 on Pro ($399 + 0.75% of $500,000). We recomputed it and it matches.",
+        "The plan cards show a second line reading '15¢ per loyalty order' on Starter and '10¢ per loyalty order' on Pro. The page does not say which orders count as loyalty orders, so a bill can be above the percentage-only figure.",
+        "No setup, migration or onboarding fees are charged, and paid plans are month-to-month with a 14-day free trial."
+      ]
     }
   ]
 }

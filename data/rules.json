@@ -281,6 +281,11 @@
    "app": "Klaviyo",
    "type": "plan_structure",
    "detail": "Email (from $20/mo) and Marketing (from $25/mo) are two separate plans at the same 500-profile start, not two billing cycles of one plan; comparing them as monthly against annual is the most common misreading of that page"
+  },
+  {
+   "app": "Loop Subscriptions",
+   "type": "metered_addon",
+   "detail": "Paid plans charge a percentage of subscription transaction volume (1.0% Starter, 0.75% Pro) with no flat per-order fee, but the plan cards also list a per-loyalty-order charge (15¢ Starter, 10¢ Pro) without defining which orders count"
   }
  ]
 }

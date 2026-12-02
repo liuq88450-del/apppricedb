@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://apppricedb.com/</loc><lastmod>2026-12-02</lastmod><priority>1.0</priority></url>
-  <url><loc>https://apppricedb.com/pricing-index/</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://apppricedb.com/pricing-index/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
   <url><loc>https://apppricedb.com/changelog.html</loc><lastmod>2026-12-02</lastmod><priority>0.5</priority></url>
   <url><loc>https://apppricedb.com/methodology.html</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://apppricedb.com/about.html</loc><lastmod>2026-11-29</lastmod><priority>0.4</priority></url>
   <url><loc>https://apppricedb.com/guides/gorgias-cost-at-volume/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/compare/gorgias-vs-help-scout/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
-  <url><loc>https://apppricedb.com/guides/how-shopify-apps-bill/</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://apppricedb.com/guides/how-shopify-apps-bill/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/compare/judge-me-vs-fera/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/changes/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/guides/hidden-app-fees/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
@@ -73,4 +73,5 @@
   <url><loc>https://apppricedb.com/apps/pushowl/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/apps/okendo/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://apppricedb.com/apps/skio/</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://apppricedb.com/apps/loop/</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
 </urlset>
