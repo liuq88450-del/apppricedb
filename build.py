@@ -309,6 +309,10 @@ page("pricing-index/index.html",
 
 changelog_body = """<h1>Changelog</h1>
 <p class="lede">What changed on this site, and what changed in the vendors' prices. Newest first.</p>
+<h2>2026-12-02</h2>
+<ul>
+<li><b>Gorgias — we misread a four-column table as two billing modes, and reported it as the vendor contradicting itself.</b> Our Gorgias pages said automated AI interactions cost <b>$1.00 on monthly billing and $0.90 on annual</b>, and called the $0.85 figure in one table a contradiction on Gorgias's own page. The table's columns are the four plans, not two billing cycles: the rate is <b>$1.00 on Starter, $0.90 on Basic, $0.90 on Pro and $0.85 on Advanced</b>. Fixed in the app page, the cost guide, the billing-rules page, the hidden-fees page, the percentage page and <a href="../data/answers.json">data/answers.json</a>. Found by our own full-site audit, which is now a standing weekly pass.</li>
+</ul>
 <h2>2026-11-30</h2>
 <ul>
 <li><b>Smile.io:</b> Growth charges $20 per extra 100 orders past 2,500 instead of forcing the $999 Plus tier (which is annual billing). The Smile.io vs LoyaltyLion conclusion is corrected: Smile.io is cheaper at every published volume, not just below 2,501 orders.</li>
@@ -337,7 +341,7 @@ changelog_body = """<h1>Changelog</h1>
 <h2>2026-11-06</h2>
 <ul>
 <li><b>Klaviyo</b> — verified: Free $0, Email from $20/mo, Marketing from $25/mo (both at 500 profiles), and the $35 Email + SMS plan that ran until Nov 2026, now retired.</li>
-<li><b>Gorgias</b> — verified four tiers ($10 / $60 / $360 / custom), ticket overage $0.40 and $0.36, AI interactions $0.90–$1.00 each.</li>
+<li><b>Gorgias</b> — verified four tiers ($10 / $60 / $360 / $900), ticket overage $0.40 and $0.36, automated AI interactions $0.85–$1.00 each depending on the plan.</li>
 <li><b>Vitals</b> — verified four order-volume tiers ($29.99 / $79 / $179 / $299).</li>
 <li><b>Judge.me</b> — verified flat pricing: Free $0, Awesome $15/mo, no volume tiers.</li>
 <li>Site launches with the pricing index, methodology and this changelog.</li>
@@ -367,7 +371,7 @@ cost_body = f"""<h1>What Gorgias costs at your ticket volume</h1>
 <ul>
 <li>Starter's $10 base covers 50 tickets; at 175 tickets the bill reaches $60, which is where Basic starts, so above roughly 175 tickets Basic is the cheaper plan. At 500 tickets Starter costs $190 while Basic costs $140.</li>
 <li>Pro overtakes Basic at roughly 1,050 tickets: below that Basic is cheaper, above it Pro's lower overage rate wins despite a base price six times higher.</li>
-<li>AI interactions come with an included allowance per plan (30 / 30 / 190 / 530) and are charged after that — the page shows $1.00 monthly and $0.90 on annual billing, while one of its tables also lists $0.85 for the top tier; those two statements on the same page disagree and we quote the FAQ figure. Whether an AI interaction also counts against the ticket allowance is not stated on the page we read, so it is not added to the totals here.</li>
+<li>AI interactions come with an included allowance per plan (30 / 30 / 190 / 530), and each further automated interaction is billed at that plan's own rate: $1.00 on Starter, $0.90 on Basic, $0.90 on Pro, $0.85 on Advanced. Our earlier version of this note read that four-column table as monthly against annual billing and reported the $0.85 row as the vendor contradicting itself; that was our misreading, corrected 2026-12-02. Whether an AI interaction also consumes a ticket is still not stated, so it is not added to the totals here.</li>
 </ul>"""
 page("guides/gorgias-cost-at-volume/index.html",
      "Gorgias cost at 100 to 5,000 tickets per month (calculated)",
@@ -539,7 +543,7 @@ fees = [
  ("Klaviyo", "Contact-tier jumps", "Moving past the free 250 profiles or 500 sends switches the account to a paid plan rather than throttling sending."),
  ("Klaviyo", "Metered SMS", "The free tier includes $5 of SMS/MMS credit a month, not unlimited messages."),
  ("Gorgias", "Ticket overage", "$0.40 per ticket on Starter and Basic, $0.36 on Pro, once the included volume runs out."),
- ("Gorgias", "AI interactions", "$0.90 each on annual plans and $1.00 on monthly, billed on top of the plan and each one also consumes ticket volume."),
+ ("Gorgias", "AI interactions", "$1.00 on Starter, $0.90 on Basic and Pro, $0.85 on Advanced once the plan's included allowance runs out; billed on top of the plan."),
  ("Vitals", "Volume-based pricing", "The features do not change between tiers; only the order-volume band does, so growth raises the bill."),
  ("Judge.me", "None published", "Flat $15 plan with no volume tiers, which makes it one of the few predictable bills on this list."),
  ("Upsell.com", "Annual discount only", "The $299 and $899 tiers drop to $249 and $749 only on annual billing; monthly billing pays the full rate."),
@@ -909,7 +913,7 @@ checks = [
  ("Match every charge to an app and a billing type", "Subscription, usage, one-off, or external billing. External ones never appear on the Shopify invoice."),
  ("Find the free tiers you are paying past", "Yotpo stops at 50 orders, Klaviyo at 250 profiles, Judge.me has no cap on review requests."),
  ("Look for minimum spend", "Postscript's $0 plan still charges $49 a month; that is not a discount, it is a floor."),
- ("Check the metered add-ons", "Gorgias AI interactions ($0.90-$1.00 each) and SMS messages are billed on top of the plan."),
+ ("Check the metered add-ons", "Gorgias AI interactions ($0.85-$1.00 each by plan) and SMS messages are billed on top of the plan."),
  ("Check seats against actual headcount", "Help Scout is per user; an unused seat is a permanent cost."),
  ("Look for overlapping apps", "Two apps doing the same job is the most common waste and the easiest to fix."),
  ("Compare monthly against annual billing", "Upsell.com drops 17% annually, Fera 30%, Weglot about 17% on its Starter tier."),
@@ -976,6 +980,7 @@ _ans_body = f"""<script type="application/ld+json">{_jsonlm.dumps(_ans_ld, ensur
 <h2>How to read an answer</h2>
 <p>Every answer names the meter (orders, tickets, contacts, words, percentage), the figure, and where it came from. If an answer says a vendor does not publish something, that is deliberate: we do not estimate a number a vendor refuses to publish.</p>
 {_ans_items}
+<p class="cta"><strong>Choosing a support app?</strong> <a class="btn" href="https://partner.gorgias.com/7qerqe0tjw05-c509r" rel="sponsored nofollow noopener" target="_blank">Start Gorgias free &rarr;</a> <a class="btn" href="https://partner.gorgias.com/clgtod31f0ev" rel="sponsored nofollow noopener" target="_blank">Book a demo &rarr;</a> <span class="muted">Affiliate links: we may earn a commission, the price you pay is the same. If you already subscribe, change or cancel in your own Shopify admin &mdash; clicking here does not change an existing subscription or its billing.</span></p>
 <h2>Ask a question this page does not answer</h2>
 <p>If you have a specific store in mind, the <a href="../calculator/">calculator</a> computes the bill from your own volume. If the question is about whether a charge is valid, start with <a href="../overcharged/">the five-minute check</a>.</p>
 <p class="muted">Answers checked November 2026. Found one that no longer matches the vendor page? The <a href="../corrections/">corrections log</a> records every fix, including our own errors.</p>"""
@@ -1366,7 +1371,7 @@ pct_body = f"""<h1>Apps that charge a percentage of your revenue, not a flat fee
 <h2>Who charges a percentage or a per-transaction fee</h2>
 <table><thead><tr><th>App</th><th>What it charges on top of the plan</th><th>Why the percentage matters</th></tr></thead><tbody>
 <tr><td><a href="../apps/recharge/">Recharge</a></td><td>Starter: <strong>1.50% + $0.20 per transaction</strong> on top of $149/mo</td><td>The fee is a share of order value, so a strong month costs more than a quiet one on the exact same plan.</td></tr>
-<tr><td><a href="../apps/gorgias/">Gorgias</a></td><td>$0.40 per ticket over the included volume; <strong>$0.90–$1.00 per AI interaction</strong></td><td>Support spikes (a launch, a Black Friday) land on the invoice as a second, unpredictable line.</td></tr>
+<tr><td><a href="../apps/gorgias/">Gorgias</a></td><td>$0.40 per ticket over the included volume; <strong>$0.85–$1.00 per AI interaction, by plan</strong></td><td>Support spikes (a launch, a Black Friday) land on the invoice as a second, unpredictable line.</td></tr>
 <tr><td><a href="../apps/klaviyo/">Klaviyo</a></td><td>Plan jumps when active profiles grow; metered SMS</td><td>You do not pay per email, you pay for the size of the list — even if you barely send.</td></tr>
 <tr><td><a href="../apps/vitals/">Vitals</a></td><td>Order-volume band only, no percentage</td><td>Included here as the contrast: the bill steps at fixed order thresholds and does not track revenue.</td></tr>
 </tbody></table>

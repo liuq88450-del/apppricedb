@@ -3,7 +3,7 @@
  "description": "Dated answers to the questions Shopify merchants actually ask about app pricing. Every figure read from the vendor's own pricing page; check date attached.",
  "license": "CC BY 4.0 (attribution: apppricedb.com)",
  "generated": "2026-12-01",
- "count": 106,
+ "count": 109,
  "answers": [
   {
    "question": "How much does Gorgias cost at 2,000 tickets a month?",
@@ -534,6 +534,21 @@
    "question": "What is easy to miss about Skio pricing?",
    "answer": "The transaction fee applies to orders that involve a subscription, not to every order in the store. The pricing page states it as 1.25% + 20c on those orders. Source: https://www.skio.com/pricing, checked 2026-11-30.",
    "source_page": "https://apppricedb.com/apps/skio/"
+  },
+  {
+   "question": "Is Gorgias Starter cheaper than Basic at 200 tickets a month?",
+   "answer": "No. Starter is $10/mo and includes 50 tickets, so 200 tickets is $10 + 150 × $0.40 = $70. Basic is $60/mo and includes 300 tickets, so 200 tickets costs $60 flat. Basic is $10 cheaper at that volume. Starter only wins below about 175 tickets, which is where its $10 base plus overage reaches Basic's $60. Source: gorgias.com/pricing, checked 2026-12-02.",
+   "source_page": "https://apppricedb.com/guides/gorgias-cost-at-volume/"
+  },
+  {
+   "question": "At what ticket volume does Gorgias Pro become cheaper than Basic?",
+   "answer": "Around 1,050 tickets a month. Basic is $60/mo for 300 tickets plus $0.40 each after that, so 1,050 tickets costs $60 + 750 × $0.40 = $360. Pro is $360/mo and includes 2,000 tickets, so above roughly 1,050 tickets Pro costs the same or less while covering far more volume, and its overage rate is lower ($0.36 against $0.40). Source: gorgias.com/pricing, checked 2026-12-02.",
+   "source_page": "https://apppricedb.com/guides/gorgias-cost-at-volume/"
+  },
+  {
+   "question": "Does Gorgias charge extra for AI replies on top of the plan?",
+   "answer": "Yes, beyond the included allowance. Each plan includes automated interactions (30 on Starter, 30 on Basic, 190 on Pro, 530 on Advanced) and each further automated interaction is billed at the plan's own rate: $1.00 on Starter, $0.90 on Basic, $0.90 on Pro and $0.85 on Advanced. Gorgias's AI Agent line also shows $30 / $30 / $190 / $530 a month when it is switched on, which is the included allowance priced at that rate. The vendor does not state whether an AI interaction also uses up a ticket. Source: gorgias.com/pricing, checked 2026-12-02.",
+   "source_page": "https://apppricedb.com/apps/gorgias/"
   }
  ]
 }

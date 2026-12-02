@@ -1,7 +1,7 @@
 {
  "": {
   "d": "2026-12-02",
-  "h": "562ec5d5694435ab"
+  "h": "f4e2096ffcd32b1a"
  },
  "about.html": {
   "d": "2026-11-29",
@@ -9,19 +9,19 @@
  },
  "all/": {
   "d": "2026-12-02",
-  "h": "78a3023a0795b29b"
+  "h": "a4971d255ffcff99"
  },
  "all/index.html": {
   "d": "2026-12-02",
-  "h": "bb4ee006ec4e0e45"
+  "h": "830f977f66729661"
  },
  "answers/": {
-  "d": "2026-12-01",
-  "h": "08fa6b8c60cd3010"
+  "d": "2026-12-02",
+  "h": "72d4059627760fd9"
  },
  "answers/index.html": {
-  "d": "2026-12-01",
-  "h": "210d2f44d88f6a61"
+  "d": "2026-12-02",
+  "h": "119b5ba00b4ac76d"
  },
  "apps/fera.ai/": {
   "d": "2026-12-02",
@@ -33,11 +33,11 @@
  },
  "apps/gorgias/": {
   "d": "2026-12-02",
-  "h": "1b4a58719e201fb2"
+  "h": "2af7b1f7915de474"
  },
  "apps/gorgias/index.html": {
   "d": "2026-12-02",
-  "h": "fc4f7da104f35903"
+  "h": "e1e8514ae72a100a"
  },
  "apps/help-scout/": {
   "d": "2026-12-02",
@@ -209,15 +209,15 @@
  },
  "changelog.html": {
   "d": "2026-12-02",
-  "h": "338ca2f98f1c16d0"
+  "h": "bc2e5ddacdde395b"
  },
  "changes/": {
   "d": "2026-12-02",
-  "h": "cc6115e8b61b5e31"
+  "h": "c92d2fad708097f3"
  },
  "changes/index.html": {
   "d": "2026-12-02",
-  "h": "c9ae35d2a11e0cde"
+  "h": "8a5a5899a459a0f4"
  },
  "compare/gorgias-vs-help-scout/": {
   "d": "2026-12-02",
@@ -276,20 +276,20 @@
   "h": "844b427cda280677"
  },
  "guides/app-audit-checklist/": {
-  "d": "2026-11-29",
-  "h": "ff4e8f99ac2a6c4c"
+  "d": "2026-12-02",
+  "h": "bb1db933d954bf86"
  },
  "guides/app-audit-checklist/index.html": {
-  "d": "2026-11-29",
-  "h": "0c3f7c876c6c315f"
+  "d": "2026-12-02",
+  "h": "53448c3b022d5ea0"
  },
  "guides/apps-that-charge-a-percentage/": {
   "d": "2026-12-02",
-  "h": "e48c1c3dd0756232"
+  "h": "5c2b4c74103dbafd"
  },
  "guides/apps-that-charge-a-percentage/index.html": {
   "d": "2026-12-02",
-  "h": "ca9c23d2a6d51e42"
+  "h": "c1946c6d5ed070f6"
  },
  "guides/apps-that-rise-with-growth/": {
   "d": "2026-11-29",
@@ -325,11 +325,11 @@
  },
  "guides/gorgias-cost-at-volume/": {
   "d": "2026-12-02",
-  "h": "c23b69e3fb647c46"
+  "h": "f73afbb13ac5d602"
  },
  "guides/gorgias-cost-at-volume/index.html": {
   "d": "2026-12-02",
-  "h": "1ea97620f0ea5f1d"
+  "h": "c0f83bb8148fd9df"
  },
  "guides/help-scout-cost-by-seats/": {
   "d": "2026-12-02",
@@ -340,12 +340,12 @@
   "h": "5c170171eb75e621"
  },
  "guides/hidden-app-fees/": {
-  "d": "2026-11-30",
-  "h": "f124b854537ef81c"
+  "d": "2026-12-02",
+  "h": "0713113776191ec2"
  },
  "guides/hidden-app-fees/index.html": {
-  "d": "2026-11-30",
-  "h": "de0b22a806957d3b"
+  "d": "2026-12-02",
+  "h": "f7e2453f39407875"
  },
  "guides/how-shopify-apps-bill/": {
   "d": "2026-11-30",
@@ -533,7 +533,7 @@
  },
  "index.html": {
   "d": "2026-12-02",
-  "h": "8497451160a5443a"
+  "h": "e478b1629e3fd31c"
  },
  "methodology.html": {
   "d": "2026-11-29",

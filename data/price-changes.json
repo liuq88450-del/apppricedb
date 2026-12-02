@@ -1,6 +1,13 @@
 {
  "changes": [
   {
+   "date": "2026-12-02",
+   "app": "Gorgias",
+   "what": "No price change. Our own AI-interaction rate note was wrong: it is $1.00/$0.90/$0.90/$0.85 by plan, not $1.00 monthly against $0.90 annual",
+   "source": "gorgias.com/pricing",
+   "note": "We had read the four-column table as two billing modes and reported $0.85 as a vendor contradiction. The vendor was consistent; we were not."
+  },
+  {
    "date": "2026-11-27",
    "app": "Recharge",
    "what": "Starter rose from $99 to $149/mo, processing from 1.49% + 19c to 1.50% + 20c",
