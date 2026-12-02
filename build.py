@@ -1019,7 +1019,7 @@ _over_body = f"""<script type="application/ld+json">{json.dumps(_faq_ld, ensure_
 <p class="muted">All rates read from vendor pricing or billing documentation, checked November–December 2026; each app page carries the exact check date. Where a row says a rate is not published, no number is given.</p>
 <h2>Where the money usually is</h2>
 <ul>
-<li><strong>Percentage apps.</strong> Recharge charges $149/mo plus 1.50% + 20c per subscription transaction on Starter, and $499/mo plus 1.25% + 20c on Scale. At 2,000 orders and a $60 average order that is about $2,349 a month, of which the platform fee is 6%.</li>
+<li><strong>Percentage apps.</strong> Recharge charges $149/mo plus 1.50% + 20c per subscription transaction on Starter, and $499/mo plus 1.25% + 20c on Scale. At 2,000 orders and a $60 average order that is about $2,349 a month, of which the platform fee is 6%. <a href="guides/recharge-cost-at-volume/">The full table from 100 to 5,000 orders</a> shows the same arithmetic at every volume.</li>
 <li><strong>Order-band apps.</strong> One order over a boundary can cost hundreds on some apps and $20 on others: Smile.io's Growth includes 2,500 orders with a listed overage of $20 per 100 above that, whereas Yotpo's Pro tier alone runs at $299 a month &mdash; while its $999 Plus tier is annual billing. How a partial block rounds is not published, so a store just over the line should confirm the next invoice rather than assume. Yotpo is the exception worth knowing: at 1,001 orders the published Starter allowance is exceeded, but Reviews Booster lets a store stay on Starter and pay per extra order (a rate Yotpo does not publish) instead of jumping to Pro at $299.</li>
 <li><strong>Contact-band apps.</strong> Omnisend's Standard band at 4,501-5,000 contacts is $81 a month with a 60,000-email allowance; the same store at 5,001-5,500 pays $88. Small steps, but they compound with the allowances you do not use.</li>
 <li><strong>Charges after exit.</strong> The period already begun is not refunded, and apps that bill outside Shopify leave no line on the Shopify invoice to dispute.</li>
@@ -1372,7 +1372,7 @@ pct_body = f"""<h1>Apps that charge a percentage of your revenue, not a flat fee
 <tr><td>Searchanise</td><td>Basic (up to 1,500 products)</td><td><strong>$19</strong></td></tr>
 <tr><td colspan="2"><strong>Total</strong></td><td><strong>$1,462</strong></td></tr>
 </tbody></table>
-<p class="muted">$1,100 of that $1,462 (75%) is Recharge's percentage and per-transaction fee. The three apps with predictable bills together cost $213.</p>
+<p class="muted">$1,100 of that $1,462 (75%) is Recharge's percentage and per-transaction fee. The three apps with predictable bills together cost $213. The percentage compounds with volume: <a href="guides/recharge-cost-at-volume/">the Recharge table at 100 to 5,000 orders</a> shows what the same 1.50% costs a store five times the size.</p>
 
 <h2>How to tell whether you are exposed</h2>
 <ol>
@@ -2366,6 +2366,7 @@ __ROWS__
 <li><strong>$180,000 a month</strong>: monthly-billed Skio equals Recharge ($2,849 against $2,849).</li>
 </ul>
 <p>Below those lines Recharge is cheaper, and the gap is material: at $50,000 a month of subscription sales, Recharge costs $899 against $1,124 on annual-billed Skio &mdash; $225 a month, $2,700 a year.</p>
+<p>If you are staying on Recharge, the number that decides your bill is order volume, not plan name: <a href="../guides/recharge-cost-at-volume/">the Recharge cost table from 100 to 5,000 orders</a> works out the same 1.50% at each step, including where Scale starts to pay for itself.</p>
 <h2>Why the plan fee dominates at small volume</h2>
 <p>The two plans differ by 0.25 percentage points. On $50,000 of monthly sales that is $125 &mdash; less than the $350 gap between the annual plan fees. The percentage only closes the $350&ndash;$450 fee gap once processed sales pass $140,000&ndash;$180,000 a month.</p>
 <h2>What this comparison does not cover</h2>
