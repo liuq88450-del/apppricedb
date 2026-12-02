@@ -351,6 +351,7 @@ head = "".join(f"<th>{v:,} tickets</th>" for v in volumes)
 cost_body = f"""<h1>What Gorgias costs at your ticket volume</h1>
 <p class="lede">Computed from Gorgias's published plan prices and overage rates, checked {checked}. Monthly billing; AI interactions are separate and not included.</p>
 <div class="verified">Base prices and overage rates come from <a href="https://www.gorgias.com/pricing" rel="nofollow noopener" target="_blank">gorgias.com/pricing</a>. The arithmetic is ours; the inputs are theirs.</div>
+<p class="cta"><a class="btn" href="https://partner.gorgias.com/7qerqe0tjw05-c509r" rel="sponsored nofollow noopener" target="_blank">Start Gorgias with the free trial &rarr;</a> <a class="btn" href="https://partner.gorgias.com/clgtod31f0ev" rel="sponsored nofollow noopener" target="_blank">Book a demo &rarr;</a> <span class="muted">Affiliate links: we may earn a commission, the price you pay is the same. The trial link is for stores that have not installed Gorgias yet; if you already subscribe, change or cancel your plan in your own Shopify admin &mdash; clicking here does not change an existing subscription or its billing.</span></p>
 <table><thead><tr><th>Plan</th>{head}</tr></thead><tbody>
 {chr(10).join(rows)}
 </tbody></table>

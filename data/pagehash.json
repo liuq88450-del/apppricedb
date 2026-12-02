@@ -32,12 +32,12 @@
   "h": "89940be6d753880c"
  },
  "apps/gorgias/": {
-  "d": "2026-12-01",
-  "h": "312120f24b9401b8"
+  "d": "2026-12-02",
+  "h": "1b4a58719e201fb2"
  },
  "apps/gorgias/index.html": {
-  "d": "2026-12-01",
-  "h": "5b525404b5d6ecbe"
+  "d": "2026-12-02",
+  "h": "fc4f7da104f35903"
  },
  "apps/help-scout/": {
   "d": "2026-11-29",
@@ -324,12 +324,12 @@
   "h": "f26fb9f9bbddc9d8"
  },
  "guides/gorgias-cost-at-volume/": {
-  "d": "2026-11-29",
-  "h": "0e96799fe8bcc451"
+  "d": "2026-12-02",
+  "h": "c23b69e3fb647c46"
  },
  "guides/gorgias-cost-at-volume/index.html": {
-  "d": "2026-11-29",
-  "h": "a48ceda309a3e1a2"
+  "d": "2026-12-02",
+  "h": "1ea97620f0ea5f1d"
  },
  "guides/help-scout-cost-by-seats/": {
   "d": "2026-11-29",
