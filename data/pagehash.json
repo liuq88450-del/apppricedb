@@ -24,12 +24,12 @@
   "h": "210d2f44d88f6a61"
  },
  "apps/fera.ai/": {
-  "d": "2026-12-01",
-  "h": "0391c25d5d951f72"
+  "d": "2026-12-02",
+  "h": "87c96b61c921e319"
  },
  "apps/fera.ai/index.html": {
-  "d": "2026-12-01",
-  "h": "89940be6d753880c"
+  "d": "2026-12-02",
+  "h": "5e7d85ec949399e2"
  },
  "apps/gorgias/": {
   "d": "2026-12-02",
@@ -40,20 +40,20 @@
   "h": "fc4f7da104f35903"
  },
  "apps/help-scout/": {
-  "d": "2026-11-29",
-  "h": "906a5c85bb56e782"
+  "d": "2026-12-02",
+  "h": "98a40131f6b60a49"
  },
  "apps/help-scout/index.html": {
-  "d": "2026-11-29",
-  "h": "ae58190f6712ea2b"
+  "d": "2026-12-02",
+  "h": "811b167a451ea228"
  },
  "apps/judge.me/": {
-  "d": "2026-12-01",
-  "h": "2a8983ead4cfdb0c"
+  "d": "2026-12-02",
+  "h": "688f6e92f88b9f45"
  },
  "apps/judge.me/index.html": {
-  "d": "2026-12-01",
-  "h": "a5149da279e3aa7a"
+  "d": "2026-12-02",
+  "h": "dfb13807c917b456"
  },
  "apps/klaviyo/": {
   "d": "2026-12-01",
@@ -80,20 +80,20 @@
   "h": "e10156dfd9cf464f"
  },
  "apps/okendo/": {
-  "d": "2026-12-01",
-  "h": "2d471e694611167e"
+  "d": "2026-12-02",
+  "h": "b8862a87756048cb"
  },
  "apps/okendo/index.html": {
-  "d": "2026-12-01",
-  "h": "9b1baf0013665615"
+  "d": "2026-12-02",
+  "h": "6480e780c5ae0ec0"
  },
  "apps/omnisend/": {
-  "d": "2026-11-29",
-  "h": "e2dd7d3888e4287f"
+  "d": "2026-12-02",
+  "h": "a57cef34ee824e30"
  },
  "apps/omnisend/index.html": {
-  "d": "2026-11-29",
-  "h": "c71a28d47e87f35a"
+  "d": "2026-12-02",
+  "h": "8cbd7cd62e22c7a9"
  },
  "apps/postscript/": {
   "d": "2026-12-01",
@@ -104,12 +104,12 @@
   "h": "541658228e9e9de8"
  },
  "apps/pushowl/": {
-  "d": "2026-11-29",
-  "h": "ec057745c11304c8"
+  "d": "2026-12-02",
+  "h": "49a4ad84877ef8c8"
  },
  "apps/pushowl/index.html": {
-  "d": "2026-11-29",
-  "h": "915a58a655485112"
+  "d": "2026-12-02",
+  "h": "dd941382dfc19649"
  },
  "apps/recharge/": {
   "d": "2026-12-02",
@@ -120,12 +120,12 @@
   "h": "d9eff217d1d1ffdf"
  },
  "apps/referralcandy/": {
-  "d": "2026-11-29",
-  "h": "22f520a4a78e8324"
+  "d": "2026-12-02",
+  "h": "53e8455529a88aa7"
  },
  "apps/referralcandy/index.html": {
-  "d": "2026-11-29",
-  "h": "2733bcd867f199f8"
+  "d": "2026-12-02",
+  "h": "fa6a8a7511ec61bd"
  },
  "apps/searchanise/": {
   "d": "2026-12-01",
@@ -169,11 +169,11 @@
  },
  "apps/vitals/": {
   "d": "2026-12-02",
-  "h": "ad47a3467b2f5d06"
+  "h": "ade7c3fcccf2d6e6"
  },
  "apps/vitals/index.html": {
   "d": "2026-12-02",
-  "h": "e99d328af5d6989f"
+  "h": "a5adff447caf37db"
  },
  "apps/weglot/": {
   "d": "2026-12-01",
@@ -316,12 +316,12 @@
   "h": "99dc4c5adb921348"
  },
  "guides/fera-cost-at-volume/": {
-  "d": "2026-11-29",
-  "h": "12d46c663ee4d387"
+  "d": "2026-12-02",
+  "h": "513ff1022669a49b"
  },
  "guides/fera-cost-at-volume/index.html": {
-  "d": "2026-11-29",
-  "h": "f26fb9f9bbddc9d8"
+  "d": "2026-12-02",
+  "h": "9a692492dbe13aef"
  },
  "guides/gorgias-cost-at-volume/": {
   "d": "2026-12-02",
@@ -332,12 +332,12 @@
   "h": "1ea97620f0ea5f1d"
  },
  "guides/help-scout-cost-by-seats/": {
-  "d": "2026-11-29",
-  "h": "33a46b8ecc84134c"
+  "d": "2026-12-02",
+  "h": "5c07d7e1e6480b71"
  },
  "guides/help-scout-cost-by-seats/index.html": {
-  "d": "2026-11-29",
-  "h": "354a1cf039f7bd2a"
+  "d": "2026-12-02",
+  "h": "5c170171eb75e621"
  },
  "guides/hidden-app-fees/": {
   "d": "2026-11-30",
@@ -357,11 +357,11 @@
  },
  "guides/judge-me-worth-15-dollars/": {
   "d": "2026-12-02",
-  "h": "fc1a742fa5e49a85"
+  "h": "74b7556cc229bfa9"
  },
  "guides/judge-me-worth-15-dollars/index.html": {
   "d": "2026-12-02",
-  "h": "cd840e9286303086"
+  "h": "413757402c1efdb7"
  },
  "guides/klaviyo-cost-at-volume/": {
   "d": "2026-11-29",
@@ -381,19 +381,19 @@
  },
  "guides/okendo-cost-by-orders/": {
   "d": "2026-12-02",
-  "h": "e71d0cca9a585048"
+  "h": "100f171f78fc2b7e"
  },
  "guides/okendo-cost-by-orders/index.html": {
   "d": "2026-12-02",
-  "h": "faf60405ed00060a"
+  "h": "91b43174ceb97cc4"
  },
  "guides/omnisend-cost-at-volume/": {
-  "d": "2026-11-29",
-  "h": "a8bb86596ff29c94"
+  "d": "2026-12-02",
+  "h": "dd87afe95a303893"
  },
  "guides/omnisend-cost-at-volume/index.html": {
-  "d": "2026-11-29",
-  "h": "d26a4dc76fc26591"
+  "d": "2026-12-02",
+  "h": "2366ce34e9701664"
  },
  "guides/omnisend-cost-by-contacts/": {
   "d": "2026-11-29",
@@ -412,12 +412,12 @@
   "h": "e44ff9fe741247af"
  },
  "guides/pushowl-cost-at-volume/": {
-  "d": "2026-11-29",
-  "h": "aeed283a76a8de70"
+  "d": "2026-12-02",
+  "h": "aa3a2d5e9be9d54e"
  },
  "guides/pushowl-cost-at-volume/index.html": {
-  "d": "2026-11-29",
-  "h": "2f9692062fdfde96"
+  "d": "2026-12-02",
+  "h": "85a85d8306e50970"
  },
  "guides/recharge-cost-at-volume/": {
   "d": "2026-11-30",
@@ -428,12 +428,12 @@
   "h": "32dfa99d455ee1d2"
  },
  "guides/referralcandy-cost-by-referral-revenue/": {
-  "d": "2026-11-29",
-  "h": "986399151aea3cae"
+  "d": "2026-12-02",
+  "h": "b30dfaf426ee44cb"
  },
  "guides/referralcandy-cost-by-referral-revenue/index.html": {
-  "d": "2026-11-29",
-  "h": "69d24053bba878b4"
+  "d": "2026-12-02",
+  "h": "00cdac1a8c8a1fb7"
  },
  "guides/review-app-cost/": {
   "d": "2026-11-29",
@@ -500,12 +500,12 @@
   "h": "749c4f1e11d84b0b"
  },
  "guides/vitals-cost-at-volume/": {
-  "d": "2026-11-29",
-  "h": "385b612ca9b1a417"
+  "d": "2026-12-02",
+  "h": "b2e8efdce0b60a11"
  },
  "guides/vitals-cost-at-volume/index.html": {
-  "d": "2026-11-29",
-  "h": "c6d2931431a0023e"
+  "d": "2026-12-02",
+  "h": "7e8c05fd4563b3fc"
  },
  "guides/weglot-cost-by-words/": {
   "d": "2026-11-29",

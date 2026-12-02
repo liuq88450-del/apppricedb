@@ -88,6 +88,14 @@ GUIDE_APP_LINKS = {
     "guides/tidio-cost-at-volume/index.html": [("tidio", "Tidio")],
     "guides/gorgias-cost-at-volume/index.html": [("gorgias", "Gorgias")],
     "guides/upsell-cost-by-orders/index.html": [("upsell.com", "Upsell.com")],
+    "guides/fera-cost-at-volume/index.html": [("fera.ai", "Fera")],
+    "guides/okendo-cost-by-orders/index.html": [("okendo", "Okendo")],
+    "guides/omnisend-cost-at-volume/index.html": [("omnisend", "Omnisend")],
+    "guides/pushowl-cost-at-volume/index.html": [("pushowl", "PushOwl")],
+    "guides/help-scout-cost-by-seats/index.html": [("help-scout", "Help Scout")],
+    "guides/vitals-cost-at-volume/index.html": [("vitals", "Vitals")],
+    "guides/judge-me-worth-15-dollars/index.html": [("judge.me", "Judge.me")],
+    "guides/referralcandy-cost-by-referral-revenue/index.html": [("referralcandy", "ReferralCandy")],
 }
 
 # --- truthful lastmod: hash each page, keep the date it last actually changed ---
