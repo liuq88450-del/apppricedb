@@ -96,6 +96,7 @@ GUIDE_APP_LINKS = {
     "guides/help-scout-cost-by-seats/index.html": [("help-scout", "Help Scout")],
     "guides/vitals-cost-at-volume/index.html": [("vitals", "Vitals")],
     "guides/judge-me-worth-15-dollars/index.html": [("judge.me", "Judge.me")],
+    "guides/smile-cost-at-volume/index.html": [("smile.io", "Smile.io")],
     "guides/referralcandy-cost-by-referral-revenue/index.html": [("referralcandy", "ReferralCandy")],
 }
 
@@ -2617,11 +2618,52 @@ page("watch/index.html",
      "A change-only RSS feed, a full feed and a version-stamped JSON endpoint: three ways to be told when a Shopify app changes its plans or overage rates, with no account needed.",
      watch_body, "../", read_date="2026-12-02")
 
+# --- Smile.io cost by order volume (bands and overage verified 2026-12-03) ---
+def _smile(o):
+    if o <= 200: return 0.0, "Free"
+    if o <= 500: return 15.0, "Essential"
+    if o <= 1000: return 79.0, "Standard"
+    if o <= 2500: return 199.0, "Growth"
+    growth = 199.0 + 20.0 * ((o - 2500) / 100.0)
+    if o <= 7500:
+        return min(growth, 999.0), ("Smile Plus" if growth > 999 else "Growth")
+    plus = 999.0 + 5.0 * ((o - 7500) / 100.0)
+    return min(growth, plus), ("Smile Plus" if plus <= growth else "Growth")
+_smile_pts = [200, 300, 500, 1000, 1001, 2500, 3000, 4000, 5000, 6500, 7500, 10000]
+_smile_rows = "".join(
+    f"<tr><td>{o:,}</td><td>${_smile(o)[0]:,.0f}</td><td>{_smile(o)[1]}</td></tr>" for o in _smile_pts)
+smile_body = f"""<h1>Smile.io cost at your monthly order volume</h1>
+<p class="lede">Four published bands, then an overage rate that only Growth and Smile Plus charge. Computed from Smile.io's own pricing page, monthly billing unless stated.</p>
+<div class="verified">Read from <a href="https://www.smile.io/pricing" rel="nofollow noopener" target="_blank">smile.io/pricing</a> on 2026-12-03. Free covers 200 orders, Essential $15 covers 500, Standard $79 covers 1,000, Growth $199 covers 2,500 with $20 per additional 100 orders, Smile Plus $999 (annual billing) covers 7,500 with $5 per additional 100 orders. The arithmetic is ours.</div>
+<table><thead><tr><th>Monthly orders</th><th>Monthly cost</th><th>Plan you land on</th></tr></thead><tbody>
+{_smile_rows}
+</tbody></table>
+<h2>What the table shows</h2>
+<ul>
+<li><strong>Free, Essential and Standard cannot overflow.</strong> Smile.io's comparison table says "not included" for the additional order rate on those three plans, so a store that outgrows its band has to move up rather than pay overage. That is why 1,001 orders costs $199 the moment it crosses 1,000 on Standard, not a few dollars more.</li>
+<li><strong>Growth's overage is punitive, then Smile Plus takes over.</strong> At $20 per additional 100 orders, Growth's bill reaches Smile Plus's $999 at about 6,500 orders. Above that point Smile Plus is cheaper, because its overage rate is $5 per 100 orders against Growth's $20 &mdash; a quarter of the price for the same extra volume.</li>
+<li><strong>Smile Plus is an annual-billing price.</strong> The $999 is stated on annual billing, so a store that wants monthly billing cannot assume it; the page does not publish a monthly figure for it.</li>
+</ul>
+<h2>What we cannot price</h2>
+<p>Smile.io does not publish how partial blocks are rounded. A store at 2,517 orders sits between two blocks of 100, and we do not know whether Smile charges two blocks or three. We therefore print no figure for volumes that are not exact hundreds above a band, and this page does not pretend otherwise. Every other number here falls exactly on a published boundary.</p>
+<h2>What this leaves out</h2>
+<ul>
+<li>Add-ons and integrations beyond what each band includes.</li>
+<li>Currency and tax.</li>
+<li>Enterprise pricing, which is quote-only and unlimited, so no overage applies.</li>
+</ul>
+<p>Compare it with the other loyalty app we cover: <a href="../compare/smile-vs-loyaltylion/">Smile.io vs LoyaltyLion</a>, or check your own volume in the <a href="../calculator/">calculator</a>.</p>
+<p class="muted">Smile.io's pricing has changed once since we started recording; the detail is on the <a href="../changes/">change log</a>. If a figure here is wrong, the fix is logged on the <a href="../corrections/">corrections page</a>.</p>"""
+page("guides/smile-cost-at-volume/index.html",
+     "Smile.io cost at 200 to 10,000 orders a month (calculated)",
+     "Smile.io's four bands plus the $20 and $5 per-100-order overage, computed at every band boundary from 200 to 10,000 monthly orders, with the crossover to Smile Plus.",
+     smile_body, "../../", read_date="2026-12-03")
+
 # --- sitemap ---
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

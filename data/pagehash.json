@@ -168,12 +168,12 @@
   "h": "978bf960234eacd6"
  },
  "apps/smile.io/": {
-  "d": "2026-12-02",
-  "h": "7f38e361e483d77e"
+  "d": "2026-12-03",
+  "h": "0e7a6eb33c3ec9a3"
  },
  "apps/smile.io/index.html": {
-  "d": "2026-12-02",
-  "h": "bc094de4ab3e0f58"
+  "d": "2026-12-03",
+  "h": "484e31fb7bccd798"
  },
  "apps/tidio/": {
   "d": "2026-12-02",
@@ -232,8 +232,8 @@
   "h": "19797fdb23239d86"
  },
  "changelog.html": {
-  "d": "2026-12-02",
-  "h": "dea8a8dbb7196b33"
+  "d": "2026-12-03",
+  "h": "92595b2eb1a2c410"
  },
  "changes/": {
   "d": "2026-12-02",
@@ -498,6 +498,14 @@
  "guides/shopify-plus-app-cost/index.html": {
   "d": "2026-12-02",
   "h": "1863d6f260c34ab2"
+ },
+ "guides/smile-cost-at-volume/": {
+  "d": "2026-12-03",
+  "h": "a3bd6010aa45085d"
+ },
+ "guides/smile-cost-at-volume/index.html": {
+  "d": "2026-12-03",
+  "h": "af77efc951323932"
  },
  "guides/starter-stack-cost/": {
   "d": "2026-11-29",
