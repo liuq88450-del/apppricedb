@@ -2401,10 +2401,15 @@ page("compare/skio-vs-recharge/index.html",
      "Skio vs Recharge: when the lower percentage pays back the plan fee (2026-11-30)",
      "Skio charges 1.25% against Recharge's 1.50%, but a plan fee four times higher. The break-even is $140k (annual billing) or $180k (monthly) of subscription sales a month; below that Recharge is cheaper.",
      _sk_body, "../../", read_date="2026-11-30")
+# --- data version stamp: date + short hash of the served data, shown on the API and stats pages ---
+import hashlib as _dvh
+_dv_src = (root / "data" / "apps.json").read_bytes() + (root / "data" / "rules.json").read_bytes()
+DV = "2026-12-02+" + _dvh.sha1(_dv_src).hexdigest()[:8]
+
 # --- statistics page (data set summary, built from our own records) ---
-stats_body = """<h1>Shopify app pricing statistics: what 21 verified pricing pages show</h1>
+stats_body = f"""<h1>Shopify app pricing statistics: what 21 verified pricing pages show</h1>
 <p class="lede">Every figure here is computed from our own record of vendor pricing pages, each read from the vendor's site with the date stored on the app page. Nothing is estimated and nothing is a survey: it is arithmetic on published prices.</p>
-<div class="verified">Data set: 21 apps, 54 billing rules, 8 recorded price changes, maintained since 2026-11-06. Cite as: AppPriceDB, "Shopify app pricing statistics", apppricedb.com/stats/, checked <span class="date">2026-12-02</span>.</div>
+<div class="verified">Data set: 21 apps, 54 billing rules, 8 recorded price changes, maintained since 2026-11-06. Cite as: AppPriceDB, "Shopify app pricing statistics", apppricedb.com/stats/, checked 2026-12-02. Data version <strong>{DV}</strong>.</div>
 <h2>1. What each app's price is metered on</h2>
 <table><thead><tr><th>Meter</th><th>Apps</th><th>Who</th></tr></thead><tbody>
 <tr><td>Monthly order volume</td><td>8</td><td>Vitals, Judge.me, Upsell.com, Fera, LoyaltyLion, Smile.io, Okendo, Loox</td></tr>
@@ -2438,9 +2443,9 @@ page("stats/index.html",
      stats_body, "../", read_date="2026-12-02")
 
 # --- data API docs ---
-api_body = """<h1>Free JSON API: Shopify app prices, rules and answers</h1>
+api_body = f"""<h1>Free JSON API: Shopify app prices, rules and answers</h1>
 <p class="lede">Static JSON files, CORS enabled, no key, no sign-up. Read them straight from browser JavaScript or a script. They change only when we re-check a vendor, so cache what you fetch.</p>
-<div class="verified">Licence: CC BY 4.0. Credit AppPriceDB and link to <a href="https://apppricedb.com/">https://apppricedb.com/</a>. Every app file carries its own checked date. Prices are list prices on monthly billing unless a vendor page says otherwise.</div>
+<div class="verified">Data version <strong>{DV}</strong> &mdash; the letter and the short hash change whenever a price or rule changes, so a copied table can be traced to the version it came from. Licence: CC BY 4.0. Credit AppPriceDB and link to <a href="https://apppricedb.com/">https://apppricedb.com/</a>. Every app file carries its own checked date. Prices are list prices on monthly billing unless a vendor page says otherwise.</div>
 <h2>Endpoints</h2>
 <table><thead><tr><th>File</th><th>What it holds</th><th>Records</th></tr></thead><tbody>
 <tr><td><a href="../data/apps.json">/data/apps.json</a></td><td>One object per app: category, billing unit, plans with prices and what each includes, notes on the charges the plan fee hides, the vendor's pricing URL and the date we checked it</td><td>21 apps</td></tr>
