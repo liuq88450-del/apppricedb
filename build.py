@@ -578,6 +578,10 @@ page("guides/hidden-app-fees/index.html",
 # --- corrections log (public honesty page) ---
 corr_body = """<h1>Corrections</h1>
 <p class="lede">Pages get things wrong. This is the record of what we got wrong on this site and when we fixed it.</p>
+<h2>2026-12-02</h2>
+<ul>
+<li><b>Gorgias — we misread a four-column table as two billing modes.</b> We said automated AI interactions cost <b>$1.00 on monthly billing and $0.90 on annual</b>, and reported the $0.85 figure as Gorgias contradicting itself. The table's columns are the four plans: <b>$1.00 on Starter, $0.90 on Basic, $0.90 on Pro, $0.85 on Advanced</b>. Corrected on the app page, the cost guide, the billing-rules page, the hidden-fees page, the percentage page and <a href="../data/answers.json">data/answers.json</a>. Found by our own full-site audit.</li>
+</ul>
 <h2>2026-11-30</h2>
 <ul>
 <li><b>Smile.io — we treated an overage as a forced upgrade, and it changed a whole conclusion.</b> Our Smile.io vs LoyaltyLion page said Smile.io jumps from $199 to $999 at 2,501 orders, and concluded that LoyaltyLion is cheaper above 2,500 orders. Smile.io's own price table says otherwise: Growth covers 2,500 orders and then charges <b>$20 per additional 100 orders</b>, and the $999 tier is Smile Plus on annual billing. Recomputed, Smile.io is cheaper at every published volume: $299 against $449 at 3,000 orders, $499 against $549 at 4,000. The comparison headline, its table notes and two other pages that repeated the claim are corrected, and the Q&amp;A answer in <a href="../data/answers.json">data/answers.json</a> was fixed at the source.</li>
