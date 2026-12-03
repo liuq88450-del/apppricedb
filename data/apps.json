@@ -31,8 +31,9 @@
    ],
    "checked": "2026-11-29",
    "model": "ladder",
-   "rule_source": "https://www.klaviyo.com/pricing",
-   "rule_source_status": "pricing_page_only"
+   "rule_source": "https://help.klaviyo.com/hc/en-us/articles/115000976672",
+   "rule_source_status": "rule_confirmed",
+   "note_rule": "Klaviyo 帮助中心《How billing works》：升级立即生效并补差价；降级要求套餐能覆盖当前活跃档案数；档案被抑制/删除后账单在计数下降到门槛后变化。"
   },
   "gorgias": {
    "name": "Gorgias",
@@ -704,8 +705,9 @@
     "The billing cycle runs 30 days from the upgrade date, not a calendar month."
    ],
    "model": "ladder",
-   "rule_source": "https://www.omnisend.com/pricing/",
-   "rule_source_status": "pricing_page_only"
+   "rule_source": "https://support.omnisend.com/en/articles/2283169-understand-the-fees-of-your-omnisend-paid-plan",
+   "rule_source_status": "rule_confirmed",
+   "note_rule": "Omnisend 帮助中心：账单周期从升级日起每 30 天；计费联系人=订阅者+收到过自动化消息的非订阅者，只有退订不计；周期中途升级按比例收费。"
   },
   "pushowl": {
    "name": "PushOwl (Brevo PushOwl)",
