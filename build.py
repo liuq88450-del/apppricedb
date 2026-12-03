@@ -942,7 +942,7 @@ grows_body = f"""<h1>Which Shopify apps get more expensive as your store grows</
 <h2>Why it matters</h2>
 <ul>
 <li>A store's app bill is not fixed at install time. Most of these lines move without anyone changing a plan.</li>
-<li>Judge.me is the only flat bill in our set, which is why it wins the review-app comparison at every volume above 200 orders.</li>
+<li>Judge.me and Junip are the only flat bills in our set, which is why Judge.me wins the review-app comparison at every volume above 200 orders.</li>
 <li>The dangerous pairs are metered plus volume: Postscript charges per message and has a minimum spend, Gorgias charges AI interactions that also consume tickets.</li>
 <li>Before a growth push, check the next band for every app on the rise. A Black Friday month can put a store into a higher tier for a full cycle.</li>
 </ul>"""
@@ -2499,7 +2499,7 @@ stats_body = f"""<h1>Shopify app pricing statistics: what 21 verified pricing pa
 <tr><td>Support tickets / conversations / seats</td><td>3</td><td>Gorgias, Tidio, Help Scout</td></tr>
 <tr><td>Translated words, catalogue size, messages, sends</td><td>5</td><td>Weglot, Searchanise, Yotpo, Postscript, PushOwl</td></tr>
 </tbody></table>
-<p>Eight of {_N_APPS} apps move on order volume, which is the meter a merchant can least control month to month. Only three charge a share of revenue, and those are the ones whose bill can outgrow the plan fee itself.</p>
+<p>Eight of {_N_APPS} apps move on order volume, which is the meter a merchant can least control month to month. Four charge a share of revenue (Recharge, Skio, Loop, ReferralCandy), and those are the ones whose bill can outgrow the plan fee itself.</p>
 <h2>2. How far the price can travel within one app</h2>
 <p>Across the 19 apps that publish two or more paid tiers, the top published price is a <strong>median 10.0 times</strong> the entry price. The widest spans:</p>
 <table><thead><tr><th>App</th><th>First paid tier</th><th>Top published tier</th><th>Span</th></tr></thead><tbody><tr><td>Gorgias</td><td>$10</td><td>$900</td><td>&times;90</td></tr><tr><td>Okendo</td><td>$19</td><td>$1,497</td><td>&times;79</td></tr><tr><td>Smile.io</td><td>$15</td><td>$999</td><td>&times;67</td></tr><tr><td>Weglot</td><td>$17</td><td>$769</td><td>&times;45</td></tr><tr><td>Fera</td><td>$9</td><td>$299</td><td>&times;33</td></tr><tr><td>Searchanise</td><td>$16</td><td>$416</td><td>&times;26</td></tr><tr><td>ReferralCandy</td><td>$39</td><td>$799</td><td>&times;20</td></tr><tr><td>Yotpo</td><td>$15</td><td>$199</td><td>&times;13</td></tr>
@@ -2690,7 +2690,7 @@ page("watch/index.html",
 sg_rows = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a,b in [
   ("Up to 250","Free"),("251 &ndash; 2,500","$35/mo"),("2,501 &ndash; 25,000","$215/mo"),("Above 25,000","set by the page's slider; no published table")])
 sg_body = f"""<h1>Seguno cost at your subscriber count</h1>
-<p class="lede">Seguno prices on active subscribers, not on emails sent, and it has only three published tiers. That makes it one of the cheaper email apps per subscriber until the top band.</p>
+<p class="lede">Seguno prices on active subscribers, not on emails sent, and it publishes a table for only three tiers. Above the top one the price comes from a slider, which is a number you can read but not a tier we can quote. That makes it one of the cheaper email apps per subscriber until the top band.</p>
 <div class="verified">Read from <a href="https://seguno.com/pricing" rel="nofollow noopener" target="_blank">seguno.com/pricing</a> on 2026-12-03: Starter is free to 250 subscribers, Standard $35 to 2,500, Professional $215 to 25,000, all USD, all with unlimited sending, billed through the Shopify invoice. No annual discount is published.</div>
 <table><thead><tr><th>Active subscribers</th><th>Monthly price</th></tr></thead><tbody>
 {sg_rows}
@@ -2701,7 +2701,7 @@ sg_body = f"""<h1>Seguno cost at your subscriber count</h1>
 <p>Above 25,000 subscribers the price is produced by the page's slider as you move it, and no table exists. We do not estimate it. A store at 30,000 subscribers should read the slider or ask Seguno for a quote &mdash; the size of that step is not knowable from published data.</p>
 <h2>What this leaves out</h2>
 <ul>
-<li>Whether a subscriber who has not opened an email in a year still counts as active. The page says active subscribers without defining the window, so treat the count as the number your store reports, not your whole list.</li>
+<li><strong>What "active" means is not defined.</strong> Seguno's page says active subscribers without saying over what window, so a subscriber who has not opened an email in a year may or may not count. The number that matters is the one the app reports in its own dashboard, not your total list size.</li>
 <li>SMS, which Seguno does not price on this page.</li>
 <li>Tax and currency.</li>
 </ul>
@@ -2719,9 +2719,9 @@ jp_rows = "".join(f"<tr><td>{n}</td><td>{p}</td><td>{d}</td></tr>" for n,p,d in 
   ("Growth","$79/mo","Everything in Core, plus channel widgets and integrations"),
   ("Premium","$299/mo","Everything in Growth, plus advanced tools, AI and multi-store")])
 jp_vol = "".join(f"<tr><td>{o:,}</td><td>{jm}</td><td>{fe}</td><td>{yo}</td><td>$29</td></tr>" for o,jm,fe,yo in [
-  (1_000,"$15","$29","$129"),(2_000,"$15","$29","$299"),(5_000,"$15","$99","$429"),(10_000,"$15","$99","quote")])
+  (1_000,"$15","$29","$129"),(2_000,"$15","$29","$299"),(5_000,"$15","$99","$379"),(10_000,"$15","$99","quote")])
 jp_body = f"""<h1>Junip cost: one flat price at every order volume</h1>
-<p class="lede">Most review apps charge more as your order count rises. Junip does not: every plan, including the free one, covers unlimited orders and unlimited review requests. The paid tiers buy features, not volume.</p>
+<p class="lede">Most review apps charge more as your order count rises. Junip does not, on orders: every plan, including the free one, covers unlimited monthly orders and unlimited review requests, so the paid tiers buy features, not volume. The bill can still rise with the number of stores, which is priced separately.</p>
 <div class="verified">Read from <a href="https://junip.co/pricing" rel="nofollow noopener" target="_blank">junip.co/pricing</a> on 2026-12-03: Free $0, Core $29, Growth $79, Premium $299, all USD per month, all with "Unlimited orders &amp; reviews on all plans". No overage rate exists because there is no volume limit to exceed. The comparison figures for the other apps come from their own pages, checked on the dates shown on each app page.</div>
 <table><thead><tr><th>Plan</th><th>Price</th><th>What it adds</th></tr></thead><tbody>
 {jp_rows}
@@ -2731,7 +2731,7 @@ jp_body = f"""<h1>Junip cost: one flat price at every order volume</h1>
 {jp_vol}
 </tbody></table>
 <ul>
-<li>At <strong>5,000 orders</strong> Junip Core is <strong>$29</strong> against Yotpo's <strong>$429</strong> and Fera's $99 &mdash; the flat model is why the gap widens with volume.</li>
+<li>At <strong>5,000 orders</strong> Junip Core is <strong>$29</strong> against Yotpo's <strong>$379</strong> and Fera's $99 &mdash; the flat model is why the gap widens with volume.</li>
 <li>Judge.me stays the cheapest paid option at <strong>$15</strong>, and it is also flat. The difference between the two is features and support, not price at volume.</li>
 <li>Above 5,999 orders Yotpo stops publishing a price, which is the point where a flat fee stops being comparable at all.</li>
 </ul>
