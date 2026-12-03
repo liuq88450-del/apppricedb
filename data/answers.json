@@ -32,7 +32,7 @@
   },
   {
    "question": "What does Yotpo cost at 1,001 orders a month?",
-   "answer": "At 1,001 orders the Starter band is no longer published (the order slider marks it unavailable), but that is not a forced upgrade: Yotpo's Reviews Booster lets a store stay on Starter and pay the plan fee plus a per-order rate for orders over the limit, with a cap you set. The alternative is Pro at $299/mo, which covers up to 2,000 orders. Yotpo does not publish the Booster per-order rate, so which route is cheaper cannot be computed from the page. Source: yotpo.com/pricing and Yotpo's Booster documentation, checked 2026-11-29.",
+   "answer": "At 1,001 orders the Starter band is no longer published (the order slider marks it unavailable), but that is not a forced upgrade: Yotpo's Reviews Booster lets a store stay on Starter and pay the plan fee plus a per-order rate for orders over the limit, with a cap you set. The alternative is Pro at $299/mo, which covers up to 2,000 orders. Yotpo's documentation gives a Booster example on Starter: $15 plan + $2 for 10 extra orders, i.e. $0.20 per extra order, so at 1,001 orders Starter with Booster is $129.20 against $299 on Pro. For Pro the per-order rate is not published. Source: yotpo.com/pricing and Yotpo's Booster documentation, checked 2026-11-29.",
    "source_page": "https://apppricedb.com/guides/yotpo-cost-by-orders/"
   },
   {
@@ -277,7 +277,7 @@
   },
   {
    "question": "How much does Help Scout cost to start?",
-   "answer": "Help Scout starts at $25 per user/mo on Standard. The plan includes Multiple inboxes, live chat and SMS, one basic SLA, AI inbox assistant. Source: https://www.helpscout.com/pricing/, checked 2026-12-03.",
+   "answer": "Help Scout starts at $30 per user/mo on Standard with monthly billing ($25 if paid annually). The plan includes Multiple inboxes, live chat and SMS, one basic SLA, AI inbox assistant. Source: https://www.helpscout.com/pricing/, checked 2026-12-03.",
    "source_page": "https://apppricedb.com/apps/help-scout/"
   },
   {
@@ -567,7 +567,7 @@
   },
   {
    "question": "How often do Shopify app prices change?",
-   "answer": "In the five days our change log covers (2026-11-27 to 2026-12-02) we logged 8 entries across 6 of the 23 apps we track: one plan was retired (Klaviyo's $35 Email + SMS tier), three tiers were added (Gorgias Advanced, Weglot Advanced and Extended, Searchanise Enterprise), one price rose (Recharge Starter) and one was corrected by us. A price list without a checked date cannot tell you whether it is still true.",
+   "answer": "In the five days our change log covers (2026-11-27 to 2026-12-02) we logged 8 entries across 6 of the apps we track: one plan was retired (Klaviyo's $35 Email + SMS tier), three tiers were added (Gorgias Advanced, Weglot Advanced and Extended, Searchanise Enterprise), one price rose (Recharge Starter) and one was corrected by us. A price list without a checked date cannot tell you whether it is still true.",
    "source_page": "https://apppricedb.com/stats/"
   },
   {
