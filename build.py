@@ -99,6 +99,7 @@ GUIDE_APP_LINKS = {
     "guides/judge-me-worth-15-dollars/index.html": [("judge.me", "Judge.me")],
     "guides/smile-cost-at-volume/index.html": [("smile.io", "Smile.io")],
     "guides/growave-cost-by-orders/index.html": [("growave", "Growave")],
+    "guides/reamaze-cost-by-seats/index.html": [("reamaze", "Re:amaze")],
     "guides/seguno-cost-by-subscribers/index.html": [("seguno", "Seguno")],
     "guides/junip-cost-by-orders/index.html": [("junip", "Junip")],
     "guides/referralcandy-cost-by-referral-revenue/index.html": [("referralcandy", "ReferralCandy")],
@@ -2132,6 +2133,7 @@ __ROWS__
 <li><strong>Big team, low volume:</strong> the seat model gets expensive fast &mdash; ten agents on Help Scout is $300 before add-ons (extra inboxes $10 each, extra docs sites $20 each).</li>
 <li><strong>Chat-first rather than ticket-first:</strong> Tidio's quota is the cheapest of the three up to about 300 conversations and stays competitive to 1,000, but its ceiling is the 1,000-conversation quota.</li>
 </ul>
+<p>A fourth support app with a different model: <a href="../guides/reamaze-cost-by-seats/">Re:amaze prices per seat with a metered AI allowance</a>.</p>
 <p class="muted">Sources: gorgias.com/pricing, tidio.com/pricing, helpscout.com/pricing, all read __DATE__. Annual billing changes each of these figures (Help Scout is about 16% off annually, Tidio's annual price is ten months, Gorgias discounts annual plans too). Found a plan change? Tell us and it goes in the <a href="__P__corrections/">corrections log</a>.</p>"""
 sup_body = (sup_body.replace("__ROWS__", sup_table).replace("__DATE__", "2026-12-03").replace("__P__", "../../"))
 page("guides/support-app-comparison/index.html",
@@ -2763,6 +2765,38 @@ page("guides/junip-cost-by-orders/index.html",
      "Junip has no order-volume tiers and no overage: $29 Core covers unlimited orders, against Yotpo's $429 at 5,000 orders and Judge.me's $15 flat.",
      jp_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-03")
 
+# --- Re:amaze: per-seat with AI resolution overage (read 2026-12-03) ---
+_ra = {"Basic":(29,26.10,5), "Pro":(49,44.10,10), "Plus":(69,62.10,20)}
+_ra_seats = [1,2,3,5,10]
+_ra_rows = ""
+for n in _ra_seats:
+    cells = "".join(f"<td>${p*n:,.0f}</td><td>${a*n:,.0f}</td><td>{ai*n}</td>" for p,a,ai in _ra.values())
+    _ra_rows += f"<tr><td>{n}</td>{cells}</tr>"
+_ra_head = "".join(f"<th>{k} (${v[0]}/seat)</th>" for k,v in _ra.items())
+ra_body = f"""<h1>Re:amaze cost by seats, and what the AI allowance actually covers</h1>
+<p class="lede">Re:amaze bills per user seat &mdash; monthly or annual &mdash; and then meters AI resolutions per seat. The seat price is easy to find; the AI allowance is the part that decides whether the bill holds.</p>
+<div class="verified">Read from <a href="https://www.reamaze.com/pricing" rel="nofollow noopener" target="_blank">reamaze.com/pricing</a> on 2026-12-03: Basic $29/seat per month ($26.10 billed annually), Pro $49 ($44.10), Plus $69 ($62.10), each with 5, 10 and 20 AI resolutions per user per month respectively, and $0.85 per additional resolution. The Starter plan is $59 per store per month with unlimited seats and 500 conversations. The page does not label a currency; we print the figures as published.</div>
+<table><thead><tr><th>Seats</th>{_ra_head}</tr></thead><tbody>
+{_ra_rows}
+</tbody></table>
+<p class="muted">Monthly price per plan, times seats. Annual equivalents are about 10% lower per seat.</p>
+<h2>The AI allowance changes with the plan</h2>
+<p>Each seat carries its own allowance: 5 AI resolutions on Basic, 10 on Pro, 20 on Plus. A five-seat Plus team therefore includes 100 AI resolutions a month before any overage, at $0.85 each after that. A five-seat Basic team includes 25 &mdash; so the cheaper seat price can cost more in total once the bot starts answering.</p>
+<h2>When Starter beats per-seat</h2>
+<p>Starter is $59 per store, not per seat: unlimited seats and 500 conversations a month. At five seats on Basic the per-seat bill is $145, so a store that only needs 500 conversations and more than two agents is paying for seats it does not need. Above 500 conversations the per-seat plans apply again.</p>
+<h2>What this leaves out</h2>
+<ul>
+<li>The currency: Re:amaze does not state one on the pricing page, so we do not add one.</li>
+<li>What counts as a conversation or an AI resolution beyond the plan label; the page does not define either tightly.</li>
+<li>Feature differences between plans, which are broad (workflows, reporting) and not priced here.</li>
+</ul>
+<p>Compare the other support options we cover: <a href="../compare/gorgias-vs-help-scout/">Gorgias vs Help Scout</a> and <a href="../guides/support-app-comparison/">Gorgias vs Tidio vs Help Scout</a>, or price your own stack in the <a href="../calculator/">calculator</a>.</p>
+<p class="muted">If a plan has moved since 2026-12-03, the vendor page wins and the fix goes to the <a href="../corrections/">corrections log</a>.</p>"""
+page("guides/reamaze-cost-by-seats/index.html",
+     "Re:amaze cost by seats: plans, annual rates and AI overage",
+     "Re:amaze's per-seat prices ($29/$49/$69 monthly, 10% less annually), the 5/10/20 AI resolutions each seat carries, and where the $59 store plan beats seats.",
+     ra_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-03")
+
 # --- Growave: order bands with per-100-order overage (read 2026-12-03) ---
 def _growave(o):
     if o <= 100:
@@ -2928,7 +2962,7 @@ for _from, _to in _REDIRECTS.items():
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("guides/growave-cost-by-orders/", "0.9"), ("guides/seguno-cost-by-subscribers/", "0.9"), ("guides/junip-cost-by-orders/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("compare/review-app-cost/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("guides/growave-cost-by-orders/", "0.9"), ("guides/reamaze-cost-by-seats/", "0.9"), ("guides/seguno-cost-by-subscribers/", "0.9"), ("guides/junip-cost-by-orders/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("compare/review-app-cost/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

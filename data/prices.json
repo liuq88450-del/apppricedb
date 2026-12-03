@@ -992,6 +992,42 @@
         "Prices are USD per month with no annual discount published. The paid tiers differ by features and support, not by volume.",
         "Read from junip.co/pricing on 2026-12-03; the page states 'Unlimited orders & reviews on all plans'."
       ]
+    },
+    {
+      "name": "Re:amaze",
+      "slug": "reamaze",
+      "category": "Support helpdesk (Shopify integration)",
+      "billing_unit": "per user seat; AI resolutions billed over the included allowance",
+      "checked": "2026-12-03",
+      "source": "https://www.reamaze.com/pricing",
+      "plans": [
+        {
+          "name": "Basic",
+          "price": "$29/seat/mo ($26.10 annual)",
+          "includes": "Helpdesk, live chat, social channels, 5 AI resolutions per user"
+        },
+        {
+          "name": "Pro",
+          "price": "$49/seat/mo ($44.10 annual)",
+          "includes": "Everything in Basic plus workflows and 10 AI resolutions per user"
+        },
+        {
+          "name": "Plus",
+          "price": "$69/seat/mo ($62.10 annual)",
+          "includes": "Everything in Pro plus advanced reporting and 20 AI resolutions per user"
+        },
+        {
+          "name": "Starter (store)",
+          "price": "$59/mo",
+          "includes": "One store, unlimited seats, 500 conversations a month"
+        }
+      ],
+      "notes": [
+        "Re:amaze's pricing page does not label a currency anywhere on the page; we show the figures as published and do not add a currency sign of our own.",
+        "Annual billing saves about 10% on the per-seat plans.",
+        "AI resolutions are included per user (5/10/20 by plan) and overage is $0.85 per resolution.",
+        "The Starter plan is priced per store rather than per seat, with unlimited seats and a 500-conversation monthly allowance."
+      ]
     }
   ]
 }
