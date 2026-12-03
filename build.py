@@ -928,6 +928,7 @@ grows = [("Klaviyo", "Rises with active profiles", "Email from $20 at 500 profil
          ("Weglot", "Rises with translated words", "Fixed plans tied to word volume"),
          ("Postscript", "Rises with messages", "Per-message rates plus $49 monthly minimum"),
          ("Help Scout", "Rises with seats", "$30/$54/$90 per user on monthly billing ($25/$45/$75 annually)"),
+         ("Growave", "Rises with orders", "Five order bands; extra orders in blocks of 100 at $20/$15/$10"),
          ("Upsell.com", "Rises with order volume bands", "Free start, then $299 and $899 tiers"),
          ("Judge.me", "Does not rise", "Flat $15 with no volume tiers")]
 grows_rows = "".join(f"<tr><td><strong>{n}</strong></td><td>{how}</td><td>{d}</td></tr>" for n, how, d in grows)
