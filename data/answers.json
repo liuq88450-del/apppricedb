@@ -3,7 +3,7 @@
  "description": "Dated answers to the questions Shopify merchants actually ask about app pricing. Every figure read from the vendor's own pricing page; check date attached.",
  "license": "CC BY 4.0 (attribution: apppricedb.com)",
  "generated": "2026-12-01",
- "count": 109,
+ "count": 114,
  "answers": [
   {
    "question": "How much does Gorgias cost at 2,000 tickets a month?",
@@ -549,6 +549,31 @@
    "question": "Does Gorgias charge extra for AI replies on top of the plan?",
    "answer": "Yes, beyond the included allowance. Each plan includes automated interactions (30 on Starter, 30 on Basic, 190 on Pro, 530 on Advanced) and each further automated interaction is billed at the plan's own rate: $1.00 on Starter, $0.90 on Basic, $0.90 on Pro and $0.85 on Advanced. Gorgias's AI Agent line also shows $30 / $30 / $190 / $530 a month when it is switched on, which is the included allowance priced at that rate. The vendor does not state whether an AI interaction also uses up a ticket. Source: gorgias.com/pricing, checked 2026-12-02.",
    "source_page": "https://apppricedb.com/apps/gorgias/"
+  },
+  {
+   "question": "Which review app is cheapest at 2,000 orders a month?",
+   "answer": "Judge.me at $15 flat, then Fera at $29. At 2,000 monthly orders the published prices are Judge.me $15, Fera $29, Yotpo $299 and Okendo $933 on its discounted Platform tier. Yotpo's jump happens because its Starter plan stops being sold above 1,000 orders. Sources: each vendor's pricing page, checked 2026-11-13 to 2026-11-29.",
+   "source_page": "https://apppricedb.com/compare/review-app-cost/"
+  },
+  {
+   "question": "Is Loop cheaper than Recharge for subscriptions?",
+   "answer": "On published prices yes, at every volume we computed. Loop Pro is $399 plus 0.75% with no per-transaction fee; Recharge Starter is $149 plus 1.50% plus 20 cents per transaction. At 2,000 subscription orders and a $60 average order that is about $1,299 against $2,349. Seal Subscriptions is cheaper again because it charges 0% of transaction value. Sources checked 2026-12-02.",
+   "source_page": "https://apppricedb.com/compare/subscription-app-cost/"
+  },
+  {
+   "question": "Do Shopify apps count every order, even refunded ones?",
+   "answer": "Depends on the vendor, and this is where bills go wrong. Smile.io states that monthly orders include paid, unpaid and refunded orders, and that at most 1.2 times last month's orders count toward usage. Other apps count fulfilled orders or subscription transactions. Our rules library records which meter each app uses and the check date.",
+   "source_page": "https://apppricedb.com/guides/smile-cost-at-volume/"
+  },
+  {
+   "question": "How often do Shopify app prices change?",
+   "answer": "In the five days our change log covers (2026-11-27 to 2026-12-02) we logged 8 changes across 6 of the 23 apps we track: one plan was retired, one tier was added at the top, and several overage rules were restated. A price list without a checked date cannot tell you whether it is still true.",
+   "source_page": "https://apppricedb.com/stats/"
+  },
+  {
+   "question": "Can I get told when a Shopify app changes its price?",
+   "answer": "Yes, by RSS: apppricedb.com/feed-changes.xml carries one item per logged change and needs no account. The data is also served as version-stamped JSON, so a script can compare the version stamp and only act when it moves. Email alerts are not live; we do not collect addresses before there is a way to send only on real changes.",
+   "source_page": "https://apppricedb.com/watch/"
   }
  ]
 }
