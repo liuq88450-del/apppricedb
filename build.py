@@ -251,7 +251,7 @@ for slug, a in apps.items():
     notes = "\n".join(f"<li>{html.escape(n)}</li>" for n in a["notes"])
     import json as _json
     ld = {"@context":"https://schema.org","@type":"ItemList","name":f"{a['name']} pricing plans",
-          "dateModified": checked,
+          "dateModified": a.get("checked", checked),
           "url": f"{BASE}/apps/{slug}/",
           "itemListElement":[{"@type":"Offer","name":pl["name"],"price":pl["price"],
                               "description":pl["includes"]} for pl in a["plans"]]}

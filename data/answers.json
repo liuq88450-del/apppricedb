@@ -37,7 +37,7 @@
   },
   {
    "question": "Which Shopify apps charge a percentage of revenue?",
-   "answer": "Recharge charges 1.50% + 20c per subscription transaction on Starter and 1.25% + 20c on Scale, on top of a monthly fee. It is the only percentage-billed app in our index, which is why it dominates many bills. Source: getrecharge.com/pricing, checked 2026-11-30.",
+   "answer": "Four apps in our index charge a percentage of revenue: Recharge (1.50% + 20c on Starter, 1.25% + 20c on Scale), Skio (1.25% + 20c), Loop (1.0% Starter, 0.75% Pro, no per-transaction fee) and ReferralCandy (10.5% down to 0.25% of referral sales). Percentage billing is why these apps dominate many bills. Source: getrecharge.com/pricing, checked 2026-11-30.",
    "source_page": "https://apppricedb.com/guides/apps-that-charge-a-percentage/"
   },
   {
