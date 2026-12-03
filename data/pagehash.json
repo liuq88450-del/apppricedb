@@ -25,19 +25,19 @@
  },
  "api/": {
   "d": "2026-12-03",
-  "h": "1edb1f45ea2d3f0e"
+  "h": "8013b2346a9bc197"
  },
  "api/index.html": {
   "d": "2026-12-03",
-  "h": "77548653494fa5e3"
+  "h": "83ee86f9f00381e2"
  },
  "apps/fera.ai/": {
   "d": "2026-12-03",
-  "h": "9cb3b73533da3e75"
+  "h": "31ed5fd08ad186a1"
  },
  "apps/fera.ai/index.html": {
   "d": "2026-12-03",
-  "h": "4fa3ca59d5e27b5b"
+  "h": "4fbd06c573b75f78"
  },
  "apps/gorgias/": {
   "d": "2026-12-03",
@@ -317,11 +317,11 @@
  },
  "corrections/": {
   "d": "2026-12-03",
-  "h": "f78d85993581eeaf"
+  "h": "0f898407657195e1"
  },
  "corrections/index.html": {
   "d": "2026-12-03",
-  "h": "6e949fe2130a6bb4"
+  "h": "e26a6bd61a067a36"
  },
  "data/": {
   "d": "2026-12-03",
@@ -365,11 +365,11 @@
  },
  "guides/apps-that-rise-with-growth/": {
   "d": "2026-12-03",
-  "h": "580c5d4bc1486e38"
+  "h": "122fc7ed05822f41"
  },
  "guides/apps-that-rise-with-growth/index.html": {
   "d": "2026-12-03",
-  "h": "56ce6d15e20d3264"
+  "h": "af92d8bae2262cb0"
  },
  "guides/billing-reconciliation-report/": {
   "d": "2026-12-03",
@@ -389,11 +389,11 @@
  },
  "guides/fera-cost-at-volume/": {
   "d": "2026-12-03",
-  "h": "37804b7a328671dd"
+  "h": "78965a3c5acad7ea"
  },
  "guides/fera-cost-at-volume/index.html": {
   "d": "2026-12-03",
-  "h": "37e90024cbd1604a"
+  "h": "46ed48ac2d4a3006"
  },
  "guides/gorgias-cost-at-volume/": {
   "d": "2026-12-03",
@@ -661,11 +661,11 @@
  },
  "stats/": {
   "d": "2026-12-03",
-  "h": "15c22197fca10d87"
+  "h": "85ec2a3b969d4561"
  },
  "stats/index.html": {
   "d": "2026-12-03",
-  "h": "48162d3e73534ac6"
+  "h": "c5b3065db2e279d9"
  },
  "watch/": {
   "d": "2026-12-03",
