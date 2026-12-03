@@ -1,7 +1,7 @@
 {
  "": {
   "d": "2026-12-03",
-  "h": "10a91297ae8f6606"
+  "h": "0071bb4176057168"
  },
  "about.html": {
   "d": "2026-12-03",
@@ -9,27 +9,27 @@
  },
  "all/": {
   "d": "2026-12-03",
-  "h": "72cc182eab6cd684"
+  "h": "c3fa7be6b0f60142"
  },
  "all/index.html": {
   "d": "2026-12-03",
-  "h": "580662a22fea721d"
+  "h": "db712add5f96c03b"
  },
  "answers/": {
   "d": "2026-12-03",
-  "h": "3f3b3bdba1a3cce6"
+  "h": "b14b362cf9e5835a"
  },
  "answers/index.html": {
   "d": "2026-12-03",
-  "h": "c64d42a3bb7f15cc"
+  "h": "034605297f272162"
  },
  "api/": {
   "d": "2026-12-03",
-  "h": "c672c85518148c92"
+  "h": "5d9466b7c341d6a5"
  },
  "api/index.html": {
   "d": "2026-12-03",
-  "h": "a9ccd6cbaaddd250"
+  "h": "5ad1439126ce2d2a"
  },
  "apps/fera.ai/": {
   "d": "2026-12-03",
@@ -48,12 +48,12 @@
   "h": "c94c7d085fbee111"
  },
  "apps/help-scout/": {
-  "d": "2026-12-02",
-  "h": "83c1ce5e79b76090"
+  "d": "2026-12-03",
+  "h": "fe766db46132a504"
  },
  "apps/help-scout/index.html": {
-  "d": "2026-12-02",
-  "h": "c07c8310a80e81c6"
+  "d": "2026-12-03",
+  "h": "c6efadcf3f98f9dc"
  },
  "apps/judge.me/": {
   "d": "2026-12-03",
@@ -225,11 +225,11 @@
  },
  "calculator/": {
   "d": "2026-12-03",
-  "h": "4d1624fe029efef5"
+  "h": "c6276df48f0312c2"
  },
  "calculator/index.html": {
   "d": "2026-12-03",
-  "h": "d68c0103a8da2064"
+  "h": "f54d148c01d6ead1"
  },
  "changelog.html": {
   "d": "2026-12-03",
@@ -237,19 +237,19 @@
  },
  "changes/": {
   "d": "2026-12-03",
-  "h": "41698a42a8ef8cd0"
+  "h": "ad2aaaf47a5891df"
  },
  "changes/index.html": {
   "d": "2026-12-03",
-  "h": "cd4d49da280f640d"
+  "h": "4c9bb57c451cbf6f"
  },
  "compare/gorgias-vs-help-scout/": {
-  "d": "2026-12-02",
-  "h": "80663efa77c39d6d"
+  "d": "2026-12-03",
+  "h": "e6769e7796606c0e"
  },
  "compare/gorgias-vs-help-scout/index.html": {
-  "d": "2026-12-02",
-  "h": "c45dd835d6fee481"
+  "d": "2026-12-03",
+  "h": "1686f3be3ecf220f"
  },
  "compare/judge-me-vs-fera/": {
   "d": "2026-11-29",
@@ -261,11 +261,11 @@
  },
  "compare/review-app-cost/": {
   "d": "2026-12-03",
-  "h": "42bf9ccfde02b95c"
+  "h": "1150c95be3e637c0"
  },
  "compare/review-app-cost/index.html": {
   "d": "2026-12-03",
-  "h": "613263cab333aa2c"
+  "h": "018c51f7368fc048"
  },
  "compare/skio-vs-recharge/": {
   "d": "2026-12-03",
@@ -340,12 +340,12 @@
   "h": "35d2e8519425644e"
  },
  "guides/apps-that-rise-with-growth/": {
-  "d": "2026-11-29",
-  "h": "3af7e421a721b13c"
+  "d": "2026-12-03",
+  "h": "c05fc4bbfab8e7e9"
  },
  "guides/apps-that-rise-with-growth/index.html": {
-  "d": "2026-11-29",
-  "h": "ea012c20739554de"
+  "d": "2026-12-03",
+  "h": "397fda5b82a78fe6"
  },
  "guides/billing-reconciliation-report/": {
   "d": "2026-11-29",
@@ -380,12 +380,12 @@
   "h": "c0f83bb8148fd9df"
  },
  "guides/help-scout-cost-by-seats/": {
-  "d": "2026-12-02",
-  "h": "5c07d7e1e6480b71"
+  "d": "2026-12-03",
+  "h": "32937d6a091bc77b"
  },
  "guides/help-scout-cost-by-seats/index.html": {
-  "d": "2026-12-02",
-  "h": "5c170171eb75e621"
+  "d": "2026-12-03",
+  "h": "effc13d0c83ef039"
  },
  "guides/hidden-app-fees/": {
   "d": "2026-12-02",
@@ -524,12 +524,12 @@
   "h": "5178b0cb5f51276d"
  },
  "guides/support-app-comparison/": {
-  "d": "2026-11-29",
-  "h": "8bbe2251035c9c96"
+  "d": "2026-12-03",
+  "h": "4af4de292934d868"
  },
  "guides/support-app-comparison/index.html": {
-  "d": "2026-11-29",
-  "h": "c785418e9bbbd3a1"
+  "d": "2026-12-03",
+  "h": "ab292e0a4d9cc28b"
  },
  "guides/tidio-cost-at-volume/": {
   "d": "2026-12-02",
@@ -589,7 +589,7 @@
  },
  "index.html": {
   "d": "2026-12-03",
-  "h": "93c02c68ee546f3e"
+  "h": "dd28c748d1fdf0f9"
  },
  "methodology.html": {
   "d": "2026-12-03",
@@ -605,19 +605,19 @@
  },
  "pricing-index/": {
   "d": "2026-12-03",
-  "h": "b05a8fada59af20a"
+  "h": "5e8c27e8043e8bc5"
  },
  "pricing-index/index.html": {
   "d": "2026-12-03",
-  "h": "548b454d3cda6a7e"
+  "h": "3a70329d08279e20"
  },
  "stats/": {
   "d": "2026-12-03",
-  "h": "1d87e3c09e69b6fa"
+  "h": "2f99e2fb85cefb70"
  },
  "stats/index.html": {
   "d": "2026-12-03",
-  "h": "04220f477ad8aa03"
+  "h": "48946a3fd1033b2e"
  },
  "watch/": {
   "d": "2026-12-03",

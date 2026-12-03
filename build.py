@@ -413,7 +413,7 @@ for t in tickets_rows:
     g = gorgias_cost(t)
     cells = []
     for n in seats_cols:
-        hs = n * 45
+        hs = n * 54
         cheaper = "Gorgias" if g < hs else "Help Scout"
         if cheaper == "Gorgias": g_wins += 1
         else: hs_wins += 1
@@ -423,7 +423,7 @@ for t in tickets_rows:
 total = g_wins + hs_wins
 vs_body = f"""<h1>Gorgias vs Help Scout: cheaper at your team size and ticket volume</h1>
 <p class="lede">Two different billing models, compared with verified prices: Gorgias charges per ticket, Help Scout charges per seat. The answer changes with both numbers.</p>
-<div class="verified">Inputs checked {checked}: Gorgias ticket tiers and overage rates from <a href="https://www.gorgias.com/pricing" rel="nofollow noopener" target="_blank">gorgias.com/pricing</a>; Help Scout Plus at $45 per user/mo from <a href="https://www.helpscout.com/pricing/" rel="nofollow noopener" target="_blank">helpscout.com/pricing</a>. Monthly billing, no add-ons, AI interactions excluded.</div>
+<div class="verified">Inputs checked {checked}: Gorgias ticket tiers and overage rates from <a href="https://www.gorgias.com/pricing" rel="nofollow noopener" target="_blank">gorgias.com/pricing</a>; Help Scout Plus at $54 per user/mo (monthly billing; $45 if paid annually) from <a href="https://www.helpscout.com/pricing/" rel="nofollow noopener" target="_blank">helpscout.com/pricing</a>. Gorgias figures are its helpdesk line only: the published plan price adds a $30&ndash;$190 AI Agent line that we exclude. Monthly billing on both sides, no add-ons, AI interactions excluded.</div>
 <h2>Winner by load</h2>
 <table><thead><tr><th>Tickets per month</th>{head}</tr></thead><tbody>
 {chr(10).join(rows)}
@@ -431,8 +431,8 @@ vs_body = f"""<h1>Gorgias vs Help Scout: cheaper at your team size and ticket vo
 <h2>What the table says</h2>
 <ul>
 <li>Winner: {g_wins} of {total} combinations go to Gorgias, {hs_wins} to Help Scout.</li>
-<li>Help Scout wins only where a small team handles heavy volume: 3 seats from 500 tickets, 5 seats from 1,000. At 10 seats Gorgias wins every row, and below 300 tickets it wins everywhere.</li>
-<li>Gorgias wins at low volume and large teams: at 100 tickets it costs a quarter of a three-person Help Scout bill.</li>
+<li>Help Scout wins only where a small team handles heavy volume: 3 or 5 seats once volume reaches 1,000 tickets. At 500 tickets Gorgias is already cheaper at every team size, and below 300 tickets it wins everywhere.</li>
+<li>Gorgias wins at low volume and large teams: at 100 tickets it costs about a fifth of a three-person Help Scout bill.</li>
 <li>Neither number is final: Gorgias charges AI interactions on top, and Help Scout charges extra inboxes ($10/mo) and docs sites ($20/mo).</li>
 </ul>
 <p class="muted">Arithmetic is ours; inputs are the vendors'. If a vendor changes a price, this table is wrong until we update it.</p>
@@ -825,26 +825,26 @@ page("guides/fera-cost-at-volume/index.html", "Fera cost by monthly order volume
      "Fera's five order bands with monthly, yearly and annual-discounted cost computed from its published prices.", fera_body, "../../")
 
 seats = [1, 3, 5, 10, 20]
-plans_hs = [("Standard", 25), ("Plus", 45), ("Pro", 75)]
+plans_hs = [("Standard", 30), ("Plus", 54), ("Pro", 90)]
 hs_rows = []
 for n in seats:
     cells = "".join(f"<td>${n*price:,}</td>" for _, price in plans_hs)
     hs_rows.append(f"<tr><td>{n} seats</td>{cells}</tr>")
 hs_head = "".join(f"<th>{name}</th>" for name, _ in plans_hs)
 hs_body = f"""<h1>Help Scout cost by team size</h1>
-<p class="lede">Help Scout bills per seat. Extra inboxes ($10/mo) and docs sites ($20/mo) sit on top, and annual billing takes about 16% off.</p>
-<div class="verified">Per-seat prices from <a href="https://www.helpscout.com/pricing/" rel="nofollow noopener" target="_blank">helpscout.com/pricing</a>. Multiplication is ours.</div>
+<p class="lede">Help Scout bills per seat. These are the monthly-billing prices; paying annually takes Standard to $25, Plus to $45 and Pro to $75 per seat. Extra inboxes ($10/mo) and docs sites ($20/mo) sit on top either way.</p>
+<div class="verified">Per-seat prices read from <a href="https://www.helpscout.com/pricing/" rel="nofollow noopener" target="_blank">helpscout.com/pricing</a> on 2026-12-03: monthly billing $30 / $54 / $90, annual billing $25 / $45 / $75. Multiplication is ours.</div>
 <table><thead><tr><th>Team size</th>{hs_head}</tr></thead><tbody>
 {chr(10).join(hs_rows)}
 </tbody></table>
 <h2>What to notice</h2>
 <ul>
-<li>A five-person team on Plus costs $225 a month before add-ons — the same money buys a lot of tickets on Gorgias.</li>
+<li>A five-person team on Plus costs $270 a month before add-ons; paying annually brings that to $225, which is still a lot of tickets on Gorgias.</li>
 <li>Seat-based pricing punishes hiring; ticket-based pricing punishes campaign spikes. Which risk matters depends on the business.</li>
 <li>The free tier covers one seat, so it is a trial in practice rather than a small-team plan.</li>
 </ul>"""
 page("guides/help-scout-cost-by-seats/index.html", "Help Scout cost by team size",
-     "Help Scout costs $50 per seat, plus $10 per extra inbox and $20 per Docs site, so the bill moves with your team and your setup, not with order volume.", hs_body, "../../")
+     "Help Scout costs $54 per seat on Plus with monthly billing ($45 annually), plus $10 per extra inbox and $20 per Docs site, so the bill moves with your team and your setup, not with order volume.", hs_body, "../../")
 
 
 # --- verified starter stack page ---
@@ -914,7 +914,7 @@ grows = [("Klaviyo", "Rises with active profiles", "Email from $20 at 500 profil
          ("Yotpo", "Rises with orders and product lines", "Free stops at 50 orders; loyalty billed separately"),
          ("Weglot", "Rises with translated words", "Fixed plans tied to word volume"),
          ("Postscript", "Rises with messages", "Per-message rates plus $49 monthly minimum"),
-         ("Help Scout", "Rises with seats", "$25/$45/$75 per user"),
+         ("Help Scout", "Rises with seats", "$30/$54/$90 per user on monthly billing ($25/$45/$75 annually)"),
          ("Upsell.com", "Rises with order volume bands", "Free start, then $299 and $899 tiers"),
          ("Judge.me", "Does not rise", "Flat $15 with no volume tiers")]
 grows_rows = "".join(f"<tr><td><strong>{n}</strong></td><td>{how}</td><td>{d}</td></tr>" for n, how, d in grows)
@@ -1625,7 +1625,7 @@ calc_data = {
     "fera": [[200, 9], [2000, 29], [20000, 99], [50000, 199], [100000, 299]],
     "upsell": [[2000, 0], [1000000000, 299]],
     "gorgias": [[10, 50, 0.40], [60, 300, 0.40], [360, 2000, 0.36]],
-    "helpScoutPerSeat": {"standard": 25, "plus": 45, "pro": 75},
+    "helpScoutPerSeat": {"standard": 30, "plus": 54, "pro": 90},
     "recharge": {"base": 149, "pct": 0.015, "perTxn": 0.20},
     "judgeMe": 15,
     "smile": [[200, 0], [500, 15], [1000, 79], [2500, 199], [7500, 999], [1000000000, None]],
@@ -2047,7 +2047,7 @@ sup_rows = []
 for t in (100, 300, 500, 1000, 2000):
     g = gorgias_best(t)
     ti = tidio_human(t)
-    hs = 2 * 25  # 2 seats on Standard
+    hs = 2 * 30  # 2 seats on Standard, monthly billing
     vals = {"Gorgias": g, "Tidio (human only)": ti, "Help Scout (2 seats)": hs}
     cheapest = min((v for v in vals.values() if v is not None))
     def cell(name):
@@ -2056,12 +2056,12 @@ for t in (100, 300, 500, 1000, 2000):
             return '<td class="muted">quote</td>'
         mark = ' &larr;' if v == cheapest else ''
         return f'<td>${v:,.0f}{mark}</td>'
-    sup_rows.append(f"<tr><td>{t:,}</td>{cell('Gorgias')}{cell('Tidio (human only)')}{cell('Help Scout (2 seats)')}<td class=\"muted\">{g / 25:.1f} seats to match Gorgias</td></tr>")
+    sup_rows.append(f"<tr><td>{t:,}</td>{cell('Gorgias')}{cell('Tidio (human only)')}{cell('Help Scout (2 seats)')}<td class=\"muted\">{g / 30:.1f} seats to match Gorgias</td></tr>")
 sup_table = "\n".join(sup_rows)
 
 sup_body = """<h1>Gorgias vs Tidio vs Help Scout: the same support volume, three pricing models</h1>
 <p class="lede">These three are not priced on the same unit, so the comparison most articles make &mdash; entry price against entry price &mdash; is meaningless. Gorgias bills per ticket with overage, Tidio bills per conversation quota, Help Scout bills per seat regardless of volume. Here is what each costs at the volume you actually have.</p>
-<div class="verified">All figures read from the vendors' own pricing pages on __DATE__: Gorgias Starter $10 (50 tickets, $0.40 overage), Basic $60 (300, $0.40), Pro $360 (2,000, $0.36); Tidio human-only quota $29 at 100 conversations, $69 at 300, $109 at 500, $199 at 1,000, quote above that; Help Scout Standard $25 per seat per month. We assume 2 agents on Help Scout and monthly billing everywhere. Gorgias AI interactions cost extra ($0.90&ndash;$1.00 each) and also count against ticket volume.</div>
+<div class="verified">All figures read from the vendors' own pricing pages on __DATE__: Gorgias Starter $10 (50 tickets, $0.40 overage), Basic $60 (300, $0.40), Pro $360 (2,000, $0.36); Tidio human-only quota $29 at 100 conversations, $69 at 300, $109 at 500, $199 at 1,000, quote above that; Help Scout Standard $30 per seat per month on monthly billing ($25 if paid annually). Gorgias's published plan price also includes an AI Agent line ($30 at Starter/Basic, $190 at Pro) which we leave out here, so these Gorgias figures are the helpdesk cost only. We assume 2 agents on Help Scout and monthly billing everywhere. Gorgias AI interactions cost extra ($0.90&ndash;$1.00 each) and also count against ticket volume.</div>
 <h2>Cost at the same ticket volume</h2>
 <table><thead><tr><th>Tickets / month</th><th>Gorgias</th><th>Tidio (human only)</th><th>Help Scout (2 seats)</th><th>Help Scout seats to match Gorgias</th></tr></thead><tbody>
 __ROWS__
@@ -2070,17 +2070,17 @@ __ROWS__
 <ul>
 <li><strong>Gorgias charges for volume.</strong> $10&ndash;$360 for the plan plus overage, so a busy month is a bigger bill. AI replies cost $0.90&ndash;$1.00 each on top and also consume ticket volume &mdash; they count twice.</li>
 <li><strong>Tidio charges for a quota of conversations.</strong> A conversation is one unit however long it runs, and it only counts once someone replies. Above 1,000 conversations a month the page stops publishing a price.</li>
-<li><strong>Help Scout charges for people, not tickets.</strong> Two agents on Standard is $50 whether you handle 100 tickets or 2,000. That is why it looks expensive at low volume and unbeatable at high volume with a small team.</li>
+<li><strong>Help Scout charges for people, not tickets.</strong> Two agents on Standard is $60 whether you handle 100 tickets or 2,000. That is why it looks expensive at low volume and unbeatable at high volume with a small team.</li>
 </ul>
 <h2>What that means for the decision</h2>
-<p>The last column is the useful one. At 1,000 tickets a month Gorgias costs about $340, which is the same as Help Scout with <strong>about 13.6 Standard seats</strong>. So:</p>
+<p>The last column is the useful one. At 1,000 tickets a month Gorgias costs about $340, which is the same as Help Scout with <strong>about 11.3 Standard seats</strong>. So:</p>
 <ul>
-<li><strong>Small team, high volume:</strong> Help Scout wins on price, by a lot. A three-agent store doing 1,000 tickets pays $75 there against $340 on Gorgias.</li>
-<li><strong>Big team, low volume:</strong> the seat model gets expensive fast &mdash; ten agents on Help Scout is $250 before add-ons (extra inboxes $10 each, extra docs sites $20 each).</li>
+<li><strong>Small team, high volume:</strong> Help Scout wins on price, by a lot. A three-agent store doing 1,000 tickets pays $90 there against $340 on Gorgias.</li>
+<li><strong>Big team, low volume:</strong> the seat model gets expensive fast &mdash; ten agents on Help Scout is $300 before add-ons (extra inboxes $10 each, extra docs sites $20 each).</li>
 <li><strong>Chat-first rather than ticket-first:</strong> Tidio's quota is the cheapest of the three up to about 300 conversations and stays competitive to 1,000, but its ceiling is the 1,000-conversation quota.</li>
 </ul>
-<p class="muted">Sources: gorgias.com/pricing, tidio.com/pricing, helpscout.com/pricing, all read __DATE__. Annual billing changes each of these figures (Gorgias Basic is $50/yr, Help Scout is about 16% off annually, Tidio's annual price is ten months). Found a plan change? Tell us and it goes in the <a href="__P__corrections/">corrections log</a>.</p>"""
-sup_body = (sup_body.replace("__ROWS__", sup_table).replace("__DATE__", "2026-11-29").replace("__P__", "../../"))
+<p class="muted">Sources: gorgias.com/pricing, tidio.com/pricing, helpscout.com/pricing, all read __DATE__. Annual billing changes each of these figures (Help Scout is about 16% off annually, Tidio's annual price is ten months, Gorgias discounts annual plans too). Found a plan change? Tell us and it goes in the <a href="__P__corrections/">corrections log</a>.</p>"""
+sup_body = (sup_body.replace("__ROWS__", sup_table).replace("__DATE__", "2026-12-03").replace("__P__", "../../"))
 page("guides/support-app-comparison/index.html",
      "Gorgias vs Tidio vs Help Scout: cost at the same ticket volume (%s)" % checked,
      "Three support apps, three pricing units: what Gorgias, Tidio and Help Scout cost at 100 to 2,000 tickets a month, plus how many Help Scout seats it takes to match a Gorgias bill.",
@@ -2728,7 +2728,7 @@ review_cost_body = f"""<h1>Review app cost at your order volume: Judge.me, Fera,
 <p class="muted">Every figure carries the date we read the vendor page. If one is wrong, the fix is logged on the <a href="../corrections/">corrections page</a>.</p>"""
 page("compare/review-app-cost/index.html",
      "Review app cost at 100 to 5,000 orders (Judge.me, Fera, Yotpo, Okendo)",
-     "Four review apps priced at the same monthly order count: Judge.me's flat $15 against Fera's bands, Yotpo's ladder and Okendo's Platform tiers, with the check date of every input.",
+     "Four review apps at one monthly order count: Judge.me's flat $15 against Fera's bands, Yotpo's ladder and Okendo's tiers, each with a check date.",
      review_cost_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-03")
 
 # --- sitemap ---
