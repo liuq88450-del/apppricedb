@@ -30,3 +30,15 @@ pre{max-width:100%;overflow-x:auto;background:#f7f7f7;padding:10px 12px;border-r
   h1,h2{overflow-wrap:break-word}
   .table-scroll table{font-size:13px}
 }
+
+/* 手机端触控目标：输入框、下拉、勾选框、按钮都放大到手指可点 */
+@media(max-width:760px){
+  input[type=number],input[type=text],input[type=search],select{
+    min-height:44px;font-size:16px;padding:8px 10px;width:100%;max-width:100%;
+  }
+  label{display:block;margin:10px 0}
+  input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin-right:8px}
+  label:has(input[type=checkbox]){display:flex;align-items:center;min-height:44px;margin:4px 0}
+  button{min-height:44px;font-size:15px;padding:10px 16px}
+  p.share{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+}
