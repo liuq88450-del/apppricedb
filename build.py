@@ -1942,6 +1942,7 @@ __ROWS__
 <h2>Two charges people mistake for Recharge fees</h2>
 <p>SMS is billed separately at $0.03 per segment in the US and Canada and $0.06 internationally, and it is not part of the percentage. The other frequent confusion is the line item for transaction fees charged by Shopify itself rather than by Recharge: if a bill shows two fee lines around the same order, one of them is not Recharge's.</p>
 <h2>When the $499 plan makes sense</h2>
+<p><strong>The term matters as much as the price.</strong> Recharge's own FAQ says "Our Plus and Custom plans run on 12-month terms, which means you can upgrade during your term as your volume grows, and downgrade when your term commitment expires." So the 0.25-point saving below has to hold for a full year &mdash; a store that picks Scale for one busy quarter and then shrinks keeps paying until the term ends.</p>
 <p>Scale is $499/mo ($350 more than Starter) and its processing rate is <strong>1.25% + 20c</strong> against Starter's 1.50% + 20c. The 0.25-point saving is worth about $0.15 per order at a $60 average order, so Scale needs roughly <strong>2,333 subscription orders a month</strong> just to earn back the platform fee difference; below that, Starter is cheaper even at high volume.</p>
 <p class="muted">Correction, 2026-11-30: this page previously said Recharge published no processing rate for the $499 tier. That was our error — the rate is 1.25% + 20c on Recharge's own pricing page — and the paragraph above now computes with it.</p>
 <h2>What this means for a stack</h2>
@@ -1982,16 +1983,16 @@ yotpo_body = f"""<h1>How much does Yotpo cost? All 12 published bands, and where
 <table><thead><tr><th>Monthly orders</th><th>Cheapest published plan</th><th>Monthly price</th><th>If you are paying more than this</th></tr></thead><tbody>
 <tr><td>up to 50</td><td>Free plan (App Store listing)</td><td>$0</td><td>You are on a paid plan you do not need</td></tr>
 <tr><td>51&ndash;1,000</td><td>Starter</td><td>$24&ndash;$129</td><td>You are on Pro too early &mdash; see check 1</td></tr>
-<tr><td>1,001&ndash;2,000</td><td>Pro</td><td>$299</td><td>Ask Yotpo for the Reviews Booster rate before upgrading</td></tr>
+<tr><td>1,001&ndash;2,000</td><td>Pro</td><td>$299</td><td>Paying more than this means a higher band or a quote &mdash; check the plan name</td></tr>
 <tr><td>2,001&ndash;3,000</td><td>Pro</td><td>$329</td><td>Paying monthly instead of annually &mdash; see check 2</td></tr>
 <tr><td>3,001&ndash;5,000</td><td>Pro</td><td>$379</td><td>Same: annual saves about 25%</td></tr>
 <tr><td>5,001&ndash;5,999</td><td>Pro</td><td>$429</td><td>Above 6,000 is a quote, so the ladder ends here</td></tr>
 </tbody></table>
 <h2>Am I overpaying? Five checks against your own bill</h2>
 <ol>
-<li><strong>Under 1,000 orders and paying $299?</strong> You are on Pro before you have to be. At 501&ndash;1,000 orders Starter is <strong>$129</strong>, so the gap is <strong>$170 a month, $2,040 a year</strong>. Changing plan does not delete reviews or settings; do it in Shopify admin &rarr; Apps &rarr; Yotpo.</li>
+<li><strong>Under 1,000 orders and paying Pro prices?</strong> Pro is $269 at 501&ndash;1,000 orders and Starter is <strong>$129</strong>, so staying on Pro in that band costs <strong>$140 a month, $1,680 a year</strong> more than the plan you qualify for. If you are paying $299 or more below 1,000 orders, the likelier explanation is that your volume fell after you upgraded and the account is still on the higher band &mdash; Yotpo does not publish whether it downgrades automatically, so check the plan name on the invoice rather than the order count. Changing plan does not delete reviews or settings; do it in Shopify admin &rarr; Apps &rarr; Yotpo.</li>
 <li><strong>Paying monthly?</strong> Yotpo publishes 20% off Starter and 25% off Pro on annual billing. At the Pro 1,001&ndash;2,000 band that is about <strong>$75 a month</strong>, $897 a year. The trade is a year-long commitment, so it only pays if your order volume stays in the band.</li>
-<li><strong>Just crossed 1,001 orders?</strong> Three routes, not one: keep a month under the line, enable Reviews Booster and pay per extra order, or upgrade to Pro, which lists at $299 in this band. Booster's per-order rate is not published, so ask Yotpo for it before accepting the $170 step. Do not let an article tell you the upgrade is forced &mdash; it is not.</li>
+<li><strong>Just crossed 1,001 orders?</strong> Three routes, not one: keep a month under the line, enable Reviews Booster and pay per extra order, or upgrade to Pro, which lists at $299 in this band. Yotpo's own documentation gives a worked example on Starter: <strong>a $15 plan plus $2 for 10 additional orders</strong>, which is $0.20 per extra order. At 1,001 orders that is $129 + $0.20 = <strong>$129.20</strong> against $299 on Pro, so for a store that just crossed the line, Booster is far cheaper than upgrading. Do not let an article tell you the upgrade is forced &mdash; it is not.</li>
 <li><strong>Paying for both Reviews and Loyalty?</strong> Yotpo bills each product line separately, so a store using both pays two subscriptions. Check the two lines on the Shopify invoice separately &mdash; a single "Yotpo" charge on the bill is often only one of them.</li>
 <li><strong>Near the top of a band, or the bottom?</strong> Pro at 1,001 and 2,000 orders both cost $299. Near the top of a band you get the best cost per order Yotpo publishes; near the bottom your effective cost per order nearly doubles.</li>
 </ol>
@@ -2000,21 +2001,21 @@ yotpo_body = f"""<h1>How much does Yotpo cost? All 12 published bands, and where
 {yr_rows}
 </tbody></table>
 <p class="muted">The annual column is our arithmetic on Yotpo's published discounts, not a price quoted on its pricing page.</p>
-<div class="verified">All 12 published bands below were read from the rendered <a href="https://www.yotpo.com/pricing/" rel="nofollow noopener" target="_blank">yotpo.com/pricing</a> page on 2026-11-27, and re-read on 2026-11-29 with no change, from the pricing data the page itself ships. The Starter band 501&ndash;1,000 is marked $129; the band above it is marked disabled, which is what forces the jump. Premium and Enterprise are custom quotes and we do not guess them. The bands below are monthly-billing prices; annual billing exists and saves 20% on Starter and 25% on Pro.</div>
+<div class="verified">All 12 published bands below were read from the rendered <a href="https://www.yotpo.com/pricing/" rel="nofollow noopener" target="_blank">yotpo.com/pricing</a> page on 2026-11-27, and re-read on 2026-12-03 with no change, from the pricing data the page itself ships. The Starter band 501&ndash;1,000 is marked $129; the band above it is marked disabled, which is what forces the jump. Premium and Enterprise are custom quotes and we do not guess them. The bands below are monthly-billing prices; annual billing exists and saves 20% on Starter and 25% on Pro.</div>
 <h2>The two plans that carry published prices</h2>
 <p>Two things the pricing-page slider does not show you: Yotpo also has a <strong>free plan</strong> (the App Store listing says "Free plan available"), and it offers <strong>annual billing that saves 20% on Starter and 25% on Pro</strong> (the App Store listing quotes the discount by region, so it does not display one fixed USD figure). The bands below are the monthly-billing prices from the pricing page's own data.</p>
 <table><thead><tr><th>Plan</th><th>Orders / month</th><th>Monthly price</th></tr></thead><tbody>
 __STARTER__
 __PRO__
 </tbody></table>
-<h2>The 1,000-order boundary, correctly stated</h2>
+<h2>The 1,001-order boundary, correctly stated</h2>
 <ul>
 <li>At <strong>1,000 orders</strong> the cheapest published plan is Starter at <strong>$129</strong>.</li>
 <li>At <strong>1,001 orders</strong> the pricing slider marks Starter as unavailable. The next published plan is Pro at <strong>$299</strong> &mdash; a $170 step, 132% more, or $2,040 a year if it lasts all year.</li>
 </ul>
 <p><strong>But that is not the only way out, and most articles miss this.</strong> Yotpo runs an option called <strong>Reviews Booster</strong> on both Starter and Pro. Its own documentation describes it plainly:</p>
 <blockquote>If you enable Reviews Booster and then exceed your monthly order limit, we'll charge your monthly subscription fee plus the number of additional orders you used. &hellip; You can cap your additional orders to make sure you stay in control of your spending, and you won't be charged for any additional orders you don't use.</blockquote>
-<p>So a store at 1,001 orders has three routes, not one: stay under the line, enable Booster and pay per extra order, or move up to Pro. The per-order rate for Booster is not published on the pricing page &mdash; the documentation says it "will vary according to your Yotpo plan" &mdash; so the $170 step is the cost of <em>upgrading</em>, not a charge that is forced on you. Because that per-order rate is not published, we cannot say whether Booster is cheaper than upgrading at any given volume, and this page does not guess either way.</p>
+<p>So a store at 1,001 orders has three routes, not one: stay under the line, enable Booster and pay per extra order, or move up to Pro. The Booster rate is not on the pricing page, but the same documentation gives a worked example on Starter: <strong>$15 for the plan plus $2 for 10 additional orders</strong> &mdash; $0.20 per extra order. At 1,001 orders that is $129.20 against $299 on Pro, so the $170 step is the cost of <em>upgrading</em>, not a charge that is forced on you. For Pro the per-order rate is not published (&ldquo;will vary according to your Yotpo plan&rdquo;), so above 1,000 orders the comparison depends on a quote from Yotpo.</p>
 <p>One trap worth knowing: the same documentation warns that extra orders only cover requests made <em>after</em> you enable Booster. Orders that already passed the limit before you turned it on do not get request emails.</p>
 <p>For scale: 1,001 orders and 2,000 orders both cost $299 on Pro. So a store that just crossed the line pays the same as one doing nearly double the volume &mdash; unless it uses Booster instead.</p>
 <h2>Why the table is not on the page</h2>
@@ -2034,7 +2035,7 @@ yotpo_body = (yotpo_body.replace("__STARTER__", ys_rows).replace("__PRO__", yp_r
               .replace("__DATE__", "2026-11-29").replace("__P__", "../../"))
 page("guides/yotpo-cost-by-orders/index.html",
      "How much does Yotpo cost? All 12 Reviews bands, by order volume",
-     "Yotpo Reviews costs $15 to $429 a month depending on order volume, and the price table is hidden behind a slider. All 12 bands, the 1,001-order boundary, and five checks for overpayment.",
+     "Yotpo Reviews is free up to 50 orders, then $15 to $429 a month depending on order volume, and the price table is hidden behind a slider. All 12 bands, the 1,001-order boundary, and five checks for overpayment.",
      yotpo_body, "../../")
 
 
