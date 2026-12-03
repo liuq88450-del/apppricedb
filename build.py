@@ -2023,7 +2023,7 @@ yotpo_body = (yotpo_body.replace("__STARTER__", ys_rows).replace("__PRO__", yp_r
               .replace("__DATE__", "2026-11-29").replace("__P__", "../../"))
 page("guides/yotpo-cost-by-orders/index.html",
      "How much does Yotpo cost? All 12 Reviews bands, by order volume",
-     "Yotpo Reviews costs $15&ndash;$429 a month depending on order volume, and the price table is hidden behind a slider. All 12 bands, the 1,001-order boundary, and five checks for whether you are overpaying.",
+     "Yotpo Reviews costs $15 to $429 a month depending on order volume, and the price table is hidden behind a slider. All 12 bands, the 1,001-order boundary, and five checks for overpayment.",
      yotpo_body, "../../")
 
 
