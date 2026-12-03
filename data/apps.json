@@ -29,7 +29,10 @@
     "The Email page and the comparison table disagree about SMS: the comparison table marks SMS as an add-on on both paid plans, while the Email card lists $5 of mobile messages inside the plan. No per-message SMS price is published, so SMS cannot be costed from the page.",
     "Exceeding the free plan's 250 profiles or 500 sends switches the account to a paid plan, it does not just throttle sending."
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-11-29",
+   "model": "ladder",
+   "rule_source": "https://www.klaviyo.com/pricing",
+   "rule_source_status": "pricing_page_only"
   },
   "gorgias": {
    "name": "Gorgias",
@@ -71,7 +74,10 @@
     "Over the ticket allowance the plan still bills per ticket at the rates above, so a busy month raises the bill instead of forcing an upgrade."
    ],
    "checked": "2026-12-02",
-   "affiliate_url": "https://partner.gorgias.com/7qerqe0tjw05-c509r"
+   "affiliate_url": "https://partner.gorgias.com/7qerqe0tjw05-c509r",
+   "model": "band",
+   "rule_source": "https://www.gorgias.com/pricing",
+   "rule_source_status": "rule_confirmed"
   },
   "vitals": {
    "name": "Vitals",
@@ -107,7 +113,10 @@
     "Prices were unchanged between our 2026-11-06 check and our 2026-12-01 re-check."
    ],
    "checked": "2026-12-01",
-   "affiliate_url": "https://vitals.app/shopify/18168872"
+   "affiliate_url": "https://vitals.app/shopify/18168872",
+   "model": "band",
+   "rule_source": "https://www.vitals.app/pricing",
+   "rule_source_status": "pricing_page_only"
   },
   "judge.me": {
    "name": "Judge.me",
@@ -131,7 +140,10 @@
     "The free plan is not a trial; the vendor describes it as a permanent tier with unlimited review requests, so the paid tier is bought for automation and integrations rather than for volume.",
     "Re-read 2026-12-03: Free $0 and Awesome $15/mo unchanged."
    ],
-   "checked": "2026-12-03"
+   "checked": "2026-12-03",
+   "model": "flat",
+   "rule_source": "https://judge.me/pricing",
+   "rule_source_status": "pricing_page_only"
   },
   "upsell.com": {
    "name": "Upsell.com (formerly ReConvert)",
@@ -164,7 +176,10 @@
     "The annual saving is real but only on the two paid tiers: Scale drops from $299 to $249 a month, Elite from $899 to $749.",
     "The company renamed from ReConvert to Upsell.com; most affiliate roundups still use the old name and old links."
    ],
-   "checked": "2026-11-21"
+   "checked": "2026-11-21",
+   "model": "band",
+   "rule_source": "https://upsell.com/pricing",
+   "rule_source_status": "pricing_page_only"
   },
   "weglot": {
    "name": "Weglot",
@@ -215,7 +230,10 @@
     "Two tiers (Advanced at €299 and Extended at €699) were added to the published page between our 2026-11-21 check and 2026-11-29.",
     "Above the largest published tier, or for special requirements, the page shows Enterprise with no figure."
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-11-29",
+   "model": "other",
+   "rule_source": "https://www.weglot.com/pricing",
+   "rule_source_status": "pricing_page_only"
   },
   "postscript": {
    "name": "Postscript",
@@ -256,7 +274,10 @@
     "A short code carries a $750/month charge that sits outside the plan fee; the page lists it as a separate line rather than part of Starter, Growth or Professional.",
     "The page does not say whether the $49 minimum spend is counted before or after carrier fees."
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-11-29",
+   "model": "flat",
+   "rule_source": "https://www.postscript.io/pricing",
+   "rule_source_status": "pricing_page_only"
   },
   "yotpo": {
    "name": "Yotpo",
@@ -285,7 +306,10 @@
     "Its 'free plan' is capped by monthly order volume (50), which means a growing store crosses into paid without changing anything.",
     "Re-read 2026-12-03 from the page's own embedded band data: all 13 published bands unchanged (0-50 $15 through 5,001-5,999 $429, above that disabled)."
    ],
-   "checked": "2026-12-03"
+   "checked": "2026-12-03",
+   "model": "band",
+   "rule_source": "https://support.yotpo.com/en/article/reviews-booster",
+   "rule_source_status": "rule_confirmed"
   },
   "help-scout": {
    "name": "Help Scout",
@@ -318,7 +342,10 @@
     "Help Scout bills per seat, not per conversation: a five-person support team on Plus pays $225/mo before any add-ons, and Gorgias at the same volume can be far cheaper or far more expensive depending on ticket count.",
     "Extra inboxes cost $10/mo each and extra docs sites $20/mo each, on top of the per-seat price. The prices above are monthly billing; annual billing takes about 16% off ($25/$45/$75)."
    ],
-   "checked": "2026-12-03"
+   "checked": "2026-12-03",
+   "model": "seat",
+   "rule_source": "https://www.helpscout.com/pricing/",
+   "rule_source_status": "pricing_page_only"
   },
   "fera.ai": {
    "name": "Fera",
@@ -357,7 +384,10 @@
     "Yearly billing takes 30% off, which is the largest published annual discount among the review apps we have checked.",
     "Order-volume tiers are wide (200 to 2,000 orders is a single step), so most growing stores jump from $9 to $29 in one month."
    ],
-   "checked": "2026-11-21"
+   "checked": "2026-11-21",
+   "model": "band",
+   "rule_source": "https://fera.ai/pricing",
+   "rule_source_status": "pricing_page_only"
   },
   "loyaltylion": {
    "name": "LoyaltyLion",
@@ -387,7 +417,10 @@
     "The volume slider runs from 500 to 1M+ orders a month, so the $199 entry point only applies to the smallest band.",
     "The Classic ladder is not in the page's visible text: it lives in the pricing slider's JavaScript as a price map (500 orders $199, then +$50 per 500 up to $549 at 4,000 orders). Anyone reading the HTML alone sees only the default $199 and may conclude the steps are unpublished; they are published, just in the script."
    ],
-   "checked": "2026-12-03"
+   "checked": "2026-12-03",
+   "model": "band",
+   "rule_source": "https://loyaltylion.com/pricing",
+   "rule_source_status": "pricing_page_only"
   },
   "recharge": {
    "name": "Recharge",
@@ -419,7 +452,10 @@
     "SMS is metered separately at +$0.03 per segment in the US and Canada and +$0.06 internationally.",
     "Correction: until 2026-11-30 this page said Recharge published no processing rate for the $499 tier. That was wrong - its pricing page states 1.25% + 20c for Scale - and the figure is now on the page."
    ],
-   "checked": "2026-12-03"
+   "checked": "2026-12-03",
+   "model": "percentage",
+   "rule_source": "https://getrecharge.com/pricing/",
+   "rule_source_status": "rule_confirmed"
   },
   "tidio": {
    "name": "Tidio",
@@ -449,7 +485,10 @@
     "Plus AI carries usage charges on top of the $300 platform fee, which makes it the hardest plan to budget from the page alone.",
     "Prices above are the annual-billing figures; monthly billing costs more for the same volume."
    ],
-   "checked": "2026-11-27"
+   "checked": "2026-11-27",
+   "model": "band",
+   "rule_source": "https://www.tidio.com/pricing/",
+   "rule_source_status": "pricing_page_only"
   },
   "searchanise": {
    "name": "Searchanise",
@@ -507,7 +546,10 @@
     "Enterprise is a published plan, not a custom quote: $499/month billed monthly, $416/month billed annually, up to 2,000,000 products (verified on the pricing page 2026-12-01). Some third-party sites list Enterprise at $899; that figure does not appear on Searchanise's page."
    ],
    "checked": "2026-12-01",
-   "affiliate_url": "https://searchanise.io?fpr=youquan-43bdb8"
+   "affiliate_url": "https://searchanise.io?fpr=youquan-43bdb8",
+   "model": "band",
+   "rule_source": "https://searchanise.io/pricing/",
+   "rule_source_status": "pricing_page_only"
   },
   "smile.io": {
    "name": "Smile.io",
@@ -551,7 +593,10 @@
     "The pricing page shows extra orders as purchasable on Growth ($20 per 100) and Smile Plus ($5 per 100), and shows extra orders as not included on Free, Essential and Standard. Treat that as the page's structure rather than a promise about what a sales conversation can arrange.",
     "Tiers differ in features as well as order capacity, so moving up to gain capacity also changes what is included; Smile Plus is listed as annual billing, and the annual discount for the other tiers is not published on the pricing page."
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-11-29",
+   "model": "band",
+   "rule_source": "https://help.smile.io/en/articles/9485692-understand-pricing-protection",
+   "rule_source_status": "rule_confirmed"
   },
   "loox": {
    "name": "Loox",
@@ -580,7 +625,10 @@
     "A review-request email is consumed per completed order, and the email quota runs in parallel with the order allowance: a store can hit the email cap while still inside its order allowance, or the reverse.",
     "The Beginner tier's order limit is a total of 500 fulfilled orders, not 500 per month, so it does not renew. When the 2,000-email monthly quota is reached, review requests pause, and requests left unsent for more than 30 days can be marked as missed."
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-11-29",
+   "model": "band",
+   "rule_source": "https://loox.app/pricing",
+   "rule_source_status": "pricing_page_only"
   },
   "referralcandy": {
    "name": "ReferralCandy",
@@ -615,7 +663,10 @@
     "Pricing is month-to-month only; the pricing page states no annual option. Additional shops are $20/month each, charged at the main store's success-fee rate.",
     "The success fee is calculated on the subtotal of referred net-new customers' first three paid orders, after discounts and excluding shipping and tax, per the vendor's pricing page."
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-11-29",
+   "model": "percentage",
+   "rule_source": "https://www.referralcandy.com/pricing",
+   "rule_source_status": "pricing_page_only"
   },
   "omnisend": {
    "name": "Omnisend",
@@ -651,7 +702,10 @@
     "There is no per-email overage rate: exceeding the sending allowance means moving up a band. Each band's allowance is 12x the band ceiling, not 12x your actual contact count.",
     "SMS is not included and, since May 2026, not available to new Standard subscribers. It starts at $0.007 per message for high-volume US sends and varies by country.",
     "The billing cycle runs 30 days from the upgrade date, not a calendar month."
-   ]
+   ],
+   "model": "ladder",
+   "rule_source": "https://www.omnisend.com/pricing/",
+   "rule_source_status": "pricing_page_only"
   },
   "pushowl": {
    "name": "PushOwl (Brevo PushOwl)",
@@ -692,7 +746,10 @@
     "The email and SMS ladders are published in PushOwl's help docs, not on the pricing page; the pricing page only shows the push bundles.",
     "Buying an SMS or WhatsApp plan moves push and email billing off the Shopify invoice onto Stripe, which is why the charge disappears from the Shopify bill.",
     "Above 500,000 notifications, 250,000 emails or 20,000 SMS credits there is no published price."
-   ]
+   ],
+   "model": "ladder",
+   "rule_source": "https://pushowl.com/pricing",
+   "rule_source_status": "pricing_page_only"
   },
   "okendo": {
    "name": "Okendo",
@@ -743,7 +800,10 @@
     "Bundles are exactly 30% below the sum of their three single products at every band we checked ($119+$79+$79=$277 against $194 at 201-1,500 orders).",
     "Going over the order limit does not trigger a per-order charge: you move up a band or buy a one-off order-credit top-up whose price Okendo does not publish.",
     "Okendo states surveys and referrals are unlimited inside the plan, so order volume is the only meter to watch."
-   ]
+   ],
+   "model": "ladder",
+   "rule_source": "https://www.okendo.io/pricing/",
+   "rule_source_status": "pricing_page_only"
   },
   "skio": {
    "name": "Skio",
@@ -777,7 +837,10 @@
     "Skio's percentage is lower than Recharge's 1.50%, but its plan fee is higher: $499-$599 a month against Recharge's $149. The percentage only wins back the difference at high processed volume.",
     "Rewards is a separate $549/month product rather than part of Scale, so the subscription bill and the loyalty bill are two lines."
    ],
-   "checked": "2026-11-30"
+   "checked": "2026-11-30",
+   "model": "percentage",
+   "rule_source": "https://www.skio.com/pricing",
+   "rule_source_status": "pricing_page_only"
   },
   "loop": {
    "name": "Loop Subscriptions",
@@ -811,7 +874,10 @@
     "Loop's own worked example: 10,000 subscription orders a month at a $50 average order is about $4,149 on Pro ($399 + 0.75% of $500,000). We recomputed it and it matches.",
     "The plan cards show a second line reading '15¢ per loyalty order' on Starter and '10¢ per loyalty order' on Pro. The page does not say which orders count as loyalty orders, so a bill can be above the percentage-only figure.",
     "No setup, migration or onboarding fees are charged, and paid plans are month-to-month with a 14-day free trial."
-   ]
+   ],
+   "model": "percentage",
+   "rule_source": "https://loopwork.co/pricing",
+   "rule_source_status": "pricing_page_only"
   },
   "seal": {
    "name": "Seal Subscriptions",
@@ -860,7 +926,10 @@
     "Seven published tiers, all with a 0% transaction fee; yearly billing is 20% cheaper (for example $57.12 a year for Supersale).",
     "The three cheapest tiers are listed only in the comparison table on the page, not on the plan cards, so a reading of the cards alone finds four tiers and misses them. This note exists because we made exactly that mistake on 2026-12-02.",
     "Every tier includes a 30-day free trial; the Superstar tier's trial is not marked on the page."
-   ]
+   ],
+   "model": "percentage",
+   "rule_source": "https://sealsubscriptions.com/pricing",
+   "rule_source_status": "pricing_page_only"
   },
   "growave": {
    "name": "Growave",
@@ -900,7 +969,10 @@
     "The 14-day free trial applies to paid plans; the Free plan covers up to 100 orders.",
     "Read from the pricing page's own data on 2026-12-03; the page does not state whether a partial block of 100 orders is rounded up."
    ],
-   "checked": "2026-12-03"
+   "checked": "2026-12-03",
+   "model": "band",
+   "rule_source": "https://growave.io/pricing",
+   "rule_source_status": "pricing_page_only"
   },
   "seguno": {
    "name": "Seguno",
@@ -930,7 +1002,10 @@
     "Changes are prorated for the current 30-day billing cycle, charges go through the Shopify invoice, and there is a 10-day free trial.",
     "Read from seguno.com/pricing and Seguno's billing article on 2026-12-03."
    ],
-   "checked": "2026-12-03"
+   "checked": "2026-12-03",
+   "model": "ladder",
+   "rule_source": "https://support.seguno.com/email-marketing/en/articles/8032139-how-seguno-email-marketings-s-billing-and-pricing-works",
+   "rule_source_status": "rule_confirmed"
   },
   "junip": {
    "name": "Junip",
@@ -964,7 +1039,10 @@
     "Prices are USD per month with no annual discount published. The paid tiers differ by features and support, not by volume.",
     "Read from junip.co/pricing on 2026-12-03; the page states 'Unlimited orders & reviews on all plans'."
    ],
-   "checked": "2026-12-03"
+   "checked": "2026-12-03",
+   "model": "flat",
+   "rule_source": "https://junip.co/pricing",
+   "rule_source_status": "pricing_page_only"
   }
  }
 }
