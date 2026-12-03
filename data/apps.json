@@ -555,7 +555,7 @@
    "model": "band",
    "rule_source": "https://searchanise.io/pricing",
    "rule_source_status": "rule_confirmed",
-   "note_rule": "Searchanise 定价页：按目录中 Active 商品数分档（Free 25、Basic 1,500 … Enterprise 2,000,000），搜索次数不限。"
+   "note_rule": "Searchanise 定价页：按目录中 Active 商品数分档（Free 25、Basic 1,500 … Enterprise 2,000,000）；价格表里没有“搜索次数”这一计量项。"
   },
   "smile.io": {
    "name": "Smile.io",
@@ -758,7 +758,7 @@
    "model": "ladder",
    "rule_source": "https://docs.pushowl.com/en/articles/3461362-billing-faqs",
    "rule_source_status": "rule_confirmed",
-   "note_rule": "PushOwl 帮助中心：用量按自然月重置；超额后已排期活动不会发送，需升级或等重置，没有按条超额费。"
+   "note_rule": "PushOwl 帮助中心原文：印象数在每个自然月 1 日（UTC）重置；超额后已排期的活动不会发送，可升级或等重置。帮助中心未公布按条超额费。"
   },
   "okendo": {
    "name": "Okendo",
@@ -813,7 +813,7 @@
    "model": "ladder",
    "rule_source": "https://www.okendo.io/pricing/",
    "rule_source_status": "rule_confirmed",
-   "note_rule": "Okendo 定价页：价格随月订单量变化，订单量不涨价格不变；超过档位可升级或买一次性订单额度（额度价格未公布），未用额度只顺延一个月。"
+   "note_rule": "Okendo 定价页原文：价格随月订单量变化，订单量上升前价格不变；超出档位可“升级套餐”或“购买一次性的 top-up 订单额度”（额度单价未公布）。未用额度是否结转，官网未写。"
   },
   "skio": {
    "name": "Skio",
