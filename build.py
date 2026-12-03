@@ -2883,6 +2883,32 @@ page("compare/review-app-cost/index.html",
      "Four review apps at one monthly order count: Judge.me's flat $15 against Fera's bands, Yotpo's ladder and Okendo's tiers, each with a check date.",
      review_cost_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-03")
 
+# --- redirect stubs: URLs Google discovered before we renamed pages. 200 + canonical to the real page,
+# --- deliberately kept out of the sitemap so they never compete with the real page.
+_REDIRECTS = {
+    "about/": "/about.html",
+    "methodology/": "/methodology.html",
+    "apps/upsell/": "/apps/upsell.com/",
+    "apps/fera/": "/apps/fera.ai/",
+    "apps/smile/": "/apps/smile.io/",
+    "apps/judge/": "/apps/judge.me/",
+}
+for _from, _to in _REDIRECTS.items():
+    _out = root / _from / "index.html"
+    _out.parent.mkdir(parents=True, exist_ok=True)
+    _depth = _from.rstrip("/").count("/")
+    _pref = "../" * (_depth + 1)
+    _out.write_text(f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Moved to {_to}</title>
+<link rel="canonical" href="https://apppricedb.com{_to}">
+<meta name="robots" content="noindex,follow">
+<meta http-equiv="refresh" content="0; url={_to}">
+</head><body>
+<p>This address moved. The page is now at <a href="{_to}">{_to}</a>.</p>
+<script>location.replace("{_to}" + (location.hash || ""));</script>
+</body></html>""", encoding="utf-8")
+
 # --- sitemap ---
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
