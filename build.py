@@ -1957,8 +1957,38 @@ yp_rows = "\n".join(
     f"<tr><td>Pro</td><td>{band(a,b)}</td><td>${pr}</td></tr>" for a,b,pr in yotpo_pro)
 yp_rows += '<tr><td>Pro</td><td>6,000+</td><td class="muted">moves to Premium, custom quote</td></tr>'
 
-yotpo_body = """<h1>Yotpo Reviews cost by order volume: the 1,001-order cliff</h1>
-<p class="lede">Yotpo prices reviews on monthly order volume. The price table is not on the page as a table; it is embedded in the page as data and drawn by a slider. We rendered the page and read every band, so you can see what a single order over a boundary actually costs.</p>
+# monthly vs annual figures for the "am I overpaying" box (annual = 20% off Starter, 25% off Pro)
+yr = [("Starter", "501&ndash;1,000", 129, 0.20), ("Pro", "1,001&ndash;2,000", 299, 0.25),
+      ("Pro", "2,001&ndash;3,000", 329, 0.25), ("Pro", "3,001&ndash;5,000", 379, 0.25),
+      ("Pro", "5,001&ndash;5,999", 429, 0.25)]
+yr_rows = "".join(
+    f"<tr><td>{p_} {b}</td><td>${m}</td><td>${m*(1-d):,.2f}</td><td>${m-(m*(1-d)):,.2f}/mo &middot; ${(m-(m*(1-d)))*12:,.0f}/yr</td></tr>"
+    for p_, b, m, d in yr)
+
+yotpo_body = f"""<h1>How much does Yotpo cost? All 12 published bands, and where stores overpay</h1>
+<p class="lede">Yotpo Reviews is priced on monthly order volume: $15 a month on Starter at up to 50 orders (a free plan covers that range too), $429 at 5,999. The price table is not on Yotpo's page as a table &mdash; it sits behind a volume slider &mdash; so most articles quote "from $15" and stop. Below is every band, plus the two places where a store pays more than it has to.</p>
+<h2>The short answer, by order volume</h2>
+<table><thead><tr><th>Monthly orders</th><th>Cheapest published plan</th><th>Monthly price</th><th>If you are paying more than this</th></tr></thead><tbody>
+<tr><td>up to 50</td><td>Free plan (App Store listing)</td><td>$0</td><td>You are on a paid plan you do not need</td></tr>
+<tr><td>51&ndash;1,000</td><td>Starter</td><td>$24&ndash;$129</td><td>You are on Pro too early &mdash; see check 1</td></tr>
+<tr><td>1,001&ndash;2,000</td><td>Pro</td><td>$299</td><td>Ask Yotpo for the Reviews Booster rate before upgrading</td></tr>
+<tr><td>2,001&ndash;3,000</td><td>Pro</td><td>$329</td><td>Paying monthly instead of annually &mdash; see check 2</td></tr>
+<tr><td>3,001&ndash;5,000</td><td>Pro</td><td>$379</td><td>Same: annual saves about 25%</td></tr>
+<tr><td>5,001&ndash;5,999</td><td>Pro</td><td>$429</td><td>Above 6,000 is a quote, so the ladder ends here</td></tr>
+</tbody></table>
+<h2>Am I overpaying? Five checks against your own bill</h2>
+<ol>
+<li><strong>Under 1,000 orders and paying $299?</strong> You are on Pro before you have to be. At 501&ndash;1,000 orders Starter is <strong>$129</strong>, so the gap is <strong>$170 a month, $2,040 a year</strong>. Changing plan does not delete reviews or settings; do it in Shopify admin &rarr; Apps &rarr; Yotpo.</li>
+<li><strong>Paying monthly?</strong> Yotpo publishes 20% off Starter and 25% off Pro on annual billing. At the Pro 1,001&ndash;2,000 band that is about <strong>$75 a month</strong>, $897 a year. The trade is a year-long commitment, so it only pays if your order volume stays in the band.</li>
+<li><strong>Just crossed 1,001 orders?</strong> Three routes, not one: keep a month under the line, enable Reviews Booster and pay per extra order, or upgrade to Pro, which lists at $299 in this band. Booster's per-order rate is not published, so ask Yotpo for it before accepting the $170 step. Do not let an article tell you the upgrade is forced &mdash; it is not.</li>
+<li><strong>Paying for both Reviews and Loyalty?</strong> Yotpo bills each product line separately, so a store using both pays two subscriptions. Check the two lines on the Shopify invoice separately &mdash; a single "Yotpo" charge on the bill is often only one of them.</li>
+<li><strong>Near the top of a band, or the bottom?</strong> Pro at 1,001 and 2,000 orders both cost $299. Near the top of a band you get the best cost per order Yotpo publishes; near the bottom your effective cost per order nearly doubles.</li>
+</ol>
+<h2>Monthly versus annual at each band</h2>
+<table><thead><tr><th>Plan and band</th><th>Monthly billing</th><th>Annual, per month</th><th>What the discount is worth</th></tr></thead><tbody>
+{yr_rows}
+</tbody></table>
+<p class="muted">The annual column is our arithmetic on Yotpo's published discounts, not a price quoted on its pricing page.</p>
 <div class="verified">All 12 published bands below were read from the rendered <a href="https://www.yotpo.com/pricing/" rel="nofollow noopener" target="_blank">yotpo.com/pricing</a> page on 2026-11-27, and re-read on 2026-11-29 with no change, from the pricing data the page itself ships. The Starter band 501&ndash;1,000 is marked $129; the band above it is marked disabled, which is what forces the jump. Premium and Enterprise are custom quotes and we do not guess them. The bands below are monthly-billing prices; annual billing exists and saves 20% on Starter and 25% on Pro.</div>
 <h2>The two plans that carry published prices</h2>
 <p>Two things the pricing-page slider does not show you: Yotpo also has a <strong>free plan</strong> (the App Store listing says "Free plan available"), and it offers <strong>annual billing that saves 20% on Starter and 25% on Pro</strong> (the App Store listing quotes the discount by region, so it does not display one fixed USD figure). The bands below are the monthly-billing prices from the pricing page's own data.</p>
@@ -1992,8 +2022,8 @@ __PRO__
 yotpo_body = (yotpo_body.replace("__STARTER__", ys_rows).replace("__PRO__", yp_rows)
               .replace("__DATE__", "2026-11-29").replace("__P__", "../../"))
 page("guides/yotpo-cost-by-orders/index.html",
-     "Yotpo Reviews cost by order volume: every published band (%s)" % checked,
-     "Yotpo prices reviews by monthly order volume, and the price table is hidden behind a slider: here are all 12 published bands, and the 1,001-order boundary where one more order costs $170 more a month.",
+     "How much does Yotpo cost? All 12 Reviews bands, by order volume",
+     "Yotpo Reviews costs $15&ndash;$429 a month depending on order volume, and the price table is hidden behind a slider. All 12 bands, the 1,001-order boundary, and five checks for whether you are overpaying.",
      yotpo_body, "../../")
 
 
