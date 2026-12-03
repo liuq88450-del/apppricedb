@@ -89,6 +89,7 @@ GUIDE_APP_LINKS = {
     "guides/gorgias-cost-at-volume/index.html": [("gorgias", "Gorgias")],
     "guides/upsell-cost-by-orders/index.html": [("upsell.com", "Upsell.com")],
     "compare/subscription-app-cost/index.html": [("recharge", "Recharge"), ("skio", "Skio"), ("loop", "Loop"), ("seal", "Seal Subscriptions")],
+    "compare/review-app-cost/index.html": [("judge.me", "Judge.me"), ("fera.ai", "Fera"), ("yotpo", "Yotpo"), ("okendo", "Okendo")],
     "guides/fera-cost-at-volume/index.html": [("fera.ai", "Fera")],
     "guides/okendo-cost-by-orders/index.html": [("okendo", "Okendo")],
     "guides/omnisend-cost-at-volume/index.html": [("omnisend", "Omnisend")],

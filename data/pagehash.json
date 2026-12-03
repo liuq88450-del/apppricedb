@@ -32,12 +32,12 @@
   "h": "3a53297463f049d3"
  },
  "apps/fera.ai/": {
-  "d": "2026-12-02",
-  "h": "87274297e328b4bc"
+  "d": "2026-12-03",
+  "h": "f2a32ccf2f605dd5"
  },
  "apps/fera.ai/index.html": {
-  "d": "2026-12-02",
-  "h": "4768fafc44e0eb22"
+  "d": "2026-12-03",
+  "h": "10bea6f6cb515e4d"
  },
  "apps/gorgias/": {
   "d": "2026-12-02",
@@ -56,12 +56,12 @@
   "h": "c07c8310a80e81c6"
  },
  "apps/judge.me/": {
-  "d": "2026-12-02",
-  "h": "8eb7c8044ab13502"
+  "d": "2026-12-03",
+  "h": "836fe7e7be695be2"
  },
  "apps/judge.me/index.html": {
-  "d": "2026-12-02",
-  "h": "21721dbdec0cb10b"
+  "d": "2026-12-03",
+  "h": "ba531fa1b1cd283d"
  },
  "apps/klaviyo/": {
   "d": "2026-12-02",
@@ -96,12 +96,12 @@
   "h": "60ce48a755bd8070"
  },
  "apps/okendo/": {
-  "d": "2026-12-02",
-  "h": "1024dc09edb0f371"
+  "d": "2026-12-03",
+  "h": "6a885f8b0e5b9cb4"
  },
  "apps/okendo/index.html": {
-  "d": "2026-12-02",
-  "h": "f673df32da6473da"
+  "d": "2026-12-03",
+  "h": "969b304e465cc654"
  },
  "apps/omnisend/": {
   "d": "2026-12-02",
@@ -208,12 +208,12 @@
   "h": "9ad72c3e93dc2d62"
  },
  "apps/yotpo/": {
-  "d": "2026-12-02",
-  "h": "9d42dc202948f781"
+  "d": "2026-12-03",
+  "h": "04cfba19430b6077"
  },
  "apps/yotpo/index.html": {
-  "d": "2026-12-02",
-  "h": "68e0235b9cc4c61e"
+  "d": "2026-12-03",
+  "h": "3c5fee3e9dfeaa29"
  },
  "audit/": {
   "d": "2026-11-29",
@@ -261,11 +261,11 @@
  },
  "compare/review-app-cost/": {
   "d": "2026-12-03",
-  "h": "d2b1666ab26ea529"
+  "h": "e84fa014a19ea48b"
  },
  "compare/review-app-cost/index.html": {
   "d": "2026-12-03",
-  "h": "3d0aff6dfc56304a"
+  "h": "06c72978f67cf8ef"
  },
  "compare/skio-vs-recharge/": {
   "d": "2026-12-02",
