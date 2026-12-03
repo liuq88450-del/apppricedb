@@ -2133,7 +2133,7 @@ __ROWS__
 <li><strong>Big team, low volume:</strong> the seat model gets expensive fast &mdash; ten agents on Help Scout is $300 before add-ons (extra inboxes $10 each, extra docs sites $20 each).</li>
 <li><strong>Chat-first rather than ticket-first:</strong> Tidio's quota is the cheapest of the three up to about 300 conversations and stays competitive to 1,000, but its ceiling is the 1,000-conversation quota.</li>
 </ul>
-<p>A fourth support app with a different model: <a href="../guides/reamaze-cost-by-seats/">Re:amaze prices per seat with a metered AI allowance</a>.</p>
+<p>A fourth support app with a different model: <a href="../reamaze-cost-by-seats/">Re:amaze prices per seat with a metered AI allowance</a>.</p>
 <p class="muted">Sources: gorgias.com/pricing, tidio.com/pricing, helpscout.com/pricing, all read __DATE__. Annual billing changes each of these figures (Help Scout is about 16% off annually, Tidio's annual price is ten months, Gorgias discounts annual plans too). Found a plan change? Tell us and it goes in the <a href="__P__corrections/">corrections log</a>.</p>"""
 sup_body = (sup_body.replace("__ROWS__", sup_table).replace("__DATE__", "2026-12-03").replace("__P__", "../../"))
 page("guides/support-app-comparison/index.html",
