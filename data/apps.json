@@ -151,7 +151,7 @@
    "name": "Upsell.com (formerly ReConvert)",
    "category": "Upsells & cross-sell",
    "source": "https://upsell.com/pricing",
-   "billing_unit": "order volume, with plan names tied to store size",
+   "billing_unit": "monthly store orders or upsell revenue, whichever is higher",
    "plans": [
     {
      "name": "Growth",
@@ -175,13 +175,15 @@
     }
    ],
    "notes": [
+    "Upsell.com prices on the higher of two meters: monthly store orders, or the revenue the app generates. A store with modest order volume but strong upsell revenue can be pushed into a higher band by revenue alone.",
     "The annual saving is real but only on the two paid tiers: Scale drops from $299 to $249 a month, Elite from $899 to $749.",
     "The company renamed from ReConvert to Upsell.com; most affiliate roundups still use the old name and old links."
    ],
    "checked": "2026-11-21",
    "model": "band",
    "rule_source": "https://upsell.com/pricing",
-   "rule_source_status": "pricing_page_only"
+   "rule_source_status": "rule_confirmed",
+   "note_rule": "Upsell.com 定价页原文：\"Monthly store orders or upsell revenue (higher of the two)\" —— 按订单量与追加销售营收两者较高者定档。"
   },
   "weglot": {
    "name": "Weglot",
