@@ -25,19 +25,19 @@
  },
  "api/": {
   "d": "2026-12-03",
-  "h": "4731eb0bef1aed8f"
+  "h": "1edb1f45ea2d3f0e"
  },
  "api/index.html": {
   "d": "2026-12-03",
-  "h": "13d71165ca106107"
+  "h": "77548653494fa5e3"
  },
  "apps/fera.ai/": {
   "d": "2026-12-03",
-  "h": "64e1ee46c13a6020"
+  "h": "9cb3b73533da3e75"
  },
  "apps/fera.ai/index.html": {
   "d": "2026-12-03",
-  "h": "3fe119d1712bad33"
+  "h": "4fa3ca59d5e27b5b"
  },
  "apps/gorgias/": {
   "d": "2026-12-03",
@@ -317,11 +317,11 @@
  },
  "corrections/": {
   "d": "2026-12-03",
-  "h": "50b74195ca970b4b"
+  "h": "f78d85993581eeaf"
  },
  "corrections/index.html": {
   "d": "2026-12-03",
-  "h": "665118a989ac886a"
+  "h": "6e949fe2130a6bb4"
  },
  "data/": {
   "d": "2026-12-03",
@@ -365,11 +365,11 @@
  },
  "guides/apps-that-rise-with-growth/": {
   "d": "2026-12-03",
-  "h": "a5d267fe5b9cd106"
+  "h": "580c5d4bc1486e38"
  },
  "guides/apps-that-rise-with-growth/index.html": {
   "d": "2026-12-03",
-  "h": "764828c992297919"
+  "h": "56ce6d15e20d3264"
  },
  "guides/billing-reconciliation-report/": {
   "d": "2026-12-03",
@@ -389,11 +389,11 @@
  },
  "guides/fera-cost-at-volume/": {
   "d": "2026-12-03",
-  "h": "63ed1fc21940a3db"
+  "h": "37804b7a328671dd"
  },
  "guides/fera-cost-at-volume/index.html": {
   "d": "2026-12-03",
-  "h": "05c41cc0c33960c6"
+  "h": "37e90024cbd1604a"
  },
  "guides/gorgias-cost-at-volume/": {
   "d": "2026-12-03",
@@ -421,11 +421,11 @@
  },
  "guides/hidden-app-fees/": {
   "d": "2026-12-03",
-  "h": "0879aedaa050d593"
+  "h": "50d01b8db6e2a096"
  },
  "guides/hidden-app-fees/index.html": {
   "d": "2026-12-03",
-  "h": "5d7ad296a571c7d8"
+  "h": "ecbdd48dd0826b66"
  },
  "guides/how-shopify-apps-bill/": {
   "d": "2026-12-03",
@@ -661,11 +661,11 @@
  },
  "stats/": {
   "d": "2026-12-03",
-  "h": "89522025fbd4f82b"
+  "h": "15c22197fca10d87"
  },
  "stats/index.html": {
   "d": "2026-12-03",
-  "h": "5ddc8bd1ad786027"
+  "h": "48162d3e73534ac6"
  },
  "watch/": {
   "d": "2026-12-03",

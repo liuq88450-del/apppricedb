@@ -575,7 +575,7 @@ fees = [
  ("Klaviyo", "Metered SMS", "The free tier includes $5 of SMS/MMS credit a month, not unlimited messages."),
  ("Gorgias", "Ticket overage", "$0.40 per ticket on Starter and Basic, $0.36 on Pro, once the included volume runs out."),
  ("Gorgias", "AI interactions", "$1.00 on Starter, $0.90 on Basic and Pro, $0.85 on Advanced once the plan's included allowance runs out; billed on top of the plan."),
- ("Vitals", "Volume-based pricing", "The features do not change between tiers; only the order-volume band does, so growth raises the bill."),
+ ("Vitals", "Volume-based pricing", "The features do not change between tiers; only the order band does. The plan is set at installation and does not reprice automatically when order volume changes."),
  ("Judge.me", "None published", "Flat $15 plan with no volume tiers, which makes it one of the few predictable bills on this list."),
  ("Upsell.com", "Annual discount only", "The $299 and $899 tiers drop to $249 and $749 only on annual billing; monthly billing pays the full rate."),
  ("Weglot", "VAT excluded", "Prices are shown in EUR and USD excluding VAT; an EU customer pays roughly a fifth more at checkout."),
@@ -611,6 +611,7 @@ corr_body = """<h1>Corrections</h1>
 <p class="lede">Pages get things wrong. This is the record of what we got wrong on this site and when we fixed it.</p>
 <h2>2026-12-03</h2>
 <ul>
+<li><b>Fera and Vitals &mdash; we implied both reprice themselves as order volume grows. They do not.</b> Fera's help centre says it "won&rsquo;t automatically move you to a higher plan", and Vitals says "a usage limit is a ceiling, not a charge" with the plan set at installation. Two guides and the hidden-fees table said growth "raises the bill"; they now say the step is paid when the store changes plan. Found while reading the vendors&rsquo; billing help pages for our rule-source check.</li>
 <li><b>Seguno &mdash; we published the top of a price ladder as a flat tier.</b> The page said $215 covered 2,501&ndash;25,000 subscribers. Seguno's own billing article says the price "increases by $20 USD per month for every additional 2,500 subscribers", and its worked example puts a store just over 2,500 at <b>$55</b>. The page now shows the full ladder: $35 to 2,500, $55 at 2,501, $215 only at 25,000. Found by an outside reviewer before a reader reported it. We had read the pricing page's plan cards but not the billing article behind them &mdash; the same mistake pattern as the Smile.io overage and the Yotpo Booster rate, so the rule now is: when a card shows a round figure for a range, look for the rule that produces it.</li>
 <li><b>Help Scout &mdash; we published annual per-seat prices as if they were monthly.</b> The app page, the seat guide, the calculator, the pricing index and two comparison pages used <b>$25/$45/$75 per user</b>. Help Scout&rsquo;s own pricing page shows those as the <b>annual-billing</b> rates; monthly billing is <b>$30/$54/$90</b>. Every figure is now on monthly billing with the annual rate stated next to it, and the Gorgias comparisons are recomputed: at 500 tickets and 3 seats Gorgias ($140) is now cheaper than Help Scout Plus ($162), where the annual-price version wrongly showed Help Scout winning. Found by our daily proofreading pass. The same recheck confirmed Gorgias&rsquo;s published plan price contains a separate $30&ndash;$190 AI Agent line that our Gorgias-only figures exclude; that exclusion is now stated on both comparison pages.</li>
 <li><b>Seal Subscriptions — we recorded four tiers and the vendor publishes seven.</b> Our subscription comparison priced Seal from the plan cards, which show $0, $24.95, $89.95 and $199. The three cheapest tiers ($5.95 for 100 subscriptions, $9.95 for 250 and a free tier below them) appear only in the comparison table further down the page. The figures we published were not wrong for the volumes in that table, but the app page now records all seven tiers and says where they are listed. Found by our daily proofreading pass.</li>
@@ -836,7 +837,7 @@ fera_body = f"""<h1>Fera cost at your monthly order volume</h1>
 <table><thead><tr><th>Orders per month</th><th>Monthly</th><th>Yearly (list)</th><th>Yearly (30% off)</th></tr></thead><tbody>{fera_rows}</tbody></table>
 <h2>What to notice</h2>
 <ul>
-<li>The jump from $9 to $29 at 201 orders is the steepest step in the table — a threefold increase for ten times the volume, so the per-order cost actually falls.</li>
+<li>The step from $9 to $29 at 201 orders is the steepest in the table — a threefold price rise for ten times the volume. Fera does not move a store up automatically, so the step is paid when the store changes plan, not on the month it crosses the line.</li>
 <li>At 20,000 orders the price is $99 against Judge.me's flat $15, which is the comparison that matters for larger stores.</li>
 <li>Annual billing is the only lever a customer controls here, and it is worth 30%.</li>
 </ul>"""
@@ -928,7 +929,7 @@ page("guides/billing-rules/index.html", "Shopify app billing rules library: over
 # --- pages: growth-linked pricing + audit checklist ---
 grows = [("Klaviyo", "Rises with active profiles", "Email from $20 at 500 profiles; above that the calculator sets it"),
          ("Gorgias", "Rises with tickets", "$0.40/$0.36 per ticket over the included volume"),
-         ("Vitals", "Rises with orders", "Four order bands, same features"),
+         ("Vitals", "Band fixed at install", "Four order bands, same features; the plan does not change automatically with order volume"),
          ("Fera", "Rises with orders", "Five order bands from 200 to 100,000 orders"),
          ("Yotpo", "Rises with orders and product lines", "Free stops at 50 orders; loyalty billed separately"),
          ("Weglot", "Rises with translated words", "Fixed plans tied to word volume"),

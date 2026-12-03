@@ -116,8 +116,9 @@
    "checked": "2026-12-01",
    "affiliate_url": "https://vitals.app/shopify/18168872",
    "model": "band",
-   "rule_source": "https://www.vitals.app/pricing",
-   "rule_source_status": "pricing_page_only"
+   "rule_source": "https://help.vitals.app/article/10036-vitals-plans-for-new-installs-prices-and-order-limits",
+   "rule_source_status": "rule_confirmed",
+   "note_rule": "Vitals 帮助中心：“A usage limit is a ceiling, not a charge.” 套餐在安装时确定，订单量变化不会自动改价；超限只是该功能暂停到下个周期。"
   },
   "judge.me": {
    "name": "Judge.me",
@@ -383,12 +384,13 @@
    "notes": [
     "Fera's free trial is temporary: there is no permanent free plan, unlike Judge.me or Klaviyo, so the $9 Startup tier is the real floor.",
     "Yearly billing takes 30% off, which is the largest published annual discount among the review apps we have checked.",
-    "Order-volume tiers are wide (200 to 2,000 orders is a single step), so most growing stores jump from $9 to $29 in one month."
+    "Order-volume tiers are wide (200 to 2,000 orders is a single step), and Fera does not move a store to a higher plan automatically: the band you buy is the band you stay on until you change plan."
    ],
    "checked": "2026-11-21",
    "model": "band",
-   "rule_source": "https://fera.ai/pricing",
-   "rule_source_status": "pricing_page_only"
+   "rule_source": "https://help.fera.ai/en/articles/17755477-does-fera-reviews-have-limits",
+   "rule_source_status": "rule_confirmed",
+   "note_rule": "Fera 帮助中心：“Fera won’t automatically move you to a higher plan.” 价格取决于订单量档位，不随订单增长自动升级。"
   },
   "loyaltylion": {
    "name": "LoyaltyLion",
@@ -488,8 +490,9 @@
    ],
    "checked": "2026-11-27",
    "model": "band",
-   "rule_source": "https://www.tidio.com/pricing/",
-   "rule_source_status": "pricing_page_only"
+   "rule_source": "https://help.tidio.com/articles/monthly-conversations-limit/",
+   "rule_source_status": "rule_confirmed",
+   "note_rule": "Tidio 帮助中心：一个会话在团队或 Lyro 回复时计一次；用满 95% 且开启自动升级时自动升档，否则提示升级。"
   },
   "searchanise": {
    "name": "Searchanise",
@@ -628,8 +631,9 @@
    ],
    "checked": "2026-11-29",
    "model": "band",
-   "rule_source": "https://loox.app/pricing",
-   "rule_source_status": "pricing_page_only"
+   "rule_source": "https://help.loox.io/support/solutions/articles/501000162472-understanding-the-loox-monthly-quota",
+   "rule_source_status": "rule_confirmed",
+   "note_rule": "Loox 帮助中心：Convert $49.99/300 单，每多 300 单 +$50；Scale $39.99/300 单，每多 300 单 +$40，到 6,000 单封顶 $799.99，之后不再计费。"
   },
   "referralcandy": {
    "name": "ReferralCandy",
