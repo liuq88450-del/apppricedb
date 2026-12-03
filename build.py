@@ -72,7 +72,7 @@ TEMPLATE = """<!doctype html>
 <main>
 {body}
 </main>
-<footer><a href="{p}all/">Every page on this site</a> &middot; Prices checked {checked}. Some outbound links may be affiliate links, disclosed on the page. Visits are counted anonymously: no cookies, no personal data. © AppPriceDB</footer>
+<footer><a href="{p}all/">Every page on this site</a> &middot; Prices checked {checked} &middot; Contact <a href="mailto:liuq88450@gmail.com">liuq88450@gmail.com</a>. Some outbound links may be affiliate links, disclosed on the page. Visits are counted anonymously: no cookies, no personal data. © AppPriceDB</footer>
 </body>
 </html>
 """
@@ -2309,6 +2309,7 @@ audit_body = """<h1>App stack audit: what your eight apps actually cost you</h1>
 <li>We price every app you name against published prices and send the report, with the date each price was read.</li>
 <li>If the report raises questions, the invoice reconciliation pass is available separately: line by line against your Shopify bills, each line classified as incorrect, expected but badly explained, or recoverable.</li>
 </ol>
+<p class="cta"><strong>To request an audit, email <a href="mailto:liuq88450@gmail.com?subject=App%20stack%20audit">liuq88450@gmail.com</a>.</strong> Send: monthly orders, average order value, active email profiles, support conversations and tickets, catalogue size, and the apps you currently run. A screenshot of the Shopify invoice is enough. We reply to every email, and we never ask for store access.</p>
 <p class="muted">Built on the same data as the <a href="__P__apps/klaviyo/">app pages</a> and the <a href="__P__calculator/">calculator</a>. If a number here disagrees with a vendor page, tell us and it goes in the <a href="__P__corrections/">corrections log</a>.</p>"""
 audit_body = audit_body.replace("__P__", "../")
 page("audit/index.html",
