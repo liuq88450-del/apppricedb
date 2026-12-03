@@ -1356,7 +1356,7 @@ rec_tbl = "".join(
     f"<tr><td><strong>{a}</strong></td><td>{u}</td><td>{inv}</td><td>{exp}</td><td>{var}</td><td>{verdict}</td></tr>"
     for a, u, inv, exp, var, verdict in rec_rows)
 rec_body = f"""<h1>Shopify app bill reconciliation: the report we run on a real invoice</h1>
-<p class="lede">An invoice tells you what you paid. A reconciliation report tells you what the published plan says you should have paid, line by line, and where the two disagree.</p>
+<p class="lede">A full worked example of this report is available as a <a href="../../assets/sample-audit.pdf">sample audit PDF</a>. An invoice tells you what you paid. A reconciliation report tells you what the published plan says you should have paid, line by line, and where the two disagree.</p>
 <div class="verified">Template built from the billing rules in our <a href="../billing-rules/">rules library</a>, checked {checked}. The worked example uses a fictional store: every "expected" figure is computed from vendor prices read on the dates shown on each app page, and every invoice figure is illustrative. No real invoice is reproduced here.</div>
 <h2>What the report contains</h2>
 <ol>
@@ -2315,7 +2315,7 @@ audit_body = """<h1>App stack audit: what your eight apps actually cost you</h1>
 <li>We price every app you name against published prices and send the report, with the date each price was read.</li>
 <li>If the report raises questions, the invoice reconciliation pass is available separately: line by line against your Shopify bills, each line classified as incorrect, expected but badly explained, or recoverable.</li>
 </ol>
-<p class="cta"><strong>To request an audit, email <a href="mailto:liuq88450@gmail.com?subject=App%20stack%20audit">liuq88450@gmail.com</a>.</strong> Send: monthly orders, average order value, active email profiles, support conversations and tickets, catalogue size, and the apps you currently run. A screenshot of the Shopify invoice is enough. We reply to every email, and we never ask for store access.</p>
+<p class="cta"><strong>See the complete sample first: <a href="../assets/sample-audit.pdf">sample audit report (PDF, 5 pages)</a>.</strong> Real prices, illustrative store. Then, to request an audit, email <a href="mailto:liuq88450@gmail.com?subject=App%20stack%20audit">liuq88450@gmail.com</a>. Send: monthly orders, average order value, active email profiles, support conversations and tickets, catalogue size, and the apps you currently run. A screenshot of the Shopify invoice is enough. We reply to every email, and we never ask for store access.</p>
 <p class="muted">Built on the same data as the <a href="__P__apps/klaviyo/">app pages</a> and the <a href="__P__calculator/">calculator</a>. If a number here disagrees with a vendor page, tell us and it goes in the <a href="__P__corrections/">corrections log</a>.</p>"""
 audit_body = audit_body.replace("__P__", "../")
 page("audit/index.html",
