@@ -423,7 +423,8 @@
    "checked": "2026-12-03",
    "model": "band",
    "rule_source": "https://loyaltylion.com/pricing",
-   "rule_source_status": "pricing_page_only"
+   "rule_source_status": "rule_confirmed",
+   "note_rule": "LoyaltyLion 定价页 FAQ：若连续三个月平均超出合约订单门槛 25% 以上，会联系你讨论套餐，不是自动按单收费。"
   },
   "recharge": {
    "name": "Recharge",
@@ -552,8 +553,9 @@
    "checked": "2026-12-01",
    "affiliate_url": "https://searchanise.io?fpr=youquan-43bdb8",
    "model": "band",
-   "rule_source": "https://searchanise.io/pricing/",
-   "rule_source_status": "pricing_page_only"
+   "rule_source": "https://searchanise.io/pricing",
+   "rule_source_status": "rule_confirmed",
+   "note_rule": "Searchanise 定价页：按目录中 Active 商品数分档（Free 25、Basic 1,500 … Enterprise 2,000,000），搜索次数不限。"
   },
   "smile.io": {
    "name": "Smile.io",
@@ -754,8 +756,9 @@
     "Above 500,000 notifications, 250,000 emails or 20,000 SMS credits there is no published price."
    ],
    "model": "ladder",
-   "rule_source": "https://pushowl.com/pricing",
-   "rule_source_status": "pricing_page_only"
+   "rule_source": "https://docs.pushowl.com/en/articles/3461362-billing-faqs",
+   "rule_source_status": "rule_confirmed",
+   "note_rule": "PushOwl 帮助中心：用量按自然月重置；超额后已排期活动不会发送，需升级或等重置，没有按条超额费。"
   },
   "okendo": {
    "name": "Okendo",
@@ -809,7 +812,8 @@
    ],
    "model": "ladder",
    "rule_source": "https://www.okendo.io/pricing/",
-   "rule_source_status": "pricing_page_only"
+   "rule_source_status": "rule_confirmed",
+   "note_rule": "Okendo 定价页：价格随月订单量变化，订单量不涨价格不变；超过档位可升级或买一次性订单额度（额度价格未公布），未用额度只顺延一个月。"
   },
   "skio": {
    "name": "Skio",
