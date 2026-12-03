@@ -592,6 +592,11 @@ page("guides/hidden-app-fees/index.html",
 # --- corrections log (public honesty page) ---
 corr_body = """<h1>Corrections</h1>
 <p class="lede">Pages get things wrong. This is the record of what we got wrong on this site and when we fixed it.</p>
+<h2>2026-12-03</h2>
+<ul>
+<li><b>Seal Subscriptions — we recorded four tiers and the vendor publishes seven.</b> Our subscription comparison priced Seal from the plan cards, which show $0, $24.95, $89.95 and $199. The three cheapest tiers ($5.95 for 100 subscriptions, $9.95 for 250 and a free tier below them) appear only in the comparison table further down the page. The figures we published were not wrong for the volumes in that table, but the app page now records all seven tiers and says where they are listed. Found by our daily proofreading pass.</li>
+<li><b>Twenty-four internal links were returning 404.</b> Three new pages used one less <code>../</code> than their depth required, the About and Method pages linked to <code>/about/</code> and <code>/methodology/</code> instead of the <code>.html</code> files, and four older pages had the same fault. All fixed, and the preflight check now fails the build if any internal link points at a file that does not exist.</li>
+</ul>
 <h2>2026-12-02</h2>
 <ul>
 <li><b>Gorgias — we misread a four-column table as two billing modes.</b> We said automated AI interactions cost <b>$1.00 on monthly billing and $0.90 on annual</b>, and reported the $0.85 figure as Gorgias contradicting itself. The table's columns are the four plans: <b>$1.00 on Starter, $0.90 on Basic, $0.90 on Pro, $0.85 on Advanced</b>. Corrected on the app page, the cost guide, the billing-rules page, the hidden-fees page, the percentage page and <a href="../data/answers.json">data/answers.json</a>. Found by our own full-site audit.</li>

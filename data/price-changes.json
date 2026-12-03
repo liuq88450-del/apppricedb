@@ -1,6 +1,13 @@
 {
  "changes": [
   {
+   "date": "2026-12-03",
+   "app": "Seal Subscriptions",
+   "what": "No vendor change. We had recorded four tiers; Seal publishes seven ($0 / $5.95 / $9.95 / $24.95 / $89.95 / $199 / $399)",
+   "source": "sealsubscriptions.com/pricing",
+   "note": "The three cheapest tiers appear only in the page's comparison table, not on the plan cards, so reading the cards alone finds four. Our page now records all seven and says where the other three live."
+  },
+  {
    "date": "2026-12-02",
    "app": "Gorgias",
    "what": "No price change. Our own AI-interaction rate note was wrong: it is $1.00/$0.90/$0.90/$0.85 by plan, not $1.00 monthly against $0.90 annual",
