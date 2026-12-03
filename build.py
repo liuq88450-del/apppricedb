@@ -2766,35 +2766,38 @@ page("guides/junip-cost-by-orders/index.html",
      jp_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-03")
 
 # --- Re:amaze: per-seat with AI resolution overage (read 2026-12-03) ---
-_ra = {"Basic":(29,26.10,5), "Pro":(49,44.10,10), "Plus":(69,62.10,20)}
-_ra_seats = [1,2,3,5,10]
+_ra = [("Basic",29,26.10,5), ("Pro",49,44.10,10), ("Plus",69,62.10,20)]
+_ra_seats = [1,3,5,10]
 _ra_rows = ""
-for n in _ra_seats:
-    cells = "".join(f"<td>${p*n:,.0f}</td><td>${a*n:,.0f}</td><td>{ai*n}</td>" for p,a,ai in _ra.values())
-    _ra_rows += f"<tr><td>{n}</td>{cells}</tr>"
-_ra_head = "".join(f"<th>{k} (${v[0]}/seat)</th>" for k,v in _ra.items())
+for name,m,a,ai in _ra:
+    cells = "".join(f"<td>${m*n:,.0f}</td>" for n in _ra_seats)
+    _ra_rows += f"<tr><td><strong>{name}</strong> ${m}/seat (${a:,.2f} annual)</td>{cells}<td>{ai} per seat</td></tr>"
+_ra_head = "".join(f"<th>{n} seat{'s' if n>1 else ''}</th>" for n in _ra_seats)
 ra_body = f"""<h1>Re:amaze cost by seats, and what the AI allowance actually covers</h1>
-<p class="lede">Re:amaze bills per user seat &mdash; monthly or annual &mdash; and then meters AI resolutions per seat. The seat price is easy to find; the AI allowance is the part that decides whether the bill holds.</p>
-<div class="verified">Read from <a href="https://www.reamaze.com/pricing" rel="nofollow noopener" target="_blank">reamaze.com/pricing</a> on 2026-12-03: Basic $29/seat per month ($26.10 billed annually), Pro $49 ($44.10), Plus $69 ($62.10), each with 5, 10 and 20 AI resolutions per user per month respectively, and $0.85 per additional resolution. The Starter plan is $59 per store per month with unlimited seats and 500 conversations. The page does not label a currency; we print the figures as published.</div>
-<table><thead><tr><th>Seats</th>{_ra_head}</tr></thead><tbody>
+<p class="lede">Re:amaze bills per user seat, monthly or annual, and carries an AI resolution allowance per seat. The seat price is easy to find; whether the AI allowance is enough for a bot that answers a lot is the part the pricing page does not settle.</p>
+<div class="verified">Read from <a href="https://www.reamaze.com/pricing" rel="nofollow noopener" target="_blank">reamaze.com/pricing</a> on 2026-12-03: Basic $29/seat per month ($26.10 billed annually), Pro $49 ($44.10), Plus $69 ($62.10), with 5, 10 and 20 AI resolutions per seat respectively, and $0.85 per additional resolution. The Starter plan is $59 per store per month with unlimited seats and 500 conversations. The page does not label a currency anywhere; the figures below are printed as published.</div>
+<table><thead><tr><th>Plan, monthly price per seat</th>{_ra_head}<th>AI resolutions</th></tr></thead><tbody>
 {_ra_rows}
 </tbody></table>
-<p class="muted">Monthly price per plan, times seats. Annual equivalents are about 10% lower per seat.</p>
-<h2>The AI allowance changes with the plan</h2>
-<p>Each seat carries its own allowance: 5 AI resolutions on Basic, 10 on Pro, 20 on Plus. A five-seat Plus team therefore includes 100 AI resolutions a month before any overage, at $0.85 each after that. A five-seat Basic team includes 25 &mdash; so the cheaper seat price can cost more in total once the bot starts answering.</p>
-<h2>When Starter beats per-seat</h2>
-<p>Starter is $59 per store, not per seat: unlimited seats and 500 conversations a month. At five seats on Basic the per-seat bill is $145, so a store that only needs 500 conversations and more than two agents is paying for seats it does not need. Above 500 conversations the per-seat plans apply again.</p>
+<p class="muted">Monthly billing; the annual per-seat price is about 10% lower.</p>
+<h2>The AI allowance is smaller than it looks</h2>
+<p>Five seats on Basic include 25 AI resolutions a month; five seats on Plus include 100. Extra resolutions cost $0.85 each.</p>
+<p>That overage does not make the cheaper plan the more expensive one: the gap between Basic and Plus is $40 per seat, while the extra 15 resolutions per seat cost only $12.75 at the overage rate. Seat for seat, Basic with overage stays cheaper than Plus on AI alone &mdash; what the higher plans buy is features, not cheaper AI. Do the multiplication for your own seat count before switching plans for the allowance.</p>
+<h2>When the $59 store plan is worth a look</h2>
+<p>Starter is $59 per store rather than per seat: unlimited seats and 500 conversations a month. Two seats on Basic cost $58, one dollar less; three seats cost $87, above Starter. So the comparison only turns on Starter once a store needs three or more agents &mdash; and the page does not say what happens above 500 conversations on Starter, whether that means an upgrade or a per-conversation charge, so we do not claim either.</p>
+<h2>What the page does not define</h2>
+<p>It does not spell out what counts as an AI resolution versus a conversation. We quote the allowance and the overage rate as published and do not infer a definition.</p>
 <h2>What this leaves out</h2>
 <ul>
 <li>The currency: Re:amaze does not state one on the pricing page, so we do not add one.</li>
-<li>What counts as a conversation or an AI resolution beyond the plan label; the page does not define either tightly.</li>
-<li>Feature differences between plans, which are broad (workflows, reporting) and not priced here.</li>
+<li>Feature differences between plans (workflows, reporting), which are not priced here.</li>
+<li>Annual billing details beyond the per-seat discount.</li>
 </ul>
 <p>Compare the other support options we cover: <a href="../compare/gorgias-vs-help-scout/">Gorgias vs Help Scout</a> and <a href="../guides/support-app-comparison/">Gorgias vs Tidio vs Help Scout</a>, or price your own stack in the <a href="../calculator/">calculator</a>.</p>
 <p class="muted">If a plan has moved since 2026-12-03, the vendor page wins and the fix goes to the <a href="../corrections/">corrections log</a>.</p>"""
 page("guides/reamaze-cost-by-seats/index.html",
      "Re:amaze cost by seats: plans, annual rates and AI overage",
-     "Re:amaze's per-seat prices ($29/$49/$69 monthly, 10% less annually), the 5/10/20 AI resolutions each seat carries, and where the $59 store plan beats seats.",
+     "Re:amaze's per-seat prices ($29/$49/$69 monthly, 10% less annually), the 5/10/20 AI resolutions each seat carries, and when the $59 store plan beats seats.",
      ra_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-03")
 
 # --- Growave: order bands with per-100-order overage (read 2026-12-03) ---
