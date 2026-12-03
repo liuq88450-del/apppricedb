@@ -2419,10 +2419,23 @@ import hashlib as _dvh
 _dv_src = (root / "data" / "apps.json").read_bytes() + (root / "data" / "rules.json").read_bytes()
 DV = "2026-12-02+" + _dvh.sha1(_dv_src).hexdigest()[:8]
 
+# --- counts used by the statistics page, computed so they cannot go stale ---
+_ch_all = _jsonlm.loads((root / "data" / "price-changes.json").read_text())["changes"]
+_rules_all = _jsonlm.loads((root / "data" / "rules.json").read_text())["rules"]
+_N_APPS = len(apps)
+_N_RULES = len(_rules_all)
+_N_RULE_APPS = len({r["app"] for r in _rules_all})
+_N_CH = len(_ch_all)
+_N_CH_APPS = len({c["app"] for c in _ch_all})
+_CH_FIRST = min(c["date"] for c in _ch_all)
+_CH_LAST = max(c["date"] for c in _ch_all)
+_N_DAYS = (_dtlm.date.fromisoformat(_CH_LAST) - _dtlm.date.fromisoformat(_CH_FIRST)).days
+_FIRST_RECORD = "2026-11-06"  # the date the first snapshot was taken; the change log itself starts later
+
 # --- statistics page (data set summary, built from our own records) ---
 stats_body = f"""<h1>Shopify app pricing statistics: what 21 verified pricing pages show</h1>
 <p class="lede">Every figure here is computed from our own record of vendor pricing pages, each read from the vendor's site with the date stored on the app page. Nothing is estimated and nothing is a survey: it is arithmetic on published prices.</p>
-<div class="verified">Data set: 21 apps, 54 billing rules, 8 recorded price changes, maintained since 2026-11-06. Cite as: AppPriceDB, "Shopify app pricing statistics", apppricedb.com/stats/, checked 2026-12-02. Data version <strong>{DV}</strong>.</div>
+<div class="verified">Data set: {_N_APPS} apps, {_N_RULES} billing rules, {_N_CH} recorded price changes, maintained since {_FIRST_RECORD}, with the change log starting {_CH_FIRST}. Cite as: AppPriceDB, "Shopify app pricing statistics", apppricedb.com/stats/, checked 2026-12-02. Data version <strong>{DV}</strong>.</div>
 <h2>1. What each app's price is metered on</h2>
 <table><thead><tr><th>Meter</th><th>Apps</th><th>Who</th></tr></thead><tbody>
 <tr><td>Monthly order volume</td><td>8</td><td>Vitals, Judge.me, Upsell.com, Fera, LoyaltyLion, Smile.io, Okendo, Loox</td></tr>
@@ -2431,17 +2444,17 @@ stats_body = f"""<h1>Shopify app pricing statistics: what 21 verified pricing pa
 <tr><td>Support tickets / conversations / seats</td><td>3</td><td>Gorgias, Tidio, Help Scout</td></tr>
 <tr><td>Translated words, catalogue size, messages, sends</td><td>5</td><td>Weglot, Searchanise, Yotpo, Postscript, PushOwl</td></tr>
 </tbody></table>
-<p>Eight of 21 apps move on order volume, which is the meter a merchant can least control month to month. Only three charge a share of revenue, and those are the ones whose bill can outgrow the plan fee itself.</p>
+<p>Eight of {_N_APPS} apps move on order volume, which is the meter a merchant can least control month to month. Only three charge a share of revenue, and those are the ones whose bill can outgrow the plan fee itself.</p>
 <h2>2. How far the price can travel within one app</h2>
 <p>Across the 19 apps that publish two or more paid tiers, the top published price is a <strong>median 10.0 times</strong> the entry price. The widest spans:</p>
 <table><thead><tr><th>App</th><th>First paid tier</th><th>Top published tier</th><th>Span</th></tr></thead><tbody><tr><td>Gorgias</td><td>$10</td><td>$900</td><td>&times;90</td></tr><tr><td>Okendo</td><td>$19</td><td>$1,497</td><td>&times;79</td></tr><tr><td>Smile.io</td><td>$15</td><td>$999</td><td>&times;67</td></tr><tr><td>Weglot</td><td>$17</td><td>$769</td><td>&times;45</td></tr><tr><td>Fera</td><td>$9</td><td>$299</td><td>&times;33</td></tr><tr><td>Searchanise</td><td>$16</td><td>$416</td><td>&times;26</td></tr><tr><td>ReferralCandy</td><td>$39</td><td>$799</td><td>&times;20</td></tr><tr><td>Yotpo</td><td>$15</td><td>$199</td><td>&times;13</td></tr>
 </tbody></table>
 <p>Gorgias spans &times;90 from its $10 Starter tier to the $900 Advanced tier. A "from $10" headline and a $900 invoice describe the same product, which is why a single "starting at" figure is close to useless for budgeting.</p>
 <h2>3. How often the prices actually change</h2>
-<p>In the 25 days since we started recording (2026-11-06 to 2026-12-02), we logged <strong>8 changes across 6 of the 21 apps</strong> we track. One of those changes retired a plan entirely (Klaviyo's $35 Email + SMS tier) and one added a tier at the top (Gorgias Advanced at $900).</p>
+<p>In the {_N_DAYS} days covered by the change log ({_CH_FIRST} to {_CH_LAST}), we logged <strong>{_N_CH} changes across {_N_CH_APPS} of the {_N_APPS} apps</strong> we track. One of those changes retired a plan entirely (Klaviyo's $35 Email + SMS tier) and one added a tier at the top (Gorgias Advanced at $900).</p>
 <p>The practical consequence: a price list more than a month old has a material chance of being wrong, and a list without a checked date cannot tell you whether it is wrong.</p>
 <h2>4. What the plan fee hides</h2>
-<p>Our rules library holds <strong>54 rules</strong> across 17 apps covering the charges that never appear in a headline price: 12 metered add-ons, 7 overage rates, 6 annual-discount structures, 3 trial patterns and 2 minimum-spend floors. Postscript, for example, has a $0 plan with a $49 monthly minimum spend, and Gorgias bills automated AI interactions per interaction at a rate that differs by plan.</p>
+<p>Our rules library holds <strong>{_N_RULES} rules</strong> across {_N_RULE_APPS} apps covering the charges that never appear in a headline price: 12 metered add-ons, 7 overage rates, 6 annual-discount structures, 3 trial patterns and 2 minimum-spend floors. Postscript, for example, has a $0 plan with a $49 monthly minimum spend, and Gorgias bills automated AI interactions per interaction at a rate that differs by plan.</p>
 <h2>5. What this data cannot tell you</h2>
 <ul>
 <li>It is list price. Negotiated, partner and enterprise pricing is not public and we do not guess it.</li>
@@ -2451,8 +2464,8 @@ stats_body = f"""<h1>Shopify app pricing statistics: what 21 verified pricing pa
 <h2>Cite this</h2>
 <p>AppPriceDB (2026). <em>Shopify app pricing statistics</em>. Retrieved from <a href="https://apppricedb.com/stats/">https://apppricedb.com/stats/</a>. Data checked 21 apps on 2026-12-02; free to reuse with a link back.</p>"""
 page("stats/index.html",
-     "Shopify app pricing statistics: 21 verified pricing pages",
-     "What 21 Shopify apps charge, measured from their own pricing pages: which meter drives each price, how far a price spans between tiers, how often prices change, and what the plan fee hides.",
+     f"Shopify app pricing statistics: {_N_APPS} verified pricing pages",
+     f"What {_N_APPS} Shopify apps charge, measured from their own pricing pages: which meter drives each price, how far a price spans between tiers, how often prices change, and what the plan fee hides.",
      stats_body, "../", read_date="2026-12-02")
 
 # --- data API docs ---
