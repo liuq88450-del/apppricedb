@@ -930,7 +930,7 @@
       "name": "Seguno",
       "slug": "seguno",
       "category": "Email marketing",
-      "billing_unit": "active subscribers, billed through Shopify",
+      "billing_unit": "active subscribers: $35 to 2,500, then $20 for every additional 2,500",
       "checked": "2026-12-03",
       "source": "https://seguno.com/pricing",
       "plans": [
@@ -942,19 +942,19 @@
         {
           "name": "Standard",
           "price": "$35/mo",
-          "includes": "Up to 2,500 active subscribers"
+          "includes": "251-2,500 subscribers; then $20/mo for every additional 2,500"
         },
         {
           "name": "Professional",
           "price": "$215/mo",
-          "includes": "Up to 25,000 active subscribers"
+          "includes": "Up to 25,000 subscribers (nine $20 steps above the $35 base)"
         }
       ],
       "notes": [
-        "Seguno prices in USD and publishes no annual discount; the bill is collected through the Shopify invoice.",
-        "Above 25,000 subscribers the pricing page's slider sets the price dynamically and does not publish a table, so no figure above that band can be quoted.",
-        "No per-email charge is published: the plan is set by active subscribers, not by sends.",
-        "Read on 2026-12-03; the tier names and limits match the page's own structured data."
+        "This is a ladder, not three flat tiers: Seguno's billing article says pricing increases by $20/month for every additional 2,500 subscribers, and its own example puts a store just over 2,500 at $55.",
+        "At 25,000 subscribers the ladder lands on $215, which is why the Professional card shows that figure; above 25,000 the pricing page's slider is the authority.",
+        "Changes are prorated for the current 30-day billing cycle, charges go through the Shopify invoice, and there is a 10-day free trial.",
+        "Read from seguno.com/pricing and Seguno's billing article on 2026-12-03."
       ]
     },
     {

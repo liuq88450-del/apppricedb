@@ -25,11 +25,11 @@
  },
  "api/": {
   "d": "2026-12-03",
-  "h": "efdd4c508f77176f"
+  "h": "21d8cca4bf9428f4"
  },
  "api/index.html": {
   "d": "2026-12-03",
-  "h": "2cf47d1e7acd5d1c"
+  "h": "b30eac478ca32a16"
  },
  "apps/fera.ai/": {
   "d": "2026-12-03",
@@ -177,11 +177,11 @@
  },
  "apps/seguno/": {
   "d": "2026-12-03",
-  "h": "1cf095ef30e702bb"
+  "h": "5ae164edbf2f5f84"
  },
  "apps/seguno/index.html": {
   "d": "2026-12-03",
-  "h": "019372edab40d8cc"
+  "h": "1e1fca07b6e2c9a3"
  },
  "apps/skio/": {
   "d": "2026-12-03",
@@ -261,11 +261,11 @@
  },
  "changes/": {
   "d": "2026-12-03",
-  "h": "3560e3d5a140c073"
+  "h": "8b272b09001524b5"
  },
  "changes/index.html": {
   "d": "2026-12-03",
-  "h": "d80545f1cc760766"
+  "h": "868354bd9bbb946a"
  },
  "compare/gorgias-vs-help-scout/": {
   "d": "2026-12-03",
@@ -381,11 +381,11 @@
  },
  "guides/billing-rules/": {
   "d": "2026-12-03",
-  "h": "ee7649f987984954"
+  "h": "4e48f66074a39252"
  },
  "guides/billing-rules/index.html": {
   "d": "2026-12-03",
-  "h": "abc62155703285ab"
+  "h": "604d23b12abbf523"
  },
  "guides/fera-cost-at-volume/": {
   "d": "2026-12-03",
@@ -541,11 +541,11 @@
  },
  "guides/seguno-cost-by-subscribers/": {
   "d": "2026-12-03",
-  "h": "782a7abb80b32aa2"
+  "h": "5275c3446f941da2"
  },
  "guides/seguno-cost-by-subscribers/index.html": {
   "d": "2026-12-03",
-  "h": "65c0137c26e384d4"
+  "h": "1f7a4bf3ebce75db"
  },
  "guides/shopify-plus-app-cost/": {
   "d": "2026-12-03",
@@ -653,19 +653,19 @@
  },
  "pricing-index/": {
   "d": "2026-12-03",
-  "h": "0cffdb3c58b258d4"
+  "h": "715d22afac3775fc"
  },
  "pricing-index/index.html": {
   "d": "2026-12-03",
-  "h": "fb398e989ab63e89"
+  "h": "3372725aef350286"
  },
  "stats/": {
   "d": "2026-12-03",
-  "h": "8b877d6cd517d6bc"
+  "h": "87b258d028a3fdd3"
  },
  "stats/index.html": {
   "d": "2026-12-03",
-  "h": "99a597d6f27b763c"
+  "h": "a9571ce49645acdb"
  },
  "watch/": {
   "d": "2026-12-03",

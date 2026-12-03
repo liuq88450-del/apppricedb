@@ -2686,30 +2686,40 @@ page("watch/index.html",
      "A change-only RSS feed, a full feed and a version-stamped JSON endpoint: three ways to be told when a Shopify app changes its plans or overage rates, with no account needed.",
      watch_body, "../", read_date="2026-12-02")
 
-# --- Seguno: subscriber bands (read 2026-12-03) ---
-sg_rows = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a,b in [
-  ("Up to 250","Free"),("251 &ndash; 2,500","$35/mo"),("2,501 &ndash; 25,000","$215/mo"),("Above 25,000","set by the page's slider; no published table")])
-sg_body = f"""<h1>Seguno cost at your subscriber count</h1>
-<p class="lede">Seguno prices on active subscribers, not on emails sent, and it publishes a table for only three tiers. Above the top one the price comes from a slider, which is a number you can read but not a tier we can quote. That makes it one of the cheaper email apps per subscriber until the top band.</p>
-<div class="verified">Read from <a href="https://seguno.com/pricing" rel="nofollow noopener" target="_blank">seguno.com/pricing</a> on 2026-12-03: Starter is free to 250 subscribers, Standard $35 to 2,500, Professional $215 to 25,000, all USD, all with unlimited sending, billed through the Shopify invoice. No annual discount is published.</div>
-<table><thead><tr><th>Active subscribers</th><th>Monthly price</th></tr></thead><tbody>
-{sg_rows}
+# --- Seguno: ladder of $20 per additional 2,500 subscribers (read 2026-12-03) ---
+def _seguno(n):
+    if n <= 250: return 0.0, "Starter (free)"
+    cost = 35.0 + 20.0 * max(0, -(-(n - 2500) // 2500))
+    return cost, ("Standard" if n <= 2500 else "Standard ladder")
+_sg_pts = [250, 251, 2500, 2501, 5000, 7500, 10000, 15000, 25000]
+_sg_rows = "".join(f"<tr><td>{n:,}</td><td>${_seguno(n)[0]:,.0f}</td><td>{_seguno(n)[1]}</td></tr>" for n in _sg_pts)
+sg_body = f"""<h1>Seguno cost at your active subscriber count</h1>
+<p class="lede">Seguno is not three flat tiers. It is a ladder: $35 covers 2,500 subscribers, then every additional 2,500 adds $20. The pricing page shows the top of that ladder as a $215 "Professional" plan, which is why most write-ups copy $35 and $215 and miss everything between.</p>
+<div class="verified">Read on 2026-12-03 from <a href="https://seguno.com/pricing" rel="nofollow noopener" target="_blank">seguno.com/pricing</a> and Seguno's own billing article, which states: "Pricing starts at $35 USD per month for stores with 251&ndash;2,500 subscribers. Pricing then increases by $20 USD per month for every additional 2,500 subscribers." Its worked example puts a store that exceeds 2,500 subscribers at <strong>$55</strong> a month. All charges are billed through Shopify every 30 days and prorated for the current cycle.</div>
+<table><thead><tr><th>Active subscribers</th><th>Monthly cost</th><th>Where it sits</th></tr></thead><tbody>
+{_sg_rows}
 </tbody></table>
-<h2>The comparison that matters at 2,500 subscribers</h2>
-<p>At 2,500 active subscribers Seguno Standard is <strong>$35</strong>. Klaviyo's Email plan at the same profile count is <strong>$60</strong>, and Klaviyo charges on every active profile band rather than in three steps. Seguno's advantage is the step shape: a store that grows from 300 to 2,400 subscribers pays the same $35 the whole way, while a banded rival can move twice.</p>
-<h2>What the page does not publish</h2>
-<p>Above 25,000 subscribers the price is produced by the page's slider as you move it, and no table exists. We do not estimate it. A store at 30,000 subscribers should read the slider or ask Seguno for a quote &mdash; the size of that step is not knowable from published data.</p>
+<h2>The three numbers to remember</h2>
+<ul>
+<li><strong>2,500 subscribers: $35.</strong> This is the last point on the base price.</li>
+<li><strong>2,501 subscribers: $55.</strong> One subscriber over the line starts a $20 step. The billing article says the change is prorated, so the first bill is not the full $55.</li>
+<li><strong>25,000 subscribers: $215.</strong> That is the $35 base plus nine steps of $20 &mdash; exactly the "Professional" figure on the pricing page, not a separate plan.</li>
+</ul>
+<h2>Why this matters against Klaviyo</h2>
+<p>At 2,500 active subscribers Seguno costs <strong>$35</strong> and Klaviyo's Email plan costs <strong>$60</strong>. At 10,000 subscribers Seguno is <strong>$95</strong> on this ladder; Klaviyo at 10,000 profiles is <strong>$150</strong>. The gap narrows as the ladder climbs, and above 25,000 Seguno's pricing page no longer publishes a table, so the comparison stops being knowable.</p>
+<h2>What the page does not settle</h2>
+<p>Above 25,000 subscribers the pricing page gives a slider rather than a table. The billing article's $20-per-2,500 rule suggests the ladder continues, but we do not print a figure the vendor does not publish. Read the slider or ask Seguno.</p>
 <h2>What this leaves out</h2>
 <ul>
-<li><strong>What "active" means is not defined.</strong> Seguno's page says active subscribers without saying over what window, so a subscriber who has not opened an email in a year may or may not count. The number that matters is the one the app reports in its own dashboard, not your total list size.</li>
-<li>SMS, which Seguno does not price on this page.</li>
-<li>Tax and currency.</li>
+<li><strong>What "active" means is not defined.</strong> Seguno says active subscribers without saying over what window, so a subscriber who has not opened an email in a year may or may not count. Use the number the app reports in its dashboard, not your total list.</li>
+<li>SMS, tax and currency.</li>
+<li>Plan features, which differ by tier and are not compared here.</li>
 </ul>
 <p>Run your own subscriber count through the <a href="../calculator/">calculator</a>, or compare the email apps we cover on the <a href="../pricing-index/">pricing index</a>.</p>
 <p class="muted">If a tier has moved since 2026-12-03, the vendor page wins and the fix goes to the <a href="../corrections/">corrections log</a>.</p>"""
 page("guides/seguno-cost-by-subscribers/index.html",
-     "Seguno cost at your active subscriber count (computed)",
-     "Seguno's three subscriber tiers, what 2,500 subscribers costs against Klaviyo's $60, and why the price above 25,000 subscribers cannot be quoted from published data.",
+     "Seguno cost at your subscriber count: $35, $55, then $20 steps",
+     "Seguno is a ladder, not three tiers: $35 to 2,500 subscribers, $55 at 2,501, and $215 at 25,000, every step computed from Seguno's own billing rule.",
      sg_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-03")
 
 # --- Junip: flat price at every order volume (read 2026-12-03) ---

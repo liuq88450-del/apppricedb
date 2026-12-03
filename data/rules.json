@@ -311,6 +311,16 @@
    "app": "Growave",
    "type": "overage",
    "detail": "Extra orders are sold in blocks of 100: $20 on Entry, $15 on Growth, $10 on Plus; how a partial block rounds is not published"
+  },
+  {
+   "app": "Seguno",
+   "type": "volume_band",
+   "detail": "$35 covers 251-2,500 active subscribers, then $20/month for every additional 2,500; the $215 'Professional' card is the top of that ladder at 25,000, not a separate flat tier"
+  },
+  {
+   "app": "Seguno",
+   "type": "free_plan",
+   "detail": "Free for stores with 250 subscribers or fewer; paid changes are prorated for the current 30-day Shopify cycle"
   }
  ]
 }
