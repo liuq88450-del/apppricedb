@@ -2678,11 +2678,58 @@ page("guides/smile-cost-at-volume/index.html",
      "Smile.io's four bands plus the $20 and $5 per-100-order overage, computed at every band boundary from 200 to 10,000 monthly orders, with the crossover to Smile Plus.",
      smile_body, "../../", read_date="2026-12-03")
 
+# --- review app cost at volume: Judge.me vs Fera vs Yotpo vs Okendo (verified inputs) ---
+def _okendo_platform(o):
+    for cap, disc, lst in ((200,105,175),(1500,417,695),(3500,933,1555),(10000,1497,2495)):
+        if o <= cap: return disc, lst
+    return None, None
+_rev_rows = []
+for _o in (100, 500, 1000, 2000, 5000):
+    _jm = 15
+    _fera = next((p for cap, p in ((200,9),(2000,29),(20000,99),(50000,199),(100000,299)) if _o <= cap), None)
+    _yot = yotpo_at(_o)
+    _okd, _okl = _okendo_platform(_o)
+    _best = min([x for x in (_jm, _fera, _yot) if x is not None])
+    _rev_rows.append((_o, _jm, _fera, _yot, _okd, _okl, _best))
+_rev_tbl = "".join(
+    f"<tr><td>{o:,}</td><td>${jm}</td><td>{'quote' if fera is None else f'${fera}'}</td>"
+    f"<td>{'quote' if yot is None else f'${yot}'}</td>"
+    f"<td>{'quote' if okd is None else f'${okd:,}'}</td>"
+    f"<td>{'quote' if okl is None else f'${okl:,}'}</td><td><strong>${best}</strong></td></tr>"
+    for o, jm, fera, yot, okd, okl, best in _rev_rows)
+review_cost_body = f"""<h1>Review app cost at your order volume: Judge.me, Fera, Yotpo and Okendo</h1>
+<p class="lede">Four review apps, the same monthly order count. At 2,000 orders the cheapest review option is $29 and the most expensive is $933 &mdash; 32 times the price for the same order count, almost entirely because of the band each one puts you in.</p>
+<div class="verified">Judge.me $15 flat (read 2026-11-13); Fera bands $9 / $29 / $99 / $199 / $299 (2026-11-21); Yotpo's published bands, Starter to 1,000 orders then Pro (2026-11-29); Okendo Platform bands (2026-11-29) shown at the discounted price Okendo advertises, with its list price beside it. The arithmetic is ours.</div>
+<table><thead><tr><th>Monthly orders</th><th>Judge.me</th><th>Fera</th><th>Yotpo</th><th>Okendo Platform (discounted)</th><th>Okendo Platform (list)</th><th>Cheapest of the three like-for-like</th></tr></thead><tbody>
+{_rev_tbl}
+</tbody></table>
+<p>The last column compares only Judge.me, Fera and Yotpo, because those three are review apps priced on monthly billing. Okendo's Platform figure buys five products (reviews, quizzes, referrals, surveys and loyalty), so putting it in the same column would flatter it on features or punish it on price. It is shown for context, not as the cheapest option.</p>
+<h2>The three things that decide this bill</h2>
+<ul>
+<li><strong>Judge.me does not move with volume.</strong> $15 at 100 orders and $15 at 5,000. That is why it wins every row above 200 orders: at 2,000 orders Fera is $29 and Yotpo is $299, so Judge.me is 20 times cheaper than Yotpo for the same order count.</li>
+<li><strong>Fera jumps at 201 orders, not at 2,001.</strong> Its $9 tier ends at 200 orders; the next tier is $29 and covers 2,000. A store with one busy month is paying the higher band for as long as it stays above the line.</li>
+<li><strong>Yotpo's ladder is the one that punishes growth.</strong> $129 at 1,000 orders becomes $299 at 1,001 because the Starter plan stops being sold above 1,000. Yotpo does offer Reviews Booster on Starter, which charges per extra order at a rate it does not publish; we do not guess that rate, so this table uses the published plan that fits.</li>
+</ul>
+<h2>What this table leaves out</h2>
+<ul>
+<li><strong>Okendo's discounted prices normally require an annual term.</strong> The list price column is what you pay without the discount; the two are not interchangeable.</li>
+<li><strong>Yotpo and Okendo both stop publishing at the top.</strong> Above 5,999 orders Yotpo is a quote; above 10,000 Okendo is a quote. No estimate is given here.</li>
+<li><strong>Reviews per month is a separate limit at some vendors.</strong> Judge.me's paid plan and Fera's tiers are order-based; check review volume and features if you send more than one request per order.</li>
+<li>Tax, currency and any add-ons are excluded.</li>
+</ul>
+<h2>Where to go next</h2>
+<p>Per-app detail with the check date on each figure: <a href="../apps/judge.me/">Judge.me</a>, <a href="../apps/fera.ai/">Fera</a>, <a href="../apps/yotpo/">Yotpo</a>, <a href="../apps/okendo/">Okendo</a>. The full Yotpo ladder is on <a href="../guides/yotpo-cost-by-orders/">Yotpo cost by order volume</a>, and Judge.me's flat fee is tested against the alternatives on <a href="../guides/judge-me-worth-15-dollars/">is Judge.me worth $15</a>.</p>
+<p class="muted">Every figure carries the date we read the vendor page. If one is wrong, the fix is logged on the <a href="../corrections/">corrections page</a>.</p>"""
+page("compare/review-app-cost/index.html",
+     "Review app cost at 100 to 5,000 orders (Judge.me, Fera, Yotpo, Okendo)",
+     "Four review apps priced at the same monthly order count: Judge.me's flat $15 against Fera's bands, Yotpo's ladder and Okendo's Platform tiers, with the check date of every input.",
+     review_cost_body, "../../", read_date="2026-12-03")
+
 # --- sitemap ---
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("compare/review-app-cost/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
