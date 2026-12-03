@@ -24,13 +24,13 @@
 <p class="lede">Static JSON files, CORS enabled, no key, no sign-up. Read them straight from browser JavaScript or a script. They change only when we re-check a vendor, so cache what you fetch.</p>
 <div class="verified">Data version <strong>2026-12-02+f533be9f</strong> &mdash; the letter and the short hash change whenever a price or rule changes, so a copied table can be traced to the version it came from. Licence: CC BY 4.0. Credit AppPriceDB and link to <a href="https://apppricedb.com/">https://apppricedb.com/</a>. Every app file carries its own checked date. Prices are list prices on monthly billing unless a vendor page says otherwise.</div>
 <h2>Endpoints</h2>
-<table><thead><tr><th>File</th><th>What it holds</th><th>Records</th></tr></thead><tbody>
+<div class="table-scroll" role="region" aria-label="Price table" tabindex="0"><table><thead><tr><th>File</th><th>What it holds</th><th>Records</th></tr></thead><tbody>
 <tr><td><a href="../data/apps.json">/data/apps.json</a></td><td>One object per app: category, billing unit, plans with prices and what each includes, notes on the charges the plan fee hides, the vendor's pricing URL and the date we checked it</td><td>21 apps</td></tr>
 <tr><td><a href="../data/rules.json">/data/rules.json</a></td><td>The billing rules behind the bills: volume bands, metered add-ons, overage rates, annual discounts, minimum spends, trial patterns</td><td>54 rules, 17 apps</td></tr>
 <tr><td><a href="../data/answers.json">/data/answers.json</a></td><td>Answers to the questions merchants ask, each naming the meter, the figure and the checked date</td><td>109 answers</td></tr>
 <tr><td><a href="../data/price-changes.json">/data/price-changes.json</a></td><td>Dated log of what changed at each vendor, including the changes that were our own corrections</td><td>8 entries</td></tr>
 <tr><td><a href="../data/prices.json">/data/prices.json</a></td><td>Flat list of plan prices for spreadsheet use</td><td>all plans</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h2>Example</h2>
 <pre><code>const res = await fetch("https://apppricedb.com/data/apps.json");
 const data = await res.json();

@@ -35,18 +35,18 @@
 <li><b>Risk</b> — what changing it costs: data, theme code, integrations, features.</li>
 </ol>
 <h2>Worked example: a fictional store</h2>
-<table><thead><tr><th>Input</th><th>Value</th></tr></thead><tbody>
+<div class="table-scroll" role="region" aria-label="Price table" tabindex="0"><table><thead><tr><th>Input</th><th>Value</th></tr></thead><tbody>
 <tr><td>Orders per month</td><td>1,200</td></tr>
 <tr><td>Support tickets per month</td><td>400</td></tr>
 <tr><td>Support seats</td><td>3</td></tr>
 <tr><td>Klaviyo active profiles</td><td>5,000</td></tr>
 <tr><td>SMS messages per month</td><td>6,000</td></tr>
 <tr><td>Weglot plan</td><td>Starter, one language pair</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h2>The report itself</h2>
-<table><thead><tr><th>App</th><th>Billing unit</th><th>Invoice (illustrative)</th><th>Expected from published plans</th><th>Variance</th><th>Verdict</th></tr></thead><tbody>
+<div class="table-scroll" role="region" aria-label="Price table" tabindex="0"><table><thead><tr><th>App</th><th>Billing unit</th><th>Invoice (illustrative)</th><th>Expected from published plans</th><th>Variance</th><th>Verdict</th></tr></thead><tbody>
 <tr><td><strong>Gorgias</strong></td><td>tickets, 400/mo</td><td>Starter, $150</td><td>Basic, $100</td><td>+$50</td><td>Right-size. Basic covers 400 tickets at $100; Starter only includes 50.</td></tr><tr><td><strong>Vitals</strong></td><td>orders, 1,200/mo</td><td>$179</td><td>$179</td><td>$0</td><td>Keep. 1,001–5,000 band.</td></tr><tr><td><strong>Judge.me</strong></td><td>flat fee</td><td>$15</td><td>$15</td><td>$0</td><td>Keep, unless the Fera line goes (see below).</td></tr><tr><td><strong>Fera</strong></td><td>orders, 1,200/mo</td><td>$29</td><td>$29</td><td>$0</td><td>Consolidate: two review apps bill every month. Feature test first.</td></tr><tr><td><strong>Weglot</strong></td><td>translated words</td><td>$17 (USD list)</td><td>$17</td><td>$0</td><td>Keep. EU stores add VAT on top.</td></tr><tr><td><strong>Klaviyo</strong></td><td>active profiles, 5,000</td><td>$59</td><td>not published — set in the vendor's calculator</td><td>unknown</td><td>Verify with Klaviyo: no price table to recompute from.</td></tr><tr><td><strong>Postscript</strong></td><td>messages + minimum</td><td>$62 usage, above the $49 floor</td><td>$49 floor plus per-message rates we cannot re-add</td><td>unknown</td><td>Verify the message breakdown; do not treat $62 as either right or wrong.</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h2>What the example found</h2>
 <ul>
 <li><b>Confirmed: $50/mo ($600/yr) on Gorgias.</b> Basic costs $60 + (400 − 300) × $0.40 = $100. The same 400 tickets on Starter is $10 + 350 × $0.40 = $150, and Pro is $360. Basic stays the cheapest plan below about 1,050 tickets, so the saving does not evaporate at the next month's volume.</li>

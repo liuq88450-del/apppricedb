@@ -158,6 +158,9 @@ def page(path, title, desc, body, p="", read_date=None):
     canon = BASE + "/" + (path[:-len("index.html")] if path.endswith("index.html") else path)
     _dates = re.findall(r'20\d\d-\d\d-\d\d', body)
     _page_date = max(_dates) if _dates else checked
+    # 宽表包进滚动容器（Codex 建议：不动 table 的 display，保住语义与无障碍）
+    body = body.replace("<table>", '<div class="table-scroll" role="region" aria-label="Price table" tabindex="0"><table>')
+    body = body.replace("</table>", "</table></div>")
     rendered = TEMPLATE.format(title=html.escape(title), desc=html.escape(desc),
                                body=body, checked=_page_date, p=p, canon=canon, rss=BASE + "/feed.xml")
     links = GUIDE_APP_LINKS.get(path)
