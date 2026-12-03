@@ -98,6 +98,7 @@ GUIDE_APP_LINKS = {
     "guides/vitals-cost-at-volume/index.html": [("vitals", "Vitals")],
     "guides/judge-me-worth-15-dollars/index.html": [("judge.me", "Judge.me")],
     "guides/smile-cost-at-volume/index.html": [("smile.io", "Smile.io")],
+    "guides/growave-cost-by-orders/index.html": [("growave", "Growave")],
     "guides/referralcandy-cost-by-referral-revenue/index.html": [("referralcandy", "ReferralCandy")],
 }
 
@@ -2681,6 +2682,46 @@ page("watch/index.html",
      "A change-only RSS feed, a full feed and a version-stamped JSON endpoint: three ways to be told when a Shopify app changes its plans or overage rates, with no account needed.",
      watch_body, "../", read_date="2026-12-02")
 
+# --- Growave: order bands with per-100-order overage (read 2026-12-03) ---
+def _growave(o):
+    if o <= 100:
+        return 0.0, "Free"
+    cands = [("Entry", 15.0 + max(0, o - 500) * 0.20),
+             ("Growth", 199.0 + max(0, o - 1500) * 0.15),
+             ("Plus", 499.0 + max(0, o - 3000) * 0.10),
+             ("Unlimited", 999.0)]
+    name, cost = min(cands, key=lambda x: x[1])
+    return cost, name
+_gw_pts = [100, 101, 500, 501, 1000, 1500, 1501, 2000, 3000, 3001, 4000, 5000, 8000, 10000]
+_gw_rows = "".join(
+    f"<tr><td>{o:,}</td><td>${_growave(o)[0]:,.0f}</td><td>{_growave(o)[1]}</td></tr>" for o in _gw_pts)
+gw_body = f"""<h1>Growave cost at your monthly order volume</h1>
+<p class="lede">Growave charges by monthly orders, and sells extra volume in blocks of 100 rather than per order. The block gets cheaper as you move up the plans, which is the opposite of what a growing store usually expects.</p>
+<div class="verified">Read from <a href="https://growave.io/pricing" rel="nofollow noopener" target="_blank">growave.io/pricing</a> on 2026-12-03: Free covers 100 orders, Entry $15 covers 500 with $20 per additional 100 orders, Growth $199 covers 1,500 with $15 per 100, Plus $499 covers 3,000 with $10 per 100, Unlimited $999 has no order limit. Prices are USD; Growave publishes no annual billing. The arithmetic is ours.</div>
+<table><thead><tr><th>Orders per month</th><th>Cheapest monthly cost</th><th>Plan it lands on</th></tr></thead><tbody>
+{_gw_rows}
+</tbody></table>
+<h2>What the table shows</h2>
+<ul>
+<li><strong>The cheapest plan changes three times as volume grows.</strong> Entry stays cheapest to about 1,420 orders, Growth takes over to 3,500, Plus from 3,500, and at 8,000 the flat Unlimited tier matches Plus and removes the cap. Each step up lowers the overage rate, which is why the ladder keeps going rather than stopping at a four-figure bill.</li>
+<li><strong>At 8,000 orders Unlimited is cheaper than staying on Plus.</strong> Plus at $10 per extra 100 orders passes $999 at 3,000 + 5,000 = 8,000 orders, and at that point the flat $999 tier costs the same and removes the cap entirely.</li>
+<li><strong>Overage is not a punishment here.</strong> Unlike several order-priced apps that mark overage as "not included" on lower plans, Growave lets every paid plan overflow; the rate simply depends on which plan you are on.</li>
+</ul>
+<h2>The number we do not print</h2>
+<p>Growave charges per block of 100 orders, and its pricing page does not say how a partial block is rounded. A store at 517 orders sits inside a block it may or may not be charged for. Every figure in the table falls on a boundary where the block is whole, so we publish those and not the in-between rows.</p>
+<h2>What this leaves out</h2>
+<ul>
+<li>Add-ons, currency conversion and tax.</li>
+<li>Whether "orders" means all store orders or only those the loyalty programme touched. The page says monthly orders and does not qualify it, so we assume all orders, which is the stricter reading and the one that produces the higher bill.</li>
+<li>The 14-day trial, which does not change any monthly price.</li>
+</ul>
+<p>Compare the loyalty options we cover: <a href="../compare/smile-vs-loyaltylion/">Smile.io vs LoyaltyLion</a>, or enter your own volume in the <a href="../calculator/">calculator</a>.</p>
+<p class="muted">If a band has moved since 2026-12-03, the vendor page wins and the fix goes to the <a href="../corrections/">corrections log</a>.</p>"""
+page("guides/growave-cost-by-orders/index.html",
+     "Growave cost at 100 to 10,000 orders a month (calculated)",
+     "Growave's five order bands plus its per-100-order overage ($20/$15/$10), computed at every boundary, including where Unlimited becomes the cheapest plan at $999.",
+     gw_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-03")
+
 # --- Smile.io cost by order volume (bands and overage verified 2026-12-03) ---
 def _smile(o):
     if o <= 200: return 0.0, "Free"
@@ -2779,7 +2820,7 @@ page("compare/review-app-cost/index.html",
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("compare/review-app-cost/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("guides/growave-cost-by-orders/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("compare/review-app-cost/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

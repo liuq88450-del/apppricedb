@@ -861,6 +861,46 @@
     "The three cheapest tiers are listed only in the comparison table on the page, not on the plan cards, so a reading of the cards alone finds four tiers and misses them. This note exists because we made exactly that mistake on 2026-12-02.",
     "Every tier includes a 30-day free trial; the Superstar tier's trial is not marked on the page."
    ]
+  },
+  "growave": {
+   "name": "Growave",
+   "category": "Loyalty, UGC and wishlist",
+   "source": "https://growave.io/pricing",
+   "billing_unit": "monthly order volume, with overage charged per 100 extra orders",
+   "plans": [
+    {
+     "name": "Free",
+     "price": "$0",
+     "includes": "Up to 100 orders/month"
+    },
+    {
+     "name": "Entry",
+     "price": "$15/mo",
+     "includes": "500 orders/month, then $20 per additional 100 orders"
+    },
+    {
+     "name": "Growth",
+     "price": "$199/mo",
+     "includes": "1,500 orders/month, then $15 per additional 100 orders"
+    },
+    {
+     "name": "Plus",
+     "price": "$499/mo",
+     "includes": "3,000 orders/month, then $10 per additional 100 orders"
+    },
+    {
+     "name": "Unlimited",
+     "price": "$999/mo",
+     "includes": "Unlimited orders"
+    }
+   ],
+   "notes": [
+    "Growave prices in USD and publishes no annual billing, so these are the prices every month.",
+    "Overage is sold per 100 orders, and the page shows the block price rather than a per-order rate: $20 on Entry, $15 on Growth, $10 on Plus. Plans are capped in practice only by the Unlimited tier at $999.",
+    "The 14-day free trial applies to paid plans; the Free plan covers up to 100 orders.",
+    "Read from the pricing page's own data on 2026-12-03; the page does not state whether a partial block of 100 orders is rounded up."
+   ],
+   "checked": "2026-12-03"
   }
  }
 }

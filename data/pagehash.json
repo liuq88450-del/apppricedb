@@ -1,7 +1,7 @@
 {
  "": {
   "d": "2026-12-03",
-  "h": "24f5cd9bc762602e"
+  "h": "f5efc3e629c24b67"
  },
  "about.html": {
   "d": "2026-12-03",
@@ -9,11 +9,11 @@
  },
  "all/": {
   "d": "2026-12-03",
-  "h": "51013584dfa3c90f"
+  "h": "ff65d85b453a60be"
  },
  "all/index.html": {
   "d": "2026-12-03",
-  "h": "dd88ecd493574d24"
+  "h": "60afd965c43a7265"
  },
  "answers/": {
   "d": "2026-12-03",
@@ -25,11 +25,11 @@
  },
  "api/": {
   "d": "2026-12-03",
-  "h": "c4481c26155b4518"
+  "h": "7cc2a4b2aae07dd5"
  },
  "api/index.html": {
   "d": "2026-12-03",
-  "h": "7fec262a54c0d364"
+  "h": "421421de7cef7cfd"
  },
  "apps/fera.ai/": {
   "d": "2026-12-03",
@@ -46,6 +46,14 @@
  "apps/gorgias/index.html": {
   "d": "2026-12-03",
   "h": "d89ab7c75e1acdb2"
+ },
+ "apps/growave/": {
+  "d": "2026-12-03",
+  "h": "d160cb8e93ba903d"
+ },
+ "apps/growave/index.html": {
+  "d": "2026-12-03",
+  "h": "c1d296134a6ad08e"
  },
  "apps/help-scout/": {
   "d": "2026-12-03",
@@ -237,11 +245,11 @@
  },
  "changes/": {
   "d": "2026-12-03",
-  "h": "83c5a08a73d8775c"
+  "h": "99181dbac01a089f"
  },
  "changes/index.html": {
   "d": "2026-12-03",
-  "h": "c54bab2d0defe118"
+  "h": "059d0da600fdafe4"
  },
  "compare/gorgias-vs-help-scout/": {
   "d": "2026-12-03",
@@ -301,11 +309,11 @@
  },
  "data/": {
   "d": "2026-12-03",
-  "h": "bc2d1f4c1ff925dd"
+  "h": "ddfb4e12cb31e01f"
  },
  "data/index.html": {
   "d": "2026-12-03",
-  "h": "ce517106a433e79f"
+  "h": "26952f495acd4e20"
  },
  "embed/": {
   "d": "2026-12-03",
@@ -379,6 +387,14 @@
   "d": "2026-12-03",
   "h": "6b63198bf1f82806"
  },
+ "guides/growave-cost-by-orders/": {
+  "d": "2026-12-03",
+  "h": "96becc914d2fbf5c"
+ },
+ "guides/growave-cost-by-orders/index.html": {
+  "d": "2026-12-03",
+  "h": "1dde5fe365141d21"
+ },
  "guides/help-scout-cost-by-seats/": {
   "d": "2026-12-03",
   "h": "49242f8d6e88a26f"
@@ -389,19 +405,19 @@
  },
  "guides/hidden-app-fees/": {
   "d": "2026-12-03",
-  "h": "d4f4c2c7c83e8c6c"
+  "h": "108931b49c699ba9"
  },
  "guides/hidden-app-fees/index.html": {
   "d": "2026-12-03",
-  "h": "2c16ce002d63d411"
+  "h": "c0c043f84f55ef5b"
  },
  "guides/how-shopify-apps-bill/": {
   "d": "2026-12-03",
-  "h": "b0f8f1a7da56ac9f"
+  "h": "e6af70597025f863"
  },
  "guides/how-shopify-apps-bill/index.html": {
   "d": "2026-12-03",
-  "h": "11070f95a27af4fb"
+  "h": "7552c94da034283d"
  },
  "guides/judge-me-worth-15-dollars/": {
   "d": "2026-12-03",
@@ -589,7 +605,7 @@
  },
  "index.html": {
   "d": "2026-12-03",
-  "h": "72d767dd91c30940"
+  "h": "983a94308bb0bb64"
  },
  "methodology.html": {
   "d": "2026-12-03",
@@ -605,19 +621,19 @@
  },
  "pricing-index/": {
   "d": "2026-12-03",
-  "h": "08467d73d77a09fd"
+  "h": "8ae053f225025748"
  },
  "pricing-index/index.html": {
   "d": "2026-12-03",
-  "h": "7375006dd215afa2"
+  "h": "b9644472ea67b528"
  },
  "stats/": {
   "d": "2026-12-03",
-  "h": "7f2b21fa40420270"
+  "h": "59b6f87bac4ae403"
  },
  "stats/index.html": {
   "d": "2026-12-03",
-  "h": "2ce8f32bc0bd1ff1"
+  "h": "af32a265167f5d32"
  },
  "watch/": {
   "d": "2026-12-03",
