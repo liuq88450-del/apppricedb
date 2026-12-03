@@ -972,7 +972,8 @@
    "checked": "2026-12-03",
    "model": "band",
    "rule_source": "https://growave.io/pricing",
-   "rule_source_status": "pricing_page_only"
+   "rule_source_status": "rule_confirmed",
+   "note_rule": "定价页原文：$15/month includes 500 monthly orders, $20 for every 100 additional orders（Growth $15/100、Plus $10/100 同句给出）"
   },
   "seguno": {
    "name": "Seguno",
