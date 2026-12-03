@@ -128,9 +128,10 @@
    ],
    "notes": [
     "Judge.me prices by plan, not by order volume: a store doing 50 orders a month and one doing 5,000 pay the same $15 on the Awesome plan.",
-    "The free plan is not a trial; the vendor describes it as a permanent tier with unlimited review requests, so the paid tier is bought for automation and integrations rather than for volume."
+    "The free plan is not a trial; the vendor describes it as a permanent tier with unlimited review requests, so the paid tier is bought for automation and integrations rather than for volume.",
+    "Re-read 2026-12-03: Free $0 and Awesome $15/mo unchanged."
    ],
-   "checked": "2026-11-13"
+   "checked": "2026-12-03"
   },
   "upsell.com": {
    "name": "Upsell.com (formerly ReConvert)",
@@ -281,9 +282,10 @@
    ],
    "notes": [
     "Yotpo is not one price: each product line is priced separately, so a store using reviews and loyalty pays two subscriptions.",
-    "Its 'free plan' is capped by monthly order volume (50), which means a growing store crosses into paid without changing anything."
+    "Its 'free plan' is capped by monthly order volume (50), which means a growing store crosses into paid without changing anything.",
+    "Re-read 2026-12-03 from the page's own embedded band data: all 13 published bands unchanged (0-50 $15 through 5,001-5,999 $429, above that disabled)."
    ],
-   "checked": "2026-11-11"
+   "checked": "2026-12-03"
   },
   "help-scout": {
    "name": "Help Scout",
