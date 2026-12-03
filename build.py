@@ -231,6 +231,12 @@ def _vol_block(slug):
 <table><thead><tr><th>Monthly orders</th><th>Monthly bill</th></tr></thead><tbody>{trs}</tbody></table>
 <p class="muted">Our arithmetic on the published bands, at a 1,000-order reference point. Where a vendor stops publishing a price the cell says quote; where a partial band rounds is not published, so treat figures just above a boundary as approximate. Checked {'__DATE__'}.</p>"""
 
+_APP_DISPLAY = {"yotpo": "Yotpo", "klaviyo": "Klaviyo", "gorgias": "Gorgias", "omnisend": "Omnisend",
+                "pushowl": "PushOwl", "okendo": "Okendo", "tidio": "Tidio", "vitals": "Vitals",
+                "loyaltylion": "LoyaltyLion", "smile": "Smile.io", "recharge": "Recharge",
+                "help-scout": "Help Scout", "skio": "Skio", "judge-me": "Judge.me", "fera": "Fera",
+                "loox": "Loox", "postscript": "Postscript", "searchanise": "Searchanise",
+                "weglot": "Weglot", "upsell": "Upsell.com", "referralcandy": "ReferralCandy"}
 _GUIDE_FOR_APP = {}
 for _gpath, _links in GUIDE_APP_LINKS.items():
     for _aslug, _n in _links:
@@ -267,7 +273,12 @@ for slug, a in apps.items():
     _bk = ""
     _gs = _GUIDE_FOR_APP.get(slug, [])
     if _gs:
-        _items = ", ".join(f'<a href="{p}{g}">{g.split("/")[-1].replace("-", " ")}</a>' for g in sorted(_gs)[:4])
+        def _anchor(g):
+            seg = g.strip("/").split("/")[-1].replace("-", " ")
+            first = seg.split(" ")[0]
+            name = _APP_DISPLAY.get(first) or (first[:1].upper() + first[1:])
+            return name + seg[len(first):]
+        _items = ", ".join(f'<a href="{p}{g}">{_anchor(g)}</a>' for g in sorted(_gs)[:4])
         _bk = f'<p class="muted">Checked in detail: {_items} &mdash; the full ladder or the worked comparison behind this page.</p>\n'
     lg = ledger.get(slug)
     record = ""
@@ -2755,7 +2766,7 @@ review_cost_body = f"""<h1>Review app cost at your order volume: Judge.me, Fera,
 <li>Tax, currency and any add-ons are excluded.</li>
 </ul>
 <h2>Where to go next</h2>
-<p>Per-app detail with the check date on each figure: <a href="../apps/judge.me/">Judge.me</a>, <a href="../apps/fera.ai/">Fera</a>, <a href="../apps/yotpo/">Yotpo</a>, <a href="../apps/okendo/">Okendo</a>. The full Yotpo ladder is on <a href="../guides/yotpo-cost-by-orders/">Yotpo cost by order volume</a>, and Judge.me's flat fee is tested against the alternatives on <a href="../guides/judge-me-worth-15-dollars/">is Judge.me worth $15</a>.</p>
+<p>Per-app detail with the check date on each figure: <a href="../apps/judge.me/">Judge.me</a>, <a href="../apps/fera.ai/">Fera</a>, <a href="../apps/yotpo/">Yotpo</a>, <a href="../apps/okendo/">Okendo</a>. The order-volume question has its own page: <a href="../guides/yotpo-cost-by-orders/">how much does Yotpo cost at your monthly order volume</a>. The full Yotpo ladder is on <a href="../guides/yotpo-cost-by-orders/">Yotpo cost by order volume</a>, and Judge.me's flat fee is tested against the alternatives on <a href="../guides/judge-me-worth-15-dollars/">is Judge.me worth $15</a>.</p>
 <p class="muted">Every figure carries the date we read the vendor page. If one is wrong, the fix is logged on the <a href="../corrections/">corrections page</a>.</p>"""
 page("compare/review-app-cost/index.html",
      "Review app cost at 100 to 5,000 orders (Judge.me, Fera, Yotpo, Okendo)",
