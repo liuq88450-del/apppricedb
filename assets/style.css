@@ -25,6 +25,5 @@ p.cta .muted { font-size: 13px; color: var(--ink-2); }
 /* 手机上表格自身横向滚动，避免宽表把整页撑出屏幕 */
 @media(max-width:760px){
   table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
-  th,td{white-space:nowrap}
   h1,h2{overflow-wrap:break-word}
 }
