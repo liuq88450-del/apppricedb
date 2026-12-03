@@ -1,35 +1,35 @@
 {
  "": {
   "d": "2026-12-03",
-  "h": "7a3e29dc41279ba0"
+  "h": "b78f10636c10546e"
  },
  "about.html": {
-  "d": "2026-11-29",
-  "h": "c80f05953e9ea887"
+  "d": "2026-12-03",
+  "h": "2e1b4e02d338928d"
  },
  "all/": {
   "d": "2026-12-03",
-  "h": "b178e3d16acfc103"
+  "h": "2e54c310be5905db"
  },
  "all/index.html": {
   "d": "2026-12-03",
-  "h": "bf14b25cb20848b9"
+  "h": "8db2bd195b3bacaf"
  },
  "answers/": {
   "d": "2026-12-03",
-  "h": "17db7fe346fb5753"
+  "h": "3f3b3bdba1a3cce6"
  },
  "answers/index.html": {
   "d": "2026-12-03",
-  "h": "f9e28c239b7e5b9c"
+  "h": "c64d42a3bb7f15cc"
  },
  "api/": {
   "d": "2026-12-03",
-  "h": "bbe1ded6ad1fc46a"
+  "h": "3e16b48afd4d695e"
  },
  "api/index.html": {
   "d": "2026-12-03",
-  "h": "3a53297463f049d3"
+  "h": "bc9b82aea9f9c12c"
  },
  "apps/fera.ai/": {
   "d": "2026-12-03",
@@ -144,12 +144,12 @@
   "h": "ba9dd8446c86fd46"
  },
  "apps/seal/": {
-  "d": "2026-12-02",
-  "h": "b4f58253b4bb643d"
+  "d": "2026-12-03",
+  "h": "71fc65f73e3afde7"
  },
  "apps/seal/index.html": {
-  "d": "2026-12-02",
-  "h": "d80cad8f90d8c6ff"
+  "d": "2026-12-03",
+  "h": "32b9418e0b3a8d3a"
  },
  "apps/searchanise/": {
   "d": "2026-12-02",
@@ -237,11 +237,11 @@
  },
  "changes/": {
   "d": "2026-12-03",
-  "h": "d1db22dbebec8332"
+  "h": "33338ebd4b6ec616"
  },
  "changes/index.html": {
   "d": "2026-12-03",
-  "h": "dad1ed4864b0bea6"
+  "h": "93fa7397e4707a4e"
  },
  "compare/gorgias-vs-help-scout/": {
   "d": "2026-12-02",
@@ -261,19 +261,19 @@
  },
  "compare/review-app-cost/": {
   "d": "2026-12-03",
-  "h": "e84fa014a19ea48b"
+  "h": "42bf9ccfde02b95c"
  },
  "compare/review-app-cost/index.html": {
   "d": "2026-12-03",
-  "h": "06c72978f67cf8ef"
+  "h": "613263cab333aa2c"
  },
  "compare/skio-vs-recharge/": {
-  "d": "2026-12-02",
-  "h": "9ed4b8aebab4408c"
+  "d": "2026-12-03",
+  "h": "e4e8ff6c88b7c158"
  },
  "compare/skio-vs-recharge/index.html": {
-  "d": "2026-12-02",
-  "h": "948a3c604c3ecbc3"
+  "d": "2026-12-03",
+  "h": "9ea53f6dda3e917c"
  },
  "compare/smile-vs-loyaltylion/": {
   "d": "2026-12-03",
@@ -284,12 +284,12 @@
   "h": "ebd0aa491abadf60"
  },
  "compare/subscription-app-cost/": {
-  "d": "2026-12-02",
-  "h": "b07ecf69386401da"
+  "d": "2026-12-03",
+  "h": "40fbaecfbda2182a"
  },
  "compare/subscription-app-cost/index.html": {
-  "d": "2026-12-02",
-  "h": "1438d1bccaba35c2"
+  "d": "2026-12-03",
+  "h": "2e2313bd8ccda557"
  },
  "corrections/": {
   "d": "2026-12-02",
@@ -332,12 +332,12 @@
   "h": "53448c3b022d5ea0"
  },
  "guides/apps-that-charge-a-percentage/": {
-  "d": "2026-12-02",
-  "h": "5c2b4c74103dbafd"
+  "d": "2026-12-03",
+  "h": "5d329e0401ab7ef6"
  },
  "guides/apps-that-charge-a-percentage/index.html": {
-  "d": "2026-12-02",
-  "h": "c1946c6d5ed070f6"
+  "d": "2026-12-03",
+  "h": "a30b349b46c06cd1"
  },
  "guides/apps-that-rise-with-growth/": {
   "d": "2026-11-29",
@@ -357,11 +357,11 @@
  },
  "guides/billing-rules/": {
   "d": "2026-12-03",
-  "h": "41a51f099dca2171"
+  "h": "61dd4273fbbbe6f8"
  },
  "guides/billing-rules/index.html": {
   "d": "2026-12-03",
-  "h": "63d06b32df09b203"
+  "h": "005be0dd462362ca"
  },
  "guides/fera-cost-at-volume/": {
   "d": "2026-12-02",
@@ -509,11 +509,11 @@
  },
  "guides/smile-cost-at-volume/": {
   "d": "2026-12-03",
-  "h": "894af0f531c4ca2a"
+  "h": "c0b2a1f12d1ed431"
  },
  "guides/smile-cost-at-volume/index.html": {
   "d": "2026-12-03",
-  "h": "29264f2ef3a5515e"
+  "h": "dd608630a4b4b11b"
  },
  "guides/starter-stack-cost/": {
   "d": "2026-11-29",
@@ -589,35 +589,35 @@
  },
  "index.html": {
   "d": "2026-12-03",
-  "h": "3c844cea5fdd9f50"
+  "h": "98d039ed4480b757"
  },
  "methodology.html": {
-  "d": "2026-11-29",
-  "h": "50590d99147143a1"
+  "d": "2026-12-03",
+  "h": "4bf21cf17749cc1b"
  },
  "overcharged/": {
-  "d": "2026-12-02",
-  "h": "cb7fd2e2ecae81bf"
+  "d": "2026-12-03",
+  "h": "33d448684c9be6a4"
  },
  "overcharged/index.html": {
-  "d": "2026-12-02",
-  "h": "e52c49a6468b7584"
+  "d": "2026-12-03",
+  "h": "b28849be95f661ae"
  },
  "pricing-index/": {
-  "d": "2026-12-02",
-  "h": "a94d7ec6411d9049"
+  "d": "2026-12-03",
+  "h": "b05a8fada59af20a"
  },
  "pricing-index/index.html": {
-  "d": "2026-12-02",
-  "h": "252e03d68892d383"
+  "d": "2026-12-03",
+  "h": "548b454d3cda6a7e"
  },
  "stats/": {
   "d": "2026-12-03",
-  "h": "a8f65948a5e4bd62"
+  "h": "08cdf053174f4f33"
  },
  "stats/index.html": {
   "d": "2026-12-03",
-  "h": "a7548c66deaf604b"
+  "h": "d2422ef7069719a9"
  },
  "watch/": {
   "d": "2026-12-02",

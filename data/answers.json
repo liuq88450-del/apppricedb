@@ -567,7 +567,7 @@
   },
   {
    "question": "How often do Shopify app prices change?",
-   "answer": "In the five days our change log covers (2026-11-27 to 2026-12-02) we logged 8 changes across 6 of the 23 apps we track: one plan was retired, one tier was added at the top, and several overage rules were restated. A price list without a checked date cannot tell you whether it is still true.",
+   "answer": "In the five days our change log covers (2026-11-27 to 2026-12-02) we logged 8 entries across 6 of the 23 apps we track: one plan was retired (Klaviyo's $35 Email + SMS tier), three tiers were added (Gorgias Advanced, Weglot Advanced and Extended, Searchanise Enterprise), one price rose (Recharge Starter) and one was corrected by us. A price list without a checked date cannot tell you whether it is still true.",
    "source_page": "https://apppricedb.com/stats/"
   },
   {

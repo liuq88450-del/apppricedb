@@ -290,7 +290,7 @@
   {
    "app": "Seal Subscriptions",
    "type": "volume_band",
-   "detail": "Billed by total active subscriptions with a 0% transaction fee at every published tier (50 / 500 / 2,000 / 50,000), so unlike percentage-based subscription apps the bill does not grow with order value"
+   "detail": "Billed by total active subscriptions with a 0% transaction fee at every one of the seven published tiers (50 / 100 / 250 / 500 / 2,000 / 50,000 / 150,000), so unlike percentage-based subscription apps the bill does not grow with order value; yearly billing saves 20%"
   },
   {
    "app": "LoyaltyLion",

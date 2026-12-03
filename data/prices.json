@@ -837,33 +837,49 @@
       "slug": "seal",
       "category": "Subscriptions",
       "billing_unit": "total active subscriptions, with no percentage of transaction value",
-      "checked": "2026-12-02",
+      "checked": "2026-12-03",
       "source": "https://sealsubscriptions.com/pricing",
       "plans": [
         {
           "name": "Free",
           "price": "$0",
-          "includes": "0% transaction fee; 50 total subscriptions"
+          "includes": "0% transaction fee; 50 subscriptions"
+        },
+        {
+          "name": "Supersale",
+          "price": "$5.95/mo",
+          "includes": "0% transaction fee; 100 subscriptions"
+        },
+        {
+          "name": "Rising Star",
+          "price": "$9.95/mo",
+          "includes": "0% transaction fee; 250 subscriptions"
         },
         {
           "name": "Legend",
           "price": "$24.95/mo",
-          "includes": "0% transaction fee; 500 total subscriptions; cancellation flow"
+          "includes": "0% transaction fee; 500 subscriptions"
         },
         {
           "name": "Leader",
           "price": "$89.95/mo",
-          "includes": "0% transaction fee; 2,000 total subscriptions; custom email domain"
+          "includes": "0% transaction fee; 2,000 subscriptions"
         },
         {
           "name": "Mega Star",
           "price": "$199/mo",
-          "includes": "0% transaction fee; 50,000 total subscriptions; API and webhooks"
+          "includes": "0% transaction fee; 50,000 subscriptions"
+        },
+        {
+          "name": "Superstar",
+          "price": "$399/mo",
+          "includes": "0% transaction fee; 150,000 subscriptions"
         }
       ],
       "notes": [
-        "Seal charges no percentage of transaction value on any published plan, so its bill does not rise with order value the way Recharge, Skio and Loop do. The meter is the number of active subscriptions.",
-        "The page also invites enquiries for enterprise plans; no price is published for those, so we do not estimate one."
+        "Seven published tiers, all with a 0% transaction fee; yearly billing is 20% cheaper (for example $57.12 a year for Supersale).",
+        "The three cheapest tiers are listed only in the comparison table on the page, not on the plan cards, so a reading of the cards alone finds four tiers and misses them. This note exists because we made exactly that mistake on 2026-12-02.",
+        "Every tier includes a 30-day free trial; the Superstar tier's trial is not marked on the page."
       ]
     }
   ]

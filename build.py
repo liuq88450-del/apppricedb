@@ -1052,7 +1052,7 @@ _over_body = f"""<script type="application/ld+json">{json.dumps(_faq_ld, ensure_
 <p class="muted">All rates read from vendor pricing or billing documentation, checked November–December 2026; each app page carries the exact check date. Where a row says a rate is not published, no number is given.</p>
 <h2>Where the money usually is</h2>
 <ul>
-<li><strong>Percentage apps.</strong> Recharge charges $149/mo plus 1.50% + 20c per subscription transaction on Starter, and $499/mo plus 1.25% + 20c on Scale. At 2,000 orders and a $60 average order that is about $2,349 a month, of which the platform fee is 6%. <a href="guides/recharge-cost-at-volume/">The full table from 100 to 5,000 orders</a> shows the same arithmetic at every volume.</li>
+<li><strong>Percentage apps.</strong> Recharge charges $149/mo plus 1.50% + 20c per subscription transaction on Starter, and $499/mo plus 1.25% + 20c on Scale. At 2,000 orders and a $60 average order that is about $2,349 a month, of which the platform fee is 6%. <a href="../../guides/recharge-cost-at-volume/">The full table from 100 to 5,000 orders</a> shows the same arithmetic at every volume.</li>
 <li><strong>Order-band apps.</strong> One order over a boundary can cost hundreds on some apps and $20 on others: Smile.io's Growth includes 2,500 orders with a listed overage of $20 per 100 above that, whereas Yotpo's Pro tier alone runs at $299 a month &mdash; while its $999 Plus tier is annual billing. How a partial block rounds is not published, so a store just over the line should confirm the next invoice rather than assume. Yotpo is the exception worth knowing: at 1,001 orders the published Starter allowance is exceeded, but Reviews Booster lets a store stay on Starter and pay per extra order (a rate Yotpo does not publish) instead of jumping to Pro at $299.</li>
 <li><strong>Contact-band apps.</strong> Omnisend's Standard band at 4,501-5,000 contacts is $81 a month with a 60,000-email allowance; the same store at 5,001-5,500 pays $88. Small steps, but they compound with the allowances you do not use.</li>
 <li><strong>Charges after exit.</strong> The period already begun is not refunded, and apps that bill outside Shopify leave no line on the Shopify invoice to dispute.</li>
@@ -1279,7 +1279,7 @@ body = f"""<h1>What Shopify apps actually cost</h1>
 <li><a href="methodology.html">How we check a price</a> — the method behind every dated figure</li>
 <li><a href="answers/">20 questions, answered with numbers</a> — the questions merchants ask, each with its check date</li>
 <li><a href="overcharged/">Was I overcharged for an app?</a> — the five-minute check, and where the money usually is</li>
-<li><a href="guides/recharge-cost-at-volume/">Recharge at 100 to 5,000 orders</a> — the percentage fee, computed</li>
+<li><a href="../guides/recharge-cost-at-volume/">Recharge at 100 to 5,000 orders</a> — the percentage fee, computed</li>
 <li><a href="guides/uninstalled-app-still-charged/">Uninstalled and still charged?</a> — Shopify's own rules on when a charge can land</li>
 <li><a href="guides/shopify-plus-app-cost/">Shopify Plus volume</a> — what six order-priced apps cost at 5,000, 10,000 and 25,000 orders</li>
 <li><a href="all/">Every page on this site</a> — the full index, so nothing is only reachable from one direction</li>
@@ -1390,10 +1390,10 @@ pct_body = f"""<h1>Apps that charge a percentage of your revenue, not a flat fee
 
 <h2>Who charges a percentage or a per-transaction fee</h2>
 <table><thead><tr><th>App</th><th>What it charges on top of the plan</th><th>Why the percentage matters</th></tr></thead><tbody>
-<tr><td><a href="../apps/recharge/">Recharge</a></td><td>Starter: <strong>1.50% + $0.20 per transaction</strong> on top of $149/mo</td><td>The fee is a share of order value, so a strong month costs more than a quiet one on the exact same plan.</td></tr>
-<tr><td><a href="../apps/gorgias/">Gorgias</a></td><td>$0.40 per ticket over the included volume; <strong>$0.85–$1.00 per AI interaction, by plan</strong></td><td>Support spikes (a launch, a Black Friday) land on the invoice as a second, unpredictable line.</td></tr>
-<tr><td><a href="../apps/klaviyo/">Klaviyo</a></td><td>Plan jumps when active profiles grow; metered SMS</td><td>You do not pay per email, you pay for the size of the list — even if you barely send.</td></tr>
-<tr><td><a href="../apps/vitals/">Vitals</a></td><td>Order-volume band only, no percentage</td><td>Included here as the contrast: the bill steps at fixed order thresholds and does not track revenue.</td></tr>
+<tr><td><a href="../../apps/recharge/">Recharge</a></td><td>Starter: <strong>1.50% + $0.20 per transaction</strong> on top of $149/mo</td><td>The fee is a share of order value, so a strong month costs more than a quiet one on the exact same plan.</td></tr>
+<tr><td><a href="../../apps/gorgias/">Gorgias</a></td><td>$0.40 per ticket over the included volume; <strong>$0.85–$1.00 per AI interaction, by plan</strong></td><td>Support spikes (a launch, a Black Friday) land on the invoice as a second, unpredictable line.</td></tr>
+<tr><td><a href="../../apps/klaviyo/">Klaviyo</a></td><td>Plan jumps when active profiles grow; metered SMS</td><td>You do not pay per email, you pay for the size of the list — even if you barely send.</td></tr>
+<tr><td><a href="../../apps/vitals/">Vitals</a></td><td>Order-volume band only, no percentage</td><td>Included here as the contrast: the bill steps at fixed order thresholds and does not track revenue.</td></tr>
 </tbody></table>
 
 <h2>The worked example: 1,000 orders, $60 average order</h2>
@@ -2399,7 +2399,7 @@ __ROWS__
 <li><strong>$180,000 a month</strong>: monthly-billed Skio equals Recharge ($2,849 against $2,849).</li>
 </ul>
 <p>Below those lines Recharge is cheaper, and the gap is material: at $50,000 a month of subscription sales, Recharge costs $899 against $1,124 on annual-billed Skio &mdash; $225 a month, $2,700 a year.</p>
-<p>If you are staying on Recharge, the number that decides your bill is order volume, not plan name: <a href="../guides/recharge-cost-at-volume/">the Recharge cost table from 100 to 5,000 orders</a> works out the same 1.50% at each step, including where Scale starts to pay for itself.</p>
+<p>If you are staying on Recharge, the number that decides your bill is order volume, not plan name: <a href="../../guides/recharge-cost-at-volume/">the Recharge cost table from 100 to 5,000 orders</a> works out the same 1.50% at each step, including where Scale starts to pay for itself.</p>
 <h2>Why the plan fee dominates at small volume</h2>
 <p>The two plans differ by 0.25 percentage points. On $50,000 of monthly sales that is $125 &mdash; less than the $350 gap between the annual plan fees. The percentage only closes the $350&ndash;$450 fee gap once processed sales pass $140,000&ndash;$180,000 a month.</p>
 <h2>What this comparison does not cover</h2>
@@ -2552,9 +2552,9 @@ _sub_tbl = "".join(
     f"<tr><td>{o:,}</td><td>${rst:,.0f}</td><td>${rbest:,.0f}</td><td>${skm:,.0f}</td><td>${ska:,.0f}</td><td>${lst:,.0f}</td><td>${lpr:,.0f}</td><td>${seal:,.2f}</td></tr>"
     for o, rst, rbest, skm, ska, lst, lpr, seal in _sub_rows)
 sub_body = f"""<h1>Subscription app costs: Recharge vs Skio vs Loop vs Seal at the same order volume</h1>
-<p class="lede">All three charge a monthly fee plus a percentage of subscription volume, so the plan fee tells you almost nothing. Computed at a $60 average order, monthly billing, every order a subscription order.</p>
-<div class="verified">Inputs read from each vendor's own pricing page: Recharge Starter $149 + 1.50% + 20¢, Recharge Scale $499 + 1.25% + 20¢ (checked 2026-12-02); Skio Scale $599 monthly / $499 annual + 1.25% + 20¢ (checked 2026-11-30); Loop Starter $99 + 1.0%, Loop Pro $399 + 0.75% (checked 2026-12-02); Seal Subscriptions $0 / $24.95 / $89.95 / $199 by active subscriptions with a 0% transaction fee (checked 2026-12-02). The arithmetic is ours.</div>
-<h2>The same store on all three</h2>
+<p class="lede">All four charge a flat monthly fee; three of them add a percentage of subscription volume, and Seal adds none. That is why the plan fee alone tells you almost nothing. Computed at a $60 average order, monthly billing, every order a subscription order.</p>
+<div class="verified">Inputs read from each vendor's own pricing page: Recharge Starter $149 + 1.50% + 20¢, Recharge Scale $499 + 1.25% + 20¢ (checked 2026-12-02); Skio Scale $599 monthly / $499 annual + 1.25% + 20¢ (checked 2026-11-30); Loop Starter $99 + 1.0%, Loop Pro $399 + 0.75% (checked 2026-12-02); Seal Subscriptions, one of seven tiers by active subscriptions with a 0% transaction fee at every tier ($0 / $5.95 / $9.95 / $24.95 / $89.95 / $199 / $399; checked 2026-12-03). The arithmetic is ours.</div>
+<h2>The same store on all four</h2>
 <table><thead><tr><th>Subscription orders / month</th><th>Recharge Starter</th><th>Recharge (cheapest plan)</th><th>Skio monthly</th><th>Skio annual</th><th>Loop Starter</th><th>Loop Pro</th><th>Seal (0% fee)</th></tr></thead><tbody>
 {_sub_tbl}
 </tbody></table>
@@ -2581,7 +2581,7 @@ sub_body = f"""<h1>Subscription app costs: Recharge vs Skio vs Loop vs Seal at t
 page("compare/subscription-app-cost/index.html",
      "Recharge vs Skio vs Loop cost at 500 to 5,000 orders",
      "The same subscription order book priced on Recharge, Skio and Loop: plan fee plus percentage plus per-transaction fee, at 500 to 5,000 orders and a $60 average order.",
-     sub_body, "../../", read_date="2026-12-02")
+     sub_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-02")
 
 # --- change-only RSS: one item per logged price change, for people who want to watch vendors ---
 import email.utils as _eu
@@ -2677,7 +2677,7 @@ smile_body = f"""<h1>Smile.io cost at your monthly order volume</h1>
 page("guides/smile-cost-at-volume/index.html",
      "Smile.io cost at 200 to 10,000 orders a month (calculated)",
      "Smile.io's four bands plus the $20 and $5 per-100-order overage, computed at every band boundary from 200 to 10,000 monthly orders, with the crossover to Smile Plus.",
-     smile_body, "../../", read_date="2026-12-03")
+     smile_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-03")
 
 # --- review app cost at volume: Judge.me vs Fera vs Yotpo vs Okendo (verified inputs) ---
 def _okendo_platform(o):
@@ -2699,7 +2699,7 @@ _rev_tbl = "".join(
     f"<td>{'quote' if okl is None else f'${okl:,}'}</td><td><strong>${best}</strong></td></tr>"
     for o, jm, fera, yot, okd, okl, best in _rev_rows)
 review_cost_body = f"""<h1>Review app cost at your order volume: Judge.me, Fera, Yotpo and Okendo</h1>
-<p class="lede">Four review apps, the same monthly order count. At 2,000 orders the cheapest review option is $29 and the most expensive is $933 &mdash; 32 times the price for the same order count, almost entirely because of the band each one puts you in.</p>
+<p class="lede">Four review apps, the same monthly order count. At 2,000 orders Judge.me is $15 and Okendo's Platform tier is $933 &mdash; 62 times the price for the same order count, almost entirely because of the band each one puts you in.</p>
 <div class="verified">Judge.me $15 flat (read 2026-11-13); Fera bands $9 / $29 / $99 / $199 / $299 (2026-11-21); Yotpo's published bands, Starter to 1,000 orders then Pro (2026-11-29); Okendo Platform bands (2026-11-29) shown at the discounted price Okendo advertises, with its list price beside it. The arithmetic is ours.</div>
 <table><thead><tr><th>Monthly orders</th><th>Judge.me</th><th>Fera</th><th>Yotpo</th><th>Okendo Platform (discounted)</th><th>Okendo Platform (list)</th><th>Cheapest of the three like-for-like</th></tr></thead><tbody>
 {_rev_tbl}
@@ -2724,7 +2724,7 @@ review_cost_body = f"""<h1>Review app cost at your order volume: Judge.me, Fera,
 page("compare/review-app-cost/index.html",
      "Review app cost at 100 to 5,000 orders (Judge.me, Fera, Yotpo, Okendo)",
      "Four review apps priced at the same monthly order count: Judge.me's flat $15 against Fera's bands, Yotpo's ladder and Okendo's Platform tiers, with the check date of every input.",
-     review_cost_body, "../../", read_date="2026-12-03")
+     review_cost_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-03")
 
 # --- sitemap ---
 base = BASE
