@@ -23,6 +23,7 @@ p.cta a.btn:hover { background: #333; }
 p.cta .muted { font-size: 13px; color: var(--ink-2); }
 
 /* 宽表放进独立滚动容器：保留 table 语义与无障碍树，不让表格把页面撑宽 */
+pre{max-width:100%;overflow-x:auto;background:#f7f7f7;padding:10px 12px;border-radius:6px;font-size:13px}
 .table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .table-scroll table{width:100%}
 @media(max-width:760px){
