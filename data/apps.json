@@ -901,6 +901,70 @@
     "Read from the pricing page's own data on 2026-12-03; the page does not state whether a partial block of 100 orders is rounded up."
    ],
    "checked": "2026-12-03"
+  },
+  "seguno": {
+   "name": "Seguno",
+   "category": "Email marketing",
+   "source": "https://seguno.com/pricing",
+   "billing_unit": "active subscribers, billed through Shopify",
+   "plans": [
+    {
+     "name": "Starter",
+     "price": "$0",
+     "includes": "Up to 250 active subscribers"
+    },
+    {
+     "name": "Standard",
+     "price": "$35/mo",
+     "includes": "Up to 2,500 active subscribers"
+    },
+    {
+     "name": "Professional",
+     "price": "$215/mo",
+     "includes": "Up to 25,000 active subscribers"
+    }
+   ],
+   "notes": [
+    "Seguno prices in USD and publishes no annual discount; the bill is collected through the Shopify invoice.",
+    "Above 25,000 subscribers the pricing page's slider sets the price dynamically and does not publish a table, so no figure above that band can be quoted.",
+    "No per-email charge is published: the plan is set by active subscribers, not by sends.",
+    "Read on 2026-12-03; the tier names and limits match the page's own structured data."
+   ],
+   "checked": "2026-12-03"
+  },
+  "junip": {
+   "name": "Junip",
+   "category": "Product reviews",
+   "source": "https://junip.co/pricing",
+   "billing_unit": "flat monthly fee; order and review volume is unlimited",
+   "plans": [
+    {
+     "name": "Free",
+     "price": "$0",
+     "includes": "Unlimited orders and review requests, on-site displays, automated review request emails"
+    },
+    {
+     "name": "Core",
+     "price": "$29/mo",
+     "includes": "Everything in Free plus incentives and advanced configuration, unlimited orders"
+    },
+    {
+     "name": "Growth",
+     "price": "$79/mo",
+     "includes": "Unlimited orders and reviews, plus advanced widgets and integrations"
+    },
+    {
+     "name": "Premium",
+     "price": "$299/mo",
+     "includes": "Unlimited orders and reviews, plus premium onboarding and support"
+    }
+   ],
+   "notes": [
+    "Junip has no overage and no order-volume tiers: every plan, including the free one, covers unlimited monthly orders and unlimited review requests.",
+    "Prices are USD per month with no annual discount published. The paid tiers differ by features and support, not by volume.",
+    "Read from junip.co/pricing on 2026-12-03; the page states 'Unlimited orders & reviews on all plans'."
+   ],
+   "checked": "2026-12-03"
   }
  }
 }

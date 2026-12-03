@@ -1,7 +1,7 @@
 {
  "": {
   "d": "2026-12-03",
-  "h": "f5efc3e629c24b67"
+  "h": "a3ad421f66e1edbf"
  },
  "about.html": {
   "d": "2026-12-03",
@@ -9,11 +9,11 @@
  },
  "all/": {
   "d": "2026-12-03",
-  "h": "ff65d85b453a60be"
+  "h": "414488efa4733b6a"
  },
  "all/index.html": {
   "d": "2026-12-03",
-  "h": "60afd965c43a7265"
+  "h": "191aa33e31cdafc5"
  },
  "answers/": {
   "d": "2026-12-03",
@@ -25,11 +25,11 @@
  },
  "api/": {
   "d": "2026-12-03",
-  "h": "44b0517a94593b53"
+  "h": "efdd4c508f77176f"
  },
  "api/index.html": {
   "d": "2026-12-03",
-  "h": "ec86797ab0a3668a"
+  "h": "2cf47d1e7acd5d1c"
  },
  "apps/fera.ai/": {
   "d": "2026-12-03",
@@ -70,6 +70,14 @@
  "apps/judge.me/index.html": {
   "d": "2026-12-03",
   "h": "288e84da99fc18b1"
+ },
+ "apps/junip/": {
+  "d": "2026-12-03",
+  "h": "46641b2a07b6d964"
+ },
+ "apps/junip/index.html": {
+  "d": "2026-12-03",
+  "h": "67b9501f979d424a"
  },
  "apps/klaviyo/": {
   "d": "2026-12-03",
@@ -167,6 +175,14 @@
   "d": "2026-12-03",
   "h": "dc4f33f595baf78a"
  },
+ "apps/seguno/": {
+  "d": "2026-12-03",
+  "h": "1cf095ef30e702bb"
+ },
+ "apps/seguno/index.html": {
+  "d": "2026-12-03",
+  "h": "019372edab40d8cc"
+ },
  "apps/skio/": {
   "d": "2026-12-03",
   "h": "38fa41eac41e7af1"
@@ -245,11 +261,11 @@
  },
  "changes/": {
   "d": "2026-12-03",
-  "h": "99181dbac01a089f"
+  "h": "3560e3d5a140c073"
  },
  "changes/index.html": {
   "d": "2026-12-03",
-  "h": "059d0da600fdafe4"
+  "h": "d80545f1cc760766"
  },
  "compare/gorgias-vs-help-scout/": {
   "d": "2026-12-03",
@@ -269,11 +285,11 @@
  },
  "compare/review-app-cost/": {
   "d": "2026-12-03",
-  "h": "ddcc9e8d34ff5a53"
+  "h": "c7497268d4ed26fe"
  },
  "compare/review-app-cost/index.html": {
   "d": "2026-12-03",
-  "h": "1db3cc23e446a334"
+  "h": "e6fda81ef6c33675"
  },
  "compare/skio-vs-recharge/": {
   "d": "2026-12-03",
@@ -309,11 +325,11 @@
  },
  "data/": {
   "d": "2026-12-03",
-  "h": "ddfb4e12cb31e01f"
+  "h": "c6df39778f2b2655"
  },
  "data/index.html": {
   "d": "2026-12-03",
-  "h": "26952f495acd4e20"
+  "h": "563fcb68b9f4d580"
  },
  "embed/": {
   "d": "2026-12-03",
@@ -349,11 +365,11 @@
  },
  "guides/apps-that-rise-with-growth/": {
   "d": "2026-12-03",
-  "h": "b3bc8ef1d3f79e7b"
+  "h": "ee31af12196ab17a"
  },
  "guides/apps-that-rise-with-growth/index.html": {
   "d": "2026-12-03",
-  "h": "a484756804035a9b"
+  "h": "4734c86c25226ce4"
  },
  "guides/billing-reconciliation-report/": {
   "d": "2026-12-03",
@@ -405,19 +421,19 @@
  },
  "guides/hidden-app-fees/": {
   "d": "2026-12-03",
-  "h": "108931b49c699ba9"
+  "h": "63dbb42b016e41a0"
  },
  "guides/hidden-app-fees/index.html": {
   "d": "2026-12-03",
-  "h": "c0c043f84f55ef5b"
+  "h": "f44fd394be1039f0"
  },
  "guides/how-shopify-apps-bill/": {
   "d": "2026-12-03",
-  "h": "e6af70597025f863"
+  "h": "ef197dc863dc28a3"
  },
  "guides/how-shopify-apps-bill/index.html": {
   "d": "2026-12-03",
-  "h": "7552c94da034283d"
+  "h": "ff0c4ae489cebcf5"
  },
  "guides/judge-me-worth-15-dollars/": {
   "d": "2026-12-03",
@@ -426,6 +442,14 @@
  "guides/judge-me-worth-15-dollars/index.html": {
   "d": "2026-12-03",
   "h": "a9f4bb2a26453030"
+ },
+ "guides/junip-cost-by-orders/": {
+  "d": "2026-12-03",
+  "h": "d064d705d656f873"
+ },
+ "guides/junip-cost-by-orders/index.html": {
+  "d": "2026-12-03",
+  "h": "da791ec5e8dd1826"
  },
  "guides/klaviyo-cost-at-volume/": {
   "d": "2026-12-03",
@@ -514,6 +538,14 @@
  "guides/searchanise-cost-by-products/index.html": {
   "d": "2026-12-03",
   "h": "486b888a9a9c031c"
+ },
+ "guides/seguno-cost-by-subscribers/": {
+  "d": "2026-12-03",
+  "h": "7106ba4d6936c132"
+ },
+ "guides/seguno-cost-by-subscribers/index.html": {
+  "d": "2026-12-03",
+  "h": "97b52271a5bd8105"
  },
  "guides/shopify-plus-app-cost/": {
   "d": "2026-12-03",
@@ -605,7 +637,7 @@
  },
  "index.html": {
   "d": "2026-12-03",
-  "h": "983a94308bb0bb64"
+  "h": "3b697b4c15f8996a"
  },
  "methodology.html": {
   "d": "2026-12-03",
@@ -621,19 +653,19 @@
  },
  "pricing-index/": {
   "d": "2026-12-03",
-  "h": "8ae053f225025748"
+  "h": "0cffdb3c58b258d4"
  },
  "pricing-index/index.html": {
   "d": "2026-12-03",
-  "h": "b9644472ea67b528"
+  "h": "fb398e989ab63e89"
  },
  "stats/": {
   "d": "2026-12-03",
-  "h": "fe20f9dac317d465"
+  "h": "d3f87638be74a4fe"
  },
  "stats/index.html": {
   "d": "2026-12-03",
-  "h": "3e367fc41259745d"
+  "h": "a0312162c707bb96"
  },
  "watch/": {
   "d": "2026-12-03",

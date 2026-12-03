@@ -99,6 +99,8 @@ GUIDE_APP_LINKS = {
     "guides/judge-me-worth-15-dollars/index.html": [("judge.me", "Judge.me")],
     "guides/smile-cost-at-volume/index.html": [("smile.io", "Smile.io")],
     "guides/growave-cost-by-orders/index.html": [("growave", "Growave")],
+    "guides/seguno-cost-by-subscribers/index.html": [("seguno", "Seguno")],
+    "guides/junip-cost-by-orders/index.html": [("junip", "Junip")],
     "guides/referralcandy-cost-by-referral-revenue/index.html": [("referralcandy", "ReferralCandy")],
 }
 
@@ -930,10 +932,11 @@ grows = [("Klaviyo", "Rises with active profiles", "Email from $20 at 500 profil
          ("Help Scout", "Rises with seats", "$30/$54/$90 per user on monthly billing ($25/$45/$75 annually)"),
          ("Growave", "Rises with orders", "Five order bands; extra orders in blocks of 100 at $20/$15/$10"),
          ("Upsell.com", "Rises with order volume bands", "Free start, then $299 and $899 tiers"),
-         ("Judge.me", "Does not rise", "Flat $15 with no volume tiers")]
+         ("Judge.me", "Does not rise", "Flat $15 with no volume tiers"),
+         ("Junip", "Does not rise", "Flat Core $29 covers unlimited orders and reviews at every plan")]
 grows_rows = "".join(f"<tr><td><strong>{n}</strong></td><td>{how}</td><td>{d}</td></tr>" for n, how, d in grows)
 grows_body = f"""<h1>Which Shopify apps get more expensive as your store grows</h1>
-<p class="lede">Nine of the ten apps we track charge more as the store grows. One does not. Knowing which is which is the difference between a predictable bill and a surprise.</p>
+<p class="lede">Most apps we track charge more as the store grows; a few do not. The ones that do not are the flat-fee apps. Knowing which is which is the difference between a predictable bill and a surprise.</p>
 <div class="verified">Billing mechanics from each vendor's pricing page, checked by {checked}. The classification is ours; the mechanisms are theirs.</div>
 <table><thead><tr><th>App</th><th>What makes it rise</th><th>Detail</th></tr></thead><tbody>{grows_rows}</tbody></table>
 <h2>Why it matters</h2>
@@ -2683,6 +2686,68 @@ page("watch/index.html",
      "A change-only RSS feed, a full feed and a version-stamped JSON endpoint: three ways to be told when a Shopify app changes its plans or overage rates, with no account needed.",
      watch_body, "../", read_date="2026-12-02")
 
+# --- Seguno: subscriber bands (read 2026-12-03) ---
+sg_rows = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a,b in [
+  ("Up to 250","Free"),("251 &ndash; 2,500","$35/mo"),("2,501 &ndash; 25,000","$215/mo"),("Above 25,000","set by the page's slider; no published table")])
+sg_body = f"""<h1>Seguno cost at your subscriber count</h1>
+<p class="lede">Seguno prices on active subscribers, not on emails sent, and it has only three published tiers. That makes it one of the cheaper email apps per subscriber until the top band.</p>
+<div class="verified">Read from <a href="https://seguno.com/pricing" rel="nofollow noopener" target="_blank">seguno.com/pricing</a> on 2026-12-03: Starter is free to 250 subscribers, Standard $35 to 2,500, Professional $215 to 25,000, all USD, all with unlimited sending, billed through the Shopify invoice. No annual discount is published.</div>
+<table><thead><tr><th>Active subscribers</th><th>Monthly price</th></tr></thead><tbody>
+{sg_rows}
+</tbody></table>
+<h2>The comparison that matters at 2,500 subscribers</h2>
+<p>At 2,500 active subscribers Seguno Standard is <strong>$35</strong>. Klaviyo's Email plan at the same profile count is <strong>$60</strong>, and Klaviyo charges on every active profile band rather than in three steps. Seguno's advantage is the step shape: a store that grows from 300 to 2,400 subscribers pays the same $35 the whole way, while a banded rival can move twice.</p>
+<h2>What the page does not publish</h2>
+<p>Above 25,000 subscribers the price is produced by the page's slider as you move it, and no table exists. We do not estimate it. A store at 30,000 subscribers should read the slider or ask Seguno for a quote &mdash; the size of that step is not knowable from published data.</p>
+<h2>What this leaves out</h2>
+<ul>
+<li>Whether a subscriber who has not opened an email in a year still counts as active. The page says active subscribers without defining the window, so treat the count as the number your store reports, not your whole list.</li>
+<li>SMS, which Seguno does not price on this page.</li>
+<li>Tax and currency.</li>
+</ul>
+<p>Run your own subscriber count through the <a href="../calculator/">calculator</a>, or compare the email apps we cover on the <a href="../pricing-index/">pricing index</a>.</p>
+<p class="muted">If a tier has moved since 2026-12-03, the vendor page wins and the fix goes to the <a href="../corrections/">corrections log</a>.</p>"""
+page("guides/seguno-cost-by-subscribers/index.html",
+     "Seguno cost at your active subscriber count (computed)",
+     "Seguno's three subscriber tiers, what 2,500 subscribers costs against Klaviyo's $60, and why the price above 25,000 subscribers cannot be quoted from published data.",
+     sg_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-03")
+
+# --- Junip: flat price at every order volume (read 2026-12-03) ---
+jp_rows = "".join(f"<tr><td>{n}</td><td>{p}</td><td>{d}</td></tr>" for n,p,d in [
+  ("Free","$0","Unlimited orders and review requests, on-site displays, automated requests"),
+  ("Core","$29/mo","Everything in Free, plus incentives and advanced configuration"),
+  ("Growth","$79/mo","Everything in Core, plus channel widgets and integrations"),
+  ("Premium","$299/mo","Everything in Growth, plus advanced tools, AI and multi-store")])
+jp_vol = "".join(f"<tr><td>{o:,}</td><td>{jm}</td><td>{fe}</td><td>{yo}</td><td>$29</td></tr>" for o,jm,fe,yo in [
+  (1_000,"$15","$29","$129"),(2_000,"$15","$29","$299"),(5_000,"$15","$99","$429"),(10_000,"$15","$99","quote")])
+jp_body = f"""<h1>Junip cost: one flat price at every order volume</h1>
+<p class="lede">Most review apps charge more as your order count rises. Junip does not: every plan, including the free one, covers unlimited orders and unlimited review requests. The paid tiers buy features, not volume.</p>
+<div class="verified">Read from <a href="https://junip.co/pricing" rel="nofollow noopener" target="_blank">junip.co/pricing</a> on 2026-12-03: Free $0, Core $29, Growth $79, Premium $299, all USD per month, all with "Unlimited orders &amp; reviews on all plans". No overage rate exists because there is no volume limit to exceed. The comparison figures for the other apps come from their own pages, checked on the dates shown on each app page.</div>
+<table><thead><tr><th>Plan</th><th>Price</th><th>What it adds</th></tr></thead><tbody>
+{jp_rows}
+</tbody></table>
+<h2>What that saves at volume</h2>
+<table><thead><tr><th>Monthly orders</th><th>Judge.me</th><th>Fera</th><th>Yotpo Reviews</th><th>Junip Core</th></tr></thead><tbody>
+{jp_vol}
+</tbody></table>
+<ul>
+<li>At <strong>5,000 orders</strong> Junip Core is <strong>$29</strong> against Yotpo's <strong>$429</strong> and Fera's $99 &mdash; the flat model is why the gap widens with volume.</li>
+<li>Judge.me stays the cheapest paid option at <strong>$15</strong>, and it is also flat. The difference between the two is features and support, not price at volume.</li>
+<li>Above 5,999 orders Yotpo stops publishing a price, which is the point where a flat fee stops being comparable at all.</li>
+</ul>
+<h2>What this leaves out</h2>
+<ul>
+<li>Feature depth: this page compares prices, not widget quality, integrations or support.</li>
+<li>Multi-store setups: Premium includes three stores, then $99 a month per additional store, so a group of stores is not a flat bill.</li>
+<li>Tax and currency.</li>
+</ul>
+<p>See the full review-app comparison on <a href="../compare/review-app-cost/">review app cost at 100 to 5,000 orders</a>, or price your own volume in the <a href="../calculator/">calculator</a>.</p>
+<p class="muted">If a plan has moved since 2026-12-03, the vendor page wins and the fix goes to the <a href="../corrections/">corrections log</a>.</p>"""
+page("guides/junip-cost-by-orders/index.html",
+     "Junip cost: flat $29 at any order volume (compared)",
+     "Junip has no order-volume tiers and no overage: $29 Core covers unlimited orders, against Yotpo's $429 at 5,000 orders and Judge.me's $15 flat.",
+     jp_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-03")
+
 # --- Growave: order bands with per-100-order overage (read 2026-12-03) ---
 def _growave(o):
     if o <= 100:
@@ -2811,6 +2876,7 @@ review_cost_body = f"""<h1>Review app cost at your order volume: Judge.me, Fera,
 </ul>
 <h2>Where to go next</h2>
 <p>Per-app detail with the check date on each figure: <a href="../apps/judge.me/">Judge.me</a>, <a href="../apps/fera.ai/">Fera</a>, <a href="../apps/yotpo/">Yotpo</a>, <a href="../apps/okendo/">Okendo</a>. The order-volume question has its own page: <a href="../guides/yotpo-cost-by-orders/">how much does Yotpo cost at your monthly order volume</a>. The full Yotpo ladder is on <a href="../guides/yotpo-cost-by-orders/">Yotpo cost by order volume</a>, and Judge.me's flat fee is tested against the alternatives on <a href="../guides/judge-me-worth-15-dollars/">is Judge.me worth $15</a>.</p>
+<p>One more review app is priced flat at every volume: <a href="../guides/junip-cost-by-orders/">Junip costs $29 at any order count</a>.</p>
 <p class="muted">Every figure carries the date we read the vendor page. If one is wrong, the fix is logged on the <a href="../corrections/">corrections page</a>.</p>"""
 page("compare/review-app-cost/index.html",
      "Review app cost at 100 to 5,000 orders (Judge.me, Fera, Yotpo, Okendo)",
@@ -2821,7 +2887,7 @@ page("compare/review-app-cost/index.html",
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("guides/growave-cost-by-orders/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("compare/review-app-cost/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("guides/growave-cost-by-orders/", "0.9"), ("guides/seguno-cost-by-subscribers/", "0.9"), ("guides/junip-cost-by-orders/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("compare/review-app-cost/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
