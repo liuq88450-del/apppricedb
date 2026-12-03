@@ -25,11 +25,11 @@
  },
  "api/": {
   "d": "2026-12-03",
-  "h": "7cc2a4b2aae07dd5"
+  "h": "44b0517a94593b53"
  },
  "api/index.html": {
   "d": "2026-12-03",
-  "h": "421421de7cef7cfd"
+  "h": "ec86797ab0a3668a"
  },
  "apps/fera.ai/": {
   "d": "2026-12-03",
@@ -365,11 +365,11 @@
  },
  "guides/billing-rules/": {
   "d": "2026-12-03",
-  "h": "b3d613b04b89f9b8"
+  "h": "ee7649f987984954"
  },
  "guides/billing-rules/index.html": {
   "d": "2026-12-03",
-  "h": "69686a02a71e2bc6"
+  "h": "abc62155703285ab"
  },
  "guides/fera-cost-at-volume/": {
   "d": "2026-12-03",
@@ -629,11 +629,11 @@
  },
  "stats/": {
   "d": "2026-12-03",
-  "h": "59b6f87bac4ae403"
+  "h": "fe20f9dac317d465"
  },
  "stats/index.html": {
   "d": "2026-12-03",
-  "h": "af32a265167f5d32"
+  "h": "3e367fc41259745d"
  },
  "watch/": {
   "d": "2026-12-03",

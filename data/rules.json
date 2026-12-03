@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-08",
+ "checked": "2026-12-03",
  "rule_types": {
   "free_plan": "Whether a permanent free tier exists, and what caps it",
   "volume_band": "Price rises with a meter (orders/contacts/tickets) at fixed bands",
@@ -85,7 +85,7 @@
   {
    "app": "Help Scout",
    "type": "seat_billing",
-   "detail": "$25/$45/$75 per user per month depending on plan"
+   "detail": "$30/$54/$90 per user per month on monthly billing ($25/$45/$75 if paid annually)"
   },
   {
    "app": "Help Scout",
@@ -296,6 +296,21 @@
    "app": "LoyaltyLion",
    "type": "volume_band",
    "detail": "Classic is $199 at 500 orders and rises in $50 steps per 500 orders to $549 at 4,000; the band table ships inside the pricing slider's JavaScript rather than the visible HTML, so a page-text scrape sees only the $199 default. Above 4,000 orders it is a quote."
+  },
+  {
+   "app": "Growave",
+   "type": "free_plan",
+   "detail": "Permanent free tier capped at 100 monthly orders"
+  },
+  {
+   "app": "Growave",
+   "type": "volume_band",
+   "detail": "Five order bands: Free to 100, Entry $15 to 500, Growth $199 to 1,500, Plus $499 to 3,000, Unlimited $999 with no cap"
+  },
+  {
+   "app": "Growave",
+   "type": "overage",
+   "detail": "Extra orders are sold in blocks of 100: $20 on Entry, $15 on Growth, $10 on Plus; how a partial block rounds is not published"
   }
  ]
 }
