@@ -1405,7 +1405,7 @@ pct_body = f"""<h1>Apps that charge a percentage of your revenue, not a flat fee
 <tr><td>Searchanise</td><td>Basic (up to 1,500 products)</td><td><strong>$19</strong></td></tr>
 <tr><td colspan="2"><strong>Total</strong></td><td><strong>$1,462</strong></td></tr>
 </tbody></table>
-<p class="muted">$1,100 of that $1,462 (75%) is Recharge's percentage and per-transaction fee. The three apps with predictable bills together cost $213. The percentage compounds with volume: <a href="guides/recharge-cost-at-volume/">the Recharge table at 100 to 5,000 orders</a> shows what the same 1.50% costs a store five times the size.</p>
+<p class="muted">$1,100 of that $1,462 (75%) is Recharge's percentage and per-transaction fee. The three apps with predictable bills together cost $213. The percentage compounds with volume: <a href="../../guides/recharge-cost-at-volume/">the Recharge table at 100 to 5,000 orders</a> shows what the same 1.50% costs a store five times the size.</p>
 
 <h2>How to tell whether you are exposed</h2>
 <ol>
