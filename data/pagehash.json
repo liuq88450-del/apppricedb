@@ -17,19 +17,19 @@
  },
  "answers/": {
   "d": "2026-12-04",
-  "h": "b2133dcef7e1c2fa"
+  "h": "dd40c7afc1df5049"
  },
  "answers/index.html": {
   "d": "2026-12-04",
-  "h": "319abe1d0f86db04"
+  "h": "a5ddeeb8c8cfa0fe"
  },
  "api/": {
   "d": "2026-12-04",
-  "h": "2ab22f66354c7da3"
+  "h": "01f668922f933781"
  },
  "api/index.html": {
   "d": "2026-12-04",
-  "h": "c18113043d1a1e56"
+  "h": "59b7e3b9b45073df"
  },
  "apps/fera.ai/": {
   "d": "2026-12-04",
@@ -41,11 +41,11 @@
  },
  "apps/gorgias/": {
   "d": "2026-12-04",
-  "h": "52733bf461c30cc6"
+  "h": "28c6c4fb15a4a9dc"
  },
  "apps/gorgias/index.html": {
   "d": "2026-12-04",
-  "h": "2694ae5628d21399"
+  "h": "6929ba2f9123b233"
  },
  "apps/growave/": {
   "d": "2026-12-04",
@@ -301,11 +301,11 @@
  },
  "compare/gorgias-vs-help-scout/": {
   "d": "2026-12-04",
-  "h": "5cb6b8b09445d43c"
+  "h": "28cbf33a47251710"
  },
  "compare/gorgias-vs-help-scout/index.html": {
   "d": "2026-12-04",
-  "h": "7984931797ccf4e0"
+  "h": "3fde8eb30acac4c7"
  },
  "compare/judge-me-vs-fera/": {
   "d": "2026-12-04",
@@ -349,11 +349,11 @@
  },
  "corrections/": {
   "d": "2026-12-04",
-  "h": "02f094046d9bb5f8"
+  "h": "5a697c1951943737"
  },
  "corrections/index.html": {
   "d": "2026-12-04",
-  "h": "825ec50a220694b2"
+  "h": "76d5122b9b00e32a"
  },
  "data/": {
   "d": "2026-12-04",
@@ -429,11 +429,11 @@
  },
  "guides/gorgias-cost-at-volume/": {
   "d": "2026-12-04",
-  "h": "ba5d79773e416011"
+  "h": "c2326bf86d943648"
  },
  "guides/gorgias-cost-at-volume/index.html": {
   "d": "2026-12-04",
-  "h": "8907a2227cea01fd"
+  "h": "c849a9c775089f24"
  },
  "guides/growave-cost-by-orders/": {
   "d": "2026-12-04",
@@ -709,11 +709,11 @@
  },
  "overcharged/": {
   "d": "2026-12-04",
-  "h": "7b99d5b7d1ec0edd"
+  "h": "ddf8e3b541ed6ee5"
  },
  "overcharged/index.html": {
   "d": "2026-12-04",
-  "h": "0311a06817cf13ca"
+  "h": "4b3cb3fdbe3880b1"
  },
  "pricing-index/": {
   "d": "2026-12-04",
@@ -725,11 +725,11 @@
  },
  "stats/": {
   "d": "2026-12-04",
-  "h": "bdf3ad40c8f0d420"
+  "h": "3ad5f54a7888ba7b"
  },
  "stats/index.html": {
   "d": "2026-12-04",
-  "h": "d47a7ef795c76573"
+  "h": "552b8abda7535f8c"
  },
  "watch/": {
   "d": "2026-12-04",
