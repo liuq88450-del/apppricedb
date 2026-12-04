@@ -134,7 +134,7 @@ function upsell(orders, rev) {
     return {cost: 0, note: 'Free: up to 50 orders and $50 upsell revenue'};
   }
   if (orders <= 50 && !revKnown) {
-    return {cost: null, display: 'not determined', note: 'free only if upsell revenue is $50 or less; revenue left blank, so this cannot be determined'};
+    return {cost: null, display: 'not determined', note: 'final band and price are not determined: upsell revenue is unknown, and the vendor bills on the higher of orders or upsell revenue'};
   }
   // 官方：档位按「月订单量或加购收入，两者较高者」选取。
   const m = Math.max(orders, revKnown ? rev : 0);
@@ -147,7 +147,13 @@ function upsell(orders, rev) {
   else if (m <= 10000) r = {cost: 299, note: 'Scale: up to 10,000 orders or upsell revenue'};
   else if (m <= 20000) r = {cost: 899, note: 'Elite: up to 20,000'};
   else r = {cost: null, note: '20,000+: custom'};
-  r.note += ' (band set by ' + basis + ', the higher of the two meters)';
+  if (!revKnown) {
+    // 收入未知：只能给出“按订单量至少是这一档”，不能当作最终价
+    r.display = cents(r.cost) + '+';
+    r.note = 'at least this band by order count; upsell revenue is unknown, so the final band could be higher';
+  } else {
+    r.note += ' (band set by ' + basis + ', the higher of the two meters)';
+  }
   return r;
 }
 
