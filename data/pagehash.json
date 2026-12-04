@@ -1,7 +1,7 @@
 {
  "": {
   "d": "2026-12-04",
-  "h": "fab4ce8463e716c6"
+  "h": "06a5f8067f10c04d"
  },
  "about.html": {
   "d": "2026-12-03",
@@ -9,11 +9,11 @@
  },
  "all/": {
   "d": "2026-12-04",
-  "h": "99fd2fef628718b0"
+  "h": "68764112fc558215"
  },
  "all/index.html": {
   "d": "2026-12-04",
-  "h": "311bf1f61182de38"
+  "h": "fe1b4a50a047820b"
  },
  "answers/": {
   "d": "2026-12-03",
@@ -25,11 +25,11 @@
  },
  "api/": {
   "d": "2026-12-04",
-  "h": "e5d83918e1646730"
+  "h": "e8681a8476c055b0"
  },
  "api/index.html": {
   "d": "2026-12-04",
-  "h": "261fb5f973a7e1bd"
+  "h": "1499ad022857cede"
  },
  "apps/fera.ai/": {
   "d": "2026-12-03",
@@ -110,6 +110,14 @@
  "apps/loyaltylion/index.html": {
   "d": "2026-12-03",
   "h": "7bff9b60e83a0a28"
+ },
+ "apps/marsello/": {
+  "d": "2026-12-04",
+  "h": "7db7ba2b65579c06"
+ },
+ "apps/marsello/index.html": {
+  "d": "2026-12-04",
+  "h": "c8bec64d635e9274"
  },
  "apps/okendo/": {
   "d": "2026-12-03",
@@ -277,11 +285,11 @@
  },
  "changes/": {
   "d": "2026-12-04",
-  "h": "8458e858db4548cb"
+  "h": "bf41e56ce01bf95d"
  },
  "changes/index.html": {
   "d": "2026-12-04",
-  "h": "58495d833b30a77f"
+  "h": "114652b7b026aadf"
  },
  "compare/gorgias-vs-help-scout/": {
   "d": "2026-12-03",
@@ -341,11 +349,11 @@
  },
  "data/": {
   "d": "2026-12-04",
-  "h": "c36904806e7deff0"
+  "h": "acc70c0e64cd8551"
  },
  "data/index.html": {
   "d": "2026-12-04",
-  "h": "e0db5ee1eaf83d50"
+  "h": "3d028ef9bd42f0f7"
  },
  "embed/": {
   "d": "2026-12-03",
@@ -437,19 +445,19 @@
  },
  "guides/hidden-app-fees/": {
   "d": "2026-12-04",
-  "h": "b49751f26ec6cbcf"
+  "h": "5b145d115752b135"
  },
  "guides/hidden-app-fees/index.html": {
   "d": "2026-12-04",
-  "h": "c85b611e24336d69"
+  "h": "eac4b2e0d627b0a3"
  },
  "guides/how-shopify-apps-bill/": {
   "d": "2026-12-04",
-  "h": "e80c056b4b7eb6a0"
+  "h": "7e14513beda9e160"
  },
  "guides/how-shopify-apps-bill/index.html": {
   "d": "2026-12-04",
-  "h": "dd808e8718d06d3e"
+  "h": "6f97a4caadbba02f"
  },
  "guides/judge-me-worth-15-dollars/": {
   "d": "2026-12-03",
@@ -482,6 +490,14 @@
  "guides/loyaltylion-cost-by-orders/index.html": {
   "d": "2026-12-03",
   "h": "156240a674a6ed5c"
+ },
+ "guides/marsello-cost-by-plan/": {
+  "d": "2026-12-04",
+  "h": "1a4696cd62c64736"
+ },
+ "guides/marsello-cost-by-plan/index.html": {
+  "d": "2026-12-04",
+  "h": "b23b5e79d3b49799"
  },
  "guides/okendo-cost-by-orders/": {
   "d": "2026-12-03",
@@ -669,7 +685,7 @@
  },
  "index.html": {
   "d": "2026-12-04",
-  "h": "d70cdd4f57f55b02"
+  "h": "fed63b31edc1beb4"
  },
  "methodology.html": {
   "d": "2026-12-03",
@@ -685,19 +701,19 @@
  },
  "pricing-index/": {
   "d": "2026-12-04",
-  "h": "9d2fee416422aabf"
+  "h": "a81254e2bb9f2fff"
  },
  "pricing-index/index.html": {
   "d": "2026-12-04",
-  "h": "ed28e612301f10ff"
+  "h": "21bf0ced8d7d4ae0"
  },
  "stats/": {
   "d": "2026-12-04",
-  "h": "81fe010eee4462a4"
+  "h": "894d384a7fa9be2a"
  },
  "stats/index.html": {
   "d": "2026-12-04",
-  "h": "fcf6c480077f4363"
+  "h": "110ab2303c2ae8f0"
  },
  "watch/": {
   "d": "2026-12-03",

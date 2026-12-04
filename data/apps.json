@@ -1135,6 +1135,38 @@
    "rule_source_status": "rule_confirmed",
    "note_rule": "Opinew 定价页：Starter $19/200 credits、Growth $89/1,000、Advanced $199/2,000、Enterprise 起 $499 不限量；规则原文 1 credit = 1 request email；额外 credits 需在应用内购买，单价未公布。",
    "checked": "2026-12-04"
+  },
+  "marsello": {
+   "name": "Marsello",
+   "category": "Loyalty and email marketing",
+   "source": "https://marsello.com/pricing",
+   "billing_unit": "per site/connection, in USD or NZD depending on the pricing view",
+   "model": "band",
+   "plans": [
+    {
+     "name": "Loyalty Launch",
+     "price": "$60 USD/mo ($100 NZD incl. GST)",
+     "includes": "1 site, fair-use base 25,000 monthly orders"
+    },
+    {
+     "name": "Loyalty Accelerate",
+     "price": "$120 USD/mo ($200 NZD incl. GST)",
+     "includes": "1 site, fair-use base 50,000 monthly orders"
+    }
+   ],
+   "notes": [
+    "Marsello publishes two currencies for the same plans: USD excluding tax and NZD including GST. The page defaults to NZD, so a reader who does not switch sees the higher number.",
+    "Each additional site costs the same as the base plan ($60 USD / $100 NZD on Launch, $120 / $200 on Accelerate).",
+    "Order volume above the fair-use base is not priced on the page; neither is the Marketing add-on. Both are contact-sales.",
+    "There is no annual contract: the page says no contracts, no commitments, no cancellation fee.",
+    "Add-ons are separate: Google Review Manager from $15 USD per 1,000 customers and SMS from $0.028 USD per credit.",
+    "Read from marsello.com/pricing and the Shopify App Store listing on 2026-12-04."
+   ],
+   "plan_note": "USD prices exclude tax; NZD prices include GST.",
+   "rule_source": "https://marsello.com/pricing",
+   "rule_source_status": "rule_confirmed",
+   "note_rule": "Marsello 定价页：Loyalty Launch $60 USD（$100 NZD 含 GST）/25k 单 fair use；Accelerate $120 USD（$200 NZD）/50k 单；每多一个站点按同价；无年付、无合约；超 fair use 与 Marketing 附加项不公布价格。",
+   "checked": "2026-12-04"
   }
  }
 }

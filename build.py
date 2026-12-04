@@ -99,6 +99,7 @@ GUIDE_APP_LINKS = {
     "guides/judge-me-worth-15-dollars/index.html": [("judge.me", "Judge.me")],
     "guides/smile-cost-at-volume/index.html": [("smile.io", "Smile.io")],
     "guides/growave-cost-by-orders/index.html": [("growave", "Growave")],
+    "guides/marsello-cost-by-plan/index.html": [("marsello", "Marsello")],
     "guides/opinew-cost-by-credits/index.html": [("opinew", "Opinew")],
     "guides/reamaze-cost-by-seats/index.html": [("reamaze", "Re:amaze")],
     "guides/seguno-cost-by-subscribers/index.html": [("seguno", "Seguno")],
@@ -2766,6 +2767,36 @@ page("guides/junip-cost-by-orders/index.html",
      "Junip has no order-volume tiers and no overage: $29 Core covers unlimited orders, against Yotpo's $429 at 5,000 orders and Judge.me's $15 flat.",
      jp_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-03")
 
+# --- Marsello: per-site plans published in two currencies (read 2026-12-04) ---
+ms_body = f"""<h1>Marsello cost: per site, in two currencies, with no contract</h1>
+<p class="lede">Marsello's pricing page defaults to New Zealand dollars including GST. The same plans are also published in US dollars excluding tax. The two headline figures differ by about two-thirds, but they are different currencies and one includes GST, so that gap is not a price difference &mdash; the comparison that matters is within one currency.</p>
+<div class="verified">Read from <a href="https://marsello.com/pricing" rel="nofollow noopener" target="_blank">marsello.com/pricing</a> and the Shopify App Store listing on 2026-12-04. The page states "All prices in USD, excluding applicable taxes" once switched to USD, and shows NZD including GST by default. Base price covers one site/connection.</div>
+<table><thead><tr><th>Plan</th><th>USD per month</th><th>NZD per month</th><th>Fair-use order base</th></tr></thead><tbody>
+<tr><td><strong>Loyalty Launch</strong></td><td>$60</td><td>$100 (incl. GST)</td><td>25,000 orders/month</td></tr>
+<tr><td><strong>Loyalty Accelerate</strong></td><td>$120</td><td>$200 (incl. GST)</td><td>50,000 orders/month</td></tr>
+</tbody></table>
+<h2>What the base price covers, and what it does not</h2>
+<ul>
+<li><strong>One site.</strong> Each additional site is charged at the same rate as the base plan: $60 USD on Launch, $120 on Accelerate.</li>
+<li><strong>Fair use, not a hard cap.</strong> Above the order base the page does not publish a price, so we do not say what a store pays there.</li>
+<li><strong>No annual contract.</strong> The page states no contracts, no commitments and no cancellation fee, so this is a month-to-month price.</li>
+<li><strong>Add-ons separate.</strong> Google Review Manager starts at $15 USD per 1,000 customers; SMS starts at $0.028 USD per credit. The Marketing add-on is not priced on the page.</li>
+</ul>
+<h2>Why the currency note matters</h2>
+<p>A two-site store on Loyalty Launch pays $120 USD a month, or NZ$400 if billed in New Zealand dollars with GST included. Those are the same plan. Shopify bills apps in the store's own billing currency, so the figure a store sees depends on its billing country &mdash; and the NZD figure carries GST that the USD figure excludes.</p>
+<h2>What this leaves out</h2>
+<ul>
+<li>What happens above the fair-use order base; the vendor does not publish it.</li>
+<li>Feature differences between Launch and Accelerate beyond the order base.</li>
+<li>The Marketing add-on, which the page does not price.</li>
+</ul>
+<p>Compare the other loyalty apps we cover: <a href="../compare/smile-vs-loyaltylion/">Smile.io vs LoyaltyLion</a> and <a href="../guides/growave-cost-by-orders/">Growave cost by order volume</a>.</p>
+<p class="muted">If a plan has moved since 2026-12-04, the vendor page wins and the fix goes to the <a href="../corrections/">corrections log</a>.</p>"""
+page("guides/marsello-cost-by-plan/index.html",
+     "Marsello cost per site: $60/$120 USD or $100/$200 NZD",
+     "Marsello publishes the same plans in USD excluding tax and NZD including GST, priced per site with no contract. Both currencies side by side, plus what the fair-use base does not cover.",
+     ms_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-04")
+
 # --- Opinew: plans priced by review-request credits (read 2026-12-04) ---
 _op = [("Starter",19,"200"),("Growth",89,"1,000"),("Advanced",199,"2,000"),("Enterprise",499,"unlimited")]
 _op_rows = "".join(f"<tr><td><strong>{n}</strong></td><td>${p}{' (from)' if n=='Enterprise' else ''}</td><td>{c}</td></tr>" for n,p,c in _op)
@@ -2998,7 +3029,7 @@ for _from, _to in _REDIRECTS.items():
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("guides/growave-cost-by-orders/", "0.9"), ("guides/reamaze-cost-by-seats/", "0.9"), ("guides/opinew-cost-by-credits/", "0.9"), ("guides/seguno-cost-by-subscribers/", "0.9"), ("guides/junip-cost-by-orders/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("compare/review-app-cost/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("guides/growave-cost-by-orders/", "0.9"), ("guides/reamaze-cost-by-seats/", "0.9"), ("guides/opinew-cost-by-credits/", "0.9"), ("guides/marsello-cost-by-plan/", "0.9"), ("guides/seguno-cost-by-subscribers/", "0.9"), ("guides/junip-cost-by-orders/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("compare/review-app-cost/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
