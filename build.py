@@ -2329,6 +2329,7 @@ audit_body = """<h1>App stack audit: what your eight apps actually cost you</h1>
 <li>If the report raises questions, the invoice reconciliation pass is available separately: line by line against your Shopify bills, each line classified as incorrect, expected but badly explained, or recoverable.</li>
 </ol>
 <p class="cta"><strong>See the complete sample first: <a href="../assets/sample-audit.pdf">sample audit report (PDF, 5 pages)</a>.</strong> Real prices, illustrative store. Then, to request an audit, email <a href="mailto:liuq88450@gmail.com?subject=App%20stack%20audit">liuq88450@gmail.com</a>. Send: monthly orders, average order value, active email profiles, support conversations and tickets, catalogue size, and the apps you currently run. A screenshot of the Shopify invoice is enough. We reply to every email, and we never ask for store access.</p>
+<p class="muted">Only want a heads-up rather than a report? Send the word <em>watch</em> and the apps you run to the same address: one email per price change in those apps, and a reply of <em>stop</em> removes it.</p>
 <p class="muted">Built on the same data as the <a href="__P__apps/klaviyo/">app pages</a> and the <a href="__P__calculator/">calculator</a>. If a number here disagrees with a vendor page, tell us and it goes in the <a href="__P__corrections/">corrections log</a>.</p>"""
 audit_body = audit_body.replace("__P__", "../")
 page("audit/index.html",
@@ -2687,8 +2688,8 @@ for (const [slug, app] of Object.entries(d.apps)) {{
 <p>The rules library is at <a href="../data/rules.json">/data/rules.json</a>, the change log at <a href="../data/price-changes.json">/data/price-changes.json</a>, and the full field documentation at <a href="../api/">the API page</a>.</p>
 <h2>Put the current prices on your own site</h2>
 <p>The <a href="../embed/">embed widget</a> renders any app's plans from our JSON and keeps the check date visible, so a page you publish does not silently go stale.</p>
-<h2>What we do not have yet</h2>
-<p>Email alerts are not live. It would need somewhere to store addresses and a way to send only when something actually changed; we are not going to collect addresses before that exists. RSS and the versioned JSON cover the same need today.</p>
+<h2>4. Email, if you would rather not watch feeds</h2>
+<p>Send one email to <a href="mailto:liuq88450@gmail.com?subject=Watch%20my%20apps">liuq88450@gmail.com</a> with the word <em>watch</em> and the apps you run. You get one message when one of those apps changes a plan band, an overage rate or a billing rule &mdash; nothing else, no newsletter. Reply <em>stop</em> and the address is deleted the same day. The list is run by hand, so it is small and it is not sold or shared, and we will say so if that ever changes.</p>ersioned JSON cover the same need today.</p>
 <h2>What is in the log right now</h2>
 <table><thead><tr><th>Date</th><th>App</th><th>What changed</th></tr></thead><tbody>
 {_watch_rows}
