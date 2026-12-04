@@ -136,19 +136,18 @@ function upsell(orders, rev) {
   if (orders <= 50 && !revKnown) {
     return {cost: null, display: 'not determined', note: 'free only if upsell revenue is $50 or less; revenue left blank, so this cannot be determined'};
   }
-  // 档位按订单量选；官方未公布「收入金额」如何映射到订单档位，这里只用它判断是否越过免费线。
-  const byOrder = orders <= 50 ? 51 : orders;
+  // 官方：档位按「月订单量或加购收入，两者较高者」选取。
+  const m = Math.max(orders, revKnown ? rev : 0);
+  const basis = revKnown && rev > orders ? 'upsell revenue' : 'orders';
   let r;
-  if (byOrder <= 100) r = {cost: 9.99, note: 'Growth 51-100: $9.99/mo after the 14-day trial'};
-  else if (byOrder <= 200) r = {cost: 19.99, note: 'Growth 101-200'};
-  else if (byOrder <= 500) r = {cost: 39.99, note: 'Growth 201-500'};
-  else if (byOrder <= 2000) r = {cost: null, note: '501-2,000 band price is set by a selector on the vendor page and is not published in a readable table'};
-  else if (byOrder <= 10000) r = {cost: 299, note: 'Scale: up to 10,000 orders or upsell revenue'};
-  else if (byOrder <= 20000) r = {cost: 899, note: 'Elite: up to 20,000'};
+  if (m <= 100) r = {cost: 9.99, note: 'Growth 51-100: $9.99/mo after the 14-day trial'};
+  else if (m <= 200) r = {cost: 19.99, note: 'Growth 101-200'};
+  else if (m <= 500) r = {cost: 39.99, note: 'Growth 201-500'};
+  else if (m <= 2000) r = {cost: null, note: '501-2,000 band: price is set by the vendor page selector and we cannot read it reliably'};
+  else if (m <= 10000) r = {cost: 299, note: 'Scale: up to 10,000 orders or upsell revenue'};
+  else if (m <= 20000) r = {cost: 899, note: 'Elite: up to 20,000'};
   else r = {cost: null, note: '20,000+: custom'};
-  if (orders <= 50 && revKnown && rev > 50) {
-    r.note += ' (revenue above $50 puts the store on a paid plan; the vendor does not publish how revenue maps to a band, so this uses the first paid band)';
-  }
+  r.note += ' (band set by ' + basis + ', the higher of the two meters)';
   return r;
 }
 
@@ -245,6 +244,7 @@ function readURL() {
   const set = (id, key) => { if (q.has(key)) { const el = document.getElementById(id); if (el) el.value = q.get(key); } };
   set('orders', 'orders'); set('aov', 'aov'); set('contacts', 'contacts');
   set('tickets', 'tickets'); set('products', 'products'); set('seats', 'seats');
+  set('upsellRev', 'upsellrev');
   if (q.has('apps')) {
     const on = new Set(q.get('apps').split(','));
     for (const id of ['useKlaviyo','useTidio','useGorgias','useHelpScout','useRecharge','useSearchanise','useVitals','useFera','useUpsell','useLoyaltyLion','useJudgeMe','useSmile','useLoox','useReferralCandy']) {
@@ -265,6 +265,7 @@ function shareURL() {
     products: document.getElementById('products').value,
     seats: document.getElementById('seats').value,
     apps: apps,
+    upsellrev: document.getElementById('upsellRev').value,
     tidioai: document.getElementById('tidioAi').checked ? '1' : '0'
   });
   const url = location.origin + location.pathname + '?' + p.toString();
