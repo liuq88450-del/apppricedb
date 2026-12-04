@@ -149,7 +149,7 @@
         {
           "name": "Growth",
           "price": "free to 50 orders or $50 upsell revenue, then $9.99/mo at 51-100",
-          "includes": "Free only while monthly store orders and upsell revenue are both at or below 50; paid bands follow (51-100 about $9.99/mo, 101-200 about $20, 201-500 about $40), with higher bands set by the pricing selector"
+          "includes": "Free only while monthly store orders and upsell revenue are both at or below 50; paid bands follow (51-100 about $9.99/mo, 101-200 about $19.99, 201-500 about $39.99), with higher bands set by the pricing selector"
         },
         {
           "name": "Scale",
