@@ -70,6 +70,7 @@
         }
       ],
       "notes": [
+        "Our affiliate links for Gorgias returned 404 on 2026-12-04 and were removed, so this page does not link to a signup; the prices here still cite Gorgias's own pricing page.",
         "Advanced at $900/month is new in November 2026: the 5,000-ticket band used to be described as Enterprise, and Enterprise now starts above 5,000 tickets with a quote.",
         "AI interactions are billed per automated interaction at a rate that differs by plan: $1.00 on Starter, $0.90 on Basic, $0.90 on Pro and $0.85 on Advanced, each plan including an allowance (30 / 30 / 190 / 530). Our earlier note read that four-column table as monthly against annual billing and called the $0.85 row a contradiction on the vendor's page; that was our misreading, corrected on 2026-12-02. Whether an AI interaction also consumes a ticket is still not stated, so it is not added to ticket totals.",
         "Annual billing takes roughly 16.7% off Basic, Pro and Advanced ($60 to $50, $360 to $300, $900 to $750). Starter has no annual discount.",
