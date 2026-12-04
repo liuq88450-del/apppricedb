@@ -1028,6 +1028,43 @@
         "AI resolutions are included per user (5/10/20 by plan) and overage is $0.85 per resolution.",
         "The Starter plan is priced per store rather than per seat, with unlimited seats and a 500-conversation monthly allowance."
       ]
+    },
+    {
+      "name": "Opinew",
+      "slug": "opinew",
+      "category": "Product reviews",
+      "billing_unit": "monthly plan with a credit allowance (1 credit = 1 review request email)",
+      "checked": "2026-12-04",
+      "source": "https://www.opinew.com/pricing",
+      "plans": [
+        {
+          "name": "Starter",
+          "price": "$19/mo",
+          "includes": "200 review-request credits/month, 14-day trial"
+        },
+        {
+          "name": "Growth",
+          "price": "$89/mo",
+          "includes": "1,000 credits/month, 50 free SMS credits"
+        },
+        {
+          "name": "Advanced",
+          "price": "$199/mo",
+          "includes": "2,000 credits/month, 100 free SMS credits"
+        },
+        {
+          "name": "Enterprise",
+          "price": "from $499/mo",
+          "includes": "Unlimited credits, 300 free SMS credits/month"
+        }
+      ],
+      "notes": [
+        "Opinew prices in plans with a monthly credit allowance; one credit is one review invitation email, so the meter is requests sent rather than orders processed.",
+        "Extra credits are bought in the app (\"Add more credits\"), but the price per extra credit is not published on the pricing page.",
+        "Add-ons are separate: Smart Reviews AI from $9/mo, Link Shops from $29/mo to share reviews between stores.",
+        "Annual billing is offered on the page; the annual per-month figure was not in the loaded page text, so we do not quote one.",
+        "Read from opinew.com/pricing on 2026-12-04."
+      ]
     }
   ]
 }

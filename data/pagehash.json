@@ -1,7 +1,7 @@
 {
  "": {
   "d": "2026-12-04",
-  "h": "73b108750c0e8a8d"
+  "h": "fab4ce8463e716c6"
  },
  "about.html": {
   "d": "2026-12-03",
@@ -9,11 +9,11 @@
  },
  "all/": {
   "d": "2026-12-04",
-  "h": "3ed279aeac3b784b"
+  "h": "99fd2fef628718b0"
  },
  "all/index.html": {
   "d": "2026-12-04",
-  "h": "118fb177f41d3921"
+  "h": "311bf1f61182de38"
  },
  "answers/": {
   "d": "2026-12-03",
@@ -25,11 +25,11 @@
  },
  "api/": {
   "d": "2026-12-04",
-  "h": "bbda94b367ffa805"
+  "h": "e5d83918e1646730"
  },
  "api/index.html": {
   "d": "2026-12-04",
-  "h": "e06a3d7858043efe"
+  "h": "261fb5f973a7e1bd"
  },
  "apps/fera.ai/": {
   "d": "2026-12-03",
@@ -126,6 +126,14 @@
  "apps/omnisend/index.html": {
   "d": "2026-12-03",
   "h": "cd7daefd5cd6ef73"
+ },
+ "apps/opinew/": {
+  "d": "2026-12-04",
+  "h": "0f88a4e65825f1f5"
+ },
+ "apps/opinew/index.html": {
+  "d": "2026-12-04",
+  "h": "21f20578577ea988"
  },
  "apps/postscript/": {
   "d": "2026-12-03",
@@ -269,11 +277,11 @@
  },
  "changes/": {
   "d": "2026-12-04",
-  "h": "9c7ccb1c1b62beb6"
+  "h": "8458e858db4548cb"
  },
  "changes/index.html": {
   "d": "2026-12-04",
-  "h": "24c6ed97dbe51643"
+  "h": "58495d833b30a77f"
  },
  "compare/gorgias-vs-help-scout/": {
   "d": "2026-12-03",
@@ -333,11 +341,11 @@
  },
  "data/": {
   "d": "2026-12-04",
-  "h": "cdbf4218c8e7b206"
+  "h": "c36904806e7deff0"
  },
  "data/index.html": {
   "d": "2026-12-04",
-  "h": "9452e0ef54f7d631"
+  "h": "e0db5ee1eaf83d50"
  },
  "embed/": {
   "d": "2026-12-03",
@@ -429,19 +437,19 @@
  },
  "guides/hidden-app-fees/": {
   "d": "2026-12-04",
-  "h": "4f2c5377f28a736f"
+  "h": "b49751f26ec6cbcf"
  },
  "guides/hidden-app-fees/index.html": {
   "d": "2026-12-04",
-  "h": "fe889578dd690c74"
+  "h": "c85b611e24336d69"
  },
  "guides/how-shopify-apps-bill/": {
   "d": "2026-12-04",
-  "h": "6adb504d1e2021bf"
+  "h": "e80c056b4b7eb6a0"
  },
  "guides/how-shopify-apps-bill/index.html": {
   "d": "2026-12-04",
-  "h": "47f128e8a0fe7408"
+  "h": "dd808e8718d06d3e"
  },
  "guides/judge-me-worth-15-dollars/": {
   "d": "2026-12-03",
@@ -498,6 +506,14 @@
  "guides/omnisend-cost-by-contacts/index.html": {
   "d": "2026-11-29",
   "h": "59a5d5d211daa078"
+ },
+ "guides/opinew-cost-by-credits/": {
+  "d": "2026-12-04",
+  "h": "0f1f9e539e9c309a"
+ },
+ "guides/opinew-cost-by-credits/index.html": {
+  "d": "2026-12-04",
+  "h": "ac773e99208db034"
  },
  "guides/postscript-cost-at-volume/": {
   "d": "2026-12-03",
@@ -653,7 +669,7 @@
  },
  "index.html": {
   "d": "2026-12-04",
-  "h": "3a219547c3e1c804"
+  "h": "d70cdd4f57f55b02"
  },
  "methodology.html": {
   "d": "2026-12-03",
@@ -669,19 +685,19 @@
  },
  "pricing-index/": {
   "d": "2026-12-04",
-  "h": "5280534f55f4315b"
+  "h": "9d2fee416422aabf"
  },
  "pricing-index/index.html": {
   "d": "2026-12-04",
-  "h": "046db54feec35999"
+  "h": "ed28e612301f10ff"
  },
  "stats/": {
   "d": "2026-12-04",
-  "h": "3e352861195265c8"
+  "h": "81fe010eee4462a4"
  },
  "stats/index.html": {
   "d": "2026-12-04",
-  "h": "39443e221f01f9ff"
+  "h": "fcf6c480077f4363"
  },
  "watch/": {
   "d": "2026-12-03",

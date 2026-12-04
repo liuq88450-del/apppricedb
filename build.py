@@ -99,6 +99,7 @@ GUIDE_APP_LINKS = {
     "guides/judge-me-worth-15-dollars/index.html": [("judge.me", "Judge.me")],
     "guides/smile-cost-at-volume/index.html": [("smile.io", "Smile.io")],
     "guides/growave-cost-by-orders/index.html": [("growave", "Growave")],
+    "guides/opinew-cost-by-credits/index.html": [("opinew", "Opinew")],
     "guides/reamaze-cost-by-seats/index.html": [("reamaze", "Re:amaze")],
     "guides/seguno-cost-by-subscribers/index.html": [("seguno", "Seguno")],
     "guides/junip-cost-by-orders/index.html": [("junip", "Junip")],
@@ -2765,6 +2766,38 @@ page("guides/junip-cost-by-orders/index.html",
      "Junip has no order-volume tiers and no overage: $29 Core covers unlimited orders, against Yotpo's $429 at 5,000 orders and Judge.me's $15 flat.",
      jp_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-03")
 
+# --- Opinew: plans priced by review-request credits (read 2026-12-04) ---
+_op = [("Starter",19,"200"),("Growth",89,"1,000"),("Advanced",199,"2,000"),("Enterprise",499,"unlimited")]
+_op_rows = "".join(f"<tr><td><strong>{n}</strong></td><td>${p}{' (from)' if n=='Enterprise' else ''}</td><td>{c}</td></tr>" for n,p,c in _op)
+op_body = f"""<h1>Opinew cost: plans priced by review-request credits</h1>
+<p class="lede">Opinew prices by a monthly credit allowance rather than by order volume, and one credit is one review invitation email. The plan you need therefore depends on how many customers you email, not only on how many order.</p>
+<div class="verified">Read from <a href="https://www.opinew.com/pricing" rel="nofollow noopener" target="_blank">opinew.com/pricing</a> on 2026-12-04: Starter $19/month with 200 credits, Growth $89 with 1,000, Advanced $199 with 2,000, Enterprise from $499 with unlimited credits. The page states "1 credit = 1 request email". A 14-day trial applies to every plan. Extra credits are bought inside the app; the price per extra credit is not published.</div>
+<table><thead><tr><th>Plan</th><th>Monthly price</th><th>Review-request credits</th></tr></thead><tbody>
+{_op_rows}
+</tbody></table>
+<h2>Why the credit meter matters more than the plan name</h2>
+<p>A store doing 5,000 orders and emailing every buyer would need about 5,000 invitations a month. The published tiers stop at 2,000 credits (Advanced); above that a store either buys extra credits in the app &mdash; the price is not published &mdash; or moves to Enterprise, whose allowance is listed as unlimited. A store with the same order volume that emails only repeat buyers needs far fewer credits and may stay on Growth. Order count alone does not tell you which; invitations sent does.</p>
+<h2>What the price does not include</h2>
+<ul>
+<li><strong>Extra credits.</strong> The page offers "add more credits" but does not publish a unit price, so the cost of running past a band cannot be computed from the page.</li>
+<li><strong>Smart Reviews</strong> (AI review selection) is an add-on from $9/month, and <strong>Link Shops</strong> (sharing reviews between stores) starts at $29/month, $69 for two shops, $99 for unlimited.</li>
+<li><strong>SMS credits</strong>: 50 free on Growth, 100 on Advanced, 300 on Enterprise. The page does not publish a price for SMS beyond those free credits, so we do not say whether extra SMS is purchasable or at what rate.</li>
+</ul>
+<h2>How it compares on price</h2>
+<p>The two comparisons worth making are on different meters. Judge.me's paid plan is <strong>$15 a month with no order-volume tiers</strong>; its page does not publish a review-request allowance, so we do not claim it has no send limit. Junip states <strong>unlimited orders and review requests on all plans</strong>, with Core at $29 &mdash; if a store needs thousands of invitations a month, that is the like-for-like comparison against Opinew's credit tiers.</p>
+<h2>What this leaves out</h2>
+<ul>
+<li>Feature depth and widget quality, which this page does not compare.</li>
+<li>The annual price: the page offers annual billing, but the annual per-month figure was not in the loaded text, so we do not quote it.</li>
+<li>Tax and currency beyond the dollar figures shown.</li>
+</ul>
+<p>See the other review apps on <a href="../compare/review-app-cost/">review app cost at 100 to 5,000 orders</a>, or price your own volume in the <a href="../calculator/">calculator</a>.</p>
+<p class="muted">If a plan has moved since 2026-12-04, the vendor page wins and the fix goes to the <a href="../corrections/">corrections log</a>.</p>"""
+page("guides/opinew-cost-by-credits/index.html",
+     "Opinew cost by review-request credits: $19, $89, $199 and up",
+     "Opinew sells review-request credits rather than order tiers: 200 credits at $19, 1,000 at $89, 2,000 at $199, unlimited from $499, and extra credits are priced in-app.",
+     op_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-04")
+
 # --- Re:amaze: per-seat with AI resolution overage (read 2026-12-03) ---
 _ra = [("Basic",29,26.10,5), ("Pro",49,44.10,10), ("Plus",69,62.10,20)]
 _ra_seats = [1,3,5,10]
@@ -2965,7 +2998,7 @@ for _from, _to in _REDIRECTS.items():
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("guides/growave-cost-by-orders/", "0.9"), ("guides/reamaze-cost-by-seats/", "0.9"), ("guides/seguno-cost-by-subscribers/", "0.9"), ("guides/junip-cost-by-orders/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("compare/review-app-cost/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("guides/growave-cost-by-orders/", "0.9"), ("guides/reamaze-cost-by-seats/", "0.9"), ("guides/opinew-cost-by-credits/", "0.9"), ("guides/seguno-cost-by-subscribers/", "0.9"), ("guides/junip-cost-by-orders/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("compare/review-app-cost/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

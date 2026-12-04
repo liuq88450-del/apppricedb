@@ -1095,6 +1095,46 @@
    "rule_source_status": "rule_confirmed",
    "note_rule": "Re:amaze 定价页：按每席位计价（Basic 29 / Pro 49 / Plus 69，年付约省 10%）；AI 解决数每席位含 5/10/20 个，超出 $0.85/个；Starter 为整店 $59/月、不限席位、500 会话。页面未标币种。",
    "checked": "2026-12-03"
+  },
+  "opinew": {
+   "name": "Opinew",
+   "category": "Product reviews",
+   "source": "https://www.opinew.com/pricing",
+   "billing_unit": "monthly plan with a credit allowance (1 credit = 1 review request email)",
+   "model": "band",
+   "plans": [
+    {
+     "name": "Starter",
+     "price": "$19/mo",
+     "includes": "200 review-request credits/month, 14-day trial"
+    },
+    {
+     "name": "Growth",
+     "price": "$89/mo",
+     "includes": "1,000 credits/month, 50 free SMS credits"
+    },
+    {
+     "name": "Advanced",
+     "price": "$199/mo",
+     "includes": "2,000 credits/month, 100 free SMS credits"
+    },
+    {
+     "name": "Enterprise",
+     "price": "from $499/mo",
+     "includes": "Unlimited credits, 300 free SMS credits/month"
+    }
+   ],
+   "notes": [
+    "Opinew prices in plans with a monthly credit allowance; one credit is one review invitation email, so the meter is requests sent rather than orders processed.",
+    "Extra credits are bought in the app (\"Add more credits\"), but the price per extra credit is not published on the pricing page.",
+    "Add-ons are separate: Smart Reviews AI from $9/mo, Link Shops from $29/mo to share reviews between stores.",
+    "Annual billing is offered on the page; the annual per-month figure was not in the loaded page text, so we do not quote one.",
+    "Read from opinew.com/pricing on 2026-12-04."
+   ],
+   "rule_source": "https://www.opinew.com/pricing",
+   "rule_source_status": "rule_confirmed",
+   "note_rule": "Opinew 定价页：Starter $19/200 credits、Growth $89/1,000、Advanced $199/2,000、Enterprise 起 $499 不限量；规则原文 1 credit = 1 request email；额外 credits 需在应用内购买，单价未公布。",
+   "checked": "2026-12-04"
   }
  }
 }
