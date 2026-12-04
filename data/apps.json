@@ -1167,6 +1167,40 @@
    "rule_source_status": "rule_confirmed",
    "note_rule": "Marsello 定价页：Loyalty Launch $60 USD（$100 NZD 含 GST）/25k 单 fair use；Accelerate $120 USD（$200 NZD）/50k 单；每多一个站点按同价；无年付、无合约；超 fair use 与 Marketing 附加项不公布价格。",
    "checked": "2026-12-04"
+  },
+  "zendesk": {
+   "name": "Zendesk",
+   "category": "Support helpdesk",
+   "source": "https://www.zendesk.com/pricing/",
+   "billing_unit": "per agent seat, annual or monthly; automated AI resolutions billed per resolution",
+   "model": "seat",
+   "plans": [
+    {
+     "name": "Support Team",
+     "price": "$19/agent/mo annual, $25 monthly",
+     "includes": "Email and ticketing, messaging, help centre"
+    },
+    {
+     "name": "Suite Team",
+     "price": "$55/agent/mo annual, $69 monthly",
+     "includes": "Support Team plus AI Agents and AI Knowledge Base"
+    },
+    {
+     "name": "Suite Professional",
+     "price": "$115/agent/mo annual, $149 monthly",
+     "includes": "Suite Team plus AI Copilot, AI App Builder and advanced automation"
+    }
+   ],
+   "notes": [
+    "Zendesk's page advertises '20% off annual', but the three published annual/monthly pairs discount by 24.0%, 20.3% and 22.8% respectively.",
+    "Automated AI resolutions are billed per resolution at $2.00 on each of the three plans shown.",
+    "Enterprise is quote-only on the page and is not priced here.",
+    "Read from zendesk.com/pricing on 2026-12-04; prices per agent per month."
+   ],
+   "rule_source": "https://www.zendesk.com/pricing/",
+   "rule_source_status": "rule_confirmed",
+   "note_rule": "Zendesk 定价页：Support Team 年付 $19 / 月付 $25；Suite Team $55/$69；Suite Professional $115/$149（每 agent/月）；自动解决 $2.00/次；页面写 '20% off annual'，三档实算 24.0%/20.3%/22.8%。",
+   "checked": "2026-12-04"
   }
  }
 }

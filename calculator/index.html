@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://apppricedb.com/calculator/">
 <link rel="alternate" type="application/rss+xml" title="AppPriceDB" href="https://apppricedb.com/feed.xml">
 <link rel="stylesheet" href="../../assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Shopify app cost calculator: stack cost at your volume", "description": "Enter orders, contacts, tickets and catalogue size: this adds up what fourteen Shopify apps charge at that volume, from each vendor's published formula", "dateModified": "2026-12-03", "datePublished": "2026-12-03", "author": {"@type": "Organization", "name": "AppPriceDB", "url": "https://apppricedb.com/"}, "publisher": {"@type": "Organization", "name": "AppPriceDB", "url": "https://apppricedb.com/"}, "mainEntityOfPage": "https://apppricedb.com/calculator/", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Shopify app cost calculator: stack cost at your volume", "description": "Enter orders, contacts, tickets and catalogue size: this adds up what fourteen Shopify apps charge at that volume, from each vendor's published formula", "dateModified": "2026-12-04", "datePublished": "2026-12-04", "author": {"@type": "Organization", "name": "AppPriceDB", "url": "https://apppricedb.com/"}, "publisher": {"@type": "Organization", "name": "AppPriceDB", "url": "https://apppricedb.com/"}, "mainEntityOfPage": "https://apppricedb.com/calculator/", "isAccessibleForFree": true}</script>
 </head>
 <body>
 <header>
@@ -23,7 +23,7 @@
 
 <h1>Shopify app cost calculator: what your stack costs at your volume</h1>
 <p class="lede">Enter your store's numbers once. This adds up what eleven apps actually charge at that size, using each vendor's published formula, and tells you which step boundary is close enough to change your bill.</p>
-<div class="verified">Every formula here comes from the vendor's own pricing page, read on 2026-12-03. Where a vendor prices by volume step, the exact step is used, not an average. Apps that quote "contact sales" above their top step are marked as quote, not guessed.</div>
+<div class="verified">Every formula here comes from the vendor's own pricing page, read on 2026-12-04. Where a vendor prices by volume step, the exact step is used, not an average. Apps that quote "contact sales" above their top step are marked as quote, not guessed.</div>
 
 <div class="calc">
   <div class="calc-inputs">
@@ -49,6 +49,7 @@
     <label><input id="useVitals" type="checkbox"> Vitals</label>
     <label><input id="useFera" type="checkbox"> Fera</label>
     <label><input id="useUpsell" type="checkbox"> Upsell.com</label>
+    <label>Upsell.com upsell revenue ($/mo) — leave blank if unknown <input id="upsellRev" type="number" min="0" step="10" placeholder="unknown"></label>
     <label><input id="useLoyaltyLion" type="checkbox"> LoyaltyLion</label>
     <label><input id="useJudgeMe" type="checkbox" checked> Judge.me</label>
     <label><input id="useSmile" type="checkbox"> Smile.io (loyalty)</label>
@@ -148,9 +149,29 @@ function loyalty(orders) {
   if (orders <= D.loyaltyLion.includedOrders) return {cost: D.loyaltyLion.base, note: 'Classic: 500 orders included'};
   return {cost: null, note: 'above 500 orders: custom quote'};
 }
-function upsell(orders) {
-  if (orders <= 2000) return {cost: 0, note: 'free up to 2,000 orders'};
-  return {cost: 299, note: 'Scale plan, above 2,000 orders'};
+function upsell(orders, rev) {
+  // 官方：免费仅当「月订单 ≤50 且加购收入 ≤$50」；任一项超过即进入付费档。
+  const revKnown = rev !== null && !isNaN(rev) && rev >= 0;
+  if (orders <= 50 && revKnown && rev <= 50) {
+    return {cost: 0, note: 'Free: up to 50 orders and $50 upsell revenue'};
+  }
+  if (orders <= 50 && !revKnown) {
+    return {cost: null, display: 'not determined', note: 'free only if upsell revenue is $50 or less; revenue left blank, so this cannot be determined'};
+  }
+  // 档位按订单量选；官方未公布「收入金额」如何映射到订单档位，这里只用它判断是否越过免费线。
+  const byOrder = orders <= 50 ? 51 : orders;
+  let r;
+  if (byOrder <= 100) r = {cost: 9.99, note: 'Growth 51-100: $9.99/mo after the 14-day trial'};
+  else if (byOrder <= 200) r = {cost: 19.99, note: 'Growth 101-200'};
+  else if (byOrder <= 500) r = {cost: 39.99, note: 'Growth 201-500'};
+  else if (byOrder <= 2000) r = {cost: null, note: '501-2,000 band price is set by a selector on the vendor page and is not published in a readable table'};
+  else if (byOrder <= 10000) r = {cost: 299, note: 'Scale: up to 10,000 orders or upsell revenue'};
+  else if (byOrder <= 20000) r = {cost: 899, note: 'Elite: up to 20,000'};
+  else r = {cost: null, note: '20,000+: custom'};
+  if (orders <= 50 && revKnown && rev > 50) {
+    r.note += ' (revenue above $50 puts the store on a paid plan; the vendor does not publish how revenue maps to a band, so this uses the first paid band)';
+  }
+  return r;
 }
 
 function smile(orders) {
@@ -198,7 +219,10 @@ function calc() {
   if (on('useSearchanise')) rows.push(['Searchanise', 'products', searchanise(products)]);
   if (on('useVitals')) rows.push(['Vitals', 'orders', {cost: tierByOrders(D.vitals, orders)[1], note: 'order-volume tier'}]);
   if (on('useFera')) rows.push(['Fera', 'orders', {cost: tierByOrders(D.fera, orders)[1], note: 'order-volume tier'}]);
-  if (on('useUpsell')) rows.push(['Upsell.com', 'orders', upsell(orders)]);
+  if (on('useUpsell')) {
+    const _ur = document.getElementById('upsellRev').value.trim();
+    rows.push(['Upsell.com', 'orders / upsell revenue', upsell(orders, _ur === '' ? null : Number(_ur))]);
+  }
   if (on('useLoyaltyLion')) rows.push(['LoyaltyLion', 'orders', loyalty(orders)]);
   if (on('useJudgeMe')) rows.push(['Judge.me', 'flat', {cost: D.judgeMe, note: 'Awesome plan, flat'} ]);
   if (on('useSmile')) rows.push(['Smile.io', 'orders', smile(orders)]);
@@ -209,7 +233,7 @@ function calc() {
   let total = 0, tbody = '';
   for (const [name, unit, r] of rows) {
     if (r.cost === null) {
-      tbody += '<tr><td>' + name + '</td><td class="muted">quote</td><td>' + r.note + '</td></tr>';
+      tbody += '<tr><td>' + name + '</td><td class="muted">' + (r.display || 'quote') + '</td><td>' + r.note + '</td></tr>';
     } else {
       total += r.cost;
       tbody += '<tr><td>' + name + '</td><td><strong>' + cents(r.cost) + '</strong></td><td class="muted">' + r.note + '</td></tr>';
@@ -281,7 +305,7 @@ document.getElementById('shareBtn').addEventListener('click', shareURL);
 </script>
 
 </main>
-<footer><a href="../../all/">Every page on this site</a> &middot; Prices checked 2026-12-03 &middot; Contact <a href="mailto:liuq88450@gmail.com">liuq88450@gmail.com</a>. Some outbound links may be affiliate links, disclosed on the page. Visits are counted anonymously: no cookies, no personal data. © AppPriceDB</footer>
+<footer><a href="../../all/">Every page on this site</a> &middot; Prices checked 2026-12-04 &middot; Contact <a href="mailto:liuq88450@gmail.com">liuq88450@gmail.com</a>. Some outbound links may be affiliate links, disclosed on the page. Visits are counted anonymously: no cookies, no personal data. © AppPriceDB</footer>
 <script>
 (function(){
 var H="https://abacus.jasoncameron.dev/hit/apppricedb/";

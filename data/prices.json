@@ -1093,6 +1093,37 @@
         "Add-ons are separate: Google Review Manager from $15 USD per 1,000 customers and SMS from $0.028 USD per credit.",
         "Read from marsello.com/pricing and the Shopify App Store listing on 2026-12-04."
       ]
+    },
+    {
+      "name": "Zendesk",
+      "slug": "zendesk",
+      "category": "Support helpdesk",
+      "billing_unit": "per agent seat, annual or monthly; automated AI resolutions billed per resolution",
+      "checked": "2026-12-04",
+      "source": "https://www.zendesk.com/pricing/",
+      "plans": [
+        {
+          "name": "Support Team",
+          "price": "$19/agent/mo annual, $25 monthly",
+          "includes": "Email and ticketing, messaging, help centre"
+        },
+        {
+          "name": "Suite Team",
+          "price": "$55/agent/mo annual, $69 monthly",
+          "includes": "Support Team plus AI Agents and AI Knowledge Base"
+        },
+        {
+          "name": "Suite Professional",
+          "price": "$115/agent/mo annual, $149 monthly",
+          "includes": "Suite Team plus AI Copilot, AI App Builder and advanced automation"
+        }
+      ],
+      "notes": [
+        "Zendesk's page advertises '20% off annual', but the three published annual/monthly pairs discount by 24.0%, 20.3% and 22.8% respectively.",
+        "Automated AI resolutions are billed per resolution at $2.00 on each of the three plans shown.",
+        "Enterprise is quote-only on the page and is not priced here.",
+        "Read from zendesk.com/pricing on 2026-12-04; prices per agent per month."
+      ]
     }
   ]
 }

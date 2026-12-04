@@ -99,6 +99,7 @@ GUIDE_APP_LINKS = {
     "guides/judge-me-worth-15-dollars/index.html": [("judge.me", "Judge.me")],
     "guides/smile-cost-at-volume/index.html": [("smile.io", "Smile.io")],
     "guides/growave-cost-by-orders/index.html": [("growave", "Growave")],
+    "guides/zendesk-cost-by-agents/index.html": [("zendesk", "Zendesk")],
     "guides/marsello-cost-by-plan/index.html": [("marsello", "Marsello")],
     "guides/opinew-cost-by-credits/index.html": [("opinew", "Opinew")],
     "guides/reamaze-cost-by-seats/index.html": [("reamaze", "Re:amaze")],
@@ -2797,6 +2798,46 @@ page("guides/marsello-cost-by-plan/index.html",
      "Marsello publishes the same plans in USD excluding tax and NZD including GST, priced per site with no contract. Both currencies side by side, plus what the fair-use base does not cover.",
      ms_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-04")
 
+# --- Zendesk: per-agent seats, annual discount claim checked (read 2026-12-04) ---
+_zd = [("Support Team",25,19,5),("Suite Team",69,55,10),("Suite Professional",149,115,10)]
+_zd_rows = ""
+for name,m,a,ai in _zd:
+    disc = (m-a)/m*100
+    _zd_rows += f"<tr><td><strong>{name}</strong></td><td>${m}</td><td>${a}</td><td>{disc:.1f}%</td></tr>"
+_zd_seats = [1,3,5,10]
+_zd_cost = ""
+for n in _zd_seats:
+    cells = "".join(f"<td>${m*n}</td><td>${a*n}</td>" for _,m,a,_ in _zd)
+    _zd_cost += f"<tr><td>{n}</td>{cells}</tr>"
+_zd_head = "".join(f"<th>{name}</th>" for name,_,_,_ in _zd)
+zd_body = f"""<h1>Zendesk cost by agents, and the annual discount its page rounds to 20%</h1>
+<p class="lede">Zendesk prices per agent seat, with an annual and a monthly rate for each plan. The page advertises "20% off annual"; the three published pairs do not all discount by 20%, and the difference moves with the plan.</p>
+<div class="verified">Read from <a href="https://www.zendesk.com/pricing/" rel="nofollow noopener" target="_blank">zendesk.com/pricing</a> on 2026-12-04: annual subscription per agent per month is $19 / $55 / $115 for Support Team, Suite Team and Suite Professional; monthly is $25 / $69 / $149. Automated AI resolutions are billed at $2.00 each on the three plans shown. Enterprise is quote-only. The discount percentages below are our arithmetic on those pairs.</div>
+<table><thead><tr><th>Plan</th><th>Monthly</th><th>Annual (per month)</th><th>Actual saving</th></tr></thead><tbody>
+{_zd_rows}
+</tbody></table>
+<h2>What the 20% headline hides</h2>
+<p>The page says "20% off annual" as a single figure. The published pairs discount by <strong>24.0%</strong> on Support Team, <strong>20.3%</strong> on Suite Team and <strong>22.8%</strong> on Suite Professional. The direction of the rounding matters: the cheapest plan gets the deepest discount, so a small team has more reason to pay yearly than a large one does.</p>
+<h2>Cost at your agent count</h2>
+<table><thead><tr><th>Agents</th>{_zd_head}</tr></thead><tbody>
+{_zd_cost}
+</tbody></table>
+<p class="muted">Left figure in each column is monthly billing, right is annual billing per month. Both are per-agent rates multiplied by seats; the numbers assume no add-ons and no AI usage.</p>
+<h2>The meter that is easy to miss</h2>
+<p>Automated AI resolutions cost <strong>$2.00 each</strong> on all three plans. A bot resolving 1,000 conversations a month adds $2,000, which is more than the seat bill of a five-agent Suite Team. The seat price is not the budget; the resolution count is.</p>
+<h2>What this leaves out</h2>
+<ul>
+<li>Enterprise, which the page prices by quote.</li>
+<li>Which features differ between Suite Team and Suite Professional beyond the plan labels; this page prices, it does not compare features.</li>
+<li>Tax and any regional pricing.</li>
+</ul>
+<p>Compare the support apps we cover: <a href="../guides/support-app-comparison/">Gorgias vs Tidio vs Help Scout</a>, <a href="../compare/gorgias-vs-help-scout/">Gorgias vs Help Scout</a>, and <a href="../guides/reamaze-cost-by-seats/">Re:amaze cost by seats</a>.</p>
+<p class="muted">If a plan has moved since 2026-12-04, the vendor page wins and the fix goes to the <a href="../corrections/">corrections log</a>.</p>"""
+page("guides/zendesk-cost-by-agents/index.html",
+     "Zendesk cost by agents: $19/$55/$115 annual vs $25/$69/$149 monthly",
+     "Zendesk's per-agent prices in both billing modes, the discount each plan actually gets (24.0%, 20.3%, 22.8% against a 20% headline), and the $2.00 AI resolution that can outgrow the seat bill.",
+     zd_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-04")
+
 # --- Opinew: plans priced by review-request credits (read 2026-12-04) ---
 _op = [("Starter",19,"200"),("Growth",89,"1,000"),("Advanced",199,"2,000"),("Enterprise",499,"unlimited")]
 _op_rows = "".join(f"<tr><td><strong>{n}</strong></td><td>${p}{' (from)' if n=='Enterprise' else ''}</td><td>{c}</td></tr>" for n,p,c in _op)
@@ -3029,7 +3070,7 @@ for _from, _to in _REDIRECTS.items():
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("guides/growave-cost-by-orders/", "0.9"), ("guides/reamaze-cost-by-seats/", "0.9"), ("guides/opinew-cost-by-credits/", "0.9"), ("guides/marsello-cost-by-plan/", "0.9"), ("guides/seguno-cost-by-subscribers/", "0.9"), ("guides/junip-cost-by-orders/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("compare/review-app-cost/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("guides/growave-cost-by-orders/", "0.9"), ("guides/reamaze-cost-by-seats/", "0.9"), ("guides/opinew-cost-by-credits/", "0.9"), ("guides/marsello-cost-by-plan/", "0.9"), ("guides/zendesk-cost-by-agents/", "0.9"), ("guides/seguno-cost-by-subscribers/", "0.9"), ("guides/junip-cost-by-orders/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("compare/review-app-cost/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

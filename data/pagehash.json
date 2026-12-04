@@ -1,7 +1,7 @@
 {
  "": {
   "d": "2026-12-04",
-  "h": "06a5f8067f10c04d"
+  "h": "cfebd745cda52bb1"
  },
  "about.html": {
   "d": "2026-12-03",
@@ -9,11 +9,11 @@
  },
  "all/": {
   "d": "2026-12-04",
-  "h": "68764112fc558215"
+  "h": "609441e78b87e346"
  },
  "all/index.html": {
   "d": "2026-12-04",
-  "h": "fe1b4a50a047820b"
+  "h": "97c62902cf008b41"
  },
  "answers/": {
   "d": "2026-12-03",
@@ -25,11 +25,11 @@
  },
  "api/": {
   "d": "2026-12-04",
-  "h": "e8681a8476c055b0"
+  "h": "9d5b576a75a6bf70"
  },
  "api/index.html": {
   "d": "2026-12-04",
-  "h": "1499ad022857cede"
+  "h": "d2fdf1d9bd6985b7"
  },
  "apps/fera.ai/": {
   "d": "2026-12-03",
@@ -263,6 +263,14 @@
   "d": "2026-12-03",
   "h": "5df946ca8bc0151f"
  },
+ "apps/zendesk/": {
+  "d": "2026-12-04",
+  "h": "8d36d15be4726c53"
+ },
+ "apps/zendesk/index.html": {
+  "d": "2026-12-04",
+  "h": "3aa19040849a4dd8"
+ },
  "audit/": {
   "d": "2026-12-03",
   "h": "693d3be1702d1921"
@@ -272,12 +280,12 @@
   "h": "ec4ab441d7afa483"
  },
  "calculator/": {
-  "d": "2026-12-03",
-  "h": "5cf917e181050092"
+  "d": "2026-12-04",
+  "h": "e55e67c8ab363876"
  },
  "calculator/index.html": {
-  "d": "2026-12-03",
-  "h": "af5d4f5797b10d23"
+  "d": "2026-12-04",
+  "h": "ba9c4590b658f087"
  },
  "changelog.html": {
   "d": "2026-12-04",
@@ -285,11 +293,11 @@
  },
  "changes/": {
   "d": "2026-12-04",
-  "h": "bf41e56ce01bf95d"
+  "h": "7e482df9f62cd99e"
  },
  "changes/index.html": {
   "d": "2026-12-04",
-  "h": "114652b7b026aadf"
+  "h": "da3c1aba4f9789e0"
  },
  "compare/gorgias-vs-help-scout/": {
   "d": "2026-12-03",
@@ -349,11 +357,11 @@
  },
  "data/": {
   "d": "2026-12-04",
-  "h": "acc70c0e64cd8551"
+  "h": "a8d78858cfa5f042"
  },
  "data/index.html": {
   "d": "2026-12-04",
-  "h": "3d028ef9bd42f0f7"
+  "h": "33ddf7a157e80947"
  },
  "embed/": {
   "d": "2026-12-03",
@@ -445,19 +453,19 @@
  },
  "guides/hidden-app-fees/": {
   "d": "2026-12-04",
-  "h": "5b145d115752b135"
+  "h": "3eefe2de6c705d4d"
  },
  "guides/hidden-app-fees/index.html": {
   "d": "2026-12-04",
-  "h": "eac4b2e0d627b0a3"
+  "h": "c56c68c9bbdb35f3"
  },
  "guides/how-shopify-apps-bill/": {
   "d": "2026-12-04",
-  "h": "7e14513beda9e160"
+  "h": "301ae2bff6d38a18"
  },
  "guides/how-shopify-apps-bill/index.html": {
   "d": "2026-12-04",
-  "h": "6f97a4caadbba02f"
+  "h": "b562430ca5ef84a3"
  },
  "guides/judge-me-worth-15-dollars/": {
   "d": "2026-12-03",
@@ -683,9 +691,17 @@
   "d": "2026-12-03",
   "h": "f0537a07f88f17e3"
  },
+ "guides/zendesk-cost-by-agents/": {
+  "d": "2026-12-04",
+  "h": "f389deb6faf39315"
+ },
+ "guides/zendesk-cost-by-agents/index.html": {
+  "d": "2026-12-04",
+  "h": "a627c0d26fd66333"
+ },
  "index.html": {
   "d": "2026-12-04",
-  "h": "fed63b31edc1beb4"
+  "h": "3a0fe38e88c21eb2"
  },
  "methodology.html": {
   "d": "2026-12-03",
@@ -701,19 +717,19 @@
  },
  "pricing-index/": {
   "d": "2026-12-04",
-  "h": "a81254e2bb9f2fff"
+  "h": "e6569881a05440d4"
  },
  "pricing-index/index.html": {
   "d": "2026-12-04",
-  "h": "21bf0ced8d7d4ae0"
+  "h": "ee12b9caa049f4ed"
  },
  "stats/": {
   "d": "2026-12-04",
-  "h": "894d384a7fa9be2a"
+  "h": "67e6d964c6c72652"
  },
  "stats/index.html": {
   "d": "2026-12-04",
-  "h": "110ab2303c2ae8f0"
+  "h": "9ff9960cbad1654e"
  },
  "watch/": {
   "d": "2026-12-03",
