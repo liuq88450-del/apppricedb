@@ -55,6 +55,7 @@ TEMPLATE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="cache-control" content="no-cache, must-revalidate">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canon}">\n<link rel="alternate" type="application/rss+xml" title="AppPriceDB" href="{rss}">
@@ -165,8 +166,13 @@ def page(path, title, desc, body, p="", read_date=None):
     # 宽表包进滚动容器（Codex 建议：不动 table 的 display，保住语义与无障碍）
     body = body.replace("<table>", '<div class="table-scroll" role="region" aria-label="Price table" tabindex="0"><table>')
     body = body.replace("</table>", "</table></div>")
+    import re as _re
+    _build_v = "20261204b"
+    body = _re.sub(r'href="([^"]*?)calculator/"', lambda m: f'href="{m.group(1)}calculator/?v={_build_v}"', body)
     rendered = TEMPLATE.format(title=html.escape(title), desc=html.escape(desc),
                                body=body, checked=_page_date, p=p, canon=canon, rss=BASE + "/feed.xml")
+    # 给所有指向计算器的链接加版本参数（绕开 GitHub Pages 的 10 分钟 HTML 缓存）
+    rendered = _re.sub(r'href="([^"]*?)calculator/"', lambda m: f'href="{m.group(1)}calculator/?v={_build_v}"', rendered)
     links = GUIDE_APP_LINKS.get(path)
     if links:
         items = ", ".join(f'<a href="{p}apps/{slug}/">{name} pricing and plans</a>' for slug, name in links)
