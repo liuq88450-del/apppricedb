@@ -219,7 +219,8 @@ function calc() {
       tbody += '<tr><td>' + name + '</td><td class="muted">' + (r.display || 'quote') + '</td><td>' + r.note + '</td></tr>';
     } else {
       total += r.cost;
-      tbody += '<tr><td>' + name + '</td><td><strong>' + cents(r.cost) + '</strong></td><td class="muted">' + r.note + '</td></tr>';
+      const disp = r.display || cents(r.cost);
+      tbody += '<tr><td>' + name + '</td><td><strong>' + disp + '</strong></td><td class="muted">' + r.note + '</td></tr>';
     }
   }
   document.getElementById('rows').innerHTML = tbody || '<tr><td colspan="3" class="muted">Pick at least one app.</td></tr>';
