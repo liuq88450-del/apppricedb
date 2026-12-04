@@ -100,6 +100,7 @@ GUIDE_APP_LINKS = {
     "guides/judge-me-worth-15-dollars/index.html": [("judge.me", "Judge.me")],
     "guides/smile-cost-at-volume/index.html": [("smile.io", "Smile.io")],
     "guides/growave-cost-by-orders/index.html": [("growave", "Growave")],
+    "guides/rivo-cost-by-orders/index.html": [("rivo", "Rivo")],
     "guides/zendesk-cost-by-agents/index.html": [("zendesk", "Zendesk")],
     "guides/marsello-cost-by-plan/index.html": [("marsello", "Marsello")],
     "guides/opinew-cost-by-credits/index.html": [("opinew", "Opinew")],
@@ -2802,6 +2803,40 @@ page("guides/marsello-cost-by-plan/index.html",
      "Marsello publishes the same plans in USD excluding tax and NZD including GST, priced per site with no contract. Both currencies side by side, plus what the fair-use base does not cover.",
      ms_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-04")
 
+# --- Rivo: three official sources, three answers (read 2026-12-04) ---
+rivo_body = f"""<h1>Rivo pricing: three official sources, three different answers</h1>
+<p class="lede">Rivo publishes prices on its Shopify App Store listing, on its own pricing page, and in a support reply we received. On the one question that matters at volume &mdash; what a store at 5,000 orders pays &mdash; the three do not agree. This page puts all three side by side instead of picking one.</p>
+<div class="verified">Checked 2026-12-04: the <a href="https://apps.shopify.com/rivo-loyalty" rel="nofollow noopener" target="_blank">App Store listing</a>, <a href="https://rivo.io/pricing" rel="nofollow noopener" target="_blank">rivo.io/pricing</a>, and a reply from help@rivo.io dated the same day. The listing shows SGD headlines; its own Scale description is written in dollars, which we reproduce and mark.</div>
+<table><thead><tr><th>Plan</th><th>Listing (as shown, SGD)</th><th>SGD headline, approx. USD</th><th>Order allowance</th></tr></thead><tbody>
+<tr><td><strong>Free</strong></td><td>SGD 0</td><td>$0</td><td>Up to 200 monthly orders</td></tr>
+<tr><td><strong>Essential</strong></td><td>SGD 19.42/mo</td><td>about $15</td><td>Up to 500 monthly orders</td></tr>
+<tr><td><strong>Scale</strong></td><td>SGD 63.44/mo</td><td>about $49</td><td>Listing: 400 orders included, then $20 per 100, capped at $499/mo regardless of volume</td></tr>
+<tr><td><strong>Plus</strong></td><td>SGD 646.07/mo</td><td>about $499</td><td>Up to 2,500 orders/month; above that, custom quote</td></tr>
+</tbody></table>
+<p class="muted">The third column converts the SGD headline at the rate the listing itself cites (1 SGD = 0.7729 USD); it is not a quote. The dollar amounts in the Scale row ($49, $20, $499) are the listing&rsquo;s own wording, not our conversion.</p>
+<h2>The conflict, stated plainly</h2>
+<ul>
+<li><strong>App Store listing:</strong> Scale is "capped at $499/mo regardless of volume". Read literally, a 5,000-order store stays on Scale at $499.</li>
+<li><strong>Pricing page comparison table:</strong> Scale covers 200&ndash;2,500 orders, which puts 5,000 orders above it.</li>
+<li><strong>Support reply:</strong> asked directly what a 5,000-order store pays on Scale, Rivo answered that it recommends <em>Plus</em> for stores at 5,000 orders, citing additional features &mdash; not confirming the cap.</li>
+</ul>
+<p>All three are Rivo&rsquo;s own material. They conflict, and nothing we reviewed resolves which terms apply at 5,000 orders. What we will not do is choose one and present it as the price.</p>
+<h2>What we would ask before signing</h2>
+<ol>
+<li>At 3,000 and 5,000 monthly orders, which plan is billed, and at what monthly amount?</li>
+<li>If Scale is capped at $499 regardless of volume, does that cap still apply when the pricing page says Scale ends at 2,500 orders?</li>
+<li>At 5,000 orders, can Scale still be bought? If not, what is the monthly charge on Plus or on a custom quote &mdash; the support reply recommended Plus without giving a price.</li>
+</ol>
+<p>Ask Rivo to confirm in writing which plan applies at each volume and the resulting monthly charge, including whether the Scale cap applies. Until that answer, treat anything above 2,500 orders as unconfirmed.</p>
+<h2>What is not in dispute</h2>
+<p>Essential exists: Rivo confirmed in writing it is $15/month for up to 500 orders. Billing is month to month &mdash; the FAQ says there is no long-term contract. The 14-day trial applies.</p>
+<p>Compare the other loyalty apps we cover: <a href="../compare/smile-vs-loyaltylion/">Smile.io vs LoyaltyLion</a> and <a href="../guides/growave-cost-by-orders/">Growave cost by order volume</a>.</p>
+<p class="muted">If any of the three sources changes, the page is updated and the change logged in the <a href="../corrections/">corrections log</a>.</p>"""
+page("guides/rivo-cost-by-orders/index.html",
+     "Rivo pricing: three official sources, three answers",
+     "Rivo's App Store listing, its pricing page and a support reply disagree above 2,500 orders. All three quoted with dates, plus the three questions to ask before signing.",
+     rivo_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-04")
+
 # --- Zendesk: per-agent seats, annual discount claim checked (read 2026-12-04) ---
 _zd = [("Support Team",25,19,5),("Suite Team",69,55,10),("Suite Professional",149,115,10)]
 _zd_rows = ""
@@ -3074,7 +3109,7 @@ for _from, _to in _REDIRECTS.items():
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("guides/growave-cost-by-orders/", "0.9"), ("guides/reamaze-cost-by-seats/", "0.9"), ("guides/opinew-cost-by-credits/", "0.9"), ("guides/marsello-cost-by-plan/", "0.9"), ("guides/zendesk-cost-by-agents/", "0.9"), ("guides/seguno-cost-by-subscribers/", "0.9"), ("guides/junip-cost-by-orders/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("compare/review-app-cost/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("guides/growave-cost-by-orders/", "0.9"), ("guides/reamaze-cost-by-seats/", "0.9"), ("guides/opinew-cost-by-credits/", "0.9"), ("guides/marsello-cost-by-plan/", "0.9"), ("guides/zendesk-cost-by-agents/", "0.9"), ("guides/rivo-cost-by-orders/", "0.9"), ("guides/seguno-cost-by-subscribers/", "0.9"), ("guides/junip-cost-by-orders/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("compare/review-app-cost/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

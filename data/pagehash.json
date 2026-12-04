@@ -1,7 +1,7 @@
 {
  "": {
   "d": "2026-12-04",
-  "h": "690624b85d0ed5be"
+  "h": "f2823571f80f9a96"
  },
  "about.html": {
   "d": "2026-12-03",
@@ -9,11 +9,11 @@
  },
  "all/": {
   "d": "2026-12-04",
-  "h": "078db9d8d510cb47"
+  "h": "c1fda09ccb9667de"
  },
  "all/index.html": {
   "d": "2026-12-04",
-  "h": "3dad2b39a736e20c"
+  "h": "9b63429d5a79d00f"
  },
  "answers/": {
   "d": "2026-12-04",
@@ -25,11 +25,11 @@
  },
  "api/": {
   "d": "2026-12-04",
-  "h": "3f39d158f4410bd0"
+  "h": "32bc8f6f4e684010"
  },
  "api/index.html": {
   "d": "2026-12-04",
-  "h": "e5c4694907594789"
+  "h": "e18f9f58338a325e"
  },
  "apps/fera.ai/": {
   "d": "2026-12-04",
@@ -183,6 +183,14 @@
   "d": "2026-12-04",
   "h": "f264aac397e1cb08"
  },
+ "apps/rivo/": {
+  "d": "2026-12-04",
+  "h": "ae4f7df55a4ef737"
+ },
+ "apps/rivo/index.html": {
+  "d": "2026-12-04",
+  "h": "53fea512624a9a12"
+ },
  "apps/seal/": {
   "d": "2026-12-04",
   "h": "51610953dc3a7b71"
@@ -293,11 +301,11 @@
  },
  "changes/": {
   "d": "2026-12-04",
-  "h": "2ba317b4b1e0971c"
+  "h": "01fb3161db939664"
  },
  "changes/index.html": {
   "d": "2026-12-04",
-  "h": "4ef27535631db9b4"
+  "h": "19e5fbecf5a9b92b"
  },
  "compare/gorgias-vs-help-scout/": {
   "d": "2026-12-04",
@@ -357,11 +365,11 @@
  },
  "data/": {
   "d": "2026-12-04",
-  "h": "56b8c44a6cfe962a"
+  "h": "e88581dc75106b07"
  },
  "data/index.html": {
   "d": "2026-12-04",
-  "h": "6f8c3fa3a6d419f6"
+  "h": "26f8cf0103c24f52"
  },
  "embed/": {
   "d": "2026-12-04",
@@ -453,19 +461,19 @@
  },
  "guides/hidden-app-fees/": {
   "d": "2026-12-04",
-  "h": "d67609445196ba1d"
+  "h": "da2ba6a31698503f"
  },
  "guides/hidden-app-fees/index.html": {
   "d": "2026-12-04",
-  "h": "9479d4c3199485b1"
+  "h": "29a0220b96e9fd81"
  },
  "guides/how-shopify-apps-bill/": {
   "d": "2026-12-04",
-  "h": "0b83c4f1b5f0be70"
+  "h": "4f502ba24b575e01"
  },
  "guides/how-shopify-apps-bill/index.html": {
   "d": "2026-12-04",
-  "h": "9e3888d972a5bd71"
+  "h": "e2bc2a68663dc8d6"
  },
  "guides/judge-me-worth-15-dollars/": {
   "d": "2026-12-04",
@@ -587,6 +595,14 @@
   "d": "2026-12-04",
   "h": "7130ff46832810ad"
  },
+ "guides/rivo-cost-by-orders/": {
+  "d": "2026-12-04",
+  "h": "a1655912faee6850"
+ },
+ "guides/rivo-cost-by-orders/index.html": {
+  "d": "2026-12-04",
+  "h": "6942cdb2240cac00"
+ },
  "guides/searchanise-cost-by-products/": {
   "d": "2026-12-04",
   "h": "7f64aea845e6d33e"
@@ -701,7 +717,7 @@
  },
  "index.html": {
   "d": "2026-12-04",
-  "h": "193d2da765018fae"
+  "h": "f483fa9d46e65ad8"
  },
  "methodology.html": {
   "d": "2026-12-03",
@@ -717,19 +733,19 @@
  },
  "pricing-index/": {
   "d": "2026-12-04",
-  "h": "db2533cd4105ba39"
+  "h": "066febd3b83621fd"
  },
  "pricing-index/index.html": {
   "d": "2026-12-04",
-  "h": "b72ebee3b7db7ada"
+  "h": "92f776cac6e75f61"
  },
  "stats/": {
   "d": "2026-12-04",
-  "h": "e760a5702f876dbe"
+  "h": "74bb9a1670e8ff07"
  },
  "stats/index.html": {
   "d": "2026-12-04",
-  "h": "5980a46bcc2a04ba"
+  "h": "1780af2ecc988775"
  },
  "watch/": {
   "d": "2026-12-04",
