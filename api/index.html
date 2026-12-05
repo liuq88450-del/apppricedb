@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="cache-control" content="no-cache, must-revalidate">
 <title>Free JSON API: Shopify app prices, billing rules and answers</title>
-<meta name="description" content="Static JSON with CORS and no key: 21 apps with plans and checked dates, 54 billing rules, 109 dated answers and a price-change log. CC BY 4.0.">
+<meta name="description" content="Static JSON with CORS and no key: 32 apps with plans and checked dates, 62 billing rules, 114 dated answers and a price-change log. CC BY 4.0.">
 <link rel="canonical" href="https://apppricedb.com/api/">
 <link rel="alternate" type="application/rss+xml" title="AppPriceDB" href="https://apppricedb.com/feed.xml">
 <link rel="stylesheet" href="../assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Free JSON API: Shopify app prices, billing rules and answers", "description": "Static JSON with CORS and no key: 21 apps with plans and checked dates, 54 billing rules, 109 dated answers and a price-change log. CC BY 4.0.", "dateModified": "2026-12-05", "datePublished": "2026-12-05", "author": {"@type": "Organization", "name": "AppPriceDB", "url": "https://apppricedb.com/"}, "publisher": {"@type": "Organization", "name": "AppPriceDB", "url": "https://apppricedb.com/"}, "mainEntityOfPage": "https://apppricedb.com/api/", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Free JSON API: Shopify app prices, billing rules and answers", "description": "Static JSON with CORS and no key: 32 apps with plans and checked dates, 62 billing rules, 114 dated answers and a price-change log. CC BY 4.0.", "dateModified": "2026-12-05", "datePublished": "2026-12-05", "author": {"@type": "Organization", "name": "AppPriceDB", "url": "https://apppricedb.com/"}, "publisher": {"@type": "Organization", "name": "AppPriceDB", "url": "https://apppricedb.com/"}, "mainEntityOfPage": "https://apppricedb.com/api/", "isAccessibleForFree": true}</script>
 </head>
 <body>
 <header>
@@ -26,10 +26,10 @@
 <div class="verified">Data version <strong>2026-12-02+8fa66795</strong> &mdash; the letter and the short hash change whenever a price or rule changes, so a copied table can be traced to the version it came from. Licence: CC BY 4.0. Credit AppPriceDB and link to <a href="https://apppricedb.com/">https://apppricedb.com/</a>. Every app file carries its own checked date. Prices are list prices on monthly billing unless a vendor page says otherwise.</div>
 <h2>Endpoints</h2>
 <div class="table-scroll" role="region" aria-label="Price table" tabindex="0"><table><thead><tr><th>File</th><th>What it holds</th><th>Records</th></tr></thead><tbody>
-<tr><td><a href="../data/apps.json">/data/apps.json</a></td><td>One object per app: category, billing unit, plans with prices and what each includes, notes on the charges the plan fee hides, the vendor's pricing URL and the date we checked it</td><td>21 apps</td></tr>
-<tr><td><a href="../data/rules.json">/data/rules.json</a></td><td>The billing rules behind the bills: volume bands, metered add-ons, overage rates, annual discounts, minimum spends, trial patterns</td><td>54 rules, 17 apps</td></tr>
-<tr><td><a href="../data/answers.json">/data/answers.json</a></td><td>Answers to the questions merchants ask, each naming the meter, the figure and the checked date</td><td>109 answers</td></tr>
-<tr><td><a href="../data/price-changes.json">/data/price-changes.json</a></td><td>Dated log of what changed at each vendor, including the changes that were our own corrections</td><td>8 entries</td></tr>
+<tr><td><a href="../data/apps.json">/data/apps.json</a></td><td>One object per app: category, billing unit, plans with prices and what each includes, notes on the charges the plan fee hides, the vendor's pricing URL and the date we checked it</td><td>32 apps</td></tr>
+<tr><td><a href="../data/rules.json">/data/rules.json</a></td><td>The billing rules behind the bills: volume bands, metered add-ons, overage rates, annual discounts, minimum spends, trial patterns</td><td>62 rules, 22 apps</td></tr>
+<tr><td><a href="../data/answers.json">/data/answers.json</a></td><td>Answers to the questions merchants ask, each naming the meter, the figure and the checked date</td><td>114 answers</td></tr>
+<tr><td><a href="../data/price-changes.json">/data/price-changes.json</a></td><td>Dated log of what changed at each vendor, including the changes that were our own corrections</td><td>9 entries</td></tr>
 <tr><td><a href="../data/prices.json">/data/prices.json</a></td><td>Flat list of plan prices for spreadsheet use</td><td>all plans</td></tr>
 </tbody></table></div>
 <h2>Example</h2>

@@ -2511,7 +2511,7 @@ _N_DAYS = (_dtlm.date.fromisoformat(_CH_LAST) - _dtlm.date.fromisoformat(_CH_FIR
 _FIRST_RECORD = "2026-11-06"  # the date the first snapshot was taken; the change log itself starts later
 
 # --- statistics page (data set summary, built from our own records) ---
-stats_body = f"""<h1>Shopify app pricing statistics: what 21 verified pricing pages show</h1>
+stats_body = f"""<h1>Shopify app pricing statistics: what {_N_APPS} verified pricing pages show</h1>
 <p class="lede">Every figure here is computed from our own record of vendor pricing pages, each read from the vendor's site with the date stored on the app page. Nothing is estimated and nothing is a survey: it is arithmetic on published prices.</p>
 <div class="verified">Data set: {_N_APPS} apps, {_N_RULES} billing rules, {_N_CH} recorded price changes, maintained since {_FIRST_RECORD}, with the change log starting {_CH_FIRST}. Cite as: AppPriceDB, "Shopify app pricing statistics", apppricedb.com/stats/, checked 2026-12-02. Data version <strong>{DV}</strong>.</div>
 <h2>1. What each app's price is metered on</h2>
@@ -2540,22 +2540,28 @@ stats_body = f"""<h1>Shopify app pricing statistics: what 21 verified pricing pa
 <li>Where a vendor stops publishing a price, our tables say quote rather than extrapolate.</li>
 </ul>
 <h2>Cite this</h2>
-<p>AppPriceDB (2026). <em>Shopify app pricing statistics</em>. Retrieved from <a href="https://apppricedb.com/stats/">https://apppricedb.com/stats/</a>. Data checked 21 apps on 2026-12-02; free to reuse with a link back.</p>"""
+<p>AppPriceDB (2026). <em>Shopify app pricing statistics</em>. Retrieved from <a href="https://apppricedb.com/stats/">https://apppricedb.com/stats/</a>. Data checked {_N_APPS} apps on 2026-12-05; free to reuse with a link back.</p>"""
 page("stats/index.html",
      f"Shopify app pricing statistics: {_N_APPS} verified pricing pages",
      f"What {_N_APPS} Shopify apps charge, measured from their own pricing pages: which meter drives each price, how far a price spans between tiers, how often prices change, and what the plan fee hides.",
      stats_body, "../", read_date="2026-12-02")
 
 # --- data API docs ---
+import json as _json_api
+_rules_api = _json_api.load(open(root / "data/rules.json", encoding="utf-8"))["rules"]
+_NR = len(_rules_api)
+_NRA = len({r["app"] for r in _rules_api})
+_NA = _json_api.load(open(root / "data/answers.json", encoding="utf-8"))["count"]
+_NC = len(_json_api.load(open(root / "data/price-changes.json", encoding="utf-8"))["changes"])
 api_body = f"""<h1>Free JSON API: Shopify app prices, rules and answers</h1>
 <p class="lede">Static JSON files, CORS enabled, no key, no sign-up. Read them straight from browser JavaScript or a script. They change only when we re-check a vendor, so cache what you fetch.</p>
 <div class="verified">Data version <strong>{DV}</strong> &mdash; the letter and the short hash change whenever a price or rule changes, so a copied table can be traced to the version it came from. Licence: CC BY 4.0. Credit AppPriceDB and link to <a href="https://apppricedb.com/">https://apppricedb.com/</a>. Every app file carries its own checked date. Prices are list prices on monthly billing unless a vendor page says otherwise.</div>
 <h2>Endpoints</h2>
 <table><thead><tr><th>File</th><th>What it holds</th><th>Records</th></tr></thead><tbody>
-<tr><td><a href="../data/apps.json">/data/apps.json</a></td><td>One object per app: category, billing unit, plans with prices and what each includes, notes on the charges the plan fee hides, the vendor's pricing URL and the date we checked it</td><td>21 apps</td></tr>
-<tr><td><a href="../data/rules.json">/data/rules.json</a></td><td>The billing rules behind the bills: volume bands, metered add-ons, overage rates, annual discounts, minimum spends, trial patterns</td><td>54 rules, 17 apps</td></tr>
-<tr><td><a href="../data/answers.json">/data/answers.json</a></td><td>Answers to the questions merchants ask, each naming the meter, the figure and the checked date</td><td>109 answers</td></tr>
-<tr><td><a href="../data/price-changes.json">/data/price-changes.json</a></td><td>Dated log of what changed at each vendor, including the changes that were our own corrections</td><td>8 entries</td></tr>
+<tr><td><a href="../data/apps.json">/data/apps.json</a></td><td>One object per app: category, billing unit, plans with prices and what each includes, notes on the charges the plan fee hides, the vendor's pricing URL and the date we checked it</td><td>{_N_APPS} apps</td></tr>
+<tr><td><a href="../data/rules.json">/data/rules.json</a></td><td>The billing rules behind the bills: volume bands, metered add-ons, overage rates, annual discounts, minimum spends, trial patterns</td><td>{_NR} rules, {_NRA} apps</td></tr>
+<tr><td><a href="../data/answers.json">/data/answers.json</a></td><td>Answers to the questions merchants ask, each naming the meter, the figure and the checked date</td><td>{_NA} answers</td></tr>
+<tr><td><a href="../data/price-changes.json">/data/price-changes.json</a></td><td>Dated log of what changed at each vendor, including the changes that were our own corrections</td><td>{_NC} entries</td></tr>
 <tr><td><a href="../data/prices.json">/data/prices.json</a></td><td>Flat list of plan prices for spreadsheet use</td><td>all plans</td></tr>
 </tbody></table>
 <h2>Example</h2>
@@ -2581,7 +2587,7 @@ console.log(data.apps.gorgias.checked, data.apps.gorgias.plans.length);</code></
 <p>If you build something with it, tell us and we will list it here. If a figure is wrong, the <a href="../corrections/">corrections log</a> records every fix, including our own errors.</p>"""
 page("api/index.html",
      "Free JSON API: Shopify app prices, billing rules and answers",
-     "Static JSON with CORS and no key: 21 apps with plans and checked dates, 54 billing rules, 109 dated answers and a price-change log. CC BY 4.0.",
+     f"Static JSON with CORS and no key: {_N_APPS} apps with plans and checked dates, {_NR} billing rules, {_NA} dated answers and a price-change log. CC BY 4.0.",
      api_body, "../", read_date="2026-12-02")
 
 # --- embed widget docs ---
