@@ -1311,6 +1311,7 @@ body = f"""<h1>What Shopify apps actually cost</h1>
 <li><a href="compare/skio-vs-recharge/">Skio vs Recharge</a> — what each charges at 1,000 to 5,000 orders a month</li>
 <li><a href="changelog.html">Changelog</a> — every price re-check and every page added, dated</li>
 <li><a href="about.html">About this site</a> — who checks the figures, and what we refuse to publish</li>
+<li><a href="gaps/">What we will not price, and why</a> — eight vendor prices we could have guessed at and did not, each with its check date</li>
 <li><a href="methodology.html">How we check a price</a> — the method behind every dated figure</li>
 <li><a href="answers/">20 questions, answered with numbers</a> — the questions merchants ask, each with its check date</li>
 <li><a href="overcharged/">Was I overcharged for an app?</a> — the five-minute check, and where the money usually is</li>
@@ -3161,6 +3162,28 @@ import datetime as _dtfeed
 _feed_items = []
 for _slug, _a in apps.items():
     _feed_items.append((_a.get("checked", checked), f"https://apppricedb.com/apps/{_slug}/", f"{_a['name']} pricing: plans, limits and overage", f"{_a['category']}, billed by {_a['billing_unit']}."))
+# --- gaps page: what we refuse to price ---
+gaps_body = """<h1>What we will not price, and why</h1>
+<p class="lede">A price table is easy to fill in. The useful part is knowing which cells are empty and why. Every line below is a price we could have guessed at and chose not to, with the date we looked and what we tell readers instead.</p>
+<table><thead><tr><th>App</th><th>What is missing</th><th>What we do instead</th><th>Read</th></tr></thead><tbody>
+<tr><td><strong>Rivo</strong></td><td>What a store above 2,500 orders a month actually pays. The App Store listing says Scale is capped at $499 regardless of volume; the pricing page's comparison table puts Scale at 200&ndash;2,500 orders; support replied that a 5,000-order store should use Plus, without giving a Plus price.</td><td>All three sources printed side by side on the page, and no number stated above 2,500 orders. Checked 2026-12-04.</td><td><a href="../guides/rivo-cost-by-orders/">Rivo cost by orders</a></td></tr>
+<tr><td><strong>LoyaltyLion</strong></td><td>Any rate card for Advanced and Plus: both are "talk to sales", so the jump above the published Classic ladder depends on your volume and the negotiation.</td><td>Only the published Classic ladder is priced; nothing above it is estimated. Checked 2026-11-29.</td><td><a href="../apps/loyaltylion/">LoyaltyLion pricing</a></td></tr>
+<tr><td><strong>Okendo</strong></td><td>The price of a one-off order-credit top-up, and whether a Platform figure labelled monthly is really a 12-month commitment divided by twelve.</td><td>Platform plans are marked as annual-term, and the top-up price is left blank rather than filled with a guess.</td><td><a href="../apps/okendo/">Okendo pricing</a></td></tr>
+<tr><td><strong>Opinew</strong></td><td>The price per extra credit, and the annual per-month figure, which was not in the page text we loaded.</td><td>Neither is quoted. The plan fees and credit allowances are, because those are published. Checked 2026-12-04.</td><td><a href="../apps/opinew/">Opinew pricing</a></td></tr>
+<tr><td><strong>Klaviyo</strong></td><td>Any per-message SMS rate, and agreement on whether SMS sits inside the paid plans: the email page lists mobile messages inside the plan, the comparison table marks SMS as an add-on.</td><td>SMS is left out of every total on the page, and the disagreement is written down instead of being resolved by us.</td><td><a href="../apps/klaviyo/">Klaviyo pricing</a></td></tr>
+<tr><td><strong>Gorgias</strong></td><td>Unit prices for voice and SMS; and whether an automated AI interaction also consumes a ticket, which decides whether the two meters double-count.</td><td>No voice/SMS total is given, AI interactions are not added to ticket totals, and the one figure we ourselves misread (the four-column AI rate table) is in the corrections log with its date.</td><td><a href="../apps/gorgias/">Gorgias pricing</a></td></tr>
+<tr><td><strong>Zendesk</strong></td><td>Enterprise pricing: quote-only on the vendor page.</td><td>Enterprise is listed as a quote and not priced. The three published plans are priced, with the actual annual discounts recomputed because the page's "20% off" label does not match its own pairs.</td><td><a href="../apps/zendesk/">Zendesk pricing</a></td></tr>
+<tr><td><strong>Searchanise</strong></td><td>Any external proof that a click is recorded: attribution is 24 hours, single session, cookies only, and the vendor page carries no tracking script we can verify from outside.</td><td>The attribution rule is published as the vendor states it, and we do not quote a conversion rate or claim clicks are being counted. Checked 2026-11-29.</td><td><a href="../apps/searchanise/">Searchanise pricing</a></td></tr>
+</tbody></table>
+<h2>Why this page exists</h2>
+<p>Filling every cell with a number makes a site look complete and makes it wrong. Each empty cell above is a question we would ask the vendor before signing, and several are questions we have already asked in writing and not had answered.</p>
+<p>If a vendor answers one of these, the number goes on the app page, the check date changes, and the change is logged in the <a href="../changes/">price archive</a>. If the answer contradicts a figure we already published, it goes in the <a href="../corrections/">corrections log</a> first.</p>
+<p class="muted">Method for every figure on this site: <a href="../methodology.html">how we check a price</a>.</p>"""
+page("gaps/index.html",
+     "What we will not price, and why",
+     "Eight Shopify app prices we could have guessed at and did not: what is missing at each vendor, with the date we looked and what we tell readers instead.",
+     gaps_body, "../", read_date="2026-12-04")
+
 _guide_meta = [
     ("guides/klaviyo-cost-at-volume/", "Klaviyo cost at 10,000 to 150,000 contacts", "Every band of Klaviyo's 49-step ladder, and where the per-contact price jumps."),
     ("guides/tidio-cost-at-volume/", "Tidio cost at every conversation quota", "AI and human quotas priced side by side, including the 2.6-3.5x gap."),
