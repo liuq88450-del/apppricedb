@@ -139,11 +139,12 @@
     }
    ],
    "notes": [
+    "Re-read 2026-12-05: Free $0 and Awesome $15 flat, unchanged.",
     "Judge.me prices by plan, not by order volume: a store doing 50 orders a month and one doing 5,000 pay the same $15 on the Awesome plan.",
     "The free plan is not a trial; the vendor describes it as a permanent tier with unlimited review requests, so the paid tier is bought for automation and integrations rather than for volume.",
     "Re-read 2026-12-03: Free $0 and Awesome $15/mo unchanged."
    ],
-   "checked": "2026-12-03",
+   "checked": "2026-12-05",
    "model": "flat",
    "rule_source": "https://judge.me/pricing",
    "rule_source_status": "pricing_page_only"
@@ -501,6 +502,7 @@
     }
    ],
    "notes": [
+    "Re-read attempted 2026-12-05: the pricing page now shows different headline figures and a new add-on list; the quota ladder needs a browser re-read before we change any number. The figures here are from 2026-11-27 and are flagged for re-check.",
     "AI-handled conversations and human conversations come out of the same monthly allowance, so switching more traffic to the bot does not buy you extra capacity.",
     "The quoted numbers are the smallest conversation band. The page asks you to pick a volume, so the real price moves as your support load grows.",
     "Plus AI carries usage charges on top of the $300 platform fee, which makes it the hardest plan to budget from the page alone.",
