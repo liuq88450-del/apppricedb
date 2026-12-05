@@ -2811,6 +2811,46 @@ page("guides/marsello-cost-by-plan/index.html",
      "Marsello publishes the same plans in USD excluding tax and NZD including GST, priced per site with no contract. Both currencies side by side, plus what the fair-use base does not cover.",
      ms_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-04")
 
+# --- Where a Shopify app bill goes: one app dominates (computed 2026-12-05) ---
+_sc = [("Klaviyo",150),("Tidio (human only)",109),("Gorgias",100),("Recharge",1249),("Judge.me",15)]
+_tot = sum(v for _,v in _sc)
+_sc_rows = "".join(f"<tr><td>{n}</td><td>${v:,}</td><td>{v/_tot*100:.1f}%</td></tr>" for n,v in sorted(_sc,key=lambda x:-x[1]))
+# Recharge sensitivity: share of orders processed through Recharge
+_sens=""
+for share,label in [(1.0,"100%"),(0.5,"50%"),(0.2,"20%")]:
+    rev=60000*share; txn=1000*share
+    rc=149+0.015*rev+0.20*txn
+    tot=_tot-1249+rc
+    _sens+=f"<tr><td>{label}</td><td>${rc:,.0f}</td><td>${tot:,.0f}</td><td>{rc/tot*100:.0f}%</td></tr>"
+bill_body = f"""<h1>Where a Shopify app bill goes: one app is 77% of this modelled stack</h1>
+<p class="lede">Take a store doing 1,000 orders a month at a $60 average order, with 10,000 email contacts, 400 support tickets and three agents. Price five common apps on published rates and the bill is $1,623 a month &mdash; and one app is $1,249 of it.</p>
+<div class="verified">Computed in our <a href="../calculator/">calculator</a> on 2026-12-05 from vendor pricing pages checked 2026-11-27 to 2026-12-03: Klaviyo Email, Tidio human quota, Gorgias helpdesk, Recharge Starter, Judge.me Awesome. Monthly billing, no add-ons, AI interactions excluded. This is a modelled example with chosen inputs, not an average of real stores.</div>
+<table><thead><tr><th>App</th><th>Monthly</th><th>Share of stack</th></tr></thead><tbody>
+{_sc_rows}
+<tr><td><strong>Total</strong></td><td><strong>${_tot:,}</strong></td><td>100%</td></tr>
+</tbody></table>
+<h2>The number everyone misses</h2>
+<p>Four of the five apps together cost $374. Recharge alone costs $1,249. That is not because Recharge is expensive for what it does &mdash; it is because Recharge is the only percentage-based app among these five, under the plans modelled: $149 plus 1.50% of $60,000 of subscription revenue, plus $0.20 on 1,000 transactions.</p>
+<p>In this model, the money is in the subscription app, not in a dozen $10 tools. The small apps are visible; a percentage app is proportional.</p>
+<h2>The assumption that moves everything</h2>
+<p>The 77% holds only if every order runs through Recharge. Most stores have a mix. Rerun the same stack with the subscription share at 50% and 20%:</p>
+<table><thead><tr><th>Share of orders through Recharge</th><th>Recharge monthly</th><th>Stack total</th><th>Recharge share</th></tr></thead><tbody>
+{_sens}
+</tbody></table>
+<p>At a 20% subscription mix the same store pays $743 and Recharge is half of it, not 77%. <strong>The percentage depends on the share, and that share is visible in the store&rsquo;s own order data or Shopify billing, not on any pricing page.</strong> Any audit that assumes 100% without checking is guessing.</p>
+<h2>What this means for a store</h2>
+<ul>
+<li><strong>Find the percentage-based apps first.</strong> Recharge&rsquo;s percentage component grows with subscription revenue, on top of its per-transaction fee, and the plan card does not tell you what that comes to.</li>
+<li><strong>Then the ones that step up a band.</strong> Klaviyo at 10,000 contacts is $150; the next step is $175. Bands are cliffs, not slopes.</li>
+<li><strong>Then the flat ones.</strong> Judge.me at $15 is 0.9% of this stack. Negotiating it is not where the money is.</li>
+</ul>
+<p>Run your own numbers in the <a href="../calculator/">calculator</a>, or read the per-app pages: <a href="../guides/recharge-cost-at-volume/">Recharge</a>, <a href="../guides/klaviyo-cost-at-volume/">Klaviyo</a>, <a href="../guides/gorgias-cost-at-volume/">Gorgias</a>.</p>
+<p class="muted">If a vendor changes a rate after the dates above, the vendor page wins and the fix goes to the <a href="../corrections/">corrections log</a>.</p>"""
+page("guides/where-shopify-app-bills-go/index.html",
+     "One app is 77% of this modelled Shopify app bill",
+     "A modelled five-app stack costs $1,623/month at 1,000 orders, and Recharge is $1,249 of it. The share falls from 77% to 50% depending on how many orders run through Recharge.",
+     bill_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-05")
+
 # --- Five support apps at the same team size and ticket load (read 2026-12-04) ---
 def _gor(t):
     return min(10+max(0,t-50)*0.4, 60+max(0,t-300)*0.4, 360+max(0,t-2000)*0.36)
@@ -3277,7 +3317,7 @@ for _from, _to in _REDIRECTS.items():
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("guides/growave-cost-by-orders/", "0.9"), ("guides/reamaze-cost-by-seats/", "0.9"), ("guides/opinew-cost-by-credits/", "0.9"), ("guides/marsello-cost-by-plan/", "0.9"), ("guides/zendesk-cost-by-agents/", "0.9"), ("guides/rivo-cost-by-orders/", "0.9"), ("guides/why-app-bills-jump/", "0.9"), ("guides/paywhirl-cost-by-revenue/", "0.9"), ("compare/recharge-vs-paywhirl/", "0.9"), ("compare/klaviyo-vs-omnisend/", "0.9"), ("compare/support-app-cost-matrix/", "0.9"), ("guides/seguno-cost-by-subscribers/", "0.9"), ("guides/junip-cost-by-orders/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("compare/review-app-cost/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("gaps/", "0.7"), ("answers/", "0.9"), ("all/", "0.7")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("guides/growave-cost-by-orders/", "0.9"), ("guides/reamaze-cost-by-seats/", "0.9"), ("guides/opinew-cost-by-credits/", "0.9"), ("guides/marsello-cost-by-plan/", "0.9"), ("guides/zendesk-cost-by-agents/", "0.9"), ("guides/rivo-cost-by-orders/", "0.9"), ("guides/why-app-bills-jump/", "0.9"), ("guides/paywhirl-cost-by-revenue/", "0.9"), ("compare/recharge-vs-paywhirl/", "0.9"), ("compare/klaviyo-vs-omnisend/", "0.9"), ("compare/support-app-cost-matrix/", "0.9"), ("guides/where-shopify-app-bills-go/", "0.9"), ("guides/seguno-cost-by-subscribers/", "0.9"), ("guides/junip-cost-by-orders/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("compare/review-app-cost/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("gaps/", "0.7"), ("answers/", "0.9"), ("all/", "0.7")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
