@@ -170,6 +170,12 @@ def page(path, title, desc, body, p="", read_date=None):
     body = body.replace("</table>", "</table></div>")
     rendered = TEMPLATE.format(title=html.escape(title), desc=html.escape(desc),
                                body=body, checked=_page_date, p=p, canon=canon, rss=BASE + "/feed.xml")
+    # 引用块：方便别人复制来源，提高被引用与被链接的概率
+    if path.startswith(("apps/", "guides/", "compare/")):
+        _cite = ('<div class="cite"><strong>Cite this page:</strong> AppPriceDB, &ldquo;'
+                 + html.escape(title) + '&rdquo;, ' + canon + ', prices checked ' + _page_date
+                 + '. <a href="' + p + 'data/">Machine-readable data</a> &middot; <a href="' + p + 'api/">JSON API</a></div>')
+        rendered = rendered.replace("</main>", _cite + "\n</main>", 1)
 
     links = GUIDE_APP_LINKS.get(path)
     if links:

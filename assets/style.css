@@ -42,3 +42,6 @@ pre{max-width:100%;overflow-x:auto;background:#f7f7f7;padding:10px 12px;border-r
   button{min-height:44px;font-size:15px;padding:10px 16px}
   p.share{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 }
+
+/* 可复制的引用块 */
+.cite{margin:34px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font-size:13px;color:var(--ink2);background:#fafafa}
