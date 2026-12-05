@@ -296,8 +296,8 @@
   "h": "4b356e3fd95ca798"
  },
  "changelog.html": {
-  "d": "2026-12-04",
-  "h": "e740c3e9d8585309"
+  "d": "2026-12-05",
+  "h": "240aeff23f976d33"
  },
  "changes/": {
   "d": "2026-12-04",
@@ -690,6 +690,14 @@
  "guides/weglot-cost-by-words/index.html": {
   "d": "2026-12-04",
   "h": "4d06108d54645f7b"
+ },
+ "guides/why-app-bills-jump/": {
+  "d": "2026-12-05",
+  "h": "57e3d3cbf1e2e1de"
+ },
+ "guides/why-app-bills-jump/index.html": {
+  "d": "2026-12-05",
+  "h": "19c33ec71f67bd0a"
  },
  "guides/why-shopify-months-dont-close/": {
   "d": "2026-12-04",
