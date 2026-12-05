@@ -1,7 +1,7 @@
 {
  "": {
   "d": "2026-12-05",
-  "h": "4c860400b572aa2e"
+  "h": "0f50f828e5cb3081"
  },
  "about.html": {
   "d": "2026-12-03",
@@ -9,11 +9,11 @@
  },
  "all/": {
   "d": "2026-12-05",
-  "h": "946a096d2c109a30"
+  "h": "6b01f9852226669a"
  },
  "all/index.html": {
   "d": "2026-12-05",
-  "h": "184bce09044075fe"
+  "h": "22c05fff1a5f5ee8"
  },
  "answers/": {
   "d": "2026-12-04",
@@ -25,19 +25,19 @@
  },
  "api/": {
   "d": "2026-12-05",
-  "h": "eac7ec93bf930d87"
+  "h": "330c5cd5789bf286"
  },
  "api/index.html": {
   "d": "2026-12-05",
-  "h": "1fdd1a19407fbf4c"
+  "h": "db721742fe8d4883"
  },
  "apps/fera.ai/": {
   "d": "2026-12-05",
-  "h": "e57fcc919d9401cf"
+  "h": "cafd0ae19a621225"
  },
  "apps/fera.ai/index.html": {
   "d": "2026-12-05",
-  "h": "f55d4a5384b92be6"
+  "h": "53b48417e680965f"
  },
  "apps/gorgias/": {
   "d": "2026-12-05",
@@ -309,11 +309,11 @@
  },
  "changes/": {
   "d": "2026-12-05",
-  "h": "a22f9cf468a7378d"
+  "h": "cb0e32ae1c49b248"
  },
  "changes/index.html": {
   "d": "2026-12-05",
-  "h": "133e60c9d7dd5e12"
+  "h": "6af22716f78bd14d"
  },
  "compare/gorgias-vs-help-scout/": {
   "d": "2026-12-05",
@@ -437,11 +437,11 @@
  },
  "guides/apps-that-rise-with-growth/": {
   "d": "2026-12-05",
-  "h": "07cc83c8af3470d8"
+  "h": "31d7ab2d433d1bf6"
  },
  "guides/apps-that-rise-with-growth/index.html": {
   "d": "2026-12-05",
-  "h": "ab9c38f1b4af4838"
+  "h": "4cbd7f8d26f28d26"
  },
  "guides/billing-reconciliation-report/": {
   "d": "2026-12-05",
@@ -765,7 +765,7 @@
  },
  "index.html": {
   "d": "2026-12-05",
-  "h": "7eeed9a0416caded"
+  "h": "98f85465f28ea41b"
  },
  "methodology.html": {
   "d": "2026-12-03",
@@ -781,19 +781,19 @@
  },
  "pricing-index/": {
   "d": "2026-12-05",
-  "h": "3a94a368cff5449f"
+  "h": "136a832de7e59a70"
  },
  "pricing-index/index.html": {
   "d": "2026-12-05",
-  "h": "64d1638d51a6cb6a"
+  "h": "f436bb106661531b"
  },
  "stats/": {
   "d": "2026-12-05",
-  "h": "5cf9e29ec53f5f3b"
+  "h": "3b62c94a0a341a39"
  },
  "stats/index.html": {
   "d": "2026-12-05",
-  "h": "9f61a7a6e074a331"
+  "h": "9d8cb94a3b69ce3e"
  },
  "watch/": {
   "d": "2026-12-04",

@@ -362,40 +362,52 @@
    "plans": [
     {
      "name": "Startup",
-     "price": "$9/mo",
-     "includes": "Up to 200 orders/mo, unlimited reviews, unlimited users, AI review moderation"
+     "price": "$9/mo ($7 billed yearly)",
+     "includes": "Up to 200 orders/mo, unlimited reviews and users"
     },
     {
      "name": "Small",
-     "price": "$29/mo",
-     "includes": "Up to 2,000 orders/mo, plus AI review replies"
+     "price": "$29/mo ($19 billed yearly)",
+     "includes": "Up to 2,000 orders/mo"
     },
     {
      "name": "Medium",
-     "price": "$99/mo",
-     "includes": "Up to 20,000 orders/mo, plus product grouping"
+     "price": "$99/mo ($69 billed yearly)",
+     "includes": "Up to 20,000 orders/mo"
     },
     {
      "name": "Semi-large",
-     "price": "$199/mo",
-     "includes": "Up to 50,000 orders/mo, all features"
+     "price": "$199/mo ($139 billed yearly)",
+     "includes": "Up to 50,000 orders/mo"
     },
     {
      "name": "Large",
-     "price": "$299/mo",
-     "includes": "Up to 100,000 orders/mo, all features"
+     "price": "$299/mo ($199 billed yearly)",
+     "includes": "Up to 100,000 orders/mo"
+    },
+    {
+     "name": "X-Large",
+     "price": "$599/mo ($449 billed yearly)",
+     "includes": "Up to 400,000 orders/mo"
+    },
+    {
+     "name": "Enterprise",
+     "price": "$999/mo ($699 billed yearly)",
+     "includes": "Up to 1,000,000 orders/mo"
     }
    ],
    "notes": [
-    "Fera's free trial is temporary: there is no permanent free plan, unlike Judge.me or Klaviyo, so the $9 Startup tier is the real floor.",
-    "Yearly billing takes 30% off, which is the largest published annual discount among the review apps we have checked.",
-    "Order-volume tiers are wide (200 to 2,000 orders is a single step), and Fera does not move a store to a higher plan automatically: Fera does not say when or how a higher band is charged."
+    "Fera has no free plan: the $9 Startup tier (200 orders) is the floor, and the trial is time-limited.",
+    "The ladder now has seven tiers; the top two (X-Large $599 up to 400,000 orders and Enterprise $999 up to 1,000,000) were added after our previous check.",
+    "Yearly billing takes roughly 22-34% off depending on tier; the page advertises up to 30%.",
+    "Order-volume tiers are wide (200 to 2,000 orders is one step), and Fera does not move a store up automatically.",
+    "Re-read from fera.ai/pricing on 2026-12-05."
    ],
-   "checked": "2026-11-21",
+   "checked": "2026-12-05",
    "model": "band",
    "rule_source": "https://help.fera.ai/en/articles/17755477-does-fera-reviews-have-limits",
    "rule_source_status": "rule_confirmed",
-   "note_rule": "Fera 帮助中心：“Fera won’t automatically move you to a higher plan.” 价格取决于订单量档位，不随订单增长自动升级。"
+   "note_rule": "Fera 定价页（2026-12-05）：Startup $9/200 单、Small $29/2,000、Medium $99/20,000、Semi-large $199/50,000、Large $299/100,000、X-Large $599/400,000、Enterprise $999/1,000,000；年付 $7/$19/$69/$139/$199/$449/$699。"
   },
   "loyaltylion": {
    "name": "LoyaltyLion",

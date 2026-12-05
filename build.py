@@ -945,7 +945,7 @@ page("guides/billing-rules/index.html", "Shopify app billing rules library: over
 grows = [("Klaviyo", "Rises with active profiles", "Email from $20 at 500 profiles; above that the calculator sets it"),
          ("Gorgias", "Rises with tickets", "$0.40/$0.36 per ticket over the included volume"),
          ("Vitals", "Band fixed at install", "Four order bands, same features; the plan does not change automatically with order volume"),
-         ("Fera", "Order-based tiers", "Five bands from 200 to 100,000 orders; Fera does not automatically move stores to a higher plan"),
+         ("Fera", "Order-based tiers", "Seven bands from 200 to 1,000,000 orders; Fera does not automatically move stores to a higher plan"),
          ("Yotpo", "Rises with orders and product lines", "Free stops at 50 orders; loyalty billed separately"),
          ("Weglot", "Rises with translated words", "Fixed plans tied to word volume"),
          ("Postscript", "Rises with messages", "Per-message rates plus $49 monthly minimum"),
