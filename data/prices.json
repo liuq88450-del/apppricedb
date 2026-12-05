@@ -1164,6 +1164,42 @@
         "Month-to-month billing; the FAQ says there is no long-term contract.",
         "Checked 2026-12-04: apps.shopify.com/rivo-loyalty, rivo.io/pricing, and a support reply from help@rivo.io."
       ]
+    },
+    {
+      "name": "PayWhirl",
+      "slug": "paywhirl",
+      "category": "Subscriptions and recurring billing",
+      "billing_unit": "monthly plan fee plus a percentage of transaction value",
+      "checked": "2026-12-04",
+      "source": "https://paywhirl.com/pricing",
+      "plans": [
+        {
+          "name": "Free",
+          "price": "$0/mo + 3.0%",
+          "includes": "Shopify price list; standard gateway fees still apply"
+        },
+        {
+          "name": "Pro",
+          "price": "$9/mo + 2.0%",
+          "includes": "Shopify price list"
+        },
+        {
+          "name": "Traction",
+          "price": "$29/mo + 1.5%",
+          "includes": "Shopify price list"
+        },
+        {
+          "name": "Scale",
+          "price": "$149/mo + 0.75%",
+          "includes": "Shopify price list"
+        }
+      ],
+      "notes": [
+        "PayWhirl publishes two different price lists on the same page: one for 'Any Website' (Starter $0/3%, Business Pro $49/2%, Business Plus $149/1%, Business Ultimate $249/0.5%) and a lower one for Shopify (Free $0/3%, Pro $9/2%, Traction $29/1.5%, Scale $149/0.75%). The Shopify list is the one that applies to a Shopify store.",
+        "Percentages apply to transaction value, and the page states standard payment-processor/gateway fees still apply on top.",
+        "The page also advertises '0% on first $5,000'; the terms behind that promotion are not spelled out on the pricing page, so we do not price it.",
+        "Checked 2026-12-04 on paywhirl.com/pricing."
+      ]
     }
   ]
 }

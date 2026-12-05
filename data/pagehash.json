@@ -1,19 +1,19 @@
 {
  "": {
   "d": "2026-12-05",
-  "h": "68a3a092b3d7bbf9"
+  "h": "4c860400b572aa2e"
  },
  "about.html": {
   "d": "2026-12-03",
   "h": "d6ae0e13b0905e06"
  },
  "all/": {
-  "d": "2026-12-04",
-  "h": "c1fda09ccb9667de"
+  "d": "2026-12-05",
+  "h": "946a096d2c109a30"
  },
  "all/index.html": {
-  "d": "2026-12-04",
-  "h": "9b63429d5a79d00f"
+  "d": "2026-12-05",
+  "h": "184bce09044075fe"
  },
  "answers/": {
   "d": "2026-12-04",
@@ -24,12 +24,12 @@
   "h": "a5ddeeb8c8cfa0fe"
  },
  "api/": {
-  "d": "2026-12-04",
-  "h": "32bc8f6f4e684010"
+  "d": "2026-12-05",
+  "h": "eac7ec93bf930d87"
  },
  "api/index.html": {
-  "d": "2026-12-04",
-  "h": "e18f9f58338a325e"
+  "d": "2026-12-05",
+  "h": "1fdd1a19407fbf4c"
  },
  "apps/fera.ai/": {
   "d": "2026-12-04",
@@ -142,6 +142,14 @@
  "apps/opinew/index.html": {
   "d": "2026-12-04",
   "h": "17d257481076fcdf"
+ },
+ "apps/paywhirl/": {
+  "d": "2026-12-05",
+  "h": "353551d97ec12e1b"
+ },
+ "apps/paywhirl/index.html": {
+  "d": "2026-12-05",
+  "h": "330828d69871e4e4"
  },
  "apps/postscript/": {
   "d": "2026-12-04",
@@ -300,12 +308,12 @@
   "h": "240aeff23f976d33"
  },
  "changes/": {
-  "d": "2026-12-04",
-  "h": "01fb3161db939664"
+  "d": "2026-12-05",
+  "h": "a22f9cf468a7378d"
  },
  "changes/index.html": {
-  "d": "2026-12-04",
-  "h": "19e5fbecf5a9b92b"
+  "d": "2026-12-05",
+  "h": "133e60c9d7dd5e12"
  },
  "compare/gorgias-vs-help-scout/": {
   "d": "2026-12-04",
@@ -364,12 +372,12 @@
   "h": "76d5122b9b00e32a"
  },
  "data/": {
-  "d": "2026-12-04",
-  "h": "e88581dc75106b07"
+  "d": "2026-12-05",
+  "h": "5d1a95a5752370a5"
  },
  "data/index.html": {
-  "d": "2026-12-04",
-  "h": "26f8cf0103c24f52"
+  "d": "2026-12-05",
+  "h": "3250b9ea8e1e99f7"
  },
  "embed/": {
   "d": "2026-12-04",
@@ -378,6 +386,10 @@
  "embed/index.html": {
   "d": "2026-12-04",
   "h": "2a3b751e658d260c"
+ },
+ "gaps/": {
+  "d": "2026-12-05",
+  "h": "1c561873e86fc6cf"
  },
  "gaps/index.html": {
   "d": "2026-12-05",
@@ -464,20 +476,20 @@
   "h": "9a8e4043405a6dae"
  },
  "guides/hidden-app-fees/": {
-  "d": "2026-12-04",
-  "h": "da2ba6a31698503f"
+  "d": "2026-12-05",
+  "h": "7d214c1f23374c0e"
  },
  "guides/hidden-app-fees/index.html": {
-  "d": "2026-12-04",
-  "h": "29a0220b96e9fd81"
+  "d": "2026-12-05",
+  "h": "17e8a9c101cf41f2"
  },
  "guides/how-shopify-apps-bill/": {
-  "d": "2026-12-04",
-  "h": "4f502ba24b575e01"
+  "d": "2026-12-05",
+  "h": "caf6438d6ea909e3"
  },
  "guides/how-shopify-apps-bill/index.html": {
-  "d": "2026-12-04",
-  "h": "e2bc2a68663dc8d6"
+  "d": "2026-12-05",
+  "h": "056fffe89ac84223"
  },
  "guides/judge-me-worth-15-dollars/": {
   "d": "2026-12-04",
@@ -550,6 +562,14 @@
  "guides/opinew-cost-by-credits/index.html": {
   "d": "2026-12-04",
   "h": "b55af187a5609379"
+ },
+ "guides/paywhirl-cost-by-revenue/": {
+  "d": "2026-12-05",
+  "h": "f2bf03221e8338c3"
+ },
+ "guides/paywhirl-cost-by-revenue/index.html": {
+  "d": "2026-12-05",
+  "h": "cca7522293c5e719"
  },
  "guides/postscript-cost-at-volume/": {
   "d": "2026-12-04",
@@ -729,7 +749,7 @@
  },
  "index.html": {
   "d": "2026-12-05",
-  "h": "6c7c7a7fec1f5d74"
+  "h": "7eeed9a0416caded"
  },
  "methodology.html": {
   "d": "2026-12-03",
@@ -744,20 +764,20 @@
   "h": "4b3cb3fdbe3880b1"
  },
  "pricing-index/": {
-  "d": "2026-12-04",
-  "h": "066febd3b83621fd"
+  "d": "2026-12-05",
+  "h": "3a94a368cff5449f"
  },
  "pricing-index/index.html": {
-  "d": "2026-12-04",
-  "h": "92f776cac6e75f61"
+  "d": "2026-12-05",
+  "h": "64d1638d51a6cb6a"
  },
  "stats/": {
-  "d": "2026-12-04",
-  "h": "74bb9a1670e8ff07"
+  "d": "2026-12-05",
+  "h": "5cf9e29ec53f5f3b"
  },
  "stats/index.html": {
-  "d": "2026-12-04",
-  "h": "1780af2ecc988775"
+  "d": "2026-12-05",
+  "h": "9f61a7a6e074a331"
  },
  "watch/": {
   "d": "2026-12-04",

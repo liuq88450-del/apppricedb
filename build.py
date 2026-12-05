@@ -100,6 +100,7 @@ GUIDE_APP_LINKS = {
     "guides/judge-me-worth-15-dollars/index.html": [("judge.me", "Judge.me")],
     "guides/smile-cost-at-volume/index.html": [("smile.io", "Smile.io")],
     "guides/growave-cost-by-orders/index.html": [("growave", "Growave")],
+    "guides/paywhirl-cost-by-revenue/index.html": [("paywhirl", "PayWhirl")],
     "guides/rivo-cost-by-orders/index.html": [("rivo", "Rivo")],
     "guides/zendesk-cost-by-agents/index.html": [("zendesk", "Zendesk")],
     "guides/marsello-cost-by-plan/index.html": [("marsello", "Marsello")],
@@ -2804,6 +2805,33 @@ page("guides/marsello-cost-by-plan/index.html",
      "Marsello publishes the same plans in USD excluding tax and NZD including GST, priced per site with no contract. Both currencies side by side, plus what the fair-use base does not cover.",
      ms_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-04")
 
+# --- PayWhirl: two price lists, percentage of transactions (read 2026-12-04) ---
+pw_body = r"""<h1>PayWhirl cost: two price lists on one page, and the one Shopify stores actually pay</h1>
+<p class="lede">PayWhirl publishes a Shopify price list and a separate "Any Website" list on the same page. The Shopify list is the one that applies if you install from the Shopify App Store. The plan fees differ between the two lists; the transaction rates do not always match, so the difference in a real bill depends on volume.</p>
+<div class="verified">Read from <a href="https://paywhirl.com/pricing" rel="nofollow noopener" target="_blank">paywhirl.com/pricing</a> on 2026-12-04. The page shows tabs for Any Website, Shopify and BigCommerce; the figures below are the Shopify tab. Percentages apply to transaction value, and the page states that payment-processor fees still apply on top.</div>
+<table><thead><tr><th>Plan (Shopify tab)</th><th>Monthly fee</th><th>Transaction fee</th></tr></thead><tbody>
+<tr><td><strong>Free</strong></td><td>$0</td><td>3.0%</td></tr>
+<tr><td><strong>Pro</strong></td><td>$9</td><td>2.0%</td></tr>
+<tr><td><strong>Traction</strong></td><td>$29</td><td>1.5%</td></tr>
+<tr><td><strong>Scale</strong></td><td>$149</td><td>0.75%</td></tr>
+</tbody></table>
+<h2>The other list on the same page</h2>
+<p>Under the "Any Website" tab the price list is different: Starter $0 at 3%, Business Pro $49 at 2%, Business Plus $149 at 1%, Business Ultimate $249 at 0.5%. The plan fees differ from the Shopify list by $40 at the 2% tier ($49 against $9) and by $120 between the $149 tiers; what that does to the total bill depends on transaction volume. If PayWhirl is quoted to you at $49 or $249, ask which platform list that quote comes from.</p>
+<h2>Where the percentage matters more than the fee</h2>
+<p>At 1.5% on $30,000 of monthly transactions, the percentage costs $450 against the $29 plan fee. Moving from Traction ($29 + 1.5%) to Scale ($149 + 0.75%) raises the plan fee by $120 and lowers the rate by 0.75 points, so the two plans cost the same at $120 &divide; 0.0075 = <strong>$16,000</strong> of monthly transaction value; above that Scale is cheaper on published rates alone. The crossover is arithmetical, not a recommendation &mdash; gateway fees and the store&rsquo;s own margins sit outside it.</p>
+<h2>What the page does not price</h2>
+<ul>
+<li><strong>The "0% on first $5,000" promotion.</strong> It appears on the page without the qualifying terms (which transactions, for how long, one time or recurring), so we do not include it in any figure.</li>
+<li><strong>Processor fees.</strong> The pricing page states that standard payment-processor fees still apply; it does not price them, and we do not estimate them here.</li>
+<li><strong>BigCommerce.</strong> A third tab exists with its own list; it does not apply to a Shopify store.</li>
+</ul>
+<p>Compare the other subscription apps we cover: <a href="../compare/skio-vs-recharge/">Skio vs Recharge</a> and <a href="../compare/subscription-app-cost/">what four subscription apps cost at 500 to 5,000 orders</a>.</p>
+<p class="muted">If a plan has moved since 2026-12-04, the vendor page wins and the fix goes to the <a href="../corrections/">corrections log</a>.</p>"""
+page("guides/paywhirl-cost-by-revenue/index.html",
+     "PayWhirl cost: Shopify prices vs the Any Website list",
+     "PayWhirl shows two price lists on one page. Shopify is $0/$9/$29/$149 at 3%/2%/1.5%/0.75%; Any Website is $0/$49/$149/$249. Here is which applies and where Scale breaks even.",
+     pw_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-04")
+
 # --- Why app bills jump: patterns from low-star reviews (read 2026-12-04) ---
 jb_body = """<h1>Why Shopify app bills jump: five patterns from 49 low-star reviews</h1>
 <p class="lede">A vendor pricing page tells you the rate. It does not tell you how a bill goes wrong in practice. So we read the one- and two-star reviews of nine apps we price and pulled out every comment about charges. Five complaint types came up most often &mdash; and one more, annual contracts, showed up four times.</p>
@@ -3142,7 +3170,7 @@ for _from, _to in _REDIRECTS.items():
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("guides/growave-cost-by-orders/", "0.9"), ("guides/reamaze-cost-by-seats/", "0.9"), ("guides/opinew-cost-by-credits/", "0.9"), ("guides/marsello-cost-by-plan/", "0.9"), ("guides/zendesk-cost-by-agents/", "0.9"), ("guides/rivo-cost-by-orders/", "0.9"), ("guides/why-app-bills-jump/", "0.9"), ("guides/seguno-cost-by-subscribers/", "0.9"), ("guides/junip-cost-by-orders/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("compare/review-app-cost/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("answers/", "0.9"), ("all/", "0.7")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("guides/growave-cost-by-orders/", "0.9"), ("guides/reamaze-cost-by-seats/", "0.9"), ("guides/opinew-cost-by-credits/", "0.9"), ("guides/marsello-cost-by-plan/", "0.9"), ("guides/zendesk-cost-by-agents/", "0.9"), ("guides/rivo-cost-by-orders/", "0.9"), ("guides/why-app-bills-jump/", "0.9"), ("guides/paywhirl-cost-by-revenue/", "0.9"), ("guides/seguno-cost-by-subscribers/", "0.9"), ("guides/junip-cost-by-orders/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("compare/review-app-cost/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("gaps/", "0.7"), ("answers/", "0.9"), ("all/", "0.7")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
