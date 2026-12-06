@@ -2235,6 +2235,7 @@ __ROWS__
 <h2>The answer, plainly</h2>
 <ul>
 <li><strong>200 orders or fewer:</strong> Fera at $9 is the only one that beats Judge.me's $15. That is the one window where Judge.me is not the cheapest on price.</li>
+<li><strong>Loox at the same volume:</strong> Loox charges per 30-day order cycle ($49.99 for 300 orders, +$50 per extra 300, cap $299.99), so at 1,000 orders it is $199.99 against Judge.me's $15. The side-by-side is on <a href="../compare/loox-vs-judge-me/">Loox vs Judge.me</a>.</li>
 <li><strong>201 to 5,000 orders:</strong> Judge.me at $15 flat wins by a wide margin (at exactly 200 orders Fera is still $9, so Judge.me only takes the lead once Fera steps up to $29). At 1,000 orders it is $15 against $29 (Fera) and $129 (Yotpo) &mdash; Yotpo costs 8.6 times more.</li>
 <li><strong>Above 5,000 orders:</strong> Yotpo's published bands stop at 5,999 and become a quote, while Judge.me stays at $15. On published prices the gap widens with volume; whether that matters depends on features this page does not compare.</li>
 </ul>
@@ -2840,7 +2841,7 @@ lj_body = f"""<h1>Loox vs Judge.me: same reviews, about 13x the bill at 1,000 or
 <li><strong>Review-request email quotas.</strong> Loox meters review-request emails separately on some plans; Judge.me does not charge by email volume.</li>
 <li><strong>Migration.</strong> Moving reviews between apps is possible but not free in time, and review history is the asset.</li>
 </ul>
-<p>Read the per-app pages: <a href="../apps/judge.me/">Judge.me</a> and <a href="../apps/loox/">Loox</a>, or compare four review apps at once in <a href="../compare/review-app-cost/">the review app comparison</a>.</p>
+<p>Read the per-app pages: <a href="../apps/judge.me/">Judge.me</a> and <a href="../apps/loox/">Loox</a>, or compare four review apps at once in <a href="../compare/review-app-cost/">the review app comparison</a>. The same four apps at 100 to 5,000 orders are priced side by side in <a href="../guides/review-app-cost/">the review app cost guide</a>.</p>
 <p class="muted">If either vendor changes a rate after the dates above, the vendor page wins and the fix goes to the <a href="../corrections/">corrections log</a>.</p>"""
 page("compare/loox-vs-judge-me/index.html",
      "Loox vs Judge.me: what reviews cost at 300 to 5,000 orders",
