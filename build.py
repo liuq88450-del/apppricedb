@@ -1973,7 +1973,7 @@ __ROWS__
 <p>Scale is $499/mo ($350 more than Starter) and its processing rate is <strong>1.25% + 20c</strong> against Starter's 1.50% + 20c. The 0.25-point saving is worth about $0.15 per order at a $60 average order, so Scale needs roughly <strong>2,333 subscription orders a month</strong> just to earn back the platform fee difference; below that, Starter is cheaper even at high volume.</p>
 <p class="muted">Correction, 2026-11-30: this page previously said Recharge published no processing rate for the $499 tier. That was our error — the rate is 1.25% + 20c on Recharge's own pricing page — and the paragraph above now computes with it.</p>
 <h2>What this means for a stack</h2>
-<p>Because the fee scales with revenue, a subscription app is usually the single largest line in a Shopify app bill. In our calculator's default scenario (1,000 orders, $60 average order, plus Klaviyo, Tidio, Gorgias and Judge.me) the stack came to $1,623 a month, and Recharge was $1,249 of it &mdash; 77%.</p>
+<p>Because the fee scales with revenue, a subscription app is usually the single largest line in a Shopify app bill. In our calculator's default scenario (1,000 orders, $60 average order, plus Klaviyo, Tidio, Gorgias and Judge.me) the stack came to $1,605 a month, and Recharge was $1,249 of it &mdash; 78%.</p>
 <p class="muted">Sources: <a href="https://rechargepayments.com/pricing" rel="nofollow noopener" target="_blank">rechargepayments.com/pricing</a>, read __DATE__. Found a rate change? Tell us and it goes in the <a href="__P__corrections/">corrections log</a>. Try your own numbers in the <a href="__P__calculator/">cost calculator</a>.</p>"""
 rc_body = rc_body.replace("__ROWS__", rc_table).replace("__DATE__", "2026-11-29").replace("__P__", "../../")
 page("guides/recharge-cost-at-volume/index.html",
@@ -2131,7 +2131,7 @@ sup_table = "\n".join(sup_rows)
 
 sup_body = """<h1>Gorgias vs Tidio vs Help Scout: the same support volume, three pricing models</h1>
 <p class="lede">These three are not priced on the same unit, so the comparison most articles make &mdash; entry price against entry price &mdash; is meaningless. Gorgias bills per ticket with overage, Tidio bills per conversation quota, Help Scout bills per seat regardless of volume. Here is what each costs at the volume you actually have.</p>
-<div class="verified">All figures read from the vendors' own pricing pages on __DATE__: Gorgias Starter $10 (50 tickets, $0.40 overage), Basic $60 (300, $0.40), Pro $360 (2,000, $0.36); Tidio human-only quota $29 at 100 conversations, $69 at 300, $109 at 500, $199 at 1,000, quote above that; Help Scout Standard $30 per seat per month on monthly billing ($25 if paid annually). Gorgias's published plan price also includes an AI Agent line ($30 at Starter/Basic, $190 at Pro) which we leave out here, so these Gorgias figures are the helpdesk cost only. We assume 2 agents on Help Scout and monthly billing everywhere. Gorgias AI interactions cost extra ($0.90&ndash;$1.00 each) and also count against ticket volume.</div>
+<div class="verified">All figures read from the vendors' own pricing pages on __DATE__: Gorgias Starter $10 (50 tickets, $0.40 overage), Basic $60 (300, $0.40), Pro $360 (2,000, $0.36); Tidio human-only quota $33 at 100 conversations, $41 at 200, $58 at 300, $91 at 500, $133 at 750, $166 at 1,000 (re-read 2026-12-06); Help Scout Standard $30 per seat per month on monthly billing ($25 if paid annually). Gorgias's published plan price also includes an AI Agent line ($30 at Starter/Basic, $190 at Pro) which we leave out here, so these Gorgias figures are the helpdesk cost only. We assume 2 agents on Help Scout and monthly billing everywhere. Gorgias AI interactions cost extra ($0.90&ndash;$1.00 each) and also count against ticket volume.</div>
 <h2>Cost at the same ticket volume</h2>
 <table><thead><tr><th>Tickets / month</th><th>Gorgias</th><th>Tidio (human only)</th><th>Help Scout (2 seats)</th><th>Help Scout seats to match Gorgias</th></tr></thead><tbody>
 __ROWS__
@@ -2850,7 +2850,7 @@ page("compare/loox-vs-judge-me/index.html",
      lj_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-05")
 
 # --- Where a Shopify app bill goes: one app dominates (computed 2026-12-05) ---
-_sc = [("Klaviyo",150),("Tidio (human only)",109),("Gorgias",100),("Recharge",1249),("Judge.me",15)]
+_sc = [("Klaviyo",150),("Tidio (human only)",91),("Gorgias",100),("Recharge",1249),("Judge.me",15)]
 _tot = sum(v for _,v in _sc)
 _sc_rows = "".join(f"<tr><td>{n}</td><td>${v:,}</td><td>{v/_tot*100:.1f}%</td></tr>" for n,v in sorted(_sc,key=lambda x:-x[1]))
 # Recharge sensitivity: share of orders processed through Recharge
@@ -2860,8 +2860,8 @@ for share,label in [(1.0,"100%"),(0.5,"50%"),(0.2,"20%")]:
     rc=149+0.015*rev+0.20*txn
     tot=_tot-1249+rc
     _sens+=f"<tr><td>{label}</td><td>${rc:,.0f}</td><td>${tot:,.0f}</td><td>{rc/tot*100:.0f}%</td></tr>"
-bill_body = f"""<h1>Where a Shopify app bill goes: one app is 77% of this modelled stack</h1>
-<p class="lede">Take a store doing 1,000 orders a month at a $60 average order, with 10,000 email contacts, 400 support tickets and three agents. Price five common apps on published rates and the bill is $1,623 a month &mdash; and one app is $1,249 of it.</p>
+bill_body = f"""<h1>Where a Shopify app bill goes: one app is 78% of this modelled stack</h1>
+<p class="lede">Take a store doing 1,000 orders a month at a $60 average order, with 10,000 email contacts, 400 support tickets and three agents. Price five common apps on published rates and the bill is $1,605 a month &mdash; and one app is $1,249 of it.</p>
 <div class="verified">Computed in our <a href="../calculator/">calculator</a> on 2026-12-05 from vendor pricing pages checked 2026-11-27 to 2026-12-03: Klaviyo Email, Tidio human quota, Gorgias helpdesk, Recharge Starter, Judge.me Awesome. Monthly billing, no add-ons, AI interactions excluded. This is a modelled example with chosen inputs, not an average of real stores.</div>
 <table><thead><tr><th>App</th><th>Monthly</th><th>Share of stack</th></tr></thead><tbody>
 {_sc_rows}
@@ -2871,11 +2871,11 @@ bill_body = f"""<h1>Where a Shopify app bill goes: one app is 77% of this modell
 <p>Four of the five apps together cost $374. Recharge alone costs $1,249. That is not because Recharge is expensive for what it does &mdash; it is because Recharge is the only percentage-based app among these five, under the plans modelled: $149 plus 1.50% of $60,000 of subscription revenue, plus $0.20 on 1,000 transactions.</p>
 <p>In this model, the money is in the subscription app, not in a dozen $10 tools. The small apps are visible; a percentage app is proportional.</p>
 <h2>The assumption that moves everything</h2>
-<p>The 77% holds only if every order runs through Recharge. Most stores have a mix. Rerun the same stack with the subscription share at 50% and 20%:</p>
+<p>The 78% holds only if every order runs through Recharge. Most stores have a mix. Rerun the same stack with the subscription share at 50% and 20%:</p>
 <table><thead><tr><th>Share of orders through Recharge</th><th>Recharge monthly</th><th>Stack total</th><th>Recharge share</th></tr></thead><tbody>
 {_sens}
 </tbody></table>
-<p>At a 20% subscription mix the same store pays $743 and Recharge is half of it, not 77%. <strong>The percentage depends on the share, and that share is visible in the store&rsquo;s own order data or Shopify billing, not on any pricing page.</strong> Any audit that assumes 100% without checking is guessing.</p>
+<p>At a 20% subscription mix the same store pays $725 and Recharge is just over half of it, not 78%. <strong>The percentage depends on the share, and that share is visible in the store&rsquo;s own order data or Shopify billing, not on any pricing page.</strong> Any audit that assumes 100% without checking is guessing.</p>
 <h2>What this means for a store</h2>
 <ul>
 <li><strong>Find the percentage-based apps first.</strong> Recharge&rsquo;s percentage component grows with subscription revenue, on top of its per-transaction fee, and the plan card does not tell you what that comes to.</li>
@@ -2885,15 +2885,15 @@ bill_body = f"""<h1>Where a Shopify app bill goes: one app is 77% of this modell
 <p>Run your own numbers in the <a href="../calculator/">calculator</a>, or read the per-app pages: <a href="../guides/recharge-cost-at-volume/">Recharge</a>, <a href="../guides/klaviyo-cost-at-volume/">Klaviyo</a>, <a href="../guides/gorgias-cost-at-volume/">Gorgias</a>.</p>
 <p class="muted">If a vendor changes a rate after the dates above, the vendor page wins and the fix goes to the <a href="../corrections/">corrections log</a>.</p>"""
 page("guides/where-shopify-app-bills-go/index.html",
-     "One app is 77% of this modelled Shopify app bill",
-     "A modelled five-app stack costs $1,623/month at 1,000 orders, and Recharge is $1,249 of it. The share falls from 77% to 50% depending on how many orders run through Recharge.",
+     "One app is 78% of this modelled Shopify app bill",
+     "A modelled five-app stack costs $1,605/month at 1,000 orders, and Recharge is $1,249 of it. The share falls from 78% to 51% depending on how many orders run through Recharge.",
      bill_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-05")
 
 # --- Five support apps at the same team size and ticket load (read 2026-12-04) ---
 def _gor(t):
     return min(10+max(0,t-50)*0.4, 60+max(0,t-300)*0.4, 360+max(0,t-2000)*0.36)
 def _tid(c):
-    for q,pr in [(100,29),(300,69),(500,109),(1000,199)]:
+    for q,pr in [(100,33),(200,41),(300,58),(500,91),(750,133),(1000,166)]:
         if c<=q: return pr
     return None
 _sup_rows=""

@@ -1,7 +1,7 @@
 {
  "": {
   "d": "2026-12-06",
-  "h": "2966e48bfde9dd9a"
+  "h": "875a9ebb8d24c409"
  },
  "about.html": {
   "d": "2026-12-03",
@@ -9,11 +9,11 @@
  },
  "all/": {
   "d": "2026-12-06",
-  "h": "ac9b1f9e3f66b3e5"
+  "h": "eacbe895298fc2ff"
  },
  "all/index.html": {
   "d": "2026-12-06",
-  "h": "fb3feea4bd773cc7"
+  "h": "c4edde2defc2389c"
  },
  "answers/": {
   "d": "2026-12-06",
@@ -25,11 +25,11 @@
  },
  "api/": {
   "d": "2026-12-06",
-  "h": "505c28030e812f01"
+  "h": "c8df49dafa12a20c"
  },
  "api/index.html": {
   "d": "2026-12-06",
-  "h": "a2eecc8f3f6c6d6e"
+  "h": "2522944abc80651b"
  },
  "apps/fera.ai/": {
   "d": "2026-12-06",
@@ -241,11 +241,11 @@
  },
  "apps/tidio/": {
   "d": "2026-12-06",
-  "h": "f714a54bcbf75ab4"
+  "h": "d24e1fa8ecacf7f8"
  },
  "apps/tidio/index.html": {
   "d": "2026-12-06",
-  "h": "e6589c6ba087089c"
+  "h": "d1381f4d88b9fec7"
  },
  "apps/upsell.com/": {
   "d": "2026-12-06",
@@ -297,11 +297,11 @@
  },
  "calculator/": {
   "d": "2026-12-06",
-  "h": "8b9cee0900f39ec1"
+  "h": "fec35be4eba3d626"
  },
  "calculator/index.html": {
   "d": "2026-12-06",
-  "h": "14d9bc6d854c344e"
+  "h": "5202ca1b2f6d3aed"
  },
  "changelog.html": {
   "d": "2026-12-06",
@@ -309,11 +309,11 @@
  },
  "changes/": {
   "d": "2026-12-06",
-  "h": "26cec51c6efb33cd"
+  "h": "a9f146fb2804483c"
  },
  "changes/index.html": {
   "d": "2026-12-06",
-  "h": "e54015c6d6e57c1b"
+  "h": "c5dae5ab3bc7b2bc"
  },
  "compare/gorgias-vs-help-scout/": {
   "d": "2026-12-06",
@@ -389,11 +389,11 @@
  },
  "compare/support-app-cost-matrix/": {
   "d": "2026-12-06",
-  "h": "c2f1cd4620238177"
+  "h": "6519b47876170042"
  },
  "compare/support-app-cost-matrix/index.html": {
   "d": "2026-12-06",
-  "h": "b0adbf034abcbcfc"
+  "h": "adbd56ee2d8eaa9b"
  },
  "corrections/": {
   "d": "2026-12-06",
@@ -405,11 +405,11 @@
  },
  "data/": {
   "d": "2026-12-06",
-  "h": "a5ad34a847586940"
+  "h": "56a1949039fb5f4e"
  },
  "data/index.html": {
   "d": "2026-12-06",
-  "h": "94ddf9610620298b"
+  "h": "cb62ad1f9bf66aab"
  },
  "embed/": {
   "d": "2026-12-06",
@@ -420,8 +420,8 @@
   "h": "3d03ef770c85a2c3"
  },
  "gaps/": {
-  "d": "2026-12-05",
-  "h": "1c561873e86fc6cf"
+  "d": "2026-12-06",
+  "h": "bad8b24216adda2c"
  },
  "gaps/index.html": {
   "d": "2026-12-06",
@@ -629,11 +629,11 @@
  },
  "guides/recharge-cost-at-volume/": {
   "d": "2026-12-06",
-  "h": "1ba91a2c7f37653f"
+  "h": "cc072426d1c43fa8"
  },
  "guides/recharge-cost-at-volume/index.html": {
   "d": "2026-12-06",
-  "h": "4ace17020f575e86"
+  "h": "4dd1da5a46583bf3"
  },
  "guides/referralcandy-cost-by-referral-revenue/": {
   "d": "2026-12-06",
@@ -701,19 +701,19 @@
  },
  "guides/support-app-comparison/": {
   "d": "2026-12-06",
-  "h": "2164d4f88461b895"
+  "h": "dea8c867ca9ca7a4"
  },
  "guides/support-app-comparison/index.html": {
   "d": "2026-12-06",
-  "h": "e4c363cbcf9a9f1b"
+  "h": "12df9b68675c1bba"
  },
  "guides/tidio-cost-at-volume/": {
   "d": "2026-12-06",
-  "h": "f8a7d7769f539f9a"
+  "h": "14513b5ac0dd196e"
  },
  "guides/tidio-cost-at-volume/index.html": {
   "d": "2026-12-06",
-  "h": "62e852ee51dd4cdb"
+  "h": "b5ef52d9a7246646"
  },
  "guides/uninstalled-app-still-charged/": {
   "d": "2026-12-06",
@@ -749,11 +749,11 @@
  },
  "guides/where-shopify-app-bills-go/": {
   "d": "2026-12-06",
-  "h": "4a4a00008d973c8c"
+  "h": "5d25d79b7952ec40"
  },
  "guides/where-shopify-app-bills-go/index.html": {
   "d": "2026-12-06",
-  "h": "95168a58d05645b9"
+  "h": "ad9bd7d12df3c0a0"
  },
  "guides/why-app-bills-jump/": {
   "d": "2026-12-06",
@@ -789,7 +789,7 @@
  },
  "index.html": {
   "d": "2026-12-06",
-  "h": "7cede96542fd6760"
+  "h": "863f5160fc428170"
  },
  "methodology.html": {
   "d": "2026-12-03",
@@ -805,19 +805,19 @@
  },
  "pricing-index/": {
   "d": "2026-12-06",
-  "h": "6caea55e41eb7b60"
+  "h": "32bd114a1e5114b5"
  },
  "pricing-index/index.html": {
   "d": "2026-12-06",
-  "h": "5118ac00ad5a4af4"
+  "h": "18c1d81cd499e83a"
  },
  "stats/": {
   "d": "2026-12-06",
-  "h": "473d1743fc4cb431"
+  "h": "57be68a063db3e9d"
  },
  "stats/index.html": {
   "d": "2026-12-06",
-  "h": "8c5c8f9ae1c7b317"
+  "h": "cc28f0929dce7f0e"
  },
  "watch/": {
   "d": "2026-12-06",

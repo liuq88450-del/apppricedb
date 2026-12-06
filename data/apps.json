@@ -486,33 +486,37 @@
    "billing_unit": "AI + human conversations per month (both draw on one pool)",
    "plans": [
     {
-     "name": "Starter AI",
-     "price": "from $33/mo on annual billing ($390/yr)",
-     "includes": "50 AI + human conversations/month, live chat and ticketing, Lyro for chat and email, basic analytics, 7-day free trial"
+     "name": "Starter",
+     "price": "$33/mo ($390 billed yearly)",
+     "includes": "100 human conversations/mo, chat, tickets and social channels; 50 lifetime Lyro conversations"
     },
     {
-     "name": "Growth AI",
-     "price": "from $63/mo on annual billing ($750/yr)",
-     "includes": "100 conversations to start, scalable up to 1,000; advanced analytics, routing workflows, user permissions, native Shopify actions"
+     "name": "Growth",
+     "price": "$41/mo at 200 conversations; $58 at 300; $91 at 500; $133 at 750; $166 at 1,000",
+     "includes": "advanced analytics, routing, macros, user permissions, Shopify actions"
     },
     {
-     "name": "Plus AI",
-     "price": "from $300/mo plus monthly usage",
-     "includes": "Custom conversation volume, dedicated success manager, departments, multiproject, OpenAPI, custom branding; contact sales"
+     "name": "Plus",
+     "price": "from $300/mo + usage",
+     "includes": "custom conversation limits, dedicated success manager, discounted usage rates"
+    },
+    {
+     "name": "Premium",
+     "price": "custom",
+     "includes": "high-volume plans"
     }
    ],
    "notes": [
-    "Re-read attempted 2026-12-05: the pricing page now shows different headline figures and a new add-on list; the quota ladder needs a browser re-read before we change any number. The figures here are from 2026-11-27 and are flagged for re-check.",
-    "AI-handled conversations and human conversations come out of the same monthly allowance, so switching more traffic to the bot does not buy you extra capacity.",
-    "The quoted numbers are the smallest conversation band. The page asks you to pick a volume, so the real price moves as your support load grows.",
-    "Plus AI carries usage charges on top of the $300 platform fee, which makes it the hardest plan to budget from the page alone.",
-    "Prices above are the annual-billing figures; monthly billing costs more for the same volume."
+    "Re-read 2026-12-06: Tidio now sells two tracks (with Lyro AI, or human-only) and the human-only ladder starts at 100 conversations for $33/month.",
+    "The old four-step ladder ($29/100, $69/300, $109/500, $199/1,000) is gone. Growth prices scale per 100-1,000 conversations: 200 $41, 300 $58, 500 $91, 750 $133, 1,000 $166.",
+    "Annual billing is ten months for the price of twelve ($390/year on Starter).",
+    "Add-ons are separate: Help Center $10/mo, Inbox AI from $8/mo, Voice from $16/mo, removing Tidio branding $20/mo."
    ],
-   "checked": "2026-11-27",
+   "checked": "2026-12-06",
    "model": "band",
    "rule_source": "https://help.tidio.com/articles/monthly-conversations-limit/",
    "rule_source_status": "rule_confirmed",
-   "note_rule": "Tidio 帮助中心：一个会话在团队或 Lyro 回复时计一次；用满 95% 且开启自动升级时自动升档，否则提示升级。"
+   "note_rule": "Tidio 定价页（2026-12-06，human-only 标签）：Starter 100 会话 $33/月（年付 $390）；Growth 200 $41、300 $58、500 $91、750 $133、1,000 $166；Plus 起 $300 + 用量；Premium 定制。"
   },
   "searchanise": {
    "name": "Searchanise",
