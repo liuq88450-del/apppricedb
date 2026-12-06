@@ -2578,6 +2578,8 @@ console.log(data.apps.gorgias.checked, data.apps.gorgias.plans.length);</code></
 <li>Included allowances and overage rates are separate fields on purpose: the plan fee and the meter behind it are different facts.</li>
 <li>Dates are ISO 8601. A record without a checked date is a record you should not trust.</li>
 </ul>
+<h2>Use it from an AI agent (MCP)</h2>
+<p>There is an MCP server so Claude Code, Codex, Cursor and other agents can read this data directly: <a href="https://github.com/liuq88450-del/apppricedb-mcp" rel="nofollow noopener" target="_blank">liuq88450-del/apppricedb-mcp</a>. Three tools &mdash; <code>list_apps</code>, <code>app_price</code>, <code>billing_rules</code> &mdash; and the server is instructed never to estimate a price: if an app is not in the dataset it says so. Standard library only, no API key.</p>
 <h2>Watch for changes</h2>
 <p>A change-only RSS feed and a version-stamped polling recipe are on <a href="../watch/">follow price changes</a>.</p>
 <h2>Put a table on your own site</h2>
