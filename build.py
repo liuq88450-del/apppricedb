@@ -1332,6 +1332,7 @@ app_names = ", ".join(a["name"] for a in apps.values())
 latest_newer = [(a["name"], a.get("checked","")) for a in apps.values() if a.get("checked","") > checked]
 latest_note = ("; newer reads: " + ", ".join(f"{n} {d}" for n, d in latest_newer)) if latest_newer else ""
 body = f"""<h1>What Shopify apps actually cost</h1>
+<p class="cta"><a class="btn" href="calculator/">Calculate your Shopify app costs &rarr;</a></p>
 <p class="lede">Every plan, billing unit and overage rate, read from the vendor's own pricing page. Each figure carries the date we checked it.</p>
 <div class="verified">{app_count} verified: {app_names}. Last checked {checked}{latest_note}.</div>
 <h2>Start here</h2>
