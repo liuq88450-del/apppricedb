@@ -455,61 +455,51 @@
       "name": "Tidio",
       "slug": "tidio",
       "category": "Live chat and AI support",
-      "billing_unit": "AI + human conversations per month (both draw on one pool)",
+      "billing_unit": "two plans priced separately; inside the With Lyro AI plan, conversations handled by Lyro AI and by the team share the monthly allowance",
       "checked": "2026-12-06",
       "source": "https://www.tidio.com/pricing/",
       "plans": [
         {
-          "name": "Free",
+          "name": "Free (human only)",
           "price": "$0",
-          "includes": "50 conversations a month handled by your team, 100 Flows visitors"
+          "includes": "50 conversations a month, answered by your team"
         },
         {
-          "name": "Starter",
-          "price": "$29/mo ($290 billed yearly)",
-          "includes": "100 human conversations a month, up to 10 agent seats"
+          "name": "Starter (human only)",
+          "price": "$29/mo",
+          "includes": "100 conversations, up to 10 agent seats"
         },
         {
-          "name": "Growth 200",
-          "price": "$49/mo ($490/year)",
-          "includes": "200 human conversations"
+          "name": "Growth (human only)",
+          "price": "$49 to $199/mo",
+          "includes": "200 to 1,000 conversations; annual billing is ten months for twelve"
         },
         {
-          "name": "Growth 300",
-          "price": "$69/mo ($690/year)",
-          "includes": "300 human conversations"
+          "name": "Starter (with Lyro AI)",
+          "price": "$39/mo",
+          "includes": "50 conversations answered by Lyro AI"
         },
         {
-          "name": "Growth 500",
-          "price": "$109/mo ($1,090/year)",
-          "includes": "500 human conversations"
-        },
-        {
-          "name": "Growth 750",
-          "price": "$159/mo ($1,590/year)",
-          "includes": "750 human conversations"
-        },
-        {
-          "name": "Growth 1,000",
-          "price": "$199/mo ($1,990/year)",
-          "includes": "1,000 human conversations"
+          "name": "Growth (with Lyro AI)",
+          "price": "$75 to $700/mo",
+          "includes": "100 to 1,000 conversations; annual billing is ten months for twelve"
         },
         {
           "name": "Plus",
           "price": "from $300/mo + usage",
-          "includes": "custom conversation limits and seats, discounted usage, wire transfer"
+          "includes": "team tools above Growth"
         },
         {
           "name": "Premium",
-          "price": "custom",
-          "includes": "high-volume, sold by sales"
+          "price": "quote",
+          "includes": "custom contract"
         }
       ],
       "notes": [
-        "Re-read 2026-12-06 from Tidio's pricing article: the page's capacity picker shows the annual-equivalent monthly figure ($91 at 500 conversations), while monthly billing is $109. Both are recorded above.",
-        "Annual billing is ten months for twelve, so 500 conversations is $1,090 a year against $1,308 if paid monthly.",
-        "Conversations handled by Lyro AI and by the team count toward the same monthly limit on the AI track; the human-only track is the ladder above.",
-        "Add-ons are separate: Help Center $10/mo, Inbox AI from $8/mo, Voice from $16/mo, no Tidio branding $20/mo (included in Plus and Premium)."
+        "The pricing page is two product lines, not one ladder: with Lyro AI answering, or with your team (human only). The same store pays differently depending on which line it is on, and the two lines do not share prices.",
+        "Annual billing is ten months for twelve. The capacity slider shows the annual-equivalent monthly figure ($91 at 500 conversations on the human line), while monthly billing is $109; both columns are now on the page.",
+        "Conversations answered by Lyro AI and by the team count toward the same monthly limit on the AI line; the human-only line is priced separately.",
+        "Add-ons are billed monthly unless you choose annual: Inbox AI from $10/mo for 100 conversations ($100/yr, about $8.33/mo), Voice from $19/mo for 20 calls ($190/yr, about $15.83/mo), Flows from $29/mo for 2,000 visitors. Help Center ($10/mo) and removing Tidio branding ($20/mo) carry no annual discount and are included in Plus and Premium."
       ]
     },
     {

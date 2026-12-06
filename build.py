@@ -268,6 +268,38 @@ for slug, a in apps.items():
     rows = "\n".join(
         f"<tr><td><strong>{html.escape(pl['name'])}</strong></td><td>{html.escape(pl['price'])}</td><td>{html.escape(pl['includes'])}</td></tr>"
         for pl in a["plans"])
+    plans_h2 = "Plans"
+    if slug == "tidio":
+        _t = _json.loads((root/"data/tidio-tiers.json").read_text())
+        def _tidio_rows(key, starter_quota, free_quota=None):
+            out = []
+            for x in _t[key]:
+                q, m = x["quota"], x["cents"]/100
+                yr = m*10
+                if free_quota is not None and q == free_quota:
+                    name = "Free"
+                elif q == starter_quota:
+                    name = "Starter"
+                else:
+                    name = "Growth"
+                out.append(f"<tr><td><strong>{name}</strong></td><td>{q:,}</td><td>${m:,.0f}</td><td>${yr:,.0f}</td></tr>")
+            return "\n".join(out)
+        rows = (
+            '<h3>Human only (your team answers)</h3>\n'
+            '<table><thead><tr><th>Plan</th><th>Conversations / month</th><th>Monthly</th><th>Annual (total)</th></tr></thead><tbody>\n'
+            + _tidio_rows("humanConversations", 100, free_quota=50) +
+            '\n</tbody></table>\n'
+            '<h3>With Lyro AI (AI answers, team takes over)</h3>\n'
+            '<table><thead><tr><th>Plan</th><th>Conversations / month</th><th>Monthly</th><th>Annual (total)</th></tr></thead><tbody>\n'
+            + _tidio_rows("aiConversations", 50) +
+            '\n</tbody></table>\n'
+            '<p>Plus starts at $300/mo with usage on top; Premium is a custom quote. The two lines are separate products: the same store pays differently depending on who answers the conversations.</p>\n'
+            '<p class="muted">Annual billing is ten months for twelve. The capacity slider on Tidio\'s page shows the annual-equivalent monthly figure (e.g. $91 at 500 conversations), not the monthly price; the monthly column above is what you pay month by month.</p>'
+        )
+        plans_h2 = "Plans: two product lines, priced separately"
+    else:
+        rows = ('<table><thead><tr><th>Plan</th><th>Price</th><th>What is included</th></tr></thead><tbody>\n'
+                + rows + '\n</tbody></table>')
     notes = "\n".join(f"<li>{html.escape(n)}</li>" for n in a["notes"])
     import json as _json
     ld = {"@context":"https://schema.org","@type":"ItemList","name":f"{a['name']} pricing plans",
@@ -311,10 +343,8 @@ for slug, a in apps.items():
     body = ld_script + f"""<h1>{html.escape(a['name'])} pricing: what you actually pay</h1>
 <p class="lede">{html.escape(a['category'])}. Billed by {html.escape(a['billing_unit'])}.</p>
 {affiliate_cta}<div class="verified">The plan prices and allowances below were read from <a href="{a['source']}" rel="nofollow noopener" target="_blank">the vendor's own pricing page</a> on {app_checked}; every total on this site is our arithmetic on those inputs.{record}</div>
-{extra_link}<h2>Plans</h2>
-<table><thead><tr><th>Plan</th><th>Price</th><th>What is included</th></tr></thead><tbody>
+{extra_link}<h2>{plans_h2}</h2>
 {rows}
-</tbody></table>
 {_vb}<h2>What the price tag hides</h2>
 <ul>
 {notes}
@@ -355,6 +385,10 @@ page("pricing-index/index.html",
 changelog_body = """<h1>Changelog</h1>
 <p class="lede">What changed on this site, and what changed in the vendors' prices. Newest first.</p>
 <p class="muted">Want to be told instead of checking? <a href="../watch/">Subscribe to the change-only RSS feed</a> or poll the versioned JSON.</p>
+<h2>2026-12-06</h2>
+<ul>
+<li><b>Tidio &mdash; billing description corrected (not a vendor price change).</b> The page now states that the two plans are priced separately, and that inside the With Lyro AI plan the conversations handled by Lyro AI and by the team share the monthly allowance. The add-on starting prices now name the volume they start at: Inbox AI from $10/mo for 100 conversations, Voice from $19/mo for 20 calls. Tidio's own prices did not change; this is a correction to how we described the billing.</li>
+</ul>
 <h2>2026-12-02</h2>
 <ul>
 <li><b>Gorgias — we misread a four-column table as two billing modes, and reported it as the vendor contradicting itself.</b> Our Gorgias pages said automated AI interactions cost <b>$1.00 on monthly billing and $0.90 on annual</b>, and called the $0.85 figure in one table a contradiction on Gorgias's own page. The table's columns are the four plans, not two billing cycles: the rate is <b>$1.00 on Starter, $0.90 on Basic, $0.90 on Pro and $0.85 on Advanced</b>. Fixed in the app page, the cost guide, the billing-rules page, the hidden-fees page, the percentage page and <a href="../data/answers.json">data/answers.json</a>. Found by our own full-site audit, which is now a standing weekly pass.</li>
