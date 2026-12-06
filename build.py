@@ -2859,23 +2859,23 @@ for share,label in [(1.0,"100%"),(0.5,"50%"),(0.2,"20%")]:
     rev=60000*share; txn=1000*share
     rc=149+0.015*rev+0.20*txn
     tot=_tot-1249+rc
-    _sens+=f"<tr><td>{label}</td><td>${rc:,.0f}</td><td>${tot:,.0f}</td><td>{rc/tot*100:.0f}%</td></tr>"
-bill_body = f"""<h1>Where a Shopify app bill goes: one app is 77% of this modelled stack</h1>
-<p class="lede">Take a store doing 1,000 orders a month at a $60 average order, with 10,000 email contacts, 400 support tickets and three agents. Price five common apps on published rates and the bill is $1,623 a month &mdash; and one app is $1,249 of it.</p>
+    _sens+=f"<tr><td>{label}</td><td>${rc:,.0f}</td><td>${tot:,.0f}</td><td>{rc/tot*100:.1f}%</td></tr>"
+bill_body = f"""<h1>Where a Shopify app bill goes: one app is 77.0% of this modelled stack</h1>
+<p class="lede">Take a store doing 1,000 orders a month at a $60 average order, with 10,000 email contacts, 400 support tickets and three agents. Price five common apps at their published rates and the monthly bill is $1,623. Recharge alone accounts for $1,249 of that, and the other four apps make up the remaining $374.</p>
 <div class="verified">Computed in our <a href="../calculator/">calculator</a> on 2026-12-05 from vendor pricing pages checked 2026-11-27 to 2026-12-03: Klaviyo Email, Tidio human quota, Gorgias helpdesk, Recharge Starter, Judge.me Awesome. Monthly billing, no add-ons, AI interactions excluded. This is a modelled example with chosen inputs, not an average of real stores.</div>
 <table><thead><tr><th>App</th><th>Monthly</th><th>Share of stack</th></tr></thead><tbody>
 {_sc_rows}
 <tr><td><strong>Total</strong></td><td><strong>${_tot:,}</strong></td><td>100%</td></tr>
 </tbody></table>
 <h2>The number everyone misses</h2>
-<p>Four of the five apps together cost $374. Recharge alone costs $1,249. That is not because Recharge is expensive for what it does &mdash; it is because Recharge is the only percentage-based app among these five, under the plans modelled: $149 plus 1.50% of $60,000 of subscription revenue, plus $0.20 on 1,000 transactions.</p>
+<p>The other four apps add up to $374: Klaviyo $150, Tidio $109, Gorgias $100 and Judge.me $15. Recharge on its own is $1,249. That is not because Recharge is expensive for what it does &mdash; it is because Recharge is the only percentage-based app among these five, under the plans modelled: $149 plus 1.50% of $60,000 of subscription revenue, plus $0.20 per transaction, charged on 1,000 transactions.</p>
 <p>In this model, the money is in the subscription app, not in a dozen $10 tools. The small apps are visible; a percentage app is proportional.</p>
 <h2>The assumption that moves everything</h2>
-<p>The 77% holds only if every order runs through Recharge. Most stores have a mix. Rerun the same stack with the subscription share at 50% and 20%:</p>
+<p>The 77.0% holds only if every order runs through Recharge. Most stores have a mix. Rerun the same stack with the subscription share at 50% and 20%:</p>
 <table><thead><tr><th>Share of orders through Recharge</th><th>Recharge monthly</th><th>Stack total</th><th>Recharge share</th></tr></thead><tbody>
 {_sens}
 </tbody></table>
-<p>At a 20% subscription mix the same store pays $743 and Recharge is half of it, not 77%. <strong>The percentage depends on the share, and that share is visible in the store&rsquo;s own order data or Shopify billing, not on any pricing page.</strong> Any audit that assumes 100% without checking is guessing.</p>
+<p>At a 20% subscription mix the same store pays $743 and Recharge is 49.7% of it, just under half, not 77.0%. <strong>The percentage depends on the share, and that share is visible in the store&rsquo;s own order data or Shopify billing, not on any pricing page.</strong> Any audit that assumes 100% without checking is guessing.</p>
 <h2>What this means for a store</h2>
 <ul>
 <li><strong>Find the percentage-based apps first.</strong> Recharge&rsquo;s percentage component grows with subscription revenue, on top of its per-transaction fee, and the plan card does not tell you what that comes to.</li>
@@ -2885,7 +2885,7 @@ bill_body = f"""<h1>Where a Shopify app bill goes: one app is 77% of this modell
 <p>Run your own numbers in the <a href="../calculator/">calculator</a>, or read the per-app pages: <a href="../guides/recharge-cost-at-volume/">Recharge</a>, <a href="../guides/klaviyo-cost-at-volume/">Klaviyo</a>, <a href="../guides/gorgias-cost-at-volume/">Gorgias</a>.</p>
 <p class="muted">If a vendor changes a rate after the dates above, the vendor page wins and the fix goes to the <a href="../corrections/">corrections log</a>.</p>"""
 page("guides/where-shopify-app-bills-go/index.html",
-     "One app is 77% of this modelled Shopify app bill",
+     "One app is 77.0% of this modelled Shopify app bill",
      "A modelled five-app stack costs $1,623/month at 1,000 orders, and Recharge is $1,249 of it. The share falls from 77% to 50% depending on how many orders run through Recharge.",
      bill_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-05")
 
