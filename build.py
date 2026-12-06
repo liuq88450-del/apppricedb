@@ -2830,7 +2830,7 @@ lj_body = f"""<h1>Loox vs Judge.me: same reviews, about 13x the bill at 1,000 or
 {_lj_rows}
 </tbody></table>
 <h2>Why the gap opens</h2>
-<p>Judge.me's Awesome plan is $15 whether the store does 100 orders or 5,000. Loox's Convert plan covers 300 orders per cycle and adds $50 for each further 300, so the fee rises in steps of about $0.167 per order and reaches $299.99 at the Unlimited tier. A store at 1,000 orders pays Loox $199.99 against Judge.me's $15.</p>
+<p>Judge.me's Awesome plan is $15 whether the store does 100 orders or 5,000. Loox's Convert plan covers 300 orders per cycle and adds $50 for each further 300, so the fee rises in blocks of $50 per 300 further orders (about $0.167 per order within each block, not a linear rate) and reaches $299.99 at the Unlimited tier. A store at 1,000 orders pays Loox $199.99 against Judge.me's $15.</p>
 <p>The free tiers are not comparable either. Judge.me's Free plan has no order cap; Loox's Beginner plan is free up to 500 fulfilled orders <em>in total</em>, after which the store must move to a paid plan.</p>
 <h2>What the table does not price</h2>
 <ul>
