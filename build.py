@@ -60,6 +60,7 @@ TEMPLATE = """<!doctype html>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canon}">\n<link rel="alternate" type="application/rss+xml" title="AppPriceDB" href="{rss}">
 <link rel="stylesheet" href="{p}assets/style.css">
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "46bb3f2119124815bab6ffd5113ded73"}}'></script>
 </head>
 <body>
 <header>
