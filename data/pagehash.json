@@ -304,8 +304,8 @@
   "h": "4b356e3fd95ca798"
  },
  "changelog.html": {
-  "d": "2026-12-05",
-  "h": "240aeff23f976d33"
+  "d": "2026-12-06",
+  "h": "1944ef4d7735ca09"
  },
  "changes/": {
   "d": "2026-12-05",
@@ -338,6 +338,14 @@
  "compare/klaviyo-vs-omnisend/index.html": {
   "d": "2026-12-05",
   "h": "9b4d8326d7ceb665"
+ },
+ "compare/loox-vs-judge-me/": {
+  "d": "2026-12-06",
+  "h": "fed5d4501e4ca21e"
+ },
+ "compare/loox-vs-judge-me/index.html": {
+  "d": "2026-12-06",
+  "h": "71b9389847a72a84"
  },
  "compare/recharge-vs-paywhirl/": {
   "d": "2026-12-05",
