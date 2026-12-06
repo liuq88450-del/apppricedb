@@ -486,37 +486,62 @@
    "billing_unit": "AI + human conversations per month (both draw on one pool)",
    "plans": [
     {
-     "name": "Starter",
-     "price": "$33/mo ($390 billed yearly)",
-     "includes": "100 human conversations/mo, chat, tickets and social channels; 50 lifetime Lyro conversations"
+     "name": "Free",
+     "price": "$0",
+     "includes": "50 conversations a month handled by your team, 100 Flows visitors"
     },
     {
-     "name": "Growth",
-     "price": "$41/mo at 200 conversations; $58 at 300; $91 at 500; $133 at 750; $166 at 1,000",
-     "includes": "advanced analytics, routing, macros, user permissions, Shopify actions"
+     "name": "Starter",
+     "price": "$29/mo ($290 billed yearly)",
+     "includes": "100 human conversations a month, up to 10 agent seats"
+    },
+    {
+     "name": "Growth 200",
+     "price": "$49/mo ($490/year)",
+     "includes": "200 human conversations"
+    },
+    {
+     "name": "Growth 300",
+     "price": "$69/mo ($690/year)",
+     "includes": "300 human conversations"
+    },
+    {
+     "name": "Growth 500",
+     "price": "$109/mo ($1,090/year)",
+     "includes": "500 human conversations"
+    },
+    {
+     "name": "Growth 750",
+     "price": "$159/mo ($1,590/year)",
+     "includes": "750 human conversations"
+    },
+    {
+     "name": "Growth 1,000",
+     "price": "$199/mo ($1,990/year)",
+     "includes": "1,000 human conversations"
     },
     {
      "name": "Plus",
      "price": "from $300/mo + usage",
-     "includes": "custom conversation limits, dedicated success manager, discounted usage rates"
+     "includes": "custom conversation limits and seats, discounted usage, wire transfer"
     },
     {
      "name": "Premium",
      "price": "custom",
-     "includes": "high-volume plans"
+     "includes": "high-volume, sold by sales"
     }
    ],
    "notes": [
-    "Re-read 2026-12-06: Tidio now sells two tracks (with Lyro AI, or human-only) and the human-only ladder starts at 100 conversations for $33/month.",
-    "The old four-step ladder ($29/100, $69/300, $109/500, $199/1,000) is gone. Growth prices scale per 100-1,000 conversations: 200 $41, 300 $58, 500 $91, 750 $133, 1,000 $166.",
-    "Annual billing is ten months for the price of twelve ($390/year on Starter).",
-    "Add-ons are separate: Help Center $10/mo, Inbox AI from $8/mo, Voice from $16/mo, removing Tidio branding $20/mo."
+    "Re-read 2026-12-06 from Tidio's pricing article: the page's capacity picker shows the annual-equivalent monthly figure ($91 at 500 conversations), while monthly billing is $109. Both are recorded above.",
+    "Annual billing is ten months for twelve, so 500 conversations is $1,090 a year against $1,308 if paid monthly.",
+    "Conversations handled by Lyro AI and by the team count toward the same monthly limit on the AI track; the human-only track is the ladder above.",
+    "Add-ons are separate: Help Center $10/mo, Inbox AI from $8/mo, Voice from $16/mo, no Tidio branding $20/mo (included in Plus and Premium)."
    ],
    "checked": "2026-12-06",
    "model": "band",
    "rule_source": "https://help.tidio.com/articles/monthly-conversations-limit/",
    "rule_source_status": "rule_confirmed",
-   "note_rule": "Tidio 定价页（2026-12-06，human-only 标签）：Starter 100 会话 $33/月（年付 $390）；Growth 200 $41、300 $58、500 $91、750 $133、1,000 $166；Plus 起 $300 + 用量；Premium 定制。"
+   "note_rule": "Tidio 官方定价文档（2026-12-06）：仅人工 Free 50 $0；Starter 100 $29/月（年付 $290）；Growth 200 $49、300 $69、500 $109、750 $159、1,000 $199（年付 $490/$690/$1,090/$1,590/$1,990）。定价页容量选择器显示的是年付折算月价。"
   },
   "searchanise": {
    "name": "Searchanise",

@@ -2,7 +2,7 @@
  "source": "https://www.tidio.com/pricing/",
  "extracted": "2026-12-06",
  "currency": "USD",
- "note": "Re-read 2026-12-06 from the human-only tab. Pricing now splits into AI and human tracks: human conversations 100 = $33, then 200 $41, 300 $58, 500 $91, 750 $133, 1,000 $166 per month (Growth capacity picker); Starter is fixed at 100 conversations and $390/year billed annually. The article and voice add-ons are priced separately.",
+ "note": "Re-read 2026-12-06 from Tidio's own pricing article (help.tidio.com/articles/pricing). Human-only: Free 50 conversations $0; Starter 100 $29/mo; Growth 200 $49, 300 $69, 500 $109, 750 $159, 1,000 $199 per month. Annual billing is 10 months for 12 (so $290/$490/$690/$1,090/$1,590/$1,990 a year). The capacity picker on the pricing page shows the annual-equivalent monthly figure, not the monthly price.",
  "aiConversations": [
   {
    "quota": 50,
@@ -40,27 +40,27 @@
   },
   {
    "quota": 100,
-   "cents": 3300
+   "cents": 2900
   },
   {
    "quota": 200,
-   "cents": 4100
+   "cents": 4900
   },
   {
    "quota": 300,
-   "cents": 5800
+   "cents": 6900
   },
   {
    "quota": 500,
-   "cents": 9100
+   "cents": 10900
   },
   {
    "quota": 750,
-   "cents": 13300
+   "cents": 15900
   },
   {
    "quota": 1000,
-   "cents": 16600
+   "cents": 19900
   }
  ],
  "flowsVisitors": [

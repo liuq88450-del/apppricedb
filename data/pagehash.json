@@ -25,11 +25,11 @@
  },
  "api/": {
   "d": "2026-12-06",
-  "h": "692cbeb8f5ecfe30"
+  "h": "868ff25a97848389"
  },
  "api/index.html": {
   "d": "2026-12-06",
-  "h": "8dc8e9be9f2f35ff"
+  "h": "93da8030d0def640"
  },
  "apps/fera.ai/": {
   "d": "2026-12-06",
@@ -241,11 +241,11 @@
  },
  "apps/tidio/": {
   "d": "2026-12-06",
-  "h": "bf18d89752f923c4"
+  "h": "4c700a7749a0336b"
  },
  "apps/tidio/index.html": {
   "d": "2026-12-06",
-  "h": "ec23c2a92a7dde41"
+  "h": "52de59d7726acae7"
  },
  "apps/upsell.com/": {
   "d": "2026-12-06",
@@ -297,11 +297,11 @@
  },
  "calculator/": {
   "d": "2026-12-06",
-  "h": "f2c9121c9eba2cfe"
+  "h": "0f8cf4d9763c9448"
  },
  "calculator/index.html": {
   "d": "2026-12-06",
-  "h": "3f52260f97fd748b"
+  "h": "2d9d1ff77d2df19e"
  },
  "changelog.html": {
   "d": "2026-12-06",
@@ -389,11 +389,11 @@
  },
  "compare/support-app-cost-matrix/": {
   "d": "2026-12-06",
-  "h": "3c779c5b8f08a7fc"
+  "h": "6b54880a88534af1"
  },
  "compare/support-app-cost-matrix/index.html": {
   "d": "2026-12-06",
-  "h": "799e221120c52c1e"
+  "h": "ed23619cdc832c2c"
  },
  "corrections/": {
   "d": "2026-12-06",
@@ -405,11 +405,11 @@
  },
  "data/": {
   "d": "2026-12-06",
-  "h": "a8a7e992c3e58d6d"
+  "h": "be029bfcc1f4b744"
  },
  "data/index.html": {
   "d": "2026-12-06",
-  "h": "6f60c02150cb2876"
+  "h": "7b162a448bedd09e"
  },
  "embed/": {
   "d": "2026-12-06",
@@ -421,7 +421,7 @@
  },
  "gaps/": {
   "d": "2026-12-06",
-  "h": "bad8b24216adda2c"
+  "h": "af4a5c7978f79e4e"
  },
  "gaps/index.html": {
   "d": "2026-12-06",
@@ -629,11 +629,11 @@
  },
  "guides/recharge-cost-at-volume/": {
   "d": "2026-12-06",
-  "h": "b52354e84a5f7d78"
+  "h": "d632e96e156f8bbe"
  },
  "guides/recharge-cost-at-volume/index.html": {
   "d": "2026-12-06",
-  "h": "269590de60001a94"
+  "h": "ca7a3ed5e1885e31"
  },
  "guides/referralcandy-cost-by-referral-revenue/": {
   "d": "2026-12-06",
@@ -701,19 +701,19 @@
  },
  "guides/support-app-comparison/": {
   "d": "2026-12-06",
-  "h": "40ff0419beff0df5"
+  "h": "29f7f87e8654110a"
  },
  "guides/support-app-comparison/index.html": {
   "d": "2026-12-06",
-  "h": "cf4d5e02118e1a0a"
+  "h": "cf72a573958b0ca4"
  },
  "guides/tidio-cost-at-volume/": {
   "d": "2026-12-06",
-  "h": "5b708df8daeb46d2"
+  "h": "542c6ce27893f62c"
  },
  "guides/tidio-cost-at-volume/index.html": {
   "d": "2026-12-06",
-  "h": "14eb0392fa7acd90"
+  "h": "bb5342b89bafdc21"
  },
  "guides/uninstalled-app-still-charged/": {
   "d": "2026-12-06",
@@ -749,11 +749,11 @@
  },
  "guides/where-shopify-app-bills-go/": {
   "d": "2026-12-06",
-  "h": "d5d638c679302987"
+  "h": "0289c0f3e0ec8298"
  },
  "guides/where-shopify-app-bills-go/index.html": {
   "d": "2026-12-06",
-  "h": "cba924c127b01b3d"
+  "h": "982e361625eff83f"
  },
  "guides/why-app-bills-jump/": {
   "d": "2026-12-06",
@@ -805,19 +805,19 @@
  },
  "pricing-index/": {
   "d": "2026-12-06",
-  "h": "466b50ff1f715471"
+  "h": "c2c47b4d61182fca"
  },
  "pricing-index/index.html": {
   "d": "2026-12-06",
-  "h": "4eb901e4b3703cde"
+  "h": "6cd37ab0bd1ec443"
  },
  "stats/": {
   "d": "2026-12-06",
-  "h": "e4b0b370a3a9daed"
+  "h": "744f71abd26b2c59"
  },
  "stats/index.html": {
   "d": "2026-12-06",
-  "h": "ac293ad2961bd1f6"
+  "h": "67567ddf3ece67ff"
  },
  "watch/": {
   "d": "2026-12-06",
