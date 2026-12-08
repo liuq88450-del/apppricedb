@@ -1637,6 +1637,15 @@ td_addons = "\n".join(addon_rows)
 ai_50, ai_1000 = 39.0, 700.0
 hum_100, hum_1000 = 29.0, 199.0
 
+_td500_ai = next(x for x in td["aiConversations"] if x["quota"] == 500)["cents"]/100
+_td500_human = td_human[500]
+td_five = (
+    '<p class="cta"><strong>At 500 conversations a month:</strong> '
+    f'${_td500_ai:,.0f} with Lyro AI and ${_td500_human:,.0f} with human agents only on monthly billing '
+    f'(billed annually: ${_td500_ai*10:,.0f} and ${_td500_human*10:,.0f} a year, ten months for twelve). '
+    '<a href="#the-grid">See the whole grid &rarr;</a></p>'
+)
+
 td_faq = [
     ("How much does Tidio cost for 1,000 conversations a month?",
      "$%d per month with Lyro AI, or $%d per month with human agents only, at monthly billing. Billed annually each is 10 months' worth: $%d and $%d a year."
@@ -1657,8 +1666,9 @@ td_faq_script = f'<script type="application/ld+json">{_j.dumps(td_faq_ld, ensure
 
 td_body = td_faq_script + f"""<h1>Tidio cost at every conversation quota: AI versus human agents</h1>
 <p class="lede">Tidio hides its prices behind a quota slider, one combination at a time. Here is the whole grid: seven quotas, both modes, monthly and annual billing, on one page.</p>
+{td_five}
 <div class="verified">Read from <a href="https://www.tidio.com/pricing/" rel="nofollow noopener" target="_blank">tidio.com/pricing</a> on {checked}. Monthly billing is the per-month price; the annual column is the same plan billed yearly, which Tidio prices at ten months (two months free). We checked these figures against the two prices the page shows without any clicking: 50 AI conversations displays $33/mo billed annually ($390/yr) and 100 displays $63/mo billed annually ($750/yr). Those monthly figures are Tidio's own rounding of ten-months pricing ($390 is $32.50 a month, $750 is $62.50); the yearly total is the number we use. Nothing below is estimated.</div>
-<h2>The grid</h2>
+<h2 id="the-grid">The grid</h2>
 <table><thead><tr><th>Conversations / month</th><th>With Lyro AI (monthly)</th><th>With Lyro AI (annual, per month)</th><th>Human only (monthly)</th><th>Human only (annual, per month)</th><th>AI costs</th></tr></thead><tbody>
 {td_ladder}
 </tbody></table>

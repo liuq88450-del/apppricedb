@@ -297,11 +297,11 @@
  },
  "calculator/": {
   "d": "2026-12-08",
-  "h": "826f6a7dfb02ad07"
+  "h": "98020ffffbc302e8"
  },
  "calculator/index.html": {
   "d": "2026-12-08",
-  "h": "9d0a4770f22b4897"
+  "h": "e7d22dfde4c430e1"
  },
  "changelog.html": {
   "d": "2026-12-08",
@@ -540,11 +540,11 @@
   "h": "5ee4f2e2f8417f88"
  },
  "guides/klaviyo-cost-at-volume/": {
-  "d": "2026-12-06",
-  "h": "e52d22bbe1a2ba52"
+  "d": "2026-12-08",
+  "h": "0af9cfbf740bf7c8"
  },
  "guides/klaviyo-cost-at-volume/index.html": {
-  "d": "2026-12-06",
+  "d": "2026-12-08",
   "h": "8e72ec86ca4e4f9e"
  },
  "guides/loyaltylion-cost-by-orders/": {
@@ -708,12 +708,12 @@
   "h": "cf72a573958b0ca4"
  },
  "guides/tidio-cost-at-volume/": {
-  "d": "2026-12-06",
-  "h": "542c6ce27893f62c"
+  "d": "2026-12-08",
+  "h": "ecf0ceec0da659c5"
  },
  "guides/tidio-cost-at-volume/index.html": {
-  "d": "2026-12-06",
-  "h": "bb5342b89bafdc21"
+  "d": "2026-12-08",
+  "h": "202caf012dbbd83f"
  },
  "guides/uninstalled-app-still-charged/": {
   "d": "2026-12-06",
