@@ -10,7 +10,7 @@
 <link rel="alternate" type="application/rss+xml" title="AppPriceDB" href="https://apppricedb.com/feed.xml">
 <link rel="stylesheet" href="../../assets/style.css">
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a45a394bab9a40f0b810f0f6eaa8fcd3"}'></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Shopify app cost calculator: stack cost at your volume", "description": "Enter orders, contacts, tickets and catalogue size: this adds up what fourteen Shopify apps charge at that volume, from each vendor's published formula", "dateModified": "2026-12-06", "datePublished": "2026-12-06", "author": {"@type": "Organization", "name": "AppPriceDB", "url": "https://apppricedb.com/"}, "publisher": {"@type": "Organization", "name": "AppPriceDB", "url": "https://apppricedb.com/"}, "mainEntityOfPage": "https://apppricedb.com/calculator/", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Shopify app cost calculator: stack cost at your volume", "description": "Enter orders, contacts, tickets and catalogue size: this adds up what fourteen Shopify apps charge at that volume, from each vendor's published formula", "dateModified": "2026-12-08", "datePublished": "2026-12-08", "author": {"@type": "Organization", "name": "AppPriceDB", "url": "https://apppricedb.com/"}, "publisher": {"@type": "Organization", "name": "AppPriceDB", "url": "https://apppricedb.com/"}, "mainEntityOfPage": "https://apppricedb.com/calculator/", "isAccessibleForFree": true}</script>
 </head>
 <body>
 <header>
@@ -62,6 +62,7 @@
 
 <h2>Your monthly total</h2>
 <p class="total"><strong id="total">-</strong> per month <span class="muted">(<span id="perDay">-</span> a day)</span></p>
+<p class="muted" id="totalNote"></p>
 <div class="table-scroll" role="region" aria-label="Price table" tabindex="0"><table><thead><tr><th>App</th><th>What you pay</th><th>How it was worked out</th></tr></thead><tbody id="rows"></tbody></table></div>
 
 <h2>The step boundary you are closest to</h2>
@@ -173,7 +174,7 @@ function upsell(orders, rev) {
     return {cost: 0, note: 'Free: up to 50 orders and $50 upsell revenue'};
   }
   if (orders <= 50 && !revKnown) {
-    return {cost: null, display: 'not determined', note: 'final band and price are not determined: upsell revenue is unknown, and the vendor bills on the higher of orders or upsell revenue'};
+    return {cost: null, pending: 'upsell', display: 'needs upsell revenue', note: 'the free band only holds while monthly upsell revenue is $50 or less; enter it and the band and price are fixed'};
   }
   // 官方：档位按「月订单量或加购收入，两者较高者」选取。
   const m = Math.max(orders, revKnown ? rev : 0);
@@ -182,13 +183,15 @@ function upsell(orders, rev) {
   if (m <= 100) r = {cost: 9.99, note: 'Growth 51-100: $9.99/mo after the 14-day trial'};
   else if (m <= 200) r = {cost: 19.99, note: 'Growth 101-200'};
   else if (m <= 500) r = {cost: 39.99, note: 'Growth 201-500'};
-  else if (m <= 2000) r = {cost: null, note: '501-2,000 band: price is set by the vendor page selector and we cannot read it reliably'};
-  else if (m <= 10000) r = {cost: 299, note: 'Scale: up to 10,000 orders or upsell revenue'};
-  else if (m <= 20000) r = {cost: 899, note: 'Elite: up to 20,000'};
-  else r = {cost: null, note: '20,000+: custom'};
+  else if (m <= 1000) r = {cost: 79.99, note: 'Growth 501-1,000'};
+  else if (m <= 2000) r = {cost: 149.99, note: 'Growth 1,001-2,000'};
+  else if (m <= 10000) r = {cost: 299, note: 'Scale: from $299/mo, up to 10,000 orders or upsell revenue'};
+  else if (m <= 20000) r = {cost: 899, note: 'Elite: from $899/mo, up to 20,000'};
+  else r = {cost: null, display: 'quote', note: 'Enterprise: 20,000+ orders or upsell revenue is custom pricing'};
   if (!revKnown) {
     // 收入未知：只能给出“按订单量至少是这一档”，不能当作最终价
-    r.display = cents(r.cost) + '+';
+    if (r.cost !== null) r.display = cents(r.cost) + '+';
+    else r.display = 'quote';
     r.note = 'at least this band by order count; upsell revenue is unknown, so the final band could be higher';
   } else {
     r.note += ' (band set by ' + basis + ', the higher of the two meters)';
@@ -252,19 +255,43 @@ function calc() {
   const refRev = v('refRev');
   if (on('useReferralCandy')) rows.push(['ReferralCandy', 'referral revenue', referralCandy(refRev)]);
 
-  let total = 0, tbody = '';
+  let total = 0, tbody = '', unpriced = 0, atLeast = 0, pending = 0;
   for (const [name, unit, r] of rows) {
     if (r.cost === null) {
+      if (r.pending) pending += 1; else unpriced += 1;
       tbody += '<tr><td>' + name + '</td><td class="muted">' + (r.display || 'quote') + '</td><td>' + r.note + '</td></tr>';
     } else {
       total += r.cost;
       const disp = r.display || cents(r.cost);
+      if (r.display && r.display.charAt(r.display.length - 1) === '+') atLeast += 1;
       tbody += '<tr><td>' + name + '</td><td><strong>' + disp + '</strong></td><td class="muted">' + r.note + '</td></tr>';
     }
   }
   document.getElementById('rows').innerHTML = tbody || '<tr><td colspan="3" class="muted">Pick at least one app.</td></tr>';
-  document.getElementById('total').textContent = cents(total);
-  document.getElementById('perDay').textContent = cents(total / 30.4);
+  const partial = unpriced > 0 || atLeast > 0 || pending > 0;
+  let totalText;
+  if (pending > 0 && total === 0) totalText = 'enter the upsell revenue to determine the total';
+  else if (pending > 0) totalText = 'known so far: ' + cents(total);
+  else if (unpriced > 0 && total === 0) totalText = 'quote required';
+  else if (partial) totalText = 'from ' + cents(total) + (unpriced > 0 ? ' + ' + unpriced + ' quote' + (unpriced > 1 ? 's' : '') : '');
+  else totalText = cents(total);
+  document.getElementById('total').textContent = totalText;
+  document.getElementById('perDay').textContent = ((unpriced > 0 && total === 0) || (pending > 0 && total === 0))
+    ? '-' : ((partial && pending === 0 ? 'from ' : '') + cents(total / 30.4));
+  const noteEl = document.getElementById('totalNote');
+  if (noteEl) {
+    if (pending > 0 && total > 0) {
+      noteEl.textContent = 'Known subtotal only: enter the upsell revenue above and the total completes. Until then this is not a monthly total.';
+    } else if (pending > 0) {
+      noteEl.textContent = 'The total cannot be stated yet: upsell revenue decides whether the free band holds.';
+    } else if (unpriced > 0) {
+      noteEl.textContent = 'This is not a complete monthly bill: ' + unpriced + ' line' + (unpriced > 1 ? 's are' : ' is') + ' priced by quote and left out of the total.';
+    } else if (atLeast > 0) {
+      noteEl.textContent = 'At least this much: one or more lines could be a band higher, depending on the upsell revenue you have not entered.';
+    } else {
+      noteEl.textContent = '';
+    }
+  }
 
   // the cliff: nearest volume step that would raise the bill
   const cliffs = [];
