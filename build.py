@@ -156,7 +156,7 @@ def _fit(text, limit):
             break
     return cut
 
-def page(path, title, desc, body, p="", read_date=None):
+def page(path, title, desc, body, p="", read_date=None, footer_date=None):
     # 标题：去掉尾部日期（日期已在描述和页内），并压到 60 字符内，避免搜索结果被截断
     title = re.sub(r"\s*\(20\d\d-\d\d-\d\d\)\s*", " ", title)
     title = _fit(title, 62)
@@ -165,7 +165,8 @@ def page(path, title, desc, body, p="", read_date=None):
     out.parent.mkdir(parents=True, exist_ok=True)
     canon = BASE + "/" + (path[:-len("index.html")] if path.endswith("index.html") else path)
     _dates = re.findall(r'20\d\d-\d\d-\d\d', body)
-    _page_date = max(_dates) if _dates else checked
+    _body_date = max(_dates) if _dates else checked
+    _page_date = footer_date or _body_date
     # 宽表包进滚动容器（Codex 建议：不动 table 的 display，保住语义与无障碍）
     body = body.replace("<table>", '<div class="table-scroll" role="region" aria-label="Price table" tabindex="0"><table>')
     body = body.replace("</table>", "</table></div>")
@@ -322,6 +323,18 @@ for slug, a in apps.items():
         extra_link = f'<p>Order volume is the only meter, and one order over a band boundary is expensive. Every band, bundle and single product: <a href="{BASE}/guides/okendo-cost-by-orders/">Okendo cost by monthly order volume</a>.</p>'
     if slug == "tidio":
         extra_link = f'<p>The entry price above is only the 50-conversation case. Every quota, with AI and with human agents, is on one page: <a href="{BASE}/guides/tidio-cost-at-volume/">Tidio cost at every conversation quota</a>.</p>'
+    _glance = ""
+    if slug == "klaviyo":
+        _glance = (
+            '<div class="cta"><p><strong>At a glance &mdash; Email plan, USD, monthly billing:</strong></p>'
+            '<ul>'
+            '<li><strong>500</strong> active profiles &mdash; <strong>$20/mo</strong>, 5,000 email sends included</li>'
+            '<li><strong>10,000</strong> active profiles &mdash; <strong>$150/mo</strong>, 100,000 email sends included</li>'
+            '<li><strong>50,000</strong> active profiles &mdash; <strong>$720/mo</strong>, 500,000 email sends included</li>'
+            '</ul>'
+            f'<p class="muted">Every step to 150,000 is on the <a href="{p}guides/klaviyo-cost-at-volume/">full ladder page</a>. '
+            'The 50,000 figure was re-read from Klaviyo\'s own page on 2026-12-08.</p></div>'
+        )
     _vb = _vol_block(slug).replace("__DATE__", a.get("checked", checked))
     _bk = ""
     _gs = _GUIDE_FOR_APP.get(slug, [])
@@ -342,7 +355,7 @@ for slug, a in apps.items():
     app_checked = a.get('checked', checked)
     body = ld_script + f"""<h1>{html.escape(a['name'])} pricing: what you actually pay</h1>
 <p class="lede">{html.escape(a['category'])}. Billed by {html.escape(a['billing_unit'])}.</p>
-{affiliate_cta}<div class="verified">The plan prices and allowances below were read from <a href="{a['source']}" rel="nofollow noopener" target="_blank">the vendor's own pricing page</a> on {app_checked}; every total on this site is our arithmetic on those inputs.{record}</div>
+{_glance}{affiliate_cta}<div class="verified">The plan prices and allowances below were read from <a href="{a['source']}" rel="nofollow noopener" target="_blank">the vendor's own pricing page</a> on {app_checked}; every total on this site is our arithmetic on those inputs.{record}</div>
 {extra_link}<h2>{plans_h2}</h2>
 {rows}
 {_vb}<h2>What the price tag hides</h2>
@@ -3428,7 +3441,7 @@ gaps_body = """<h1>What we will not price, and why</h1>
 <tr><td><strong>LoyaltyLion</strong></td><td>Any rate card for Advanced and Plus: both are "talk to sales", so the jump above the published Classic ladder depends on your volume and the negotiation.</td><td>Only the published Classic ladder is priced; nothing above it is estimated. Checked 2026-11-29.</td><td><a href="../apps/loyaltylion/">LoyaltyLion pricing</a></td></tr>
 <tr><td><strong>Okendo</strong></td><td>The price of a one-off order-credit top-up, and whether a Platform figure labelled monthly is really a 12-month commitment divided by twelve.</td><td>Platform plans are marked as annual-term, and the top-up price is left blank rather than filled with a guess.</td><td><a href="../apps/okendo/">Okendo pricing</a></td></tr>
 <tr><td><strong>Opinew</strong></td><td>The price per extra credit, and the annual per-month figure, which was not in the page text we loaded.</td><td>Neither is quoted. The plan fees and credit allowances are, because those are published. Checked 2026-12-04.</td><td><a href="../apps/opinew/">Opinew pricing</a></td></tr>
-<tr><td><strong>Klaviyo</strong></td><td>Any per-message SMS rate, and agreement on whether SMS sits inside the paid plans: the email page lists mobile messages inside the plan, the comparison table marks SMS as an add-on.</td><td>SMS is left out of every total on the page, and the disagreement is written down instead of being resolved by us.</td><td><a href="../apps/klaviyo/">Klaviyo pricing</a></td></tr>
+<tr><td><strong>Klaviyo</strong></td><td>A single per-message SMS rate: the plan type decides how SMS is charged.</td><td>Klaviyo&rsquo;s Mobile Messaging plan uses per-message rates for accounts that have migrated; legacy accounts still use credits. SMS costs depend on the recipient&rsquo;s country and the number of message segments. Check your rates or credit ratios in Klaviyo Billing. We leave SMS out of the estimate until those inputs are known. <span class="muted">Source: <a href="https://help.klaviyo.com/hc/en-us/articles/52952739755931" rel="nofollow noopener" target="_blank">Klaviyo help: messaging billing for migrated accounts</a>, read 2026-12-09.</span></td><td><a href="../apps/klaviyo/">Klaviyo pricing</a></td></tr>
 <tr><td><strong>Gorgias</strong></td><td>Unit prices for voice and SMS; and whether an automated AI interaction also consumes a ticket, which decides whether the two meters double-count.</td><td>No voice/SMS total is given, AI interactions are not added to ticket totals, and the one figure we ourselves misread (the four-column AI rate table) is in the corrections log with its date.</td><td><a href="../apps/gorgias/">Gorgias pricing</a></td></tr>
 <tr><td><strong>Zendesk</strong></td><td>Enterprise pricing: quote-only on the vendor page.</td><td>Enterprise is listed as a quote and not priced. The three published plans are priced, with the actual annual discounts recomputed because the page's "20% off" label does not match its own pairs.</td><td><a href="../apps/zendesk/">Zendesk pricing</a></td></tr>
 <tr><td><strong>Searchanise</strong></td><td>Any external proof that a click is recorded: attribution is 24 hours, single session, cookies only, and the vendor page carries no tracking script we can verify from outside.</td><td>The attribution rule is published as the vendor states it, and we do not quote a conversion rate or claim clicks are being counted. Checked 2026-11-29.</td><td><a href="../apps/searchanise/">Searchanise pricing</a></td></tr>
@@ -3440,7 +3453,7 @@ gaps_body = """<h1>What we will not price, and why</h1>
 page("gaps/index.html",
      "What we will not price, and why",
      "Eight Shopify app prices we could have guessed at and did not: what is missing at each vendor, with the date we looked and what we tell readers instead.",
-     gaps_body, "../", read_date="2026-12-04")
+     gaps_body, "../", read_date="2026-12-04", footer_date="2026-12-04")
 
 _guide_meta = [
     ("guides/klaviyo-cost-at-volume/", "Klaviyo cost at 10,000 to 150,000 contacts", "Every band of Klaviyo's 49-step ladder, and where the per-contact price jumps."),
