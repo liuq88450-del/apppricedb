@@ -312,11 +312,7 @@ for slug, a in apps.items():
     aff = a.get("affiliate_url")
     extra_link = ""
     if slug == "vitals":
-        extra_link = ('<p><strong>40-day free trial through the link on this page.</strong> '
-                      'Vitals confirmed on 2026-12-01 that stores installing through the affiliate link get 40 days, while the App Store listing offers 7. '
-                      'On 2026-12-10 Vitals added that the 40 days start at install — when the merchant approves the Vitals plan in Shopify — and the first charge comes once those 40 days are over, after which Shopify bills automatically. '
-                      'The 40 days defer the plan fee only: any paid add-on you have already authorised — paid AI or SMS usage, for example — can still be charged during the trial. '
-                      'The button below uses that link.</p>')
+        extra_link = '<p><strong>40-day free trial through the link on this page.</strong> Vitals confirmed on 2026-12-01 that stores installing through the affiliate link get 40 days, while the App Store listing offers 7. The button below uses that link.</p>'
     if slug == "klaviyo":
         extra_link = f'<p>Seeing the whole ladder matters more than the entry price here: we read all 49 steps off the vendor pricing page and put them on one page, <a href="{BASE}/guides/klaviyo-cost-at-volume/">Klaviyo cost at 10,000 to 150,000 contacts</a>.</p>'
     if slug == "omnisend":
