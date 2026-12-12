@@ -312,7 +312,11 @@ for slug, a in apps.items():
     aff = a.get("affiliate_url")
     extra_link = ""
     if slug == "vitals":
-        extra_link = '<p><strong>40-day free trial through the link on this page.</strong> Vitals confirmed on 2026-12-01 that stores installing through the affiliate link get 40 days, while the App Store listing offers 7. The button below uses that link.</p>'
+        extra_link = ('<p><strong>40-day free trial through the link on this page.</strong> '
+                      'Vitals confirmed on 2026-12-01 that stores installing through the affiliate link get 40 days, while the App Store listing offers 7. '
+                      'On 2026-12-10 Vitals added that the 40 days start at install — when the merchant approves the Vitals plan in Shopify — and the first charge comes once those 40 days are over, after which Shopify bills automatically. '
+                      'The 40 days defer the plan fee only: any paid add-on you have already authorised — paid AI or SMS usage, for example — can still be charged during the trial. '
+                      'The button below uses that link.</p>')
     if slug == "klaviyo":
         extra_link = f'<p>Seeing the whole ladder matters more than the entry price here: we read all 49 steps off the vendor pricing page and put them on one page, <a href="{BASE}/guides/klaviyo-cost-at-volume/">Klaviyo cost at 10,000 to 150,000 contacts</a>.</p>'
     if slug == "omnisend":
@@ -333,7 +337,8 @@ for slug, a in apps.items():
             '<li><strong>50,000</strong> active profiles &mdash; <strong>$720/mo</strong>, 500,000 email sends included</li>'
             '</ul>'
             f'<p class="muted">Every step to 150,000 is on the <a href="{p}guides/klaviyo-cost-at-volume/">full ladder page</a>. '
-            'The 50,000 figure was re-read from Klaviyo\'s own page on 2026-12-08.</p></div>'
+            'The 50,000 figure was re-read from Klaviyo\'s own page on 2026-12-08. '
+            f'<a href="{p}calculator/?apps=klaviyo">Price Klaviyo at your own profile count in the calculator &rarr;</a></p></div>'
         )
     _vb = _vol_block(slug).replace("__DATE__", a.get("checked", checked))
     _bk = ""
@@ -2508,33 +2513,40 @@ page("all/index.html", "Every page on AppPriceDB: all app prices and guides",
 
 
 
-# --- Skio vs Recharge: when the lower percentage pays back the higher plan fee (read 2026-11-30) ---
+# --- Skio vs Recharge: when the lower percentage pays back the higher plan fee (read 2026-11-30; Recharge Scale column added 2026-12-12) ---
 def _rc(S): return 149 + 0.015*S
+def _rcs(S): return 499 + 0.0125*S
 def _sk_m(S): return 599 + 0.0125*S
 def _sk_a(S): return 499 + 0.0125*S
 _sk_rows = []
 for S in (20_000, 50_000, 100_000, 140_000, 180_000, 300_000):
-    r, m, a = _rc(S), _sk_m(S), _sk_a(S)
-    lo = min(r, m, a)
-    if abs(r - lo) < 1: win = "Recharge (tie)" if (abs(m - r) < 1 or abs(a - r) < 1) else "Recharge"
-    elif abs(a - lo) < 1: win = "Skio annual (tie)" if abs(m - a) < 1 else "Skio (annual)"
-    else: win = "Skio (monthly)"
-    _sk_rows.append(f"<tr><td>${S:,}</td><td>${r:,.0f}</td><td>${m:,.0f}</td><td>${a:,.0f}</td><td>{win}</td></tr>")
+    r, s2, m, a = _rc(S), _rcs(S), _sk_m(S), _sk_a(S)
+    lo = min(r, s2, m, a)
+    names = []
+    if abs(r - lo) < 1: names.append("Starter")
+    if abs(s2 - lo) < 1: names.append("Scale")
+    if abs(m - lo) < 1: names.append("Skio monthly")
+    if abs(a - lo) < 1: names.append("Skio annual")
+    win = " / ".join(names) if names else "&mdash;"
+    _sk_rows.append(f"<tr><td>${S:,}</td><td>${r:,.0f}</td><td>${s2:,.0f}</td><td>${m:,.0f}</td><td>${a:,.0f}</td><td>{win}</td></tr>")
 _sk_table = "\n".join(_sk_rows)
 
-_sk_body = """<h1>Skio vs Recharge: the lower percentage only pays off above $140k a month</h1>
+_sk_body = """<h1>Skio vs Recharge: the lower percentage only pays off above $140k a month &mdash; against Recharge Starter</h1>
 <p class="lede">Both apps charge a monthly fee plus a percentage of the subscription sales they process, and both add $0.20 per transaction. All figures are USD per month, excluding taxes. Skio's percentage is lower (1.25% against 1.50%) but its plan fee is roughly four times higher, so the comparison turns on one number: how much subscription revenue actually flows through the app.</p>
 <div class="verified">Recharge read from rechargepayments.com/pricing on 2026-11-28; Skio read from skio.com/pricing on 2026-11-30. Both advertise $0.20 per transaction, so the per-transaction line is excluded from the table below and cancels out when the transaction counts are the same.</div>
 <p>The three rates being compared: <strong>Recharge</strong> $149/month + 1.50%; <strong>Skio</strong> $499/month on annual billing or $599/month on monthly billing, + 1.25%.</p>
 <h2>What each costs at the same subscription volume</h2>
-<table><thead><tr><th>Subscription sales / month</th><th>Recharge</th><th>Skio, monthly billing</th><th>Skio, annual billing</th><th>Cheaper</th></tr></thead><tbody>
+<table><thead><tr><th>Subscription sales / month</th><th>Recharge Starter</th><th>Recharge Scale</th><th>Skio, monthly billing</th><th>Skio, annual billing</th><th>Cheaper</th></tr></thead><tbody>
 __ROWS__
 </tbody></table>
-<h2>The two break-even points</h2>
+<h2>The two break-even points &mdash; both measured against Recharge Starter</h2>
+<p>These two figures compare Skio with <strong>Recharge Starter</strong> only. They do not apply to a store already on Recharge Scale, which is the column added here on 2026-12-12.</p>
 <ul>
-<li><strong>$140,000 a month</strong>: annual-billed Skio equals Recharge ($2,249 against $2,249).</li>
-<li><strong>$180,000 a month</strong>: monthly-billed Skio equals Recharge ($2,849 against $2,849).</li>
+<li><strong>$140,000 a month</strong>: annual-billed Skio equals Recharge Starter ($2,249 against $2,249).</li>
+<li><strong>$180,000 a month</strong>: monthly-billed Skio equals Recharge Starter ($2,849 against $2,849).</li>
 </ul>
+<h2>On Recharge Scale the break-even disappears</h2>
+<p>Recharge Scale is $499/month + 1.25% and Skio annual billing is $499/month + 1.25%, so they cost the same at every volume before per-transaction fees: at <strong>$300,000</strong> of subscription sales a month both are <strong>$4,249</strong> ($499 + 1.25% &times; $300,000). Skio monthly billing is $100 a month more at every volume, because only the plan fee differs. What still separates them is not arithmetic: <strong>the two vendors may count billable transactions differently</strong> &mdash; Recharge Scale and Skio each apply their percentage to subscription orders they process, and how retries, one-time add-ons or migrated contracts are counted is not published in a comparable form, so it is left as 待核 here.</p>
 <p>Below those lines Recharge is cheaper, and the gap is material: at $50,000 a month of subscription sales, Recharge costs $899 against $1,124 on annual-billed Skio &mdash; $225 a month, $2,700 a year.</p>
 <p>If you are staying on Recharge, the number that decides your bill is order volume, not plan name: <a href="../../guides/recharge-cost-at-volume/">the Recharge cost table from 100 to 5,000 orders</a> works out the same 1.50% at each step, including where Scale starts to pay for itself.</p>
 <h2>Why the plan fee dominates at small volume</h2>
@@ -2544,13 +2556,13 @@ __ROWS__
 <li><strong>Transaction counts.</strong> The $0.20 line is excluded; if the two apps count transactions differently (retries, one-time add-ons), the totals move by that line.</li>
 <li><strong>Rewards.</strong> Skio sells its rewards product separately at $549 a month, so a store that wants loyalty pays a third line on top of the fees above.</li>
 <li><strong>Features.</strong> This is a price comparison only. Migration cost and feature fit are not priced here.</li>
-<li><strong>Billing assumption.</strong> Skio's annual rate applies only when the year is paid upfront; otherwise the monthly rate applies.</li>
+<li><strong>Billing terms.</strong> Skio publishes two rates, $499/month on annual billing and $599/month on monthly billing; how the annual plan is invoiced is set by Skio and is not stated on its pricing page, so this page does not assume a one-off payment.</li>
 </ul>
 <p class="muted">Sources: <a href="https://rechargepayments.com/pricing" rel="nofollow noopener" target="_blank">rechargepayments.com/pricing</a> (read 2026-11-28) and <a href="https://www.skio.com/pricing" rel="nofollow noopener" target="_blank">skio.com/pricing</a> (read 2026-11-30). Arithmetic is ours. Found a fee that changed? Tell us and it goes in the <a href="__P__corrections/">corrections log</a>.</p>"""
 _sk_body = _sk_body.replace("__ROWS__", _sk_table).replace("__P__", "../../")
 page("compare/skio-vs-recharge/index.html",
      "Skio vs Recharge: when the lower percentage pays back the plan fee (2026-11-30)",
-     "Skio charges 1.25% against Recharge's 1.50%, but a plan fee four times higher. The break-even is $140k (annual billing) or $180k (monthly) of subscription sales a month; below that Recharge is cheaper.",
+     "Skio charges 1.25% against Recharge Starter's 1.50%, but a plan fee four times higher. Against Starter the break-even is $140k (annual billing) or $180k (monthly) of monthly subscription sales; on Recharge Scale the two cost the same at every volume before per-transaction fees.",
      _sk_body, "../../", read_date="2026-11-30")
 # --- data version stamp: date + short hash of the served data, shown on the API and stats pages ---
 import hashlib as _dvh
