@@ -166,7 +166,7 @@ def page(path, title, desc, body, p="", read_date=None, footer_date=None):
     canon = BASE + "/" + (path[:-len("index.html")] if path.endswith("index.html") else path)
     _dates = re.findall(r'20\d\d-\d\d-\d\d', body)
     _body_date = max(_dates) if _dates else checked
-    _page_date = footer_date or read_date or _body_date
+    _page_date = footer_date or _body_date
     # 宽表包进滚动容器（Codex 建议：不动 table 的 display，保住语义与无障碍）
     body = body.replace("<table>", '<div class="table-scroll" role="region" aria-label="Price table" tabindex="0"><table>')
     body = body.replace("</table>", "</table></div>")
@@ -2413,7 +2413,7 @@ page("audit/index.html",
 
 # --- 订阅工具比价：一页、按客户实际单量、不需进店铺后台（草稿，2026-12-12） ---
 _sub_body = """<h1>Two subscription apps, priced at your volume &mdash; one page</h1>
-<p class="lede">Tell us the subscription orders in one billing period, the billing amount for that period and the two apps you want compared — name them if you already have a shortlist. You get one page of arithmetic: flat monthly fee, percentage of subscription sales, per-order fee, and what the migration month costs when the two billing periods overlap. No Shopify login, no store access, no app installs.</p>
+<p class="lede">Tell us the subscription orders in one billing period, the billing amount for that period and the two apps you want compared — name them if you already have a shortlist. You get one page of arithmetic: the flat monthly fee, the percentage of subscription sales and the per-order fee for both apps, counted wherever the vendor publishes them; a fee the vendor does not publish is listed separately and kept out of the total. Plus what a migration month costs, costed on each app’s own billing period and the orders it processes. No Shopify login, no store access, no app installs.</p>
 <h2>What you send us</h2>
 <ul>
 <li>The number of orders in the same billing period that involved a subscription.</li>
@@ -2424,8 +2424,9 @@ _sub_body = """<h1>Two subscription apps, priced at your volume &mdash; one page
 <p>We do not use a store-wide average order value as a stand-in for subscription sales, and we do not need your store, your admin, your customers or your app account.</p>
 <h2>What comes back</h2>
 <ul>
-<li>One page, same layout as <a href="../compare/skio-vs-recharge/">the Skio vs Recharge comparison</a>: both apps at your volume, month and year, before per-transaction fees.</li>
-<li>The migration month shown separately, with the overlap rule stated and the overlap days left for you to fill from the plan.</li>
+<li>One page, same layout as <a href="../compare/skio-vs-recharge/">the Skio vs Recharge comparison</a>: both apps at your volume, month and year, counting the flat fee, the percentage and the per-order fee wherever the vendor publishes them.</li>
+<li>The migration month shown separately: each app is costed on its own billing period and on the orders it actually processes. Where the two billing periods overlap, both plan fees apply for that month, and neither plan fee is prorated by the number of overlapping days.</li>
+<li>Any fee a vendor does not publish is listed on its own line, named, and kept out of the total: never estimated and never entered as zero.</li>
 <li>Every price traceable to the vendor's own page, with the date we read it.</li>
 <li>No affiliate links in the deliverable, and no recommendation of one app over the other: the arithmetic is the product.</li>
 </ul>
@@ -2440,7 +2441,7 @@ _sub_body = """<h1>Two subscription apps, priced at your volume &mdash; one page
 page("subscription-cost-review/index.html",
      "Two subscription apps priced at your volume, no store access (2026-12-12)",
      "One page of arithmetic for two subscription apps at your volume: model, percentage, per-order fee and the migration-month overlap. No store access.",
-     _sub_body, "../", read_date="2026-12-12")
+     _sub_body, "../", read_date="2026-12-12", footer_date="2026-12-12")
 
 
 # --- loyalty apps: Smile.io vs LoyaltyLion by order volume (both read 2026-11-29) ---
@@ -2579,7 +2580,7 @@ __ROWS__
 <h2>On Recharge Scale the break-even disappears</h2>
 <p>Recharge Scale is $499/month + 1.25% and Skio annual billing is $499/month + 1.25%, so they cost the same at every volume before per-transaction fees: at <strong>$300,000</strong> of subscription sales a month both are <strong>$4,249</strong> ($499 + 1.25% &times; $300,000). Skio monthly billing is $100 a month more at every volume, because only the plan fee differs. What still separates them is not arithmetic: <strong>the two vendors may count billable transactions differently</strong> &mdash; Recharge Scale and Skio each apply their percentage to subscription orders they process, and how retries, one-time add-ons or migrated contracts are counted is not published in a comparable form, so it is left as 待核 here.</p>
 <p>Below those lines Recharge is cheaper, and the gap is material: at $50,000 a month of subscription sales, Recharge costs $899 against $1,124 on annual-billed Skio &mdash; $225 a month, $2,700 a year.</p>
-<p>To price either app against one specific billing period instead of the volume bands above, there is a one-page version at your own volume: <a href="../../subscription-cost-review/">two subscription apps priced at your volume</a>, no store access needed.</p>
+<p>To price either app against one specific billing period instead of the volume bands above, there is a one-page version at your own volume: <a href="/subscription-cost-review/">two subscription apps priced at your volume</a>, no store access needed.</p>
 <p>If you are staying on Recharge, the number that decides your bill is order volume, not plan name: <a href="../../guides/recharge-cost-at-volume/">the Recharge cost table from 100 to 5,000 orders</a> works out the same 1.50% at each step, including where Scale starts to pay for itself.</p>
 <h2>Why the plan fee dominates at small volume</h2>
 <p>The two plans differ by 0.25 percentage points. On $50,000 of monthly sales that is $125 &mdash; less than the $350 gap between the annual plan fees. The percentage only closes the $350&ndash;$450 fee gap once processed sales pass $140,000&ndash;$180,000 a month.</p>
@@ -2766,12 +2767,12 @@ sub_body = f"""<h1>Subscription app costs: Recharge vs Skio vs Loop vs Seal at t
 </ul>
 <h2>Which to pick</h2>
 <p>If the bill is the deciding factor, Seal's 0% transaction fee makes it the cheapest at every row in this table by a wide margin, provided its feature set covers what you need; among the percentage-based apps, Loop is the lowest at every row. If you need the Scale-tier feature set, Recharge Scale and Skio's annual plan are the same published price, so decide on migration and support. Check your own numbers with the <a href="../calculator/">calculator</a>, and see the per-app detail on <a href="../apps/recharge/">Recharge</a>, <a href="../apps/skio/">Skio</a>, <a href="../apps/loop/">Loop</a> and <a href="../apps/seal/">Seal</a>.</p>
-<p>Need the same arithmetic at one merchant's exact volume rather than the bands above? <a href="../../subscription-cost-review/">One page, priced at their own billing period</a>, no store access.</p>
+<p>Need the same arithmetic at one merchant's exact volume rather than the bands above? <a href="__SUB__">One page, priced at their own billing period</a>, no store access.</p>
 <p class="muted">Prices are as of the dates above. Vendors change them without notice; each app page carries the date we last read the vendor page, and every change we catch is logged in the <a href="../changes/">change log</a>.</p>"""
 page("compare/subscription-app-cost/index.html",
      "Recharge vs Skio vs Loop cost at 500 to 5,000 orders",
      "The same subscription order book priced on Recharge, Skio and Loop: plan fee plus percentage plus per-transaction fee, at 500 to 5,000 orders and a $60 average order.",
-     sub_body.replace('href="../', 'href="../../'), "../../", read_date="2026-12-02")
+     sub_body.replace('href="../', 'href="../../').replace("__SUB__", "/subscription-cost-review/"), "../../", read_date="2026-12-02")
 
 # --- change-only RSS: one item per logged price change, for people who want to watch vendors ---
 import email.utils as _eu

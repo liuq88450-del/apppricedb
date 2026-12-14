@@ -256,11 +256,11 @@
   "h": "79f627aaa47feb4a"
  },
  "apps/vitals/": {
-  "d": "2026-12-12",
-  "h": "64166f7a2e361d5f"
+  "d": "2026-12-06",
+  "h": "b6db1c85f7408307"
  },
  "apps/vitals/index.html": {
-  "d": "2026-12-12",
+  "d": "2026-12-06",
   "h": "a0993c17cb05befd"
  },
  "apps/weglot/": {
@@ -332,12 +332,12 @@
   "h": "88bb87dc9bd77ab3"
  },
  "compare/klaviyo-vs-omnisend/": {
-  "d": "2026-12-14",
-  "h": "d4ca27aa65d2429d"
+  "d": "2026-12-06",
+  "h": "4e9700dcf348fa4f"
  },
  "compare/klaviyo-vs-omnisend/index.html": {
-  "d": "2026-12-14",
-  "h": "324eac00dc04b739"
+  "d": "2026-12-06",
+  "h": "3ff16ea076b46869"
  },
  "compare/loox-vs-judge-me/": {
   "d": "2026-12-06",
@@ -356,20 +356,20 @@
   "h": "0619cd10d19bb252"
  },
  "compare/review-app-cost/": {
-  "d": "2026-12-14",
-  "h": "d962be36f1521974"
+  "d": "2026-12-06",
+  "h": "b9d13f350d3c18ed"
  },
  "compare/review-app-cost/index.html": {
-  "d": "2026-12-14",
-  "h": "143a93ade0eef158"
+  "d": "2026-12-06",
+  "h": "a2a0301d1f25076d"
  },
  "compare/skio-vs-recharge/": {
   "d": "2026-12-14",
-  "h": "0f04d2039ca05ec3"
+  "h": "b7ae1671c824cbfc"
  },
  "compare/skio-vs-recharge/index.html": {
-  "d": "2026-12-14",
-  "h": "7e98ec4f5dd14de4"
+  "d": "2026-12-12",
+  "h": "a96dc994f0ee4d48"
  },
  "compare/smile-vs-loyaltylion/": {
   "d": "2026-12-06",
@@ -381,19 +381,19 @@
  },
  "compare/subscription-app-cost/": {
   "d": "2026-12-14",
-  "h": "b185eb7016f4a999"
+  "h": "ff98044fe0298f7a"
  },
  "compare/subscription-app-cost/index.html": {
-  "d": "2026-12-14",
-  "h": "184d246188d08527"
+  "d": "2026-12-06",
+  "h": "0da7a71b01afda5a"
  },
  "compare/support-app-cost-matrix/": {
-  "d": "2026-12-14",
-  "h": "e5cec9b6e5620bd8"
+  "d": "2026-12-06",
+  "h": "6b54880a88534af1"
  },
  "compare/support-app-cost-matrix/index.html": {
-  "d": "2026-12-14",
-  "h": "2806f28c3f0f2262"
+  "d": "2026-12-06",
+  "h": "ed23619cdc832c2c"
  },
  "corrections/": {
   "d": "2026-12-06",
@@ -412,19 +412,19 @@
   "h": "7b162a448bedd09e"
  },
  "embed/": {
-  "d": "2026-12-14",
-  "h": "b573773d3bffb5b0"
+  "d": "2026-12-06",
+  "h": "922d7fb735eb95a0"
  },
  "embed/index.html": {
-  "d": "2026-12-14",
-  "h": "1967c116aee557ee"
+  "d": "2026-12-06",
+  "h": "5985a05b014da468"
  },
  "gaps/": {
-  "d": "2026-12-12",
+  "d": "2026-12-09",
   "h": "22775f2781e5255a"
  },
  "gaps/index.html": {
-  "d": "2026-12-12",
+  "d": "2026-12-09",
   "h": "a80967005aee9589"
  },
  "guides/all-in-one-vs-single-apps/": {
@@ -540,11 +540,11 @@
   "h": "5ee4f2e2f8417f88"
  },
  "guides/klaviyo-cost-at-volume/": {
-  "d": "2026-12-08",
-  "h": "0af9cfbf740bf7c8"
+  "d": "2026-12-14",
+  "h": "e52d22bbe1a2ba52"
  },
  "guides/klaviyo-cost-at-volume/index.html": {
-  "d": "2026-12-08",
+  "d": "2026-12-06",
   "h": "8e72ec86ca4e4f9e"
  },
  "guides/loyaltylion-cost-by-orders/": {
@@ -812,27 +812,27 @@
   "h": "5c02d77326bd1e1c"
  },
  "stats/": {
-  "d": "2026-12-14",
-  "h": "272ee75b9acd6abe"
+  "d": "2026-12-06",
+  "h": "72bcd7b29a8c3d9c"
  },
  "stats/index.html": {
-  "d": "2026-12-14",
-  "h": "ed5fa2053f153768"
+  "d": "2026-12-06",
+  "h": "fbd7e71a05f6c24d"
  },
  "subscription-cost-review/": {
   "d": "2026-12-14",
-  "h": "bf38cb45b459af38"
+  "h": "5d6a53c0296813ad"
  },
  "subscription-cost-review/index.html": {
   "d": "2026-12-14",
-  "h": "1b56d4c577e7409d"
+  "h": "44e574b33a3808e4"
  },
  "watch/": {
-  "d": "2026-12-14",
-  "h": "69a64730cecff34a"
+  "d": "2026-12-06",
+  "h": "aff4e52fbf795646"
  },
  "watch/index.html": {
-  "d": "2026-12-14",
-  "h": "6f24d629f9c151dd"
+  "d": "2026-12-06",
+  "h": "230fc3358550f3fc"
  }
 }
