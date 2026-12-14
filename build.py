@@ -166,7 +166,7 @@ def page(path, title, desc, body, p="", read_date=None, footer_date=None):
     canon = BASE + "/" + (path[:-len("index.html")] if path.endswith("index.html") else path)
     _dates = re.findall(r'20\d\d-\d\d-\d\d', body)
     _body_date = max(_dates) if _dates else checked
-    _page_date = footer_date or _body_date
+    _page_date = footer_date or read_date or _body_date
     # 宽表包进滚动容器（Codex 建议：不动 table 的 display，保住语义与无障碍）
     body = body.replace("<table>", '<div class="table-scroll" role="region" aria-label="Price table" tabindex="0"><table>')
     body = body.replace("</table>", "</table></div>")
@@ -376,10 +376,14 @@ for slug, a in apps.items():
         _span = f"Plans ${_fmt(min(_prices))} to ${_fmt(max(_prices))}" + (" then quote" if _has_quote else "")
     else:
         _span = "Plans by quote"
-    page(f"apps/{slug}/index.html",
-         f"{a['name']} pricing 2026: plans, limits and overage",
-         f"{a['name']} pricing checked {_app_date}: billed by {a['billing_unit']}. {_span}, plus the fees the price tag hides.",
-         body, p)
+    _title = f"{a['name']} pricing 2026: plans, limits and overage"
+    _desc = f"{a['name']} pricing checked {_app_date}: billed by {a['billing_unit']}. {_span}, plus the fees the price tag hides."
+    if slug == "klaviyo":
+        # 只改这一页：标题/描述直接给规模价，避开与官方页抢 "klaviyo pricing"
+        _title = "Klaviyo: $150 at 10k contacts, $400 at 25k, $720 at 50k"
+        _desc = ("The Klaviyo price at your list size, read from Klaviyo's own ladder on 2026-12-08: "
+                 "$150/mo at 10,000 active profiles, $400 at 25,000, $720 at 50,000 with 500,000 sends. Every step to 150,000 priced.")
+    page(f"apps/{slug}/index.html", _title, _desc, body, p)
 
 rows = []
 for slug, a in apps.items():
@@ -2407,6 +2411,37 @@ page("audit/index.html",
      "A four-page audit of what your Shopify apps cost at your actual volume, which app drives the stack, what you can save, and the billing traps that apply to you. Built on published prices with the date each was read.",
      audit_body, "../")
 
+# --- 订阅工具比价：一页、按客户实际单量、不需进店铺后台（草稿，2026-12-12） ---
+_sub_body = """<h1>Two subscription apps, priced at your volume &mdash; one page</h1>
+<p class="lede">Tell us the subscription orders in one billing period, the billing amount for that period and the two apps you want compared — name them if you already have a shortlist. You get one page of arithmetic: flat monthly fee, percentage of subscription sales, per-order fee, and what the migration month costs when the two billing periods overlap. No Shopify login, no store access, no app installs.</p>
+<h2>What you send us</h2>
+<ul>
+<li>The number of orders in the same billing period that involved a subscription.</li>
+<li>The subscription billing amount for that same period, and the currency.</li>
+<li>The two apps (and tiers) you want compared. If you do not have a shortlist yet, tell us the job the app does and we will say which two published-priced options we would put side by side.</li>
+<li>Planned cut-over date, if one is set.</li>
+</ul>
+<p>We do not use a store-wide average order value as a stand-in for subscription sales, and we do not need your store, your admin, your customers or your app account.</p>
+<h2>What comes back</h2>
+<ul>
+<li>One page, same layout as <a href="../compare/skio-vs-recharge/">the Skio vs Recharge comparison</a>: both apps at your volume, month and year, before per-transaction fees.</li>
+<li>The migration month shown separately, with the overlap rule stated and the overlap days left for you to fill from the plan.</li>
+<li>Every price traceable to the vendor's own page, with the date we read it.</li>
+<li>No affiliate links in the deliverable, and no recommendation of one app over the other: the arithmetic is the product.</li>
+</ul>
+<h2>Turnaround and price</h2>
+<p>One page is <strong>US$99</strong>. We confirm the scope and how payment works before starting, then deliver within two business days.</p>
+<h2>What this is not</h2>
+<ul>
+<li>Not a feature comparison, and not a migration quote: we price the fees, not the work.</li>
+<li>Not an estimate when a vendor does not publish the number: those lines are left blank and named, never guessed.</li>
+</ul>
+<p class="muted">Ask for one: <a href="mailto:liuq88450@gmail.com?subject=Subscription%20cost%20page">liuq88450@gmail.com</a> with the volumes above. Read how we check prices in <a href="../methodology.html">the method</a>.</p>"""
+page("subscription-cost-review/index.html",
+     "Two subscription apps priced at your volume, no store access (2026-12-12)",
+     "One page of arithmetic for two subscription apps at your volume: model, percentage, per-order fee and the migration-month overlap. No store access.",
+     _sub_body, "../", read_date="2026-12-12")
+
 
 # --- loyalty apps: Smile.io vs LoyaltyLion by order volume (both read 2026-11-29) ---
 def _smile(o):
@@ -2544,6 +2579,7 @@ __ROWS__
 <h2>On Recharge Scale the break-even disappears</h2>
 <p>Recharge Scale is $499/month + 1.25% and Skio annual billing is $499/month + 1.25%, so they cost the same at every volume before per-transaction fees: at <strong>$300,000</strong> of subscription sales a month both are <strong>$4,249</strong> ($499 + 1.25% &times; $300,000). Skio monthly billing is $100 a month more at every volume, because only the plan fee differs. What still separates them is not arithmetic: <strong>the two vendors may count billable transactions differently</strong> &mdash; Recharge Scale and Skio each apply their percentage to subscription orders they process, and how retries, one-time add-ons or migrated contracts are counted is not published in a comparable form, so it is left as 待核 here.</p>
 <p>Below those lines Recharge is cheaper, and the gap is material: at $50,000 a month of subscription sales, Recharge costs $899 against $1,124 on annual-billed Skio &mdash; $225 a month, $2,700 a year.</p>
+<p>To price either app against one specific billing period instead of the volume bands above, there is a one-page version at your own volume: <a href="../../subscription-cost-review/">two subscription apps priced at your volume</a>, no store access needed.</p>
 <p>If you are staying on Recharge, the number that decides your bill is order volume, not plan name: <a href="../../guides/recharge-cost-at-volume/">the Recharge cost table from 100 to 5,000 orders</a> works out the same 1.50% at each step, including where Scale starts to pay for itself.</p>
 <h2>Why the plan fee dominates at small volume</h2>
 <p>The two plans differ by 0.25 percentage points. On $50,000 of monthly sales that is $125 &mdash; less than the $350 gap between the annual plan fees. The percentage only closes the $350&ndash;$450 fee gap once processed sales pass $140,000&ndash;$180,000 a month.</p>
@@ -2730,6 +2766,7 @@ sub_body = f"""<h1>Subscription app costs: Recharge vs Skio vs Loop vs Seal at t
 </ul>
 <h2>Which to pick</h2>
 <p>If the bill is the deciding factor, Seal's 0% transaction fee makes it the cheapest at every row in this table by a wide margin, provided its feature set covers what you need; among the percentage-based apps, Loop is the lowest at every row. If you need the Scale-tier feature set, Recharge Scale and Skio's annual plan are the same published price, so decide on migration and support. Check your own numbers with the <a href="../calculator/">calculator</a>, and see the per-app detail on <a href="../apps/recharge/">Recharge</a>, <a href="../apps/skio/">Skio</a>, <a href="../apps/loop/">Loop</a> and <a href="../apps/seal/">Seal</a>.</p>
+<p>Need the same arithmetic at one merchant's exact volume rather than the bands above? <a href="../../subscription-cost-review/">One page, priced at their own billing period</a>, no store access.</p>
 <p class="muted">Prices are as of the dates above. Vendors change them without notice; each app page carries the date we last read the vendor page, and every change we catch is logged in the <a href="../changes/">change log</a>.</p>"""
 page("compare/subscription-app-cost/index.html",
      "Recharge vs Skio vs Loop cost at 500 to 5,000 orders",

@@ -1,7 +1,7 @@
 {
- "apps/klaviyo/index.html": "2026-12-06",
+ "apps/klaviyo/index.html": "2026-12-12",
  "apps/gorgias/index.html": "2026-12-06",
- "apps/vitals/index.html": "2026-12-06",
+ "apps/vitals/index.html": "2026-12-12",
  "apps/judge.me/index.html": "2026-12-06",
  "apps/upsell.com/index.html": "2026-12-06",
  "apps/weglot/index.html": "2026-12-06",
@@ -32,7 +32,7 @@
  "apps/rivo/index.html": "2026-12-06",
  "apps/paywhirl/index.html": "2026-12-06",
  "pricing-index/index.html": "2026-12-06",
- "changelog.html": "2026-12-08",
+ "changelog.html": "2026-12-14",
  "guides/gorgias-cost-at-volume/index.html": "2026-12-06",
  "compare/gorgias-vs-help-scout/index.html": "2026-12-06",
  "guides/how-shopify-apps-bill/index.html": "2026-12-06",
@@ -75,6 +75,7 @@
  "guides/judge-me-worth-15-dollars/index.html": "2026-12-06",
  "guides/referralcandy-cost-by-referral-revenue/index.html": "2026-12-06",
  "audit/index.html": "2026-12-06",
+ "subscription-cost-review/index.html": "2026-12-12",
  "compare/smile-vs-loyaltylion/index.html": "2026-12-06",
  "all/index.html": "2026-12-06"
 }
