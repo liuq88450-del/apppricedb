@@ -354,12 +354,17 @@ for slug, a in apps.items():
                   f'and the published plans have changed {lg["changes"]} time' + ('s' if lg["changes"] != 1 else '') + '.')
     affiliate_cta = (f'<p class="cta"><a class="btn" href="{aff}" rel="sponsored nofollow noopener" target="_blank">Start the free trial &rarr;</a> <span class="muted">Affiliate link: we may earn a commission, the price you pay is the same. This link is for stores that have not installed the app yet. Already subscribed? Change or cancel your plan in your own Shopify admin &mdash; clicking here does not change an existing subscription or its billing.</span></p>' if aff else "")
     app_checked = a.get('checked', checked)
+    _addons = ""
+    if a.get("addons"):
+        _ar = "".join(f'<tr><td><strong>{html.escape(x["name"])}</strong></td><td>{html.escape(x["price"])}</td><td>{html.escape(x.get("note",""))}</td></tr>' for x in a["addons"])
+        _addons = ('<h2>Add-ons</h2><table><thead><tr><th>Add-on</th><th>Price</th><th>What it is</th></tr></thead><tbody>' + _ar + '</tbody></table>'
+                   + f'<p class="muted">Add-ons read from the vendor pricing page on {a.get("addons_checked", app_checked)}. {html.escape(a.get("addons_note",""))}</p>\n')
     body = ld_script + f"""<h1>{html.escape(a['name'])} pricing: what you actually pay</h1>
 <p class="lede">{html.escape(a['category'])}. Billed by {html.escape(a['billing_unit'])}.</p>
 {_glance}{affiliate_cta}<div class="verified">The plan prices and allowances below were read from <a href="{a['source']}" rel="nofollow noopener" target="_blank">the vendor's own pricing page</a> on {app_checked}; every total on this site is our arithmetic on those inputs.{record}</div>
 {extra_link}<h2>{plans_h2}</h2>
 {rows}
-{_vb}<h2>What the price tag hides</h2>
+{_addons}{_vb}<h2>What the price tag hides</h2>
 <ul>
 {notes}
 </ul>
@@ -378,6 +383,9 @@ for slug, a in apps.items():
         _span = "Plans by quote"
     _title = f"{a['name']} pricing 2026: plans, limits and overage"
     _desc = f"{a['name']} pricing checked {_app_date}: billed by {a['billing_unit']}. {_span}, plus the fees the price tag hides."
+    if slug == "zendesk":
+        _title = "Zendesk: $19-$115/agent/mo, add-ons $50-$83 paid yearly"
+        _desc = "Zendesk pricing read 2026-12-15: $19/$55/$115 per agent/month on annual billing; featured add-ons at US$50, US$50 and US$83 per agent, paid yearly."
     if slug == "klaviyo":
         # 只改这一页：标题/描述直接给规模价，避开与官方页抢 "klaviyo pricing"
         _title = "Klaviyo: $150 at 10k contacts, $400 at 25k, $720 at 50k"
@@ -403,6 +411,10 @@ page("pricing-index/index.html",
 changelog_body = """<h1>Changelog</h1>
 <p class="lede">What changed on this site, and what changed in the vendors' prices. Newest first.</p>
 <p class="muted">Want to be told instead of checking? <a href="../watch/">Subscribe to the change-only RSS feed</a> or poll the versioned JSON.</p>
+<h2>2026-12-15</h2>
+<ul>
+<li><b>Zendesk page &mdash; add-on prices added.</b> Read from zendesk.com/pricing on 2026-12-15: the page lists <b>Copilot at US$50/agent/month, Workforce Engagement Bundle at US$50/agent/month and Contact Center at US$83/agent/month</b>, each marked paid yearly, under the heading &ldquo;Featured add-ons&rdquo;. The page also states that add-on availability varies by plan tier and by purchase path (self-serve vs sales-assisted). The plan prices on the page are unchanged from the 2026-12-04 read.</li>
+</ul>
 <h2>2026-12-06</h2>
 <ul>
 <li><b>Tidio &mdash; billing description corrected (not a vendor price change).</b> The page now states that the two plans are priced separately, and that inside the With Lyro AI plan the conversations handled by Lyro AI and by the team share the monthly allowance. The add-on starting prices now name the volume they start at: Inbox AI from $10/mo for 100 conversations, Voice from $19/mo for 20 calls. Tidio's own prices did not change; this is a correction to how we described the billing. A second correction on the same date: the add-on line said Help Center was included in Plus and Premium. Tidio's own comparison table marks Help Center as an Add-on on every plan including Premium, and its FAQ calls it a separate $10/month add-on, so the sentence was rewritten.</li>

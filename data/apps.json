@@ -1236,7 +1236,26 @@
    "rule_source": "https://www.zendesk.com/pricing/",
    "rule_source_status": "rule_confirmed",
    "note_rule": "Zendesk 定价页：Support Team 年付 $19 / 月付 $25；Suite Team $55/$69；Suite Professional $115/$149（每 agent/月）；自动解决 $2.00/次；页面写 '20% off annual'，三档实算 24.0%/20.3%/22.8%。",
-   "checked": "2026-12-04"
+   "checked": "2026-12-04",
+   "addons": [
+    {
+     "name": "Copilot",
+     "price": "US$50/agent/mo paid yearly",
+     "note": "AI assistance for the whole team."
+    },
+    {
+     "name": "Workforce Engagement Bundle",
+     "price": "US$50/agent/mo paid yearly",
+     "note": "Quality and agent-performance tooling."
+    },
+    {
+     "name": "Contact Center",
+     "price": "US$83/agent/mo paid yearly",
+     "note": "Advanced contact-centre features."
+    }
+   ],
+   "addons_checked": "2026-12-15",
+   "addons_note": "Listed on the pricing page as \"Featured add-ons\", each paid yearly per agent. The page also says add-on availability varies by plan tier and purchase path (self-serve vs sales-assisted)."
   },
   "rivo": {
    "name": "Rivo",
