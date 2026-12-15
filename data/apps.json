@@ -1224,7 +1224,7 @@
     {
      "name": "Suite Professional",
      "price": "$115/agent/mo annual, $149 monthly",
-     "includes": "Suite Team plus AI Copilot, AI App Builder and advanced automation"
+     "includes": "Suite Team plus part of Copilot (admin copilot), AI App Builder and advanced automation"
     }
    ],
    "notes": [
@@ -1255,7 +1255,7 @@
     }
    ],
    "addons_checked": "2026-12-15",
-   "addons_note": "Listed on the pricing page as \"Featured add-ons\", each paid yearly per agent. The page also says add-on availability varies by plan tier and purchase path (self-serve vs sales-assisted)."
+   "addons_note": "Listed on the pricing page as \"Featured add-ons\", each paid yearly per agent. Zendesk's help centre states that Copilot is bought for the whole account: you pay for all the agent seats in the account, and after purchase access to Copilot features can be managed by group (help centre article 10361828111514, read 2026-12-15). Suite Professional includes only part of Copilot (admin copilot). Add-on availability varies by plan tier and purchase path (self-serve vs sales-assisted)."
   },
   "rivo": {
    "name": "Rivo",

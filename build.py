@@ -384,8 +384,8 @@ for slug, a in apps.items():
     _title = f"{a['name']} pricing 2026: plans, limits and overage"
     _desc = f"{a['name']} pricing checked {_app_date}: billed by {a['billing_unit']}. {_span}, plus the fees the price tag hides."
     if slug == "zendesk":
-        _title = "Zendesk: $19-$115/agent/mo, add-ons $50-$83 paid yearly"
-        _desc = "Zendesk pricing read 2026-12-15: $19/$55/$115 per agent/month on annual billing; featured add-ons at US$50, US$50 and US$83 per agent, paid yearly."
+        _title = "Zendesk: $19-$115/agent/mo; add-ons $50-$83/agent/mo yearly"
+        _desc = "Zendesk pricing read 2026-12-15: $19/$55/$115 per agent/month on annual billing; featured add-ons at US$50, US$50 and US$83 per agent/month, paid yearly."
     if slug == "klaviyo":
         # 只改这一页：标题/描述直接给规模价，避开与官方页抢 "klaviyo pricing"
         _title = "Klaviyo: $150 at 10k contacts, $400 at 25k, $720 at 50k"
