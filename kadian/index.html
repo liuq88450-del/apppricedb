@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用 AI 帮你开一家跨境店（Shopee 马来站）</title>
+<meta name="description" content="AI 帮你开一家 Shopee 马来站跨境店：选品、上架、保本账表一次做完。¥99 首批 10 家内测。不承诺出单，不做代运营。">
+<style>
+  :root{--ink:#17202e;--ink2:#5a6474;--line:#e5e9f0;--accent:#0f7b5f;--accent2:#e9f6f1;--bg:#f6f8fb;--warn:#8a5a00;--warnbg:#fff8e6;}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+  a{color:var(--accent)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px 64px}
+  .status-banner{background:#fff8e6;border:1px solid #f0e0b5;color:#7a5a00;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:16px;line-height:1.55}
+  .hero{background:linear-gradient(160deg,#0f2b26 0%,#0f7b5f 100%);color:#fff;padding:44px 18px 38px}
+  .hero-in{max-width:1040px;margin:0 auto}
+  .eyebrow{display:inline-block;font-size:13px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px 12px;margin-bottom:14px}
+  .hero h1{font-size:30px;line-height:1.3;margin:0 0 10px;letter-spacing:.3px}
+  .hero p{margin:0 0 8px;color:rgba(255,255,255,.9);font-size:15.5px;max-width:720px}
+  .hero .big{font-size:17px;font-weight:600}
+  .hero .cta{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-block;border:none;border-radius:10px;padding:13px 22px;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;font-family:inherit}
+  .btn-light{background:#fff;color:#0f5f4b}
+  .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.45)}
+  .btn-main{background:var(--accent);color:#fff;width:100%}
+  h2{font-size:21px;margin:34px 0 6px;line-height:1.35}
+  .sub{color:var(--ink2);font-size:14.5px;margin:0 0 14px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .price-grid{display:grid;grid-template-columns:1fr;gap:14px}
+  .price .p{font-size:32px;font-weight:700;color:var(--accent);line-height:1.2;margin:8px 0 2px}
+  .price .p small{font-size:14px;font-weight:400;color:var(--ink2)}
+  .price .note{font-size:13.5px;color:var(--ink2);margin:4px 0 0}
+  .badge{display:inline-block;font-size:12.5px;background:var(--accent2);color:var(--accent);border-radius:999px;padding:2px 10px;font-weight:600}
+  ul.clean{margin:8px 0 0;padding-left:20px}
+  ul.clean li{margin:4px 0}
+  .excl{background:var(--warnbg);border:1px solid #f0e0b5;border-radius:14px;padding:16px 18px;margin-top:14px}
+  .excl h3{font-size:16px;margin:0 0 6px;color:var(--warn)}
+  .excl p{margin:4px 0;font-size:14.5px}
+  .steps{display:grid;grid-template-columns:1fr;gap:10px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+  .step .n{flex:0 0 28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:14px}
+  .step b{display:block;font-size:15.5px}
+  .step span{font-size:13.5px;color:var(--ink2)}
+  .pay{background:#fff;border:1px dashed #b9c2cf;border-radius:12px;padding:14px 16px;margin-top:14px;font-size:14.5px}
+  .pay b{display:block;margin-bottom:2px}
+  form.card{margin-top:10px}
+  label{display:block;font-size:13.5px;color:var(--ink2);margin:12px 0 0}
+  input,select,textarea{display:block;width:100%;margin-top:5px;padding:11px 12px;font-size:16px;font-family:inherit;
+    color:var(--ink);background:#fff;border:1px solid #cfd6e0;border-radius:10px;height:46px}
+  textarea{height:auto;min-height:74px}
+  input:focus,select:focus,textarea:focus{outline:3px solid #cdeee4;border-color:var(--accent)}
+  .two{display:grid;grid-template-columns:1fr;gap:0 12px}
+  .agree{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:#3d4757;margin-top:16px;line-height:1.55}
+  .agree input{width:18px;height:18px;flex:0 0 18px;margin:3px 0 0;accent-color:var(--accent)}
+  form .btn-main{margin-top:16px}
+  .msg{display:none;margin-top:12px;border-radius:10px;padding:12px 14px;font-size:14.5px}
+  .msg.ok{display:block;background:#eaf7f1;border:1px solid #bfe3d2;color:#0e5c44}
+  .msg.err{display:block;background:#fdf1f0;border:1px solid #f5d2cf;color:#9b2c22}
+  .done{display:none;background:#eaf7f1;border:1px solid #bfe3d2;border-radius:14px;padding:20px;text-align:center}
+  .done b{display:block;font-size:19px;color:#0e5c44;margin-bottom:4px}
+  .faq{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 18px}
+  .faq details{border-bottom:1px solid var(--line);padding:12px 0}
+  .faq details:last-child{border-bottom:none}
+  .faq summary{cursor:pointer;font-weight:600;font-size:15.5px;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:"+ ";color:var(--accent);font-weight:700}
+  .faq details[open] summary::before{content:"− "}
+  .faq p{margin:8px 0 0;font-size:14.5px;color:var(--ink2)}
+  .declare{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:14px;color:var(--ink2)}
+  .declare b{color:var(--ink)}
+  footer{color:#8b95a5;font-size:13px;text-align:center;margin-top:26px}
+  iframe.hidden{display:none}
+  @media (min-width:680px){
+    .price-grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .two{grid-template-columns:1fr 1fr}
+    .hero h1{font-size:36px}
+  }
+  @media (min-width:1000px){
+    .hero h1{font-size:40px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <span class="eyebrow">Shopee 马来站 · 跨境</span>
+    <h1>用 AI 帮你开一家跨境店</h1>
+    <p class="big">先说实话：本店：保证金 0、月租 0、开店费 0（以后台/平台为准）。</p>
+    <p>现金只花了样品 + 广告；域名不是开店必须。我不承诺「开好店就能赚钱」，只帮你把开店这一步落下来：选品、上架、算清保本账。</p>
+    <div class="cta">
+      <a class="btn btn-light" href="#apply">我要申请（首批 10 家）</a>
+      <a class="btn btn-ghost" href="#price">看价格和交付范围</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="status-banner"><b>内测预约页：</b>付款、工具购买、自动确认邮件尚未开通。现在只能先登记预约，客服会人工联系确认。</div>
+
+  <h2 id="price">服务与价格</h2>
+  <p class="sub">明码标价，交付范围写在下面；超出范围的事不乱接。</p>
+
+  <div class="price-grid">
+    <div class="card price">
+      <span class="badge">首批 10 家内测</span>
+      <div class="p">¥99 <small>首批内测价，之后 ¥199</small></div>
+      <p class="note"><b>AI 帮你开店（服务）</b></p>
+      <ul class="clean">
+        <li><b>开店指导</b>：按站点一步步来，实名/扫脸/授权由你本人完成</li>
+        <li><b>选 5–10 个品</b>：比价、算成本，给一张毛利表</li>
+        <li><b>上架</b>：标题、主图、价格、重量/尺寸、类目、库存、物流设置</li>
+        <li><b>一张保本账表</b>：平台费、藏价、联盟佣金都算进去</li>
+        <li><b>改价/联盟设置建议</b>：交接即止</li>
+      </ul>
+    </div>
+    <div class="card price">
+      <span class="badge">工具包（上线后可单独购买，先登记）</span>
+      <div class="p">¥19/月 <small>或 ¥99/年</small></div>
+      <p class="note" style="color:#8a5a00">上线后购买，暂可先登记。</p>
+      <p class="note"><b>AI 开店工具包</b></p>
+      <ul class="clean">
+        <li>开店清单 SOP（按步骤打勾）</li>
+        <li>选品比价表、保本价算账表</li>
+        <li>标题模板、AI 提示词</li>
+        <li>我们自己在用的 Skill 文件</li>
+        <li>30 天真实记录（0 单也照实写）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="excl">
+    <h3>不含什么（先说清楚）</h3>
+    <p>· 不含投流、出单、客服、日常改价和经营结果；<b>不承诺销量、利润</b>，也不承诺能赚回本</p>
+    <p>· <b>不做代运营、不代持账号</b>；账号归你，实名/扫脸/密码/资金都由你本人操作</p>
+    <p>· 上架后的经营好坏归你，服务费不因经营结果退改（退款按付款前确认的规则）</p>
+  </div>
+
+  <h2>流程 8 步</h2>
+  <p class="sub">从咨询到售后，每一步都写清楚。</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><b>咨询</b><span>说清站点、品类、想上几个品</span></div></div>
+    <div class="step"><div class="n">2</div><div><b>报价</b><span>给准价和交付范围（第一批 ¥99）</span></div></div>
+    <div class="step"><div class="n">3</div><div><b>付款</b><span>对公转账，到账后开始</span></div></div>
+    <div class="step"><div class="n">4</div><div><b>填表</b><span>填基本资料和需求（下面这张表）</span></div></div>
+    <div class="step"><div class="n">5</div><div><b>客户实名/扫脸</b><span>你本人完成平台实名与授权</span></div></div>
+    <div class="step"><div class="n">6</div><div><b>交付</b><span>选品、上架、保本账表、交接资料</span></div></div>
+    <div class="step"><div class="n">7</div><div><b>验收</b><span>按验收单逐项确认，账号归你</span></div></div>
+    <div class="step"><div class="n">8</div><div><b>7 天交付内售后</b><span>交付范围内的问题，7 天内答疑处理</span></div></div>
+  </div>
+
+  <div class="pay">
+    <b>付款方式（尚未开通）</b>
+    付款方式：**对公转账**（户名：沈阳恒永亿科技有限公司；账号向客服索取）。微信支付商户号以后再办。下单前先确认价格和交付范围，确认后再付。
+  </div>
+
+  <h2 id="apply">资料填表</h2>
+  <p class="sub">填完提交，我们 24 小时内联系你。填表不代表订单，先聊清需求再决定。</p>
+  <div class="excl" style="margin:0 0 12px">
+    <p><b>营业执照是硬门槛：</b>中国跨境店需要营业执照；无执照不能开跨境店，可先咨询。</p>
+    <p><b>还要准备：</b>经营者/法人身份证（平台要求时，本人提交）。</p>
+  </div>
+
+  <form class="card" id="applyForm" novalidate>
+    <input type="hidden" name="_subject" value="AI帮开店-工具页申请">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="text" name="_honey" style="display:none">
+
+    <div class="two">
+      <label>姓名 *
+        <input type="text" name="姓名" required placeholder="怎么称呼你">
+      </label>
+      <label>微信 *
+        <input type="text" name="微信" required placeholder="方便联系你的微信">
+      </label>
+      <label>手机号 *
+        <input type="tel" name="手机" required inputmode="tel" placeholder="11 位手机号">
+      </label>
+      <label>邮箱
+        <input type="email" name="邮箱" placeholder="选填，用来收资料">
+      </label>
+      <label>主体类型（都要营业执照）
+        <select name="主体类型" required>
+          <option>企业</option>
+          <option>个体工商户</option>
+        </select>
+      </label>
+      <label>营业执照状态
+        <select name="营业执照">
+          <option>已有营业执照</option>
+        </select>
+      </label>
+      <label>站点
+        <input type="text" name="站点" value="Shopee 马来站">
+      </label>
+      <label>想上架的品类
+        <input type="text" name="品类" placeholder="比如：家居小件、母婴、3C 配件">
+      </label>
+      <label>想上架几个品
+        <input type="text" name="品数" inputmode="numeric" placeholder="比如 5–10">
+      </label>
+      <label>期望开始时间
+        <input type="date" name="开始时间">
+      </label>
+    </div>
+
+    <label class="agree">
+      <input type="checkbox" name="同意条款" id="agreeBox" value="已同意" required>
+      <span>我已知晓并同意：本服务<b>不承诺出单、不承诺销量和利润</b>；不做代运营、不代持账号；我的联系方式只用于这次咨询和交付联系，不会拿去做别的用途。详情以付款前确认的《交付清单》为准。</span>
+    </label>
+
+    <div class="msg" id="msg" role="alert"></div>
+    <button class="btn btn-main" type="submit" id="submitBtn">提交申请</button>
+    <p class="muted" style="font-size:12.5px;color:#8b95a5;margin:10px 0 0">隐私说明：本表单由第三方 FormSubmit 转发到我们邮箱，只用于本次咨询和交付联系；验收后 7 天删除，未成交线索 30 天删除，不用于其它用途。</p>
+  </form>
+
+  <div class="done card" id="done">
+    <b>已收到，客服 24 小时内联系。</b>
+    我们会通过你填的微信/手机联系你，先确认需求，再决定要不要做。
+  </div>
+
+  <h2>常见问题</h2>
+  <div class="faq">
+    <details open>
+      <summary>开店本身要花多少钱？</summary>
+      <p>本店口径：保证金 0、月租 0、开店费 0（以后台/平台为准）；现金只花了样品 + 广告；域名不是开店必须。你自己愿意买的样品、广告、物流不包含在我们的服务费里。</p>
+    </details>
+    <details>
+      <summary>¥99 里到底包含什么？</summary>
+      <p>开店指导（实名由你本人做）、选 5–10 个品、上架（标题/主图/价格/重量/类目/库存/物流设置）、一张保本账表、改价与联盟设置建议。交付到验收单签收为止。</p>
+    </details>
+    <details>
+      <summary>能保证出单、能赚钱吗？</summary>
+      <p>不能保证。我们不承诺出单、销量或利润，也不包含投流、客服、日常改价和经营结果。能保证的是把开店和上架这一步按交付清单做完。</p>
+    </details>
+    <details>
+      <summary>账号和实名归谁？你们代运营吗？</summary>
+      <p>账号归你，实名、扫脸、密码、资金都由你本人操作和保管。我们不做代运营，也不代持账号，交付验收后就把资料交还给你。</p>
+    </details>
+    <details>
+      <summary>这是卖教学资料吗？</summary>
+      <p>不是。交付的是一对一帮你把店开起来（服务），以及可以自己用的工具包（清单、算账表、模板、Skill 文件）。如果你只想要工具，可以只买工具包（上线后购买，暂可先登记）。</p>
+    </details>
+  </div>
+
+  <div class="declare">
+    <b>声明：</b>本页是「AI 帮开店」服务与工具的介绍页，不是线上教学，也没有录播内容；不承诺出单、销量或利润；不做代运营、不代持账号；与电商平台没有关联或背书。<b>Shopee 是平台名称，本服务为独立第三方服务</b>，不代表平台官方。所有价格以下单前双方确认的报价和《交付清单》为准。
+  </div>
+
+  <footer>AI 帮开店 · Shopee 马来站 · 资料提交仅用于本次咨询联系</footer>
+</main>
+
+<script>
+(function(){
+  var form = document.getElementById('applyForm');
+  var msg = document.getElementById('msg');
+  var done = document.getElementById('done');
+  var btn = document.getElementById('submitBtn');
+  function show(t, kind){
+    msg.className = 'msg ' + kind;
+    msg.textContent = t;
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){
+      show('还有必填项没填完，检查一下带 * 的项和「同意」勾选。', 'err');
+      var first = form.querySelector(':invalid');
+      if(first) first.focus();
+      return;
+    }
+    if(!document.getElementById('agreeBox').checked){
+      show('请先勾选同意「不承诺出单」和隐私说明。', 'err');
+      return;
+    }
+    var data = {};
+    new FormData(form).forEach(function(v, k){ data[k] = v; });
+    btn.disabled = true;
+    btn.textContent = '提交中…';
+    show('提交中…', 'ok');
+    fetch('https://formsubmit.co/ajax/liuq88450@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function(r){
+      return r.json().then(function(j){ return { ok: r.ok, j: j || {} }; });
+    }).then(function(res){
+      var ok = res.ok && (res.j.success === true || res.j.success === 'true');
+      if(!ok) throw new Error((res.j && res.j.message) || '提交失败');
+      form.style.display = 'none';
+      done.style.display = 'block';
+      done.scrollIntoView({behavior:'smooth', block:'center'});
+    }).catch(function(err){
+      btn.disabled = false;
+      btn.textContent = '提交申请';
+      show('提交失败，请重试或联系客服（' + ((err && err.message) ? err.message : '网络错误') + '）', 'err');
+    });
+  });
+})();
+</script>
+</body>
+</html>
