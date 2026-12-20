@@ -388,8 +388,8 @@ for slug, a in apps.items():
         _desc = "Zendesk pricing read 2026-12-15: $19/$55/$115 per agent/month on annual billing; featured add-ons at US$50, US$50 and US$83 per agent/month, paid yearly."
     if slug == "klaviyo":
         # 只改这一页：标题/描述直接给规模价，避开与官方页抢 "klaviyo pricing"
-        _title = "Klaviyo: $150 at 10k contacts, $400 at 25k, $720 at 50k"
-        _desc = ("The Klaviyo price at your list size, read from Klaviyo's own ladder on 2026-12-08: "
+        _title = "Klaviyo pricing 2026: $150 at 10k contacts, $400 at 25k, $720 at 50k"
+        _desc = ("Klaviyo pricing: the price at your list size, read from Klaviyo's own ladder on 2026-12-08: "
                  "$150/mo at 10,000 active profiles, $400 at 25,000, $720 at 50,000 with 500,000 sends. Every step to 150,000 priced.")
     page(f"apps/{slug}/index.html", _title, _desc, body, p)
 
@@ -1379,6 +1379,11 @@ body = f"""<h1>What Shopify apps actually cost</h1>
 <li><a href="apps/fera.ai/">Fera pricing</a> — $9 floor, no permanent free plan</li>
 </ul>
 <p><a href="pricing-index/">See the full pricing index →</a></p>
+<h2>Tools (中文)</h2>
+<ul>
+<li><a href="baoben/">保本价计算器</a> — 打折、满减前先算每单赚不赚（跨境电商）</li>
+<li><a href="kadian/">用 AI 帮你开一家跨境店（Shopee 马来站）</a> — 选品、上架、保本账表，先咨询再决定</li>
+</ul>
 <h2>The archive</h2>
 <ul>
 <li><a href="compare/skio-vs-recharge/">Skio vs Recharge</a> — what each charges at 1,000 to 5,000 orders a month</li>
@@ -2547,6 +2552,8 @@ all_body = f"""<h1>Every page on AppPriceDB</h1>
 <li><a href="../corrections/">Corrections log</a></li>
 <li><a href="../methodology.html">Methodology</a></li>
 <li><a href="../audit/">App stack audit</a></li>
+<li><a href="../baoben/">保本价计算器（中文工具）</a></li>
+<li><a href="../kadian/">用 AI 帮你开一家跨境店（中文）</a></li>
 </ul>"""
 page("all/index.html", "Every page on AppPriceDB: all app prices and guides",
      "A complete index of every app price page, cost-at-volume guide and comparison on AppPriceDB, with the date each figure was read.",
@@ -3471,7 +3478,7 @@ for _from, _to in _REDIRECTS.items():
 base = BASE
 urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
-        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("guides/growave-cost-by-orders/", "0.9"), ("guides/reamaze-cost-by-seats/", "0.9"), ("guides/opinew-cost-by-credits/", "0.9"), ("guides/marsello-cost-by-plan/", "0.9"), ("guides/zendesk-cost-by-agents/", "0.9"), ("guides/rivo-cost-by-orders/", "0.9"), ("guides/why-app-bills-jump/", "0.9"), ("guides/paywhirl-cost-by-revenue/", "0.9"), ("compare/recharge-vs-paywhirl/", "0.9"), ("compare/klaviyo-vs-omnisend/", "0.9"), ("compare/loox-vs-judge-me/", "0.9"), ("compare/support-app-cost-matrix/", "0.9"), ("guides/where-shopify-app-bills-go/", "0.9"), ("guides/seguno-cost-by-subscribers/", "0.9"), ("guides/junip-cost-by-orders/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("compare/review-app-cost/", "0.9"), ("subscription-cost-review/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("gaps/", "0.7"), ("answers/", "0.9"), ("all/", "0.7")]
+        ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("guides/growave-cost-by-orders/", "0.9"), ("guides/reamaze-cost-by-seats/", "0.9"), ("guides/opinew-cost-by-credits/", "0.9"), ("guides/marsello-cost-by-plan/", "0.9"), ("guides/zendesk-cost-by-agents/", "0.9"), ("guides/rivo-cost-by-orders/", "0.9"), ("guides/why-app-bills-jump/", "0.9"), ("guides/paywhirl-cost-by-revenue/", "0.9"), ("compare/recharge-vs-paywhirl/", "0.9"), ("compare/klaviyo-vs-omnisend/", "0.9"), ("compare/loox-vs-judge-me/", "0.9"), ("compare/support-app-cost-matrix/", "0.9"), ("guides/where-shopify-app-bills-go/", "0.9"), ("guides/seguno-cost-by-subscribers/", "0.9"), ("guides/junip-cost-by-orders/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("compare/review-app-cost/", "0.9"), ("subscription-cost-review/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("gaps/", "0.7"), ("answers/", "0.9"), ("all/", "0.7"), ("baoben/", "0.9"), ("kadian/", "0.9")]
 for slug in apps:
     urls.append((f"apps/{slug}/", "0.8"))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
