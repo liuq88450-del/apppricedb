@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopify app cost calculator — Klaviyo, Tidio, Gorgias, Yotpo, Judge.me 月费估算</title>
+<meta name="description" content="Shopify app cost calculator：选 App、填每月联系人数/会话数/工单数/订单数，按官网公开档位算出该付多少/月、当前第几档、下一档门槛。数据带核对日期，以官网为准。">
+<link rel="canonical" href="https://apppricedb.com/shopify-calc/">
+<style>
+  :root{--ink:#17202e;--ink2:#5a6474;--line:#e5e9f0;--accent:#0f7b5f;--bg:#f6f8fb;--neg:#b91c1c;--pos:#067647;--warn:#8a5a00;--warnbg:#fff8e6;}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+  a{color:var(--accent)}
+  .wrap{max-width:820px;margin:0 auto;padding:18px 16px 60px}
+  .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 0 14px}
+  .brand{font-weight:700;font-size:16px;color:var(--ink);text-decoration:none}
+  .top nav{margin-left:auto;display:flex;gap:12px;font-size:13.5px;flex-wrap:wrap}
+  .top nav a{color:var(--ink2);text-decoration:none}
+  .badge{display:inline-block;font-size:12px;background:#e9f6f1;color:#0f7b5f;border:1px solid #cbe7d6;border-radius:999px;padding:1px 10px;margin-bottom:6px}
+  h1{font-size:25px;line-height:1.35;margin:6px 0 8px}
+  .lede{color:var(--ink2);font-size:14.5px;margin:0 0 12px}
+  .verified{background:#eef7f2;border:1px solid #cbe7d6;border-radius:10px;padding:10px 13px;font-size:13px;color:#2c4a3c;margin-bottom:14px}
+  .calc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .grid label{display:block;font-size:13.5px;color:var(--ink2);line-height:1.45}
+  .grid select,.grid input{display:block;width:100%;margin-top:5px;padding:10px 11px;border:1px solid #cfd6e0;border-radius:9px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff;height:44px}
+  .grid select:focus,.grid input:focus{outline:3px solid #cdeee4;border-color:var(--accent)}
+  .hint{font-size:12.5px;color:#8b95a5;margin-top:3px;grid-column:1/-1}
+  .out{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+  .cap{font-size:13px;color:var(--ink2);margin-bottom:4px}
+  .big{font-size:32px;font-weight:700;margin:2px 0 4px;line-height:1.2;color:var(--accent)}
+  .big.quote{font-size:24px;color:var(--warn)}
+  .tier,.next{font-size:14.5px;margin:2px 0}
+  .tier b,.next b{font-weight:600}
+  .note{font-size:13px;color:var(--ink2);margin-top:8px}
+  .meta{font-size:12.5px;color:#8b95a5;margin-top:10px}
+  .meta a{color:var(--accent)}
+  table.mini{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}
+  table.mini th,table.mini td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+  table.mini th{background:#f8fafc;font-weight:600}
+  table.mini td.n,table.mini th.n{text-align:right}
+  .warn{margin-top:14px;background:var(--warnbg);border:1px solid #f0e0b5;border-radius:10px;padding:11px 14px;font-size:13.5px;color:var(--warn);line-height:1.65}
+  h2{font-size:19px;margin:24px 0 4px}
+  .sub{font-size:13.5px;color:var(--ink2);margin:0 0 10px}
+  .peers{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 14px 12px}
+  .peer{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .peer:last-child{border-bottom:0}
+  .peer .nm{flex:1}
+  .peer .pr{font-weight:600;min-width:78px;text-align:right}
+  .peer .dt{font-size:12px;color:#8b95a5;min-width:86px;text-align:right}
+  .peer .tag{font-size:11.5px;border-radius:999px;padding:1px 8px;border:1px solid}
+  .tag.cheaper{background:#eef7f2;border-color:#cbe7d6;color:#0f7b5f}
+  .tag.pricier{background:#fff8e6;border-color:#f0e0b5;color:#8a5a00}
+  .tag.this{background:#17202e;border-color:#17202e;color:#fff}
+  @media(max-width:560px){.peer{flex-wrap:wrap}.peer .dt{min-width:0}.peer .pr{min-width:0}}
+  .cta{background:#0f2b26;color:#fff;border-radius:14px;padding:16px 18px;margin-top:20px}
+  .cta b{display:block;font-size:17px;margin-bottom:4px}
+  .cta p{margin:0 0 10px;font-size:14px;color:rgba(255,255,255,.88)}
+  .cta a{display:inline-block;background:#fff;color:#0f5f4b;border-radius:9px;padding:10px 16px;font-size:14.5px;font-weight:600;text-decoration:none;margin:0 8px 8px 0}
+  .muted{color:#8b95a5;font-size:12.5px}
+  footer{color:#8b95a5;font-size:12.5px;text-align:center;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/">AppPriceDB</a>
+    <nav>
+      <a href="/">首页</a>
+      <a href="/api/">JSON API</a>
+      <a href="/all/">全部页面</a>
+      <a href="/calculator/">完整堆栈计算器</a>
+    </nav>
+  </div>
+
+  <span class="badge">免费 · 不用登录 · 手机可用</span>
+  <h1>Shopify App 月费计算器（5 个头部 App）</h1>
+  <p class="lede">选一个 App，填你每月的联系人数 / 会话数 / 工单数 / 订单数，马上看到：<b>按官网公开档位该付多少 / 月、现在在第几档、下一档门槛在哪</b>。</p>
+  <div class="verified">
+    档位来自我们逐页核对过的官网价格页，每条带核对日期；只算<b>月付公开标价</b>，不含税、加购、年付折扣。所有结果<b>以官网为准</b>。
+  </div>
+
+  <div class="calc">
+    <div class="grid">
+      <label>选 App
+        <select id="app">
+          <option value="klaviyo">Klaviyo（按活跃联系人 / active profiles）</option>
+          <option value="tidio">Tidio（按每月会话 / conversations）</option>
+          <option value="gorgias">Gorgias（按每月工单 / tickets）</option>
+          <option value="yotpo">Yotpo（按每月订单 / orders）</option>
+          <option value="judge.me">Judge.me（按每月订单 / orders）</option>
+        </select>
+      </label>
+      <label id="qtyLabel">每月数量
+        <input id="qty" type="number" value="1000" min="0" step="1" inputmode="numeric">
+      </label>
+      <div class="hint" id="unitHint">—</div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="cap">按公开档位估算的月费</div>
+      <div class="big" id="big">—</div>
+      <div class="tier" id="tier">—</div>
+      <div class="next" id="next">—</div>
+      <div id="detail"></div>
+      <div class="note" id="note"></div>
+      <div class="meta" id="meta"></div>
+    </div>
+  </div>
+
+  <div class="warn">
+    <b>口径说明（不确定的就写不确定，不编）：</b><br>
+    1）<b>Klaviyo</b>：这里用 Email 计划的 49 档阶梯（active profiles）；Marketing 是另一条线（起价 $25/月），没公开逐档。<br>
+    2）<b>Tidio</b>：With Lyro AI 和 Human only 是两条独立阶梯，下面两条都算给你；年付是 10 个月。<br>
+    3）<b>Gorgias</b>：按“能覆盖你月工单量的最低档”来选；档内超出按 $0.40 或 $0.36/张；超过 5,000 张是 Enterprise 报价，官网没公开价。<br>
+    4）<b>Yotpo</b>：官网只公开“50 单内免费、付费 $15/月起”和 AI Visibility Bundle 的 $89/$169（≤500 单）；按订单量的逐档价只在官网滑杆里，我们没有编。<br>
+    5）<b>Judge.me</b>：不按单量分档，Free $0 / Awesome 固定 $15/月。所有数字<b>以官网为准</b>。
+  </div>
+
+  <h2>同类里更便宜 / 更贵的选项</h2>
+  <p class="sub">按<b>官网公开的最低付费月费</b>（起价，不含免费档）排序；这是入门价，不是你在上面那个用量的价格。要看同用量的对比，去各自的 App 页。</p>
+  <div class="peers" id="peers"></div>
+  <p class="muted" style="margin-top:8px">起价与核对日期来自 AppPriceDB 自己的价格页；重读日期见每行。</p>
+
+  <div class="cta">
+    <b>想把数据搬走，或者看全站？</b>
+    <p>全部价格、计费规则和日期都开放成 JSON，免 Key、带 CORS，可以自己算。</p>
+    <a href="/api/">查看 JSON API →</a>
+    <a href="/all/">全部页面 →</a>
+  </div>
+
+  <footer>AppPriceDB · 按官网公开档位估算 · 以官网为准</footer>
+</div>
+
+<script>
+var DATA = {"klaviyo": {"steps": [{"profiles": 500, "price": 20, "sends": 5000}, {"profiles": 1000, "price": 30, "sends": 10000}, {"profiles": 1500, "price": 45, "sends": 15000}, {"profiles": 2500, "price": 60, "sends": 25000}, {"profiles": 3000, "price": 70, "sends": 30000}, {"profiles": 3500, "price": 80, "sends": 35000}, {"profiles": 5000, "price": 100, "sends": 50000}, {"profiles": 5500, "price": 110, "sends": 55000}, {"profiles": 6000, "price": 130, "sends": 60000}, {"profiles": 6500, "price": 140, "sends": 65000}, {"profiles": 10000, "price": 150, "sends": 100000}, {"profiles": 10500, "price": 175, "sends": 105000}, {"profiles": 11000, "price": 200, "sends": 110000}, {"profiles": 11500, "price": 225, "sends": 115000}, {"profiles": 12000, "price": 250, "sends": 120000}, {"profiles": 12500, "price": 275, "sends": 125000}, {"profiles": 13000, "price": 300, "sends": 130000}, {"profiles": 13500, "price": 325, "sends": 135000}, {"profiles": 15000, "price": 350, "sends": 150000}, {"profiles": 20000, "price": 375, "sends": 200000}, {"profiles": 25000, "price": 400, "sends": 250000}, {"profiles": 26000, "price": 425, "sends": 260000}, {"profiles": 27000, "price": 450, "sends": 270000}, {"profiles": 28000, "price": 475, "sends": 280000}, {"profiles": 30000, "price": 500, "sends": 300000}, {"profiles": 35000, "price": 550, "sends": 350000}, {"profiles": 40000, "price": 600, "sends": 400000}, {"profiles": 45000, "price": 650, "sends": 450000}, {"profiles": 50000, "price": 720, "sends": 500000}, {"profiles": 55000, "price": 790, "sends": 550000}, {"profiles": 60000, "price": 860, "sends": 600000}, {"profiles": 65000, "price": 930, "sends": 650000}, {"profiles": 70000, "price": 1000, "sends": 700000}, {"profiles": 75000, "price": 1070, "sends": 750000}, {"profiles": 80000, "price": 1140, "sends": 800000}, {"profiles": 85000, "price": 1205, "sends": 850000}, {"profiles": 90000, "price": 1265, "sends": 900000}, {"profiles": 95000, "price": 1325, "sends": 950000}, {"profiles": 100000, "price": 1380, "sends": 1000000}, {"profiles": 105000, "price": 1440, "sends": 1050000}, {"profiles": 110000, "price": 1495, "sends": 1100000}, {"profiles": 115000, "price": 1555, "sends": 1150000}, {"profiles": 120000, "price": 1610, "sends": 1200000}, {"profiles": 125000, "price": 1670, "sends": 1250000}, {"profiles": 130000, "price": 1725, "sends": 1300000}, {"profiles": 135000, "price": 1785, "sends": 1350000}, {"profiles": 140000, "price": 1840, "sends": 1400000}, {"profiles": 145000, "price": 1900, "sends": 1450000}, {"profiles": 150000, "price": 1955, "sends": 1500000}], "checked": "2026-12-21", "source": "https://www.klaviyo.com/pricing"}, "tidio": {"human": [{"quota": 50, "cents": 0}, {"quota": 100, "cents": 2900}, {"quota": 200, "cents": 4900}, {"quota": 300, "cents": 6900}, {"quota": 500, "cents": 10900}, {"quota": 750, "cents": 15900}, {"quota": 1000, "cents": 19900}], "ai": [{"quota": 50, "cents": 3900}, {"quota": 100, "cents": 7500}, {"quota": 200, "cents": 14000}, {"quota": 300, "cents": 21000}, {"quota": 500, "cents": 35000}, {"quota": 750, "cents": 52500}, {"quota": 1000, "cents": 70000}], "checked": "2026-12-21", "source": "https://www.tidio.com/pricing/"}, "gorgias": {"plans": [{"name": "Starter", "tickets": 50, "price": 10, "over": 0.4}, {"name": "Basic", "tickets": 300, "price": 60, "over": 0.4}, {"name": "Pro", "tickets": 2000, "price": 360, "over": 0.36}, {"name": "Advanced", "tickets": 5000, "price": 900, "over": 0.36}], "checked": "2026-12-21", "source": "https://www.gorgias.com/pricing"}, "yotpo": {"checked": "2026-12-21", "source": "https://www.yotpo.com/pricing/"}, "judge.me": {"checked": "2026-12-21", "source": "https://judge.me/pricing"}, "peers": {"klaviyo": [{"slug": "pushowl", "name": "PushOwl (Brevo PushOwl)", "start": 7.5, "checked": "2026-11-29", "cat": "Web push & email"}, {"slug": "omnisend", "name": "Omnisend", "start": 16.0, "checked": "2026-12-21", "cat": "Email & SMS marketing"}, {"slug": "klaviyo", "name": "Klaviyo", "start": 20.0, "checked": "2026-12-21", "cat": "Email & SMS marketing"}, {"slug": "seguno", "name": "Seguno", "start": 35.0, "checked": "2026-12-03", "cat": "Email marketing"}, {"slug": "postscript", "name": "Postscript", "start": 49.0, "checked": "2026-11-29", "cat": "SMS & RCS marketing"}], "tidio": [{"slug": "gorgias", "name": "Gorgias", "start": 10.0, "checked": "2026-12-21", "cat": "Helpdesk for ecommerce"}, {"slug": "zendesk", "name": "Zendesk", "start": 19.0, "checked": "2026-12-04", "cat": "Support helpdesk"}, {"slug": "reamaze", "name": "Re:amaze", "start": 26.1, "checked": "2026-12-03", "cat": "Support helpdesk (Shopify integration)"}, {"slug": "tidio", "name": "Tidio", "start": 29.0, "checked": "2026-12-21", "cat": "Live chat and AI support"}, {"slug": "help-scout", "name": "Help Scout", "start": 30.0, "checked": "2026-12-03", "cat": "Support helpdesk (incl. Shopify integration)"}], "gorgias": [{"slug": "gorgias", "name": "Gorgias", "start": 10.0, "checked": "2026-12-21", "cat": "Helpdesk for ecommerce"}, {"slug": "zendesk", "name": "Zendesk", "start": 19.0, "checked": "2026-12-04", "cat": "Support helpdesk"}, {"slug": "reamaze", "name": "Re:amaze", "start": 26.1, "checked": "2026-12-03", "cat": "Support helpdesk (Shopify integration)"}, {"slug": "tidio", "name": "Tidio", "start": 29.0, "checked": "2026-12-21", "cat": "Live chat and AI support"}, {"slug": "help-scout", "name": "Help Scout", "start": 30.0, "checked": "2026-12-03", "cat": "Support helpdesk (incl. Shopify integration)"}], "yotpo": [{"slug": "fera.ai", "name": "Fera", "start": 7.0, "checked": "2026-12-05", "cat": "Product reviews"}, {"slug": "yotpo", "name": "Yotpo", "start": 15.0, "checked": "2026-12-21", "cat": "Reviews, loyalty and UGC"}, {"slug": "judge.me", "name": "Judge.me", "start": 15.0, "checked": "2026-12-21", "cat": "Product reviews"}, {"slug": "rivo", "name": "Rivo", "start": 15.0, "checked": "2026-12-04", "cat": "Loyalty and rewards"}, {"slug": "smile.io", "name": "Smile.io", "start": 15.0, "checked": "2026-11-29", "cat": "Loyalty and referrals"}, {"slug": "growave", "name": "Growave", "start": 15.0, "checked": "2026-12-03", "cat": "Loyalty, UGC and wishlist"}, {"slug": "opinew", "name": "Opinew", "start": 19.0, "checked": "2026-12-04", "cat": "Product reviews"}, {"slug": "okendo", "name": "Okendo", "start": 19.0, "checked": "2026-11-29", "cat": "Reviews, loyalty & surveys"}, {"slug": "junip", "name": "Junip", "start": 29.0, "checked": "2026-12-03", "cat": "Product reviews"}, {"slug": "loox", "name": "Loox", "start": 49.99, "checked": "2026-11-29", "cat": "Product reviews"}, {"slug": "loyaltylion", "name": "LoyaltyLion", "start": 199.0, "checked": "2026-12-03", "cat": "Loyalty and rewards"}], "judge.me": [{"slug": "fera.ai", "name": "Fera", "start": 7.0, "checked": "2026-12-05", "cat": "Product reviews"}, {"slug": "judge.me", "name": "Judge.me", "start": 15.0, "checked": "2026-12-21", "cat": "Product reviews"}, {"slug": "yotpo", "name": "Yotpo", "start": 15.0, "checked": "2026-12-21", "cat": "Reviews, loyalty and UGC"}, {"slug": "opinew", "name": "Opinew", "start": 19.0, "checked": "2026-12-04", "cat": "Product reviews"}, {"slug": "okendo", "name": "Okendo", "start": 19.0, "checked": "2026-11-29", "cat": "Reviews, loyalty & surveys"}, {"slug": "junip", "name": "Junip", "start": 29.0, "checked": "2026-12-03", "cat": "Product reviews"}, {"slug": "loox", "name": "Loox", "start": 49.99, "checked": "2026-11-29", "cat": "Product reviews"}]}};
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var usd = function(v){ return '$' + (Math.round(v * 100) / 100).toLocaleString('en-US') + ' / 月'; };
+  var int = function(n){ return Number(n).toLocaleString('en-US'); };
+  var UNITS = {
+    'klaviyo': '每月活跃联系人（active profiles）——能被发营销邮件的联系人，不是名单总人数',
+    'tidio': '每月会话数（conversations）——有客服或 Lyro 出手的才算；没被回复的不计',
+    'gorgias': '每月工单数（tickets）——按月计，不按坐席',
+    'yotpo': '每月订单数（monthly orders）',
+    'judge.me': '每月订单数（Judge.me 按套餐定价，不按单量）'
+  };
+
+  function klaviyo(q){
+    var D = DATA.klaviyo, steps = D.steps, hit = -1;
+    if (q <= 250) {
+      return {big: usd(0), quote:false, tier: 'Free（≤250 active profiles）',
+        next: '下一档：500 profiles → $20 / 月（Email 计划）',
+        note: '250 以下是 Free；官网 Email 阶梯从 500 profiles 起。', data:D};
+    }
+    for (var i = 0; i < steps.length; i++) { if (steps[i].profiles >= q) { hit = i; break; } }
+    if (hit < 0) {
+      return {big:'超过公开阶梯上限', quote:true,
+        tier: '> ' + int(steps[steps.length-1].profiles) + ' profiles（官网阶梯最高到这里）',
+        next: '没有公开下一档 → 官网 / 销售询价',
+        note: '官网公开的 49 档只到 150,000 profiles。', data:D};
+    }
+    var s = steps[hit], nx = steps[hit+1], pv = hit>0 ? steps[hit-1] : null;
+    return {big: usd(s.price),
+      tier: '当前档位：' + int(s.profiles) + ' profiles 档（Email 计划，第 ' + (hit+1) + ' / ' + steps.length + ' 档）',
+      next: nx ? ('下一档：' + int(nx.profiles) + ' profiles → ' + usd(nx.price)) : '已是公开最高档',
+      note: '含每月 ' + int(s.sends) + ' 封邮件发送' + (pv ? '；上一档 ' + int(pv.profiles) + ' → ' + usd(pv.price) : '') + '。Marketing 计划另计（起价 $25/月）。',
+      data:D};
+  }
+
+  function pickLadder(ladder, q){
+    if (q <= 0) return null;
+    for (var i = 0; i < ladder.length; i++) if (ladder[i].quota >= q) return i;
+    return -1;
+  }
+
+  function tidio(q){
+    var D = DATA.tidio;
+    function row(name, ladder){
+      var idx = pickLadder(ladder, q);
+      if (idx === -1) return {name:name, cash:'超过 1,000 会话', tier:'> 1,000 会话', next:'Plus 起 $300 / 月（官网）', price:null};
+      var s = ladder[idx], nx = ladder[idx+1];
+      return {name:name, cash:usd(s.cents/100), price:s.cents/100, tier: s.quota + ' 会话档', next: nx ? (nx.quota + ' 会话 → ' + usd(nx.cents/100)) : '已是公开阶梯上限'};
+    }
+    var h = row('Human only（人工）', D.human), a = row('With Lyro AI', D.ai);
+    var rows = [h,a].map(function(r){
+      return '<tr><td>' + r.name + '</td><td class="n">' + r.cash + '</td><td>' + r.tier + '</td><td>' + r.next + '</td></tr>';
+    }).join('');
+    return {big: h.cash + '（人工）', quote: !h.price, tier: '人工线：' + h.tier,
+      next: '人工线下一档：' + h.next,
+      note: '两条线独立定价：同一个月会话数，With Lyro AI 是 ' + a.cash + '。',
+      detail: '<table class="mini"><tr><th>方案</th><th class="n">月费</th><th>当前档</th><th>下一档门槛</th></tr>' + rows + '</table>',
+      data:D};
+  }
+
+  function gorgias(q){
+    var D = DATA.gorgias, plans = D.plans, hit = -1;
+    for (var i = 0; i < plans.length; i++) { if (plans[i].tickets >= q) { hit = i; break; } }
+    if (hit < 0) {
+      return {big:'Enterprise：需联系报价', quote:true,
+        tier: '> 5,000 tickets / 月（超过公开最高档）',
+        next: '没有公开下一档 → Enterprise 报价',
+        note: '官网公开四档：50 / 300 / 2,000 / 5,000 张/月。', data:D};
+    }
+    var p = plans[hit], nx = plans[hit+1];
+    return {big: usd(p.price),
+      tier: '当前档位：' + p.name + '（含 ' + int(p.tickets) + ' tickets / 月，第 ' + (hit+1) + ' / ' + plans.length + ' 档）',
+      next: nx ? ('下一档：' + nx.name + '，' + int(nx.tickets) + ' tickets → ' + usd(nx.price)) : '下一档：Enterprise（>5,000 tickets）→ 报价',
+      note: '按能覆盖你工单量的最低档选；档内超出按 $' + p.over.toFixed(2) + ' / ticket。AI Agent 另计（官网合计价另见 App 页）。',
+      data:D};
+  }
+
+  function yotpo(q){
+    var D = DATA.yotpo;
+    if (q <= 50) {
+      return {big: usd(0), tier: '当前：Reviews & UGC Free（≤50 订单 / 月）',
+        next: '下一档：51 单起 → 付费 $15 / 月起（官网按订单滑杆）',
+        note: '官网没有公开 51 单以上的逐档数字，不编。', data:D};
+    }
+    if (q <= 500) {
+      return {big: '$15 起 / 月', tier: '当前：51–500 订单 / 月（Reviews & UGC 付费档）',
+        next: '下一档：> 500 单 → 官网滑杆（无公开逐档）',
+        note: '官网公开的选项：Reviews & UGC $15 起；AI Visibility Bundle Starter $89 / Pro $169（都限 ≤500 单）；Loyalty & Referrals $199 起。按订单量的逐档价只在官网滑杆里。', data:D};
+    }
+    return {big: '官网滑杆 / 报价', quote:true, tier: '当前：> 500 订单 / 月',
+      next: '官网滑杆（无公开逐档）；AI Visibility Bundle 超过 500 单 → Premium / Enterprise 报价',
+      note: 'Reviews & UGC 付费 $15 起、Loyalty & Referrals $199 起；具体按订单量请以官网为准。', data:D};
+  }
+
+  function judgeme(q){
+    var D = DATA['judge.me'];
+    return {big: usd(15), tier: '当前：Awesome 计划（不按订单量分档）',
+      next: '没有下一档门槛 —— 固定 $15 / 月；Free 计划 $0',
+      note: 'Judge.me 不按单量定价：40 单和 40,000 单都是 $15 / 月（Awesome）；Free 是 $0，功能少一些。', data:D};
+  }
+
+  var FN = {'klaviyo':klaviyo,'tidio':tidio,'gorgias':gorgias,'yotpo':yotpo,'judge.me':judgeme};
+
+  function renderPeers(app){
+    var list = DATA.peers[app] || [];
+    var cur = null;
+    list.forEach(function(x){ if (x.slug === app) cur = x; });
+    var rows = list.map(function(x, i){
+      var tag, cls;
+      if (x.slug === app) { tag = '你看的这个'; cls = 'this'; }
+      else if (cur && x.start < cur.start) { tag = '更便宜'; cls = 'cheaper'; }
+      else { tag = '更贵'; cls = 'pricier'; }
+      return '<div class="peer"><span class="nm"><a href="/apps/' + x.slug + '/">' + x.name + '</a></span>' +
+        '<span class="tag ' + cls + '">' + tag + '</span>' +
+        '<span class="pr">' + (x.start === 0 ? '$0' : usd(x.start)) + '</span>' +
+        '<span class="dt">核对 ' + x.checked + '</span></div>';
+    }).join('');
+    $('peers').innerHTML = rows || '<p class="muted">没有同类公开起价可比。</p>';
+  }
+
+  function render(){
+    var app = $('app').value;
+    var q = parseFloat($('qty').value); if (!isFinite(q) || q < 0) q = 0;
+    $('qtyLabel').firstChild.nodeValue = ({klaviyo:'每月活跃联系人数（profiles）', tidio:'每月会话数（conversations）', gorgias:'每月工单数（tickets）', yotpo:'每月订单数（orders）', 'judge.me':'每月订单数（orders）'})[app];
+    $('unitHint').textContent = UNITS[app];
+    var r = FN[app](q);
+    $('big').textContent = r.big;
+    $('big').className = 'big' + (r.quote ? ' quote' : '');
+    $('tier').innerHTML = r.tier;
+    $('next').innerHTML = r.next;
+    $('detail').innerHTML = r.detail || '';
+    $('note').textContent = r.note || '';
+    $('meta').innerHTML = '数据核对日期：<b>' + r.data.checked + '</b> · 来源：<a href="' + r.data.source + '" rel="nofollow noopener" target="_blank">官网价格页</a> · 以官网为准';
+    renderPeers(app);
+  }
+
+  $('app').addEventListener('change', render);
+  $('qty').addEventListener('input', render);
+  render();
+})();
+</script>
+</body>
+</html>
