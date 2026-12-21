@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopee 马来站保本价计算器：每单赚不赚、卖多少不亏（免费）</title>
+<meta name="description" content="输入售价 RM、1688 拿货价 ¥、头程、重量和联盟佣金%，马上算出 Shopee 马来站每单利润与保本价。平台费 27.54% + 0.54 RM/单、藏价 重量×15、成本汇率 0.62。免费，手机可用。">
+<link rel="canonical" href="https://apppricedb.com/shopee-calc/">
+<style>
+  :root{--ink:#17202e;--ink2:#5a6474;--line:#e5e9f0;--accent:#0f7b5f;--bg:#f6f8fb;--neg:#b91c1c;--pos:#067647;--warn:#8a5a00;--warnbg:#fff8e6;}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+  a{color:var(--accent)}
+  .wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+  .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 0 14px}
+  .brand{font-weight:700;font-size:16px;color:var(--ink);text-decoration:none}
+  .top nav{margin-left:auto;display:flex;gap:12px;font-size:13.5px;flex-wrap:wrap}
+  .top nav a{color:var(--ink2);text-decoration:none}
+  h1{font-size:24px;line-height:1.35;margin:6px 0 8px}
+  .lede{color:var(--ink2);font-size:14.5px;margin:0 0 12px}
+  .verified{background:#eef7f2;border:1px solid #cbe7d6;border-radius:10px;padding:10px 13px;font-size:13px;color:#2c4a3c;margin-bottom:14px}
+  .calc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .grid label{display:block;font-size:13.5px;color:var(--ink2);line-height:1.45}
+  .grid input{display:block;width:100%;margin-top:5px;padding:10px 11px;border:1px solid #cfd6e0;border-radius:9px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff;height:44px}
+  .grid input:focus{outline:3px solid #cdeee4;border-color:var(--accent)}
+  .hint{font-size:12.5px;color:#8b95a5;margin-top:3px}
+  .out{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+  .big{font-size:32px;font-weight:700;margin:2px 0 4px;line-height:1.2}
+  .big.neg{color:var(--neg)}
+  .big.pos{color:var(--pos)}
+  .cap{font-size:13px;color:var(--ink2);margin-bottom:10px}
+  .rows{display:grid;grid-template-columns:1fr 1fr;gap:7px 18px;font-size:14px;color:var(--ink2)}
+  @media(max-width:560px){.rows{grid-template-columns:1fr}}
+  .rows b{color:var(--ink);font-weight:600}
+  .formula{margin-top:12px;font-size:12.5px;color:var(--ink2);line-height:1.6;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+  .formula code{font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+  .warn{margin-top:14px;background:var(--warnbg);border:1px solid #f0e0b5;border-radius:10px;padding:11px 14px;font-size:13.5px;color:var(--warn);line-height:1.6}
+  .cta{background:#0f2b26;color:#fff;border-radius:14px;padding:16px 18px;margin-top:20px}
+  .cta b{display:block;font-size:17px;margin-bottom:4px}
+  .cta p{margin:0 0 10px;font-size:14px;color:rgba(255,255,255,.88)}
+  .cta a{display:inline-block;background:#fff;color:#0f5f4b;border-radius:9px;padding:10px 16px;font-size:15px;font-weight:600;text-decoration:none}
+  .more{margin-top:18px;font-size:14px}
+  .muted{color:#8b95a5;font-size:12.5px}
+  footer{color:#8b95a5;font-size:12.5px;text-align:center;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/">AppPriceDB</a>
+    <nav>
+      <a href="/kadian/">用 AI 帮你开跨境店</a>
+      <a href="/baoben/">通用保本价计算器</a>
+      <a href="/">首页</a>
+    </nav>
+  </div>
+
+  <h1>Shopee 马来站：这一单赚不赚，卖多少才保本</h1>
+  <p class="lede">填售价、1688 拿货价、头程、重量和联盟佣金，下面立刻算每单利润和保本价。免费，手机直接用，不用登录。</p>
+  <div class="verified">
+    费率用了已审定的 Shopee 马来站口径：平台费 <b>27.54% + RM 0.54/单</b>（平台佣金 18.36% + 交易手续费 3.78% + 技术支持费 5.4%）、藏价 <b>重量×15</b>、成本汇率 <b>0.62</b>。所有结果<b>以你后台实际扣费为准</b>。
+  </div>
+
+  <div class="calc">
+    <div class="grid">
+      <label>售价（RM）<input id="price" type="number" value="35.00" step="0.01" min="0" inputmode="decimal"></label>
+      <label>1688 拿货价（¥）<input id="cost" type="number" value="15.00" step="0.01" min="0" inputmode="decimal"></label>
+      <label>头程运费（¥ / 单）<input id="ship" type="number" value="3.00" step="0.01" min="0" inputmode="decimal"></label>
+      <label>重量（kg）<input id="weight" type="number" value="0.50" step="0.01" min="0" inputmode="decimal"></label>
+      <label>联盟佣金 %（按成交价）<input id="aff" type="number" value="5" step="0.1" min="0" max="100" inputmode="decimal"></label>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="cap">每单利润</div>
+      <div class="big" id="profit">—</div>
+      <div class="cap" id="margin">—</div>
+      <div class="rows">
+        <div>保本售价 <b id="bePrice">—</b></div>
+        <div>平台费 <b id="platFee">—</b></div>
+        <div>联盟佣金 <b id="affFee">—</b></div>
+        <div>藏价（重量×15） <b id="hideCost">—</b></div>
+        <div>到手成本（(拿货+头程)×0.62） <b id="rmbCost">—</b></div>
+        <div>总费用 <b id="totalCost">—</b></div>
+      </div>
+    </div>
+    <div class="formula">
+      算法：每单利润 = 售价 − 平台费 − 联盟佣金 − 藏价 − 到手成本；平台费 = 售价×27.54% + 0.54；保本售价 =（0.54 + 藏价 + 到手成本）÷（1 − 27.54% − 联盟佣金%）。
+    </div>
+  </div>
+
+  <div class="warn">
+    <b>口径说明（有不确定的地方明说）：</b><br>
+    1）技术支持费 5.4% 的基数<b>是否含买家运费</b>，我们在后台未确认，这里按<b>售价</b>算；以你后台账单为准。<br>
+    2）不包含：广告、退货/退款、人工、汇率损耗、平台活动让利；联盟佣金按你设置的 % 计。<br>
+    3）藏价按「重量×15」的后台读数口径估算，不是平台明码报价。
+  </div>
+
+  <div class="cta">
+    <b>不想自己算，想让人把店开起来？</b>
+    <p>AI 帮你开一家 Shopee 马来站跨境店：选品、上架、一张保本账表一次做完。首批 10 家内测 ¥99（之后 ¥199），不承诺出单，不做代运营。</p>
+    <a href="https://apppricedb.com/kadian/">看看「用 AI 帮你开一家跨境店」→</a>
+  </div>
+
+  <p class="more">另一个工具：<a href="/baoben/">打折 / 满减 前先算每单亏不亏（通用保本价计算器）</a></p>
+
+  <footer>AppPriceDB · 免费工具 · 结果以你后台实际扣费为准</footer>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var PLATFORM_PCT = 0.2754;   // 18.36 + 3.78 + 5.40
+  var FIXED = 0.54;
+  var FX = 0.62;
+  var HIDE_PER_KG = 15;
+  var money = function(v){ return (v < 0 ? '−' : '') + 'RM ' + Math.abs(v).toFixed(2); };
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0; }
+  function calc(){
+    var price = num('price'), pay = num('cost'), ship = num('ship'), wt = num('weight'), aff = num('aff') / 100;
+    var plat = price * PLATFORM_PCT + FIXED;
+    var affFee = price * aff;
+    var hide = wt * HIDE_PER_KG;
+    var cost = (pay + ship) * FX;
+    var profit = price - plat - affFee - hide - cost;
+    var totalCost = plat + affFee + hide + cost;
+    var be = (1 - PLATFORM_PCT - aff) > 0 ? (FIXED + hide + cost) / (1 - PLATFORM_PCT - aff) : NaN;
+
+    $('platFee').textContent = money(plat);
+    $('affFee').textContent = money(affFee);
+    $('hideCost').textContent = money(hide);
+    $('rmbCost').textContent = money(cost);
+    $('totalCost').textContent = money(totalCost);
+    $('bePrice').textContent = isFinite(be) ? 'RM ' + be.toFixed(2) : '—';
+    $('profit').textContent = money(profit);
+    $('profit').className = 'big ' + (profit < 0 ? 'neg' : 'pos');
+    $('margin').textContent = price > 0 ? ('利润率 ' + (profit / price * 100).toFixed(1) + '%（按售价）') : '—';
+  }
+  ['price','cost','ship','weight','aff'].forEach(function(id){
+    $(id).addEventListener('input', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
