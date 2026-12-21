@@ -41,6 +41,17 @@
   table.mini th,table.mini td{border:1px solid var(--line);padding:6px 8px;text-align:left}
   table.mini th{background:#f8fafc;font-weight:600}
   table.mini td.n,table.mini th.n{text-align:right}
+.altblk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13.5px}
+  .altblk h3{font-size:15px;margin:2px 0 4px}
+  .altblk .adv{font-size:13.5px;margin:4px 0 6px}
+  .altblk table{width:100%;border-collapse:collapse;margin:4px 0;font-size:13px}
+  .altblk th,.altblk td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+  .altblk th{font-size:12px;color:#48505c;font-weight:600}
+  .altblk td.n,.altblk th.n{text-align:right;white-space:nowrap}
+  .bdg{font-size:11px;border-radius:999px;padding:1px 7px;border:1px solid;margin-left:5px}
+  .bdg.cheap{background:#eef7f2;border-color:#cbe7d6;color:#0f7b5f}
+  .bdg.cur{background:#17202e;border-color:#17202e;color:#fff}
+  .bdg.appr{background:#fff8e6;border-color:#f0e0b5;color:#8a5a00}
   .warn{margin-top:14px;background:var(--warnbg);border:1px solid #f0e0b5;border-radius:10px;padding:11px 14px;font-size:13.5px;color:var(--warn);line-height:1.65}
   h2{font-size:19px;margin:24px 0 4px}
   .sub{font-size:13.5px;color:var(--ink2);margin:0 0 10px}
@@ -122,6 +133,10 @@
   <p class="sub">按<b>官网公开的最低付费月费</b>（起价，不含免费档）排序；这是入门价，不是你在上面那个用量的价格。要看同用量的对比，去各自的 App 页。</p>
   <div class="peers" id="peers"></div>
   <p class="muted" style="margin-top:8px">起价与核对日期来自 AppPriceDB 自己的价格页；重读日期见每行。</p>
+
+  <h2>更便宜的替代（按你上面填的数量算）</h2>
+  <p class="sub">同用量下，同类的其他 App 要多少钱。三组都把你上面填的数字分别当作工单/会话数、月订单数；客服组按 1 个客服座位算。「起价」= 官网没公开逐档，不参与「最便宜」判断。数据以官网为准。</p>
+  <div id="alts"></div>
 
   <div class="cta">
     <b>想把数据搬走，或者看全站？</b>
@@ -254,6 +269,86 @@ var DATA = {"klaviyo": {"steps": [{"profiles": 500, "price": 20, "sends": 5000},
     $('peers').innerHTML = rows || '<p class="muted">没有同类公开起价可比。</p>';
   }
 
+  var AP = {
+    gorgias: function(q){ if(q>5000) return {p:null,n:'>5,000 工单 → Enterprise 报价'};
+      var best=null; DATA.gorgias.plans.forEach(function(pl){ var c=pl.price+Math.max(0,q-pl.tickets)*pl.over; if(best===null||c<best.p) best={p:c,n:pl.name+' $'+pl.price+(q>pl.tickets?' + 超量 $'+((q-pl.tickets)*pl.over).toFixed(2):'')}; }); return best; },
+    tidio: function(q){ if(q<=50) return {p:0,n:'Free ≤50 会话（人工）'};
+      var L=DATA.tidio.human; for(var i=0;i<L.length;i++) if(L[i].quota>=q) return {p:L[i].cents/100,n:'人工 '+L[i].quota+' 会话档'};
+      return {p:null,n:'>1,000 会话 → Plus 起 $300'}; },
+    'help-scout': function(q){ return {p:30,n:'1 座位 × $30（Standard）'}; },
+    reamaze: function(q){ var p=Math.min(29, q<=500?59:Infinity); return {p:p,n:p===29?'1 座位 × $29（Basic 月付）':'Starter (store) $59（500 会话）'}; },
+    zendesk: function(q){ return {p:25,n:'1 agent × $25（月付；年付 $19）'}; },
+    'judge.me': function(q){ return {p:15,n:'Awesome 固定 $15（Free 档 $0）'}; },
+    yotpo: function(q){ if(q<=50) return {p:0,n:'Reviews & UGC Free（≤50 单）'};
+      if(q<=500) return {p:15,appr:true,n:'付费起价 $15（官网滑杆，未公开逐档）'};
+      return {p:null,n:'官网滑杆/报价（未公开）'}; },
+    loox: function(q){ var c=49.99+Math.ceil(Math.max(0,q-300)/300)*50; var p=Math.min(c,299.99); return {p:p,n:p===299.99?'Unlimited $299.99':'Convert $49.99 + $50/300 单'}; },
+    okendo: function(q){ if(q<=200) return {p:19,n:'单产品（Reviews）0–200 单'};
+      if(q<=1500) return {p:417,n:'Platform 201–1,500（五产品）'};
+      if(q<=3500) return {p:933,n:'Platform 1,501–3,500'};
+      if(q<=10000) return {p:1497,n:'Platform 3,501–10,000'};
+      return {p:null,n:'>10,000 → 询价'}; },
+    opinew: function(q){ if(q<=200) return {p:19,n:'Starter 200 credits'};
+      if(q<=1000) return {p:89,n:'Growth 1,000 credits'};
+      if(q<=2000) return {p:199,n:'Advanced 2,000 credits'};
+      return {p:499,n:'Enterprise 起 $499'}; },
+    'fera.ai': function(q){ var t=[[200,9],[2000,29],[20000,99],[50000,199],[100000,299],[400000,599],[1000000,999]];
+      for(var i=0;i<t.length;i++) if(q<=t[i][0]) return {p:t[i][1],n:'≤'+t[i][0].toLocaleString()+' 单'};
+      return {p:null,n:'>1,000,000 → 询价'}; },
+    'smile.io': function(q){ if(q<=200) return {p:0,n:'Free ≤200 单'};
+      if(q<=500) return {p:15,n:'Essential ≤500'};
+      if(q<=1000) return {p:79,n:'Standard ≤1,000'};
+      if(q<=2500) return {p:199,n:'Growth ≤2,500'};
+      if(q<=7500) return {p:999,n:'Smile Plus（年付）≤7,500'};
+      return {p:null,n:'>7,500 → 询价'}; },
+    rivo: function(q){ if(q<=200) return {p:0,n:'Free ≤200 单'};
+      if(q<=500) return {p:15,n:'Essential ≤500（≈$15）'};
+      if(q<=2500){ var c=Math.min(499,49+Math.ceil(Math.max(0,q-400)/100)*20); return {p:c,n:'Scale $49 + $20/100 单（封顶 $499）'}; }
+      return {p:null,n:'>2,500 → Plus $499 或询价'}; },
+    growave: function(q){ if(q<=100) return {p:0,n:'Free ≤100 单'};
+      var c=[]; c.push(q<=500?15:15+Math.ceil((q-500)/100)*20);
+      c.push(q<=1500?199:199+Math.ceil((q-1500)/100)*15);
+      c.push(q<=3000?499:499+Math.ceil((q-3000)/100)*10); c.push(999);
+      var p=Math.min.apply(null,c); return {p:p,n:p===999?'Unlimited $999':'按档 + 超量取最低'}; },
+    loyaltylion: function(q){ if(q<=500) return {p:199,n:'Classic ≤500 单'}; return {p:null,n:'>500 → 询价/上级方案'}; },
+    marsello: function(q){ if(q<=25000) return {p:60,n:'Loyalty Launch（1 site，25,000 单内）'}; return {p:null,n:'超过 fair-use → 询价'}; }
+  };
+  var ALTGROUPS = [
+    {k:'helpdesk', title:'客服 / 工单（把上面的数字当作工单/会话数，1 个客服座位）', rows:[['gorgias','Gorgias'],['tidio','Tidio'],['help-scout','Help Scout'],['reamaze','Re:amaze'],['zendesk','Zendesk']]},
+    {k:'reviews', title:'评价 App（把上面的数字当作月订单数）', rows:[['fera.ai','Fera'],['judge.me','Judge.me'],['yotpo','Yotpo'],['okendo','Okendo'],['opinew','Opinew'],['loox','Loox']]},
+    {k:'loyalty', title:'忠诚度 App（把上面的数字当作月订单数）', rows:[['smile.io','Smile.io'],['rivo','Rivo'],['growave','Growave'],['loyaltylion','LoyaltyLion'],['marsello','Marsello']]}
+  ];
+  function renderAlts(app, q){
+    var html = '';
+    ALTGROUPS.forEach(function(g){
+      var out = g.rows.map(function(r){ var res = AP[r[0]](q); return {slug:r[0], name:r[1], p:res.p, appr:!!res.appr, n:res.n}; });
+      out.sort(function(a,b){ if(a.p===null&&b.p===null) return 0; if(a.p===null) return 1; if(b.p===null) return -1; return a.p-b.p; });
+      var exact = out.filter(function(x){return x.p!==null && !x.appr;});
+      var minP = exact.length ? exact[0].p : null;
+      var cur = out.filter(function(x){return x.slug===app;})[0];
+      var head = '';
+      if(cur && cur.p!==null){
+        if(cur.appr) head = '你在看的 '+cur.name+' 是起价，官网没公开逐档；下表按同用量列出其他选项。';
+        else if(minP!==null && cur.p>minP) head = '你在看的 '+cur.name+' 约 '+usd(cur.p)+'；同用量有更便宜的：'+exact.filter(function(x){return x.p<cur.p;}).map(function(x){return x.name+' '+usd(x.p)+'（省 '+usd(cur.p-x.p)+'）';}).join('、')+'。';
+        else if(minP!==null && cur.p===minP) head = '你在看的 '+cur.name+' 约 '+usd(cur.p)+'，是这组里最便宜的（确定价中）。';
+      } else if(cur && cur.p===null) {
+        head = '你在看的 '+cur.name+' 在这个用量下官网没公开价。';
+      } else {
+        head = '这组候选用上面的数字 '+q.toLocaleString()+' 估算。';
+      }
+      var rows = out.map(function(x){
+        var badges = '';
+        if(x.slug===app) badges += '<span class="bdg cur">你在看</span>';
+        if(x.appr) badges += '<span class="bdg appr">起价/未公开</span>';
+        else if(minP!==null && x.p===minP) badges += '<span class="bdg cheap">最便宜</span>';
+        var price = x.p===null ? '未公开' : (x.appr ? usd(x.p).replace(' / 月','')+' 起' : usd(x.p).replace(' / 月',''));
+        return '<tr><td><a href="/apps/'+x.slug+'/">'+x.name+'</a>'+badges+'</td><td class="n">'+price+'</td><td>'+x.n+'</td></tr>';
+      }).join('');
+      html += '<div class="altblk"><h3>'+g.title+'</h3><div class="adv">'+head+'</div><table><thead><tr><th>App</th><th class="n">月费</th><th>怎么算的</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+    });
+    $('alts').innerHTML = html;
+  }
+
   function render(){
     var app = $('app').value;
     var q = parseFloat($('qty').value); if (!isFinite(q) || q < 0) q = 0;
@@ -268,6 +363,7 @@ var DATA = {"klaviyo": {"steps": [{"profiles": 500, "price": 20, "sends": 5000},
     $('note').textContent = r.note || '';
     $('meta').innerHTML = '数据核对日期：<b>' + r.data.checked + '</b> · 来源：<a href="' + r.data.source + '" rel="nofollow noopener" target="_blank">官网价格页</a> · 以官网为准';
     renderPeers(app);
+    renderAlts(app, q);
   }
 
   $('app').addEventListener('change', render);

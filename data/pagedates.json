@@ -32,7 +32,7 @@
  "apps/rivo/index.html": "2026-12-06",
  "apps/paywhirl/index.html": "2026-12-06",
  "pricing-index/index.html": "2026-12-21",
- "changelog.html": "2026-12-21",
+ "changelog.html": "2026-12-22",
  "guides/gorgias-cost-at-volume/index.html": "2026-12-06",
  "compare/gorgias-vs-help-scout/index.html": "2026-12-06",
  "guides/how-shopify-apps-bill/index.html": "2026-12-06",
@@ -56,12 +56,12 @@
  "guides/omnisend-cost-at-volume/index.html": "2026-11-29",
  "guides/pushowl-cost-at-volume/index.html": "2026-11-29",
  "guides/okendo-cost-by-orders/index.html": "2026-11-29",
- "index.html": "2026-12-21",
+ "index.html": "2026-12-22",
  "guides/billing-reconciliation-report/index.html": "2026-12-06",
  "guides/apps-that-charge-a-percentage/index.html": "2026-12-06",
  "guides/klaviyo-cost-at-volume/index.html": "2026-12-06",
  "guides/tidio-cost-at-volume/index.html": "2026-12-08",
- "calculator/index.html": "2026-12-21",
+ "calculator/index.html": "2026-12-22",
  "guides/postscript-cost-at-volume/index.html": "2026-12-06",
  "guides/weglot-cost-by-words/index.html": "2026-12-06",
  "guides/searchanise-cost-by-products/index.html": "2026-12-06",
@@ -77,5 +77,5 @@
  "audit/index.html": "2026-12-06",
  "subscription-cost-review/index.html": "2026-12-12",
  "compare/smile-vs-loyaltylion/index.html": "2026-12-06",
- "all/index.html": "2026-12-21"
+ "all/index.html": "2026-12-22"
 }
