@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shopee 马来站保本价计算器：每单赚不赚、卖多少不亏（免费）</title>
-<meta name="description" content="输入售价 RM、1688 拿货价 ¥、头程、重量和联盟佣金%，马上算出 Shopee 马来站每单利润与保本价。平台费 27.54% + 0.54 RM/单、藏价 重量×15、成本汇率 0.62。免费，手机可用。">
+<title>Shopee 马来站保本价计算器 + AI 开店诊断（免费）</title>
+<meta name="description" content="输入售价 RM、1688 拿货价 ¥、头程、重量、联盟佣金%，免费算 Shopee 马来站每单利润与保本价，并给出 3 条改价建议、1 条标题建议。平台费 27.54% + 0.54 RM/单、藏价 重量×15、成本汇率 0.62。">
 <link rel="canonical" href="https://apppricedb.com/shopee-calc/">
 <style>
   :root{--ink:#17202e;--ink2:#5a6474;--line:#e5e9f0;--accent:#0f7b5f;--bg:#f6f8fb;--neg:#b91c1c;--pos:#067647;--warn:#8a5a00;--warnbg:#fff8e6;}
@@ -17,6 +17,7 @@
   .brand{font-weight:700;font-size:16px;color:var(--ink);text-decoration:none}
   .top nav{margin-left:auto;display:flex;gap:12px;font-size:13.5px;flex-wrap:wrap}
   .top nav a{color:var(--ink2);text-decoration:none}
+  .badge{display:inline-block;font-size:12px;background:#e9f6f1;color:#0f7b5f;border:1px solid #cbe7d6;border-radius:999px;padding:1px 10px;margin-bottom:6px}
   h1{font-size:24px;line-height:1.35;margin:6px 0 8px}
   .lede{color:var(--ink2);font-size:14.5px;margin:0 0 12px}
   .verified{background:#eef7f2;border:1px solid #cbe7d6;border-radius:10px;padding:10px 13px;font-size:13px;color:#2c4a3c;margin-bottom:14px}
@@ -24,8 +25,8 @@
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
   @media(max-width:560px){.grid{grid-template-columns:1fr}}
   .grid label{display:block;font-size:13.5px;color:var(--ink2);line-height:1.45}
-  .grid input{display:block;width:100%;margin-top:5px;padding:10px 11px;border:1px solid #cfd6e0;border-radius:9px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff;height:44px}
-  .grid input:focus{outline:3px solid #cdeee4;border-color:var(--accent)}
+  .grid input,.grid select{display:block;width:100%;margin-top:5px;padding:10px 11px;border:1px solid #cfd6e0;border-radius:9px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff;height:44px}
+  .grid input:focus,.grid select:focus{outline:3px solid #cdeee4;border-color:var(--accent)}
   .hint{font-size:12.5px;color:#8b95a5;margin-top:3px}
   .out{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
   .big{font-size:32px;font-weight:700;margin:2px 0 4px;line-height:1.2}
@@ -38,6 +39,32 @@
   .formula{margin-top:12px;font-size:12.5px;color:var(--ink2);line-height:1.6;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
   .formula code{font-family:ui-monospace,Menlo,monospace;word-break:break-all}
   .warn{margin-top:14px;background:var(--warnbg);border:1px solid #f0e0b5;border-radius:10px;padding:11px 14px;font-size:13.5px;color:var(--warn);line-height:1.6}
+  .diag{margin-top:20px}
+  .diag h2{font-size:19px;margin:0 0 4px}
+  .diag .sub{font-size:13.5px;color:var(--ink2);margin:0 0 12px}
+  .advice{display:grid;grid-template-columns:1fr;gap:10px}
+  .a-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:14.5px}
+  .a-card .k{font-size:12.5px;color:var(--ink2);margin-bottom:3px}
+  .a-card .v{font-weight:600}
+  .a-card.neg{border-color:#f3cfd0;background:#fdf6f6}
+  .a-card.pos{border-color:#cbe7d6;background:#f7fdf9}
+  .a-card.mid{border-color:#f0e0b5;background:#fffdf5}
+  .titlebox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-top:10px;font-size:14.5px}
+  .titlebox .tpl{background:#f8fafc;border:1px dashed #cfd6e0;border-radius:8px;padding:9px 11px;margin:6px 0;font-size:15px;font-weight:600}
+  .titlebox .ex{font-size:14px;color:#2c4a3c}
+  .leadbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:20px}
+  .leadbox h2{font-size:18px;margin:0 0 4px}
+  .leadbox p{font-size:13.5px;color:var(--ink2);margin:0 0 10px}
+  .leadbox .price{font-size:14.5px;color:var(--ink);margin:0 0 12px}
+  .leadbox .price b{color:var(--accent)}
+  .leadbox .field{margin-top:10px}
+  .leadbox input{display:block;width:100%;margin-top:5px;padding:10px 11px;border:1px solid #cfd6e0;border-radius:9px;font-size:16px;font-family:inherit;height:44px;color:var(--ink);background:#fff}
+  .leadbox input:focus{outline:3px solid #cdeee4;border-color:var(--accent)}
+  .leadbox button{display:inline-block;margin-top:12px;background:var(--accent);color:#fff;border:0;border-radius:9px;padding:11px 18px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+  .leadbox button:disabled{opacity:.55;cursor:default}
+  .msg{margin-top:10px;border-radius:9px;padding:10px 12px;font-size:13.5px;display:none}
+  .msg.ok{display:block;background:#eef7f2;border:1px solid #cbe7d6;color:#1a6b34}
+  .msg.err{display:block;background:#fdf3f2;border:1px solid #f6d5d2;color:#9b2c22}
   .cta{background:#0f2b26;color:#fff;border-radius:14px;padding:16px 18px;margin-top:20px}
   .cta b{display:block;font-size:17px;margin-bottom:4px}
   .cta p{margin:0 0 10px;font-size:14px;color:rgba(255,255,255,.88)}
@@ -58,10 +85,11 @@
     </nav>
   </div>
 
+  <span class="badge">免费 · 不用登录 · 手机可用</span>
   <h1>Shopee 马来站：这一单赚不赚，卖多少才保本</h1>
-  <p class="lede">填售价、1688 拿货价、头程、重量和联盟佣金，下面立刻算每单利润和保本价。免费，手机直接用，不用登录。</p>
+  <p class="lede">填 5 个数，除了算每单利润和保本价，再送你一份「AI 开店诊断」：3 条改价建议 + 1 条标题建议。</p>
   <div class="verified">
-    费率用了已审定的 Shopee 马来站口径：平台费 <b>27.54% + RM 0.54/单</b>（平台佣金 18.36% + 交易手续费 3.78% + 技术支持费 5.4%）、藏价 <b>重量×15</b>、成本汇率 <b>0.62</b>。所有结果<b>以你后台实际扣费为准</b>。
+    费率用了已审定的 Shopee 马来站口径：平台费 <b>27.54% + RM 0.54/单</b>（平台佣金 18.36% + 交易手续费 3.78% + 技术支持费 5.4%）、藏价 <b>重量×15</b>、成本汇率 <b>0.62</b>。运费另算（未计入本计算），所有结果<b>以你后台实际扣费为准</b>。
   </div>
 
   <div class="calc">
@@ -71,6 +99,18 @@
       <label>头程运费（¥ / 单）<input id="ship" type="number" value="3.00" step="0.01" min="0" inputmode="decimal"></label>
       <label>重量（kg）<input id="weight" type="number" value="0.50" step="0.01" min="0" inputmode="decimal"></label>
       <label>联盟佣金 %（按成交价）<input id="aff" type="number" value="5" step="0.1" min="0" max="100" inputmode="decimal"></label>
+      <label>目标利润率 %（按售价，用于改价建议）<input id="target" type="number" value="15" step="1" min="0" max="90" inputmode="decimal"></label>
+      <label style="grid-column:1/-1">想上架的品类（给标题模板用）
+        <select id="cat">
+          <option value="home">家居 / 收纳</option>
+          <option value="baby">母婴 / 儿童</option>
+          <option value="tech">3C / 手机配件</option>
+          <option value="jewel">饰品 / 配饰</option>
+          <option value="pet">宠物用品</option>
+          <option value="beauty">美妆工具</option>
+          <option value="other">其他小件</option>
+        </select>
+      </label>
     </div>
     <div class="out" aria-live="polite">
       <div class="cap">每单利润</div>
@@ -86,15 +126,49 @@
       </div>
     </div>
     <div class="formula">
-      算法：每单利润 = 售价 − 平台费 − 联盟佣金 − 藏价 − 到手成本；平台费 = 售价×27.54% + 0.54；保本售价 =（0.54 + 藏价 + 到手成本）÷（1 − 27.54% − 联盟佣金%）。
+      算法：每单利润 = 售价 − 平台费 − 联盟佣金 − 藏价 − 到手成本；平台费 = 售价×27.54% + 0.54；保本售价 =（0.54 + 藏价 + 到手成本）÷（1 − 27.54% − 联盟佣金%）；建议价 =（0.54 + 藏价 + 到手成本）÷（1 − 27.54% − 联盟佣金% − 目标利润率%）。
+    </div>
+  </div>
+
+  <div class="diag" aria-live="polite">
+    <h2>AI 开店诊断</h2>
+    <p class="sub">基于你上面填的数实时算，改一个数，下面全部跟着变。只是算数建议，不是承诺。</p>
+    <div class="advice">
+      <div class="a-card" id="adv1"><div class="k">① 现在这单是什么状态</div><div class="v" id="adv1v">—</div></div>
+      <div class="a-card" id="adv2"><div class="k">② 想赚到目标利润率，售价该定多少</div><div class="v" id="adv2v">—</div></div>
+      <div class="a-card" id="adv3"><div class="k">③ 改了之后：每单赚多少、底线在哪</div><div class="v" id="adv3v">—</div></div>
+    </div>
+
+    <div class="titlebox">
+      <div class="k" style="font-size:12.5px;color:var(--ink2)">④ 标题建议（按品类给模板 + 示例，不承诺出单）</div>
+      <div class="tpl" id="tplTitle">—</div>
+      <div class="ex" id="exTitle">—</div>
+      <p class="muted" style="margin:8px 0 0">写法：把品名放在最前面 2–3 个词，后面跟材质、规格、卖点、场景；尺寸/颜色/数量写全；别堆无关词，别用「第一 / 最 / 爆款」这类绝对说法；字数上限以你后台为准。</p>
     </div>
   </div>
 
   <div class="warn">
     <b>口径说明（有不确定的地方明说）：</b><br>
     1）技术支持费 5.4% 的基数<b>是否含买家运费</b>，我们在后台未确认，这里按<b>售价</b>算；以你后台账单为准。<br>
-    2）不包含：广告、退货/退款、人工、汇率损耗、平台活动让利；联盟佣金按你设置的 % 计。<br>
-    3）藏价按「重量×15」的后台读数口径估算，不是平台明码报价。
+    2）不包含：买家运费另算、广告、退货/退款、人工、汇率损耗、平台活动让利；联盟佣金按你设置的 % 计。<br>
+    3）藏价按「重量×15」的后台读数口径估算，不是平台明码报价。<br>
+    4）目标利润率是你自己填的期望，建议价只是按它反推出来的数学结果，不构成收益承诺。
+  </div>
+
+  <div class="leadbox" id="reg">
+    <h2>想要多几个品？先登记</h2>
+    <p><b>免费版看 1 个品</b>；想看 5–10 个品和每月复盘：<b>¥19/月 或 ¥99/年</b>，工具暂未开通先登记。</p>
+    <form id="regForm" novalidate>
+      <div class="field">
+        <label style="font-size:13.5px;color:var(--ink2)">邮箱 *<input id="regEmail" type="email" placeholder="用来联系你" autocomplete="email"></label>
+      </div>
+      <div class="field">
+        <label style="font-size:13.5px;color:var(--ink2)">微信（可留）<input id="regWechat" type="text" placeholder="方便时加你" autocomplete="off"></label>
+      </div>
+      <button type="submit" id="regBtn">登记，开通后通知我</button>
+      <div class="msg" id="regMsg" role="alert"></div>
+    </form>
+    <p class="muted" style="margin:10px 0 0">表单由第三方 FormSubmit 转发到我们邮箱，只用于这次联系和开通通知；不会用于别的用途。也可以直接发邮件到 <a href="mailto:liuq88450@gmail.com">liuq88450@gmail.com</a>。</p>
   </div>
 
   <div class="cta">
@@ -117,15 +191,31 @@
   var HIDE_PER_KG = 15;
   var money = function(v){ return (v < 0 ? '−' : '') + 'RM ' + Math.abs(v).toFixed(2); };
   function num(id){ var v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0; }
+  var TITLES = {
+    home:   {tpl:'[品类词] + [材质] + [核心卖点] + [规格/尺寸] + [场景]', ex:'示例：收纳盒 桌面整理 大容量 防尘抽屉式 可叠放 家用'},
+    baby:   {tpl:'[品类词] + [材质] + [核心卖点] + [规格] + [适用年龄/场景]', ex:'示例：婴儿口水巾 纯棉 A类 柔软吸水 新生儿 洗脸小方巾 5条装'},
+    tech:   {tpl:'[品类词] + [适用机型/规格] + [材质/卖点] + [功能] + [场景]', ex:'示例：手机支架 桌面 可折叠 铝合金 防滑 直播追剧 通用'},
+    jewel:  {tpl:'[品类词] + [风格] + [材质/尺寸] + [卖点] + [场景]', ex:'示例：鲨鱼夹 韩系简约 大号 防滑 哑光 盘发头饰'},
+    pet:    {tpl:'[品类词] + [材质/规格] + [功能卖点] + [宠物体型/场景]', ex:'示例：猫抓板 瓦楞纸 耐磨 大号 可躺 护家具 宠物用品'},
+    beauty: {tpl:'[品类词] + [数量/套装] + [材质/功能] + [适用人群] + [便携/收纳]', ex:'示例：化妆刷 套装 软毛 初学者 粉底散粉 便携收纳盒'},
+    other:  {tpl:'[品类词] + [材质] + [核心卖点] + [规格] + [场景]', ex:'示例：替换成你的品名，再把材质、尺寸、数量、用途写全'}
+  };
+
   function calc(){
-    var price = num('price'), pay = num('cost'), ship = num('ship'), wt = num('weight'), aff = num('aff') / 100;
+    var price = num('price'), pay = num('cost'), ship = num('ship'), wt = num('weight');
+    var aff = num('aff') / 100, target = num('target') / 100;
     var plat = price * PLATFORM_PCT + FIXED;
     var affFee = price * aff;
     var hide = wt * HIDE_PER_KG;
     var cost = (pay + ship) * FX;
     var profit = price - plat - affFee - hide - cost;
     var totalCost = plat + affFee + hide + cost;
-    var be = (1 - PLATFORM_PCT - aff) > 0 ? (FIXED + hide + cost) / (1 - PLATFORM_PCT - aff) : NaN;
+    var base = FIXED + hide + cost;
+    var denomBe = 1 - PLATFORM_PCT - aff;
+    var be = denomBe > 0 ? base / denomBe : NaN;
+    var denomSp = 1 - PLATFORM_PCT - aff - target;
+    var sp = denomSp > 0 ? base / denomSp : NaN;
+    var p2 = isFinite(sp) ? sp * target : NaN;
 
     $('platFee').textContent = money(plat);
     $('affFee').textContent = money(affFee);
@@ -135,12 +225,84 @@
     $('bePrice').textContent = isFinite(be) ? 'RM ' + be.toFixed(2) : '—';
     $('profit').textContent = money(profit);
     $('profit').className = 'big ' + (profit < 0 ? 'neg' : 'pos');
-    $('margin').textContent = price > 0 ? ('利润率 ' + (profit / price * 100).toFixed(1) + '%（按售价）') : '—';
+    var margin = price > 0 ? profit / price * 100 : 0;
+    $('margin').textContent = price > 0 ? ('利润率 ' + margin.toFixed(1) + '%（按售价，目标 ' + (target * 100).toFixed(0) + '%）') : '—';
+
+    // 3 条改价建议
+    var a1 = $('adv1'), a2 = $('adv2'), a3 = $('adv3');
+    var stateTxt, cls;
+    if (profit < 0) { stateTxt = '现在是亏：每单亏 ' + money(-profit) + '（利润率 ' + margin.toFixed(1) + '%）。'; cls = 'neg'; }
+    else if (margin < target * 100) { stateTxt = '现在是薄：每单赚 ' + money(profit) + '，利润率 ' + margin.toFixed(1) + '%，低于你设的目标 ' + (target * 100).toFixed(0) + '%。'; cls = 'mid'; }
+    else { stateTxt = '现在是正常：每单赚 ' + money(profit) + '，利润率 ' + margin.toFixed(1) + '%，达到目标 ' + (target * 100).toFixed(0) + '%。'; cls = 'pos'; }
+    $('adv1v').textContent = stateTxt; a1.className = 'a-card ' + cls;
+
+    if (isFinite(sp)) {
+      var diff = sp - price;
+      var dir = Math.abs(diff) < 0.005 ? '和现价一样，维持即可' : (diff > 0 ? '比现价高 ' + money(diff) : '比现价低 ' + money(-diff) + '（还有空间）');
+      $('adv2v').textContent = '按目标利润率 ' + (target * 100).toFixed(0) + '%，售价应定 RM ' + sp.toFixed(2) + '（' + dir + '）。';
+      a2.className = 'a-card ' + (diff > 0 ? 'neg' : 'pos');
+    } else {
+      $('adv2v').textContent = '目标利润率 + 联盟佣金 + 平台费 加起来已经 ≥ 100%，算不出建议价，把目标利润率调低一点。';
+      a2.className = 'a-card mid';
+    }
+
+    if (isFinite(be)) {
+      var floorTxt = '保本价是 RM ' + be.toFixed(2) + '，低于它每单开始亏；';
+      var afterTxt = isFinite(sp) ? ('按建议价 RM ' + sp.toFixed(2) + ' 卖，每单赚 ' + money(p2) + '。') : '先把目标利润率调低再算，或维持现价（每单 ' + money(profit) + '）。';
+      $('adv3v').textContent = floorTxt + afterTxt;
+      a3.className = 'a-card ' + (profit < 0 ? 'neg' : (margin < target * 100 ? 'mid' : 'pos'));
+    } else {
+      $('adv3v').textContent = '联盟佣金太高（≥ 72%），算不出保本价，把联盟佣金调低或自己按后台算。';
+      a3.className = 'a-card neg';
+    }
   }
-  ['price','cost','ship','weight','aff'].forEach(function(id){
-    $(id).addEventListener('input', calc);
+
+  function calcTitle(){
+    var c = TITLES[$('cat').value] || TITLES.other;
+    $('tplTitle').textContent = c.tpl;
+    $('exTitle').textContent = c.ex;
+  }
+
+  ['price','cost','ship','weight','aff','target','cat'].forEach(function(id){
+    $(id).addEventListener('input', function(){ calc(); calcTitle(); });
+    $(id).addEventListener('change', function(){ calc(); calcTitle(); });
   });
   calc();
+  calcTitle();
+
+  // 登记表单：FormSubmit ajax，成功才显示已收到
+  var form = $('regForm'), btn = $('regBtn'), msg = $('regMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = $('regEmail').value.trim(), wechat = $('regWechat').value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      msg.className = 'msg err'; msg.textContent = '邮箱格式不对，检查一下。'; msg.scrollIntoView({block:'nearest'}); return;
+    }
+    btn.disabled = true; btn.textContent = '提交中…';
+    msg.className = ''; msg.textContent = '';
+    fetch('https://formsubmit.co/ajax/liuq88450@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        '来源': 'shopee-calc 诊断 v1 登记',
+        '邮箱': email,
+        '微信': wechat || '（未填）',
+        '当前售价RM': $('price').value,
+        '诊断结果': $('adv1v').textContent + ' | ' + $('adv2v').textContent + ' | ' + $('adv3v').textContent
+      })
+    }).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j||{}}; }); })
+      .then(function(res){
+        var ok = res.ok && (res.j.success === true || res.j.success === 'true');
+        if (!ok) throw new Error(res.j.message || '提交失败');
+        msg.className = 'msg ok'; msg.textContent = '已收到，开通后会联系你。';
+        btn.disabled = false; btn.textContent = '再登记一次';
+      })
+      .catch(function(err){
+        btn.disabled = false; btn.textContent = '登记，开通后通知我';
+        msg.className = 'msg err'; msg.textContent = '提交失败，请重试，或直接发邮件到 liuq88450@gmail.com。';
+        msg.scrollIntoView({block:'nearest'});
+      });
+  });
 })();
 </script>
 </body>
