@@ -1,0 +1,1215 @@
+{
+  "meta": {
+    "title": "2026 Shopify App Pricing Report",
+    "subtitle": "32 apps, 62 billing rules, 114 checked answers",
+    "slug": "report/2026-shopify-app-pricing",
+    "url": "https://apppricedb.com/report/2026-shopify-app-pricing/",
+    "published": "2026-12-22",
+    "data_as_of": "2026-12-21",
+    "scope": "32 Shopify apps in our dataset, not all 16,000 Shopify apps",
+    "kind": "data report",
+    "email_gate": false,
+    "license": "CC BY 4.0 (attribution required)",
+    "license_note": "prices.json and answers.json carry CC BY 4.0; apps.json, rules.json and price-changes.json have no license field of their own.",
+    "no_new_scraping": true,
+    "sources_are_vendor_pricing_pages": true
+  },
+  "counts": {
+    "apps": 32,
+    "plans": 143,
+    "categories": 23,
+    "rules": 62,
+    "rule_types_total": 11,
+    "rule_types_defined": 9,
+    "answers": 114,
+    "changes": 9,
+    "vendor_changes": 7,
+    "corrections_in_changelog": 2,
+    "observed_window": "2026-11-27 to 2026-12-03",
+    "snapshots": 11,
+    "snapshot_window": "2026-11-06 to 2026-12-02",
+    "ledger_apps": 13,
+    "ledger_checks": 96,
+    "klaviyo_steps": 49,
+    "omnisend_bands": 65,
+    "omnisend_priced_bands": 63,
+    "data_as_of": "2026-12-21",
+    "latest_checked": "2026-12-21",
+    "earliest_checked": "2026-11-29",
+    "apps_checked_2026_12_21": 6
+  },
+  "chapters": [
+    {
+      "id": "1",
+      "title": "Who is most expensive: the top of the published price list, and the entry price",
+      "points": [
+        "The highest published monthly plan fee in our 32-app dataset is Okendo's Platform tier at $1,497/mo for 3,501–10,000 orders (the page also lists a $2,495 list price, shown at 40% off; checked 2026-11-29).",
+        "Gorgias Advanced is $900/mo helpdesk-only ($750 annual); the 2026-12-21 page default with AI Agent shows a $1,430/mo combined figure.",
+        "The highest entry price is Skio at $599/mo on monthly billing ($499 annual) + 1.25% + $0.20 per transaction (checked 2026-11-30).",
+        "A high published cap is not a bill forecast: percentage meters (Recharge, Skio, Loop, PayWhirl, ReferralCandy) add amounts that depend on transaction or referral volume."
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Is the free plan enough? 20 zero-dollar entries and their caps",
+      "points": [
+        "20 of 32 apps have a $0 entry in our recorded plans.",
+        "Three need reading closely: Weglot's €0 is a 14-day trial; Postscript's $0/mo Starter carries a $49 monthly minimum; Upsell.com is free only while both monthly orders and upsell revenue are at or below 50.",
+        "Fera has no permanent free plan; its free trial ends and the $9/mo tier (or $7 billed yearly) is the floor.",
+        "Caps differ by meter: 250 contacts (Klaviyo, Omnisend), 250 subscribers (Seguno), 200 orders/mo (Smile.io, Rivo), 100 orders/mo (Growave), 50 active subscriptions (Loop, Seal), 50 conversations/mo (Tidio).",
+        "Judge.me and Junip currently list unlimited review requests/orders on their free entries; that is a fact about our dataset, not a general comparison of all review apps."
+      ]
+    },
+    {
+      "id": "3",
+      "title": "How usage is priced: 11 meters, 49 Klaviyo steps, 63 priced Omnisend bands",
+      "points": [
+        "We group the 32 apps into 11 pricing meters; orders/order volume is the largest group (11 apps), followed by percentage-of-subscription-value (4 apps).",
+        "Klaviyo's Email plan has 49 published steps from 500 to 150,000 profiles; sampled steps: 500=$20, 1,000=$30, 5,000=$100, 10,000=$150, 25,000=$400, 50,000=$720, 150,000=$1,955 (2026-12-21 re-read).",
+        "Omnisend has 65 contact bands; 63 have a published Standard price (0–250 is Free; 150,001+ is quote). Sampled: 251–500 $16, 501–1,000 $20, 2,001–2,500 $44, 4,501–5,000 $81, 50,001–55,000 $450, 145,001–150,000 $1,456.",
+        "Worked example: Gorgias at 2,000 tickets is $360/mo on Pro; Klaviyo at 10,000 profiles is $150/mo; Recharge at 1,000 subscription orders and a $60 average order is about $1,249/mo ($149 + 1.50% + $0.20 per transaction).",
+        "These are arithmetic on published rates, not quoted bills."
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Hidden fees and billing rules: the 62 rules we record",
+      "points": [
+        "The 62 rules fall into 11 type labels: 17 volume bands, 13 metered add-ons, 8 overage rules, 7 free-plan rules, 6 annual-discount rules, 3 seat-billing, 3 trial, 2 minimum-spend, 1 tax, 1 billing-rule and 1 plan-structure entry.",
+        "Two type labels (billing_rule, plan_structure) are used in rules.json but are not defined in rule_types; the other 9 are defined.",
+        "Missable examples: Postscript's $49 monthly minimum; PushOwl's no-per-unit rule (buy the next rung); Gorgias AI interactions at $1.00/$0.90/$0.90/$0.85; Help Scout's paid inbox/doc-site add-ons; Weglot's lifetime word total and VAT-exclusive prices.",
+        "The data library contains two stale Gorgias AI-rate entries that predate the 2026-12-02 correction; the corrected rate is $1.00 Starter / $0.90 Basic / $0.90 Pro / $0.85 Advanced."
+      ]
+    },
+    {
+      "id": "5",
+      "title": "2026 price changes: 7 vendor changes and 2 of our own corrections",
+      "points": [
+        "This is not a full-year industry index. The change log covers 2026-11-27 to 2026-12-03; 11 daily snapshots cover 2026-11-06 to 2026-12-02; the per-app ledger holds 13 apps and 96 checks.",
+        "Vendor changes: Recharge Starter $99→$149/mo (and 1.49% + 19c → 1.50% + 20c; the change predates our record); Klaviyo's $35 Email+SMS plan retired; Gorgias Advanced added at $900/mo; Weglot Advanced/Extended added; Searchanise Enterprise confirmed at $499/mo; Smile.io Growth overage clarified; Recharge Scale confirmed at $499/mo + 1.25% + 20c.",
+        "Corrections: Seal Subscriptions publishes 7 tiers (we had recorded 4; three lowest-priced tiers appear only in the comparison table); Gorgias AI rate is by plan, not monthly-versus-annual.",
+        "Our answer #113 still says '8 entries across 6 apps' from the 12-02 snapshot; the current log has 9 entries across 7 apps, and this report uses the current log."
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Common pitfalls: 10 answers from the 114 checked questions",
+      "points": [
+        "Billing-cycle pitfalls: an app can charge for a period that started before uninstall (#8, #16), and app bills often follow a 30-day cycle rather than the calendar month (#9).",
+        "Yotpo at 1,001 orders is not a forced Pro upgrade: Reviews Booster keeps Starter at $129.20 against $299 on Pro (#6, checked 2026-11-29).",
+        "Gorgias at 2,000 tickets is $360/mo on Pro (#1); AI replies are billed beyond the included allowance at $1.00/$0.90/$0.90/$0.85 (#109); Pro overtakes Basic around 1,050 tickets (#108).",
+        "Weglot counts translated words in total, not monthly (#19); Judge.me's recorded paid plan is a flat $15/mo (page re-read 2026-12-21); Smile.io counts paid, unpaid and refunded orders (#112).",
+        "Answers carry their own checked dates; 6 of the 114 answers in answers.json do not contain a checked date at all."
+      ]
+    },
+    {
+      "id": "7",
+      "title": "Methodology and corrections: how we read prices, and where we can be wrong",
+      "points": [
+        "Prices are read from the vendor's own pricing page and stored with a checked date and source URL; quote-only and unpublished items stay as quote/unpublished, never estimated.",
+        "Coverage: 32 apps, 143 plans, 23 category labels, 62 rules, 114 answers; this is a sample, not all 16,000 Shopify apps; feature differences and negotiated discounts are not measured.",
+        "Data quality notes: answers.json has generated=2026-12-01 but cites checked dates through 2026-12-03 and was last modified 2026-12-03; answer #110 conflicts with the corrected #6 on Yotpo Booster; answer #109 says the vendor does not state whether an AI interaction consumes a ticket, while a stale rule in rules.json says it does.",
+        "Corrections are logged at /corrections/: Gorgias AI rate (2026-12-02), Smile.io overage (2026-11-30), Yotpo at 1,001 orders (2026-11-28), Help Scout seat comparison (2026-11-09), Gorgias guide (2026-11-06); Seguno and Help Scout annual/monthly corrections are also recorded there."
+      ]
+    },
+    {
+      "id": "8",
+      "title": "Data download: JSON, CSV, fields, licence and citation",
+      "points": [
+        "No email gate: every download link on this page opens directly.",
+        "JSON: report JSON, apps, prices, rules, answers, price-changes, Klaviyo staircase, Omnisend bands; CSV: plans (143 rows), changes (9 rows), rules (62 rows).",
+        "Existing dataset field map: prices.json holds the flat app list; rules.json holds 62 {app,type,detail} rows; answers.json holds 114 {question,answer,source_page} rows; price-changes.json holds 9 {date,app,what,source,note} rows.",
+        "Licence: prices.json and answers.json say CC BY 4.0 (attribution required). Keep the source and checked date when reusing a figure.",
+        "Citation: AppPriceDB. 2026 Shopify App Pricing Report: 32 apps, 62 billing rules, 114 checked answers. Data checked through 2026-12-21. https://apppricedb.com/report/2026-shopify-app-pricing/"
+      ]
+    }
+  ],
+  "tables": {
+    "top_published_plan_fees": [
+      {
+        "app": "Okendo",
+        "plan": "Platform 3,501–10,000 orders",
+        "price": "$1,497/mo",
+        "note": "page also lists a $2,495 list price (shown at 40% off); annual term normally required",
+        "checked": "2026-11-29",
+        "source": "https://www.okendo.io/pricing/"
+      },
+      {
+        "app": "Fera",
+        "plan": "Enterprise",
+        "price": "$999/mo",
+        "note": "$699 billed yearly",
+        "checked": "2026-12-05",
+        "source": "https://fera.ai/pricing"
+      },
+      {
+        "app": "Smile.io",
+        "plan": "Smile Plus",
+        "price": "$999/mo",
+        "note": "annual billing; covers 7,500 orders",
+        "checked": "2026-11-29",
+        "source": "https://smile.io/pricing"
+      },
+      {
+        "app": "Growave",
+        "plan": "Unlimited",
+        "price": "$999/mo",
+        "note": "unlimited orders",
+        "checked": "2026-12-03",
+        "source": "https://growave.io/pricing"
+      },
+      {
+        "app": "Gorgias",
+        "plan": "Advanced",
+        "price": "$900/mo",
+        "note": "annual $750; helpdesk-only. The 2026-12-21 page default (with AI Agent) shows $1,430/mo",
+        "checked": "2026-12-21",
+        "source": "https://www.gorgias.com/pricing"
+      },
+      {
+        "app": "Upsell.com",
+        "plan": "Elite",
+        "price": "$899/mo",
+        "note": "$749/mo billed annually",
+        "checked": "2026-12-04",
+        "source": "https://upsell.com/pricing"
+      },
+      {
+        "app": "ReferralCandy",
+        "plan": "Enterprise",
+        "price": "$799/mo + 0.25% of referral sales",
+        "note": "percentage is on top of the plan fee",
+        "checked": "2026-11-29",
+        "source": "https://www.referralcandy.com/pricing"
+      },
+      {
+        "app": "Weglot",
+        "plan": "Extended",
+        "price": "€699/mo ($769)",
+        "note": "€6,990/yr ($7,690); added November 2026",
+        "checked": "2026-11-29",
+        "source": "https://www.weglot.com/pricing"
+      },
+      {
+        "app": "Postscript",
+        "plan": "Postscript AI",
+        "price": "$699/mo",
+        "note": "per-message rates still apply",
+        "checked": "2026-11-29",
+        "source": "https://www.postscript.io/pricing"
+      },
+      {
+        "app": "Skio",
+        "plan": "Scale (monthly billing)",
+        "price": "$599/mo + 1.25% + $0.20/txn",
+        "note": "$499/mo on annual billing",
+        "checked": "2026-11-30",
+        "source": "https://www.skio.com/pricing"
+      }
+    ],
+    "top_entry_prices": [
+      {
+        "app": "Skio",
+        "plan": "Scale",
+        "price": "$599/mo (monthly) / $499/mo (annual) + 1.25% + $0.20/txn",
+        "note": "no cheaper published paid plan",
+        "checked": "2026-11-30",
+        "source": "https://www.skio.com/pricing"
+      },
+      {
+        "app": "LoyaltyLion",
+        "plan": "Classic",
+        "price": "$199/mo",
+        "note": "500 orders; rises in $50 steps per 500 orders to $549 at 4,000, then quote",
+        "checked": "2026-12-03",
+        "source": "https://loyaltylion.com/pricing"
+      },
+      {
+        "app": "Recharge",
+        "plan": "Starter",
+        "price": "$149/mo + 1.50% + $0.20/txn",
+        "note": "Scale is $499/mo + 1.25% + $0.20/txn",
+        "checked": "2026-12-03",
+        "source": "https://getrecharge.com/pricing/"
+      },
+      {
+        "app": "Okendo",
+        "plan": "Platform 0–200 orders",
+        "price": "$105/mo",
+        "note": "list $175, shown at 40% off; annual term normally required; single products from $19/mo",
+        "checked": "2026-11-29",
+        "source": "https://www.okendo.io/pricing/"
+      },
+      {
+        "app": "Loop Subscriptions",
+        "plan": "Starter",
+        "price": "$99/mo + 1.0% of transaction volume",
+        "note": "no per-order fee; a 15¢ loyalty-order fee appears on the card without a definition",
+        "checked": "2026-12-02",
+        "source": "https://loopwork.co/pricing"
+      },
+      {
+        "app": "Marsello",
+        "plan": "Loyalty Launch",
+        "price": "$60 USD/mo",
+        "note": "NZ$100 incl. GST on the NZD view; fair-use base 25,000 monthly orders",
+        "checked": "2026-12-04",
+        "source": "https://marsello.com/pricing"
+      },
+      {
+        "app": "Loox",
+        "plan": "Convert",
+        "price": "$49.99/mo",
+        "note": "300 orders per 30-day cycle; extra orders $50 per 300",
+        "checked": "2026-11-29",
+        "source": "https://loox.app/pricing"
+      },
+      {
+        "app": "ReferralCandy",
+        "plan": "Basic",
+        "price": "$39/mo + 10.5% of referral sales",
+        "note": "percentage is on top of the plan fee",
+        "checked": "2026-11-29",
+        "source": "https://www.referralcandy.com/pricing"
+      },
+      {
+        "app": "Seguno",
+        "plan": "Standard",
+        "price": "$35/mo",
+        "note": "251–2,500 active subscribers, then $20/mo per additional 2,500",
+        "checked": "2026-12-03",
+        "source": "https://seguno.com/pricing"
+      },
+      {
+        "app": "Help Scout",
+        "plan": "Standard",
+        "price": "$30/user/mo",
+        "note": "$25/user/mo on annual billing",
+        "checked": "2026-12-03",
+        "source": "https://www.helpscout.com/pricing/"
+      }
+    ],
+    "percent_meters": [
+      {
+        "app": "Recharge",
+        "plans": "Starter $149/mo + 1.50% + $0.20/txn; Scale $499/mo + 1.25% + $0.20/txn",
+        "checked": "2026-12-03",
+        "source": "https://getrecharge.com/pricing/"
+      },
+      {
+        "app": "Skio",
+        "plans": "Scale $599/mo (monthly) or $499/mo (annual) + 1.25% + $0.20/txn; Rewards add-on $549/mo",
+        "checked": "2026-11-30",
+        "source": "https://www.skio.com/pricing"
+      },
+      {
+        "app": "Loop Subscriptions",
+        "plans": "Starter $99/mo + 1.0%; Pro $399/mo + 0.75%",
+        "checked": "2026-12-02",
+        "source": "https://loopwork.co/pricing"
+      },
+      {
+        "app": "PayWhirl",
+        "plans": "Free $0/mo + 3.0%; Pro $9 + 2.0%; Traction $29 + 1.5%; Scale $149 + 0.75%",
+        "checked": "2026-12-04",
+        "source": "https://paywhirl.com/pricing"
+      },
+      {
+        "app": "ReferralCandy",
+        "plans": "Basic $39 + 10.5%; Grow $79 + 3.5%; Scale $249 + 1.5%; Enterprise $799 + 0.25% (of referral sales)",
+        "checked": "2026-11-29",
+        "source": "https://www.referralcandy.com/pricing"
+      }
+    ],
+    "free_entries": [
+      {
+        "app": "Klaviyo",
+        "entry": "Free",
+        "cap": "250 active profiles, 500 email sends/mo, $5 mobile credit, $10 Composer credit, 10 Customer Agent conversations, 10 Helpdesk tickets/mo",
+        "caveat": "",
+        "checked": "2026-12-21",
+        "source": "https://www.klaviyo.com/pricing"
+      },
+      {
+        "app": "Omnisend",
+        "entry": "Free",
+        "cap": "250 billable contacts, 500 emails + 500 web pushes/mo",
+        "caveat": "",
+        "checked": "2026-12-21",
+        "source": "https://www.omnisend.com/pricing/"
+      },
+      {
+        "app": "Judge.me",
+        "entry": "Free",
+        "cap": "Unlimited review requests, photo and video reviews, SEO rich snippets",
+        "caveat": "",
+        "checked": "2026-12-21",
+        "source": "https://judge.me/pricing"
+      },
+      {
+        "app": "Yotpo",
+        "entry": "Reviews & UGC; Loyalty & Referrals",
+        "cap": "Reviews free up to 50 monthly orders (paid from $15/mo); Loyalty free plan (paid from $199/mo)",
+        "caveat": "two product lines, each with its own free entry",
+        "checked": "2026-12-21",
+        "source": "https://www.yotpo.com/pricing/"
+      },
+      {
+        "app": "Smile.io",
+        "entry": "Free",
+        "cap": "Up to 200 orders/mo",
+        "caveat": "",
+        "checked": "2026-11-29",
+        "source": "https://smile.io/pricing"
+      },
+      {
+        "app": "Loox",
+        "entry": "Beginner",
+        "cap": "Up to 500 fulfilled orders in total; 2,000 review-request emails/mo",
+        "caveat": "total, not monthly",
+        "checked": "2026-11-29",
+        "source": "https://loox.app/pricing"
+      },
+      {
+        "app": "Growave",
+        "entry": "Free",
+        "cap": "Up to 100 orders/mo",
+        "caveat": "",
+        "checked": "2026-12-03",
+        "source": "https://growave.io/pricing"
+      },
+      {
+        "app": "Seguno",
+        "entry": "Starter",
+        "cap": "Up to 250 active subscribers",
+        "caveat": "",
+        "checked": "2026-12-03",
+        "source": "https://seguno.com/pricing"
+      },
+      {
+        "app": "Loop Subscriptions",
+        "entry": "Free Forever",
+        "cap": "Up to 50 active subscriptions",
+        "caveat": "",
+        "checked": "2026-12-02",
+        "source": "https://loopwork.co/pricing"
+      },
+      {
+        "app": "Seal Subscriptions",
+        "entry": "Free",
+        "cap": "50 subscriptions; 0% transaction fee",
+        "caveat": "",
+        "checked": "2026-12-03",
+        "source": "https://sealsubscriptions.com/pricing"
+      },
+      {
+        "app": "Tidio",
+        "entry": "Free (human only)",
+        "cap": "50 conversations/mo, answered by your team",
+        "caveat": "",
+        "checked": "2026-12-21",
+        "source": "https://www.tidio.com/pricing/"
+      },
+      {
+        "app": "PushOwl",
+        "entry": "basic bundle",
+        "cap": "500 notifications delivered/mo; automation limited to welcome, back-in-stock and price-drop",
+        "caveat": "cart recovery and shipping notifications require the $19/mo plus bundle",
+        "checked": "2026-11-29",
+        "source": "https://pushowl.com/pricing"
+      },
+      {
+        "app": "Help Scout",
+        "entry": "Free",
+        "cap": "Core shared inbox for a very small team",
+        "caveat": "no numeric cap in our data",
+        "checked": "2026-12-03",
+        "source": "https://www.helpscout.com/pricing/"
+      },
+      {
+        "app": "Searchanise",
+        "entry": "Free",
+        "cap": "Free for development and standard store types",
+        "caveat": "no product cap in our data",
+        "checked": "2026-12-01",
+        "source": "https://searchanise.io/pricing/"
+      },
+      {
+        "app": "Junip",
+        "entry": "Free",
+        "cap": "Unlimited orders and review requests; on-site displays; automated review request emails",
+        "caveat": "",
+        "checked": "2026-12-03",
+        "source": "https://junip.co/pricing"
+      },
+      {
+        "app": "Rivo",
+        "entry": "Free",
+        "cap": "Up to 200 monthly orders",
+        "caveat": "",
+        "checked": "2026-12-04",
+        "source": "https://apps.shopify.com/rivo-loyalty"
+      },
+      {
+        "app": "Weglot",
+        "entry": "Free",
+        "cap": "14-day trial; 2,000 translated words",
+        "caveat": "trial only, not a permanent plan",
+        "checked": "2026-11-29",
+        "source": "https://www.weglot.com/pricing"
+      },
+      {
+        "app": "Postscript",
+        "entry": "Starter",
+        "cap": "$0/mo + $49 monthly minimum spend; 2 opt-in keywords; SMS $0.009, MMS $0.045 per message",
+        "caveat": "$49 floor before any message is sent",
+        "checked": "2026-11-29",
+        "source": "https://www.postscript.io/pricing"
+      },
+      {
+        "app": "Upsell.com",
+        "entry": "Growth",
+        "cap": "Free while monthly store orders and upsell revenue are both at or below 50",
+        "caveat": "conditional free",
+        "checked": "2026-12-04",
+        "source": "https://upsell.com/pricing"
+      },
+      {
+        "app": "PayWhirl",
+        "entry": "Free",
+        "cap": "$0/mo + 3.0% of transaction value",
+        "caveat": "no plan fee, but 3% plus standard gateway fees",
+        "checked": "2026-12-04",
+        "source": "https://paywhirl.com/pricing"
+      }
+    ],
+    "meter_groups": [
+      {
+        "meter": "Contacts / profiles / subscribers",
+        "count": 3,
+        "apps": [
+          "Klaviyo",
+          "Omnisend",
+          "Seguno"
+        ],
+        "note": "Klaviyo: active profiles; Omnisend: billable contacts (subscribers plus non-subscribers who received an automated message); Seguno: active subscribers"
+      },
+      {
+        "meter": "Orders / order volume",
+        "count": 11,
+        "apps": [
+          "Vitals",
+          "Upsell.com",
+          "Yotpo",
+          "Fera",
+          "LoyaltyLion",
+          "Smile.io",
+          "Loox",
+          "Okendo",
+          "Growave",
+          "Marsello",
+          "Rivo"
+        ],
+        "note": "Upsell.com uses orders OR upsell revenue, whichever is higher; Marsello has a fair-use base; others count order volume"
+      },
+      {
+        "meter": "Tickets / conversations",
+        "count": 2,
+        "apps": [
+          "Gorgias",
+          "Tidio"
+        ],
+        "note": "Gorgias: tickets; Tidio: conversations"
+      },
+      {
+        "meter": "Seats",
+        "count": 3,
+        "apps": [
+          "Help Scout",
+          "Re:amaze",
+          "Zendesk"
+        ],
+        "note": "Re:amaze also has a store plan priced per conversation; Help Scout adds paid inbox/doc-site add-ons"
+      },
+      {
+        "meter": "Flat fee",
+        "count": 2,
+        "apps": [
+          "Judge.me",
+          "Junip"
+        ],
+        "note": "paid plan does not scale with orders or reviews"
+      },
+      {
+        "meter": "Active products",
+        "count": 1,
+        "apps": [
+          "Searchanise"
+        ],
+        "note": "number of active products in the Shopify catalog"
+      },
+      {
+        "meter": "Translated words",
+        "count": 1,
+        "apps": [
+          "Weglot"
+        ],
+        "note": "lifetime total, not monthly"
+      },
+      {
+        "meter": "Messages / notifications / credits",
+        "count": 3,
+        "apps": [
+          "Postscript",
+          "PushOwl",
+          "Opinew"
+        ],
+        "note": "Postscript: per SMS/MMS; PushOwl: delivered notifications, emails, SMS credits; Opinew: review-request credits"
+      },
+      {
+        "meter": "Active subscriptions",
+        "count": 1,
+        "apps": [
+          "Seal Subscriptions"
+        ],
+        "note": "no percentage of transaction value at any published tier"
+      },
+      {
+        "meter": "% of subscription transaction value",
+        "count": 4,
+        "apps": [
+          "Recharge",
+          "Skio",
+          "Loop Subscriptions",
+          "PayWhirl"
+        ],
+        "note": "plan fee plus a percentage, and in some cases a fixed per-transaction fee"
+      },
+      {
+        "meter": "% of referral sales",
+        "count": 1,
+        "apps": [
+          "ReferralCandy"
+        ],
+        "note": "plan fee plus a percentage of referral revenue"
+      }
+    ],
+    "klaviyo_ladder": [
+      {
+        "profiles": 500,
+        "price": 20,
+        "sends": 5000
+      },
+      {
+        "profiles": 1000,
+        "price": 30,
+        "sends": 10000
+      },
+      {
+        "profiles": 5000,
+        "price": 100,
+        "sends": 50000
+      },
+      {
+        "profiles": 10000,
+        "price": 150,
+        "sends": 100000
+      },
+      {
+        "profiles": 25000,
+        "price": 400,
+        "sends": 250000
+      },
+      {
+        "profiles": 50000,
+        "price": 720,
+        "sends": 500000
+      },
+      {
+        "profiles": 150000,
+        "price": 1955,
+        "sends": 1500000
+      }
+    ],
+    "omnisend_bands": [
+      {
+        "band": "0–250 (Free)",
+        "standard": 0,
+        "pro": 0,
+        "standard_emails": 500
+      },
+      {
+        "band": "251–500",
+        "standard": 16,
+        "pro": 59,
+        "standard_emails": 6000
+      },
+      {
+        "band": "501–1,000",
+        "standard": 20,
+        "pro": 59,
+        "standard_emails": 12000
+      },
+      {
+        "band": "2,001–2,500",
+        "standard": 44,
+        "pro": 59,
+        "standard_emails": 30000
+      },
+      {
+        "band": "4,501–5,000",
+        "standard": 81,
+        "pro": 90,
+        "standard_emails": 60000
+      },
+      {
+        "band": "50,001–55,000",
+        "standard": 450,
+        "pro": 784,
+        "standard_emails": 660000
+      },
+      {
+        "band": "145,001–150,000",
+        "standard": 1456,
+        "pro": 1914,
+        "standard_emails": 1800000
+      },
+      {
+        "band": "150,001+",
+        "standard": null,
+        "pro": null,
+        "standard_emails": null
+      }
+    ],
+    "worked_examples": [
+      {
+        "title": "Gorgias at 2,000 tickets/month",
+        "answer": "Pro is $360/mo and includes 2,000 tickets; above 2,000, tickets are $0.36 each.",
+        "source": "answers.json #1",
+        "checked": "2026-11-29 (re-read 2026-12-21: unchanged)",
+        "assumption": ""
+      },
+      {
+        "title": "Klaviyo at 10,000 active profiles",
+        "answer": "Email plan is $150/mo and includes 100,000 email sends at that step.",
+        "source": "klaviyo-tiers.json step 10,000; 2026-12-21 re-read",
+        "checked": "2026-12-21",
+        "assumption": "Email plan, not Marketing"
+      },
+      {
+        "title": "Recharge at 1,000 subscription orders",
+        "answer": "About $1,249: $149 platform fee + 1.50% of transaction value ($900 at $60 AOV) + $0.20 per transaction ($200).",
+        "source": "answers.json #2",
+        "checked": "2026-11-30",
+        "assumption": "$60 average order value; arithmetic on published rates, not a quote"
+      },
+      {
+        "title": "Omnisend at 5,000 billable contacts",
+        "answer": "Standard $81/mo with a 60,000-email allowance; Pro $90/mo with unlimited email.",
+        "source": "answers.json #4",
+        "checked": "2026-11-29 (re-read 2026-12-21: entry prices unchanged)",
+        "assumption": ""
+      },
+      {
+        "title": "Gorgias Basic vs Pro",
+        "answer": "Pro becomes cheaper than Basic at around 1,050 tickets/month: Basic is $60 + $0.40 per ticket above 300; Pro is $360 for 2,000 tickets. At 200 tickets, Starter is $70 and Basic is $60, so Starter only wins below about 175 tickets.",
+        "source": "answers.json #107 and #108",
+        "checked": "2026-12-02",
+        "assumption": ""
+      }
+    ],
+    "hidden_fees_highlights": [
+      {
+        "item": "Postscript: $49 minimum spend",
+        "detail": "Starter is $0/mo but carries a $49 monthly minimum; SMS is $0.009/$0.008/$0.007 by tier and MMS $0.045/$0.030/$0.024, plus average US carrier fees of $0.00435/SMS and $0.00832/MMS. A dedicated short code is $750/month billed by the carrier. 1,000 US SMS at Starter lands near $62/mo.",
+        "checked": "2026-11-29",
+        "source": "rules.json; answers.json #18"
+      },
+      {
+        "item": "PushOwl: no per-unit rate",
+        "detail": "You buy the next rung, not a per-notification rate; cart recovery and shipping notifications require the $19/mo plus bundle; the free basic bundle covers 500 notifications with limited automation.",
+        "checked": "2026-11-29",
+        "source": "rules.json"
+      },
+      {
+        "item": "Gorgias: AI interactions and ticket overage",
+        "detail": "Each plan includes 30/30/190/530 automated interactions; beyond that the rate is $1.00 Starter, $0.90 Basic, $0.90 Pro, $0.85 Advanced. Ticket overage is $0.40 (Starter/Basic) or $0.36 (Pro/Advanced) per ticket. Annual billing takes about 16.7% off Basic/Pro/Advanced; Starter has no annual discount.",
+        "checked": "2026-12-21",
+        "source": "rules.json; prices.json Gorgias notes"
+      },
+      {
+        "item": "Klaviyo: SMS is an add-on",
+        "detail": "The free tier includes $5 of mobile-message credit. SMS and MMS are an add-on with no published per-message price; the Email card and the comparison table disagree about whether SMS is included.",
+        "checked": "2026-12-21",
+        "source": "rules.json; prices.json Klaviyo notes"
+      },
+      {
+        "item": "Omnisend: the 30% discount is temporary",
+        "detail": "30% off for 3 months upfront, once, on the first upgrade only; from month 4 it reverts to full price. SMS is sold separately on Pro only ($0.007/message at high-volume US rates); AI add-ons from $5/mo.",
+        "checked": "2026-11-29",
+        "source": "rules.json; 2026-12-21 re-read: entry prices unchanged"
+      },
+      {
+        "item": "Help Scout: seats plus add-ons",
+        "detail": "$30/$54/$90 per user/mo on monthly billing ($25/$45/$75 annual); extra inboxes $10/mo each and extra docs sites $20/mo each.",
+        "checked": "2026-12-03",
+        "source": "rules.json; prices.json Help Scout plans"
+      },
+      {
+        "item": "Weglot: lifetime words, VAT excluded",
+        "detail": "Translated words are a running lifetime total, not a monthly allowance; the free tier is a 14-day trial; shown prices exclude VAT.",
+        "checked": "2026-11-29",
+        "source": "rules.json; answers.json #19"
+      },
+      {
+        "item": "Okendo: top-ups and annual terms",
+        "detail": "An order-credit top-up exists for going over a band, but the unit price is not published and cannot be computed. Platform and bundle tiers normally require an annual term; list prices are shown at 30–40% off.",
+        "checked": "2026-11-29",
+        "source": "rules.json; prices.json Okendo plans"
+      },
+      {
+        "item": "Smile.io: overage and rounding",
+        "detail": "Growth includes 2,500 orders, then $20 per additional 100 orders; Smile Plus $999 (annual billing) includes 7,500 then $5 per 100. How a partial block rounds is not published, so a bill just over a boundary cannot be computed exactly.",
+        "checked": "2026-11-29",
+        "source": "rules.json; answers.json #12"
+      },
+      {
+        "item": "LoyaltyLion: the band table is not in the page text",
+        "detail": "Classic is $199 at 500 orders and rises in $50 steps per 500 orders to $549 at 4,000; the band table ships inside the pricing slider's JavaScript, so a page-text scrape sees only the $199 default. Above 4,000 orders it is a quote.",
+        "checked": "2026-12-03",
+        "source": "rules.json"
+      }
+    ],
+    "rule_type_counts": [
+      {
+        "type": "volume_band",
+        "count": 17,
+        "defined": "yes"
+      },
+      {
+        "type": "metered_addon",
+        "count": 13,
+        "defined": "yes"
+      },
+      {
+        "type": "overage",
+        "count": 8,
+        "defined": "yes"
+      },
+      {
+        "type": "free_plan",
+        "count": 7,
+        "defined": "yes"
+      },
+      {
+        "type": "annual_discount",
+        "count": 6,
+        "defined": "yes"
+      },
+      {
+        "type": "seat_billing",
+        "count": 3,
+        "defined": "yes"
+      },
+      {
+        "type": "trial",
+        "count": 3,
+        "defined": "yes"
+      },
+      {
+        "type": "minimum_spend",
+        "count": 2,
+        "defined": "yes"
+      },
+      {
+        "type": "tax_treatment",
+        "count": 1,
+        "defined": "yes"
+      },
+      {
+        "type": "billing_rule",
+        "count": 1,
+        "defined": "no"
+      },
+      {
+        "type": "plan_structure",
+        "count": 1,
+        "defined": "no"
+      }
+    ],
+    "changes": [
+      {
+        "date": "2026-12-03",
+        "app": "Seal Subscriptions",
+        "what": "No vendor change. We had recorded four tiers; Seal publishes seven ($0 / $5.95 / $9.95 / $24.95 / $89.95 / $199 / $399)",
+        "type": "correction",
+        "source": "sealsubscriptions.com/pricing",
+        "note": "The three cheapest tiers appear only in the page's comparison table, not on the plan cards, so reading the cards alone finds four. Our page now records all seven and says where the other three live."
+      },
+      {
+        "date": "2026-12-02",
+        "app": "Gorgias",
+        "what": "No price change. Our own AI-interaction rate note was wrong: it is $1.00/$0.90/$0.90/$0.85 by plan, not $1.00 monthly against $0.90 annual",
+        "type": "correction",
+        "source": "gorgias.com/pricing",
+        "note": "We had read the four-column table as two billing modes and reported $0.85 as a vendor contradiction. The vendor was consistent; we were not."
+      },
+      {
+        "date": "2026-11-27",
+        "app": "Recharge",
+        "what": "Starter rose from $99 to $149/mo, processing from 1.49% + 19c to 1.50% + 20c",
+        "type": "vendor_change",
+        "source": "getrecharge.com/pricing",
+        "note": "Our first snapshot (2026-11-06) already showed the new price, so the change predates our record; the new figures are what we verify."
+      },
+      {
+        "date": "2026-11-29",
+        "app": "Klaviyo",
+        "what": "The $35 Email + SMS plan was retired; Marketing from $25/mo for 500 profiles replaces it",
+        "type": "vendor_change",
+        "source": "klaviyo.com/pricing",
+        "note": "The Email ladder itself is unchanged across all 49 steps."
+      },
+      {
+        "date": "2026-11-29",
+        "app": "Gorgias",
+        "what": "Advanced added at $900/mo ($750 annual) for 5,000 tickets; the 5,000-ticket band moved off Enterprise, which is now quote-only",
+        "type": "vendor_change",
+        "source": "gorgias.com/pricing",
+        "note": "Starter, Basic and Pro are unchanged."
+      },
+      {
+        "date": "2026-11-29",
+        "app": "Weglot",
+        "what": "Advanced (EUR 299 / $329) and Extended (EUR 699 / $769) added above Pro",
+        "type": "vendor_change",
+        "source": "weglot.com/pricing",
+        "note": "The four older tiers are unchanged."
+      },
+      {
+        "date": "2026-12-01",
+        "app": "Searchanise",
+        "what": "Enterprise confirmed as a published plan: $499/mo monthly, $416/mo annual, up to 2,000,000 products",
+        "type": "vendor_change",
+        "source": "searchanise.io/pricing",
+        "note": "Some third-party sites list $899; that figure is not on Searchanise's page."
+      },
+      {
+        "date": "2026-12-01",
+        "app": "Smile.io",
+        "what": "Growth overage clarified: 2,500 orders included, then $20 per additional 100 orders; Smile Plus is $999 on annual billing",
+        "type": "vendor_change",
+        "source": "smile.io/pricing",
+        "note": "We had previously read the $20-per-100 overage as a jump to the $999 tier — that was our error, not theirs."
+      },
+      {
+        "date": "2026-11-30",
+        "app": "Recharge",
+        "what": "Scale confirmed at $499/mo with 1.25% + 20c per transaction",
+        "type": "vendor_change",
+        "source": "getrecharge.com/pricing",
+        "note": "Our page had said this rate was not published; that was our error."
+      }
+    ],
+    "corrections": [
+      {
+        "date": "2026-12-02",
+        "item": "Gorgias AI-interaction rate",
+        "what": "We read a four-column table as monthly versus annual billing and called $0.85 a vendor contradiction. The columns are plans: $1.00 Starter / $0.90 Basic / $0.90 Pro / $0.85 Advanced.",
+        "source": "/corrections/"
+      },
+      {
+        "date": "2026-11-30",
+        "item": "Smile.io overage",
+        "what": "We treated the $20-per-100-order overage as a forced jump to the $999 tier; Growth allows overage. The earlier conclusion that LoyaltyLion is cheaper above 2,500 orders was changed.",
+        "source": "/corrections/"
+      },
+      {
+        "date": "2026-11-28",
+        "item": "Yotpo at 1,001 orders",
+        "what": "We said the store 'is on Pro whether it picked it or not'. Yotpo's Reviews Booster lets a store stay on Starter and pay per extra order; Starter with Booster is $129.20 against $299 on Pro.",
+        "source": "/corrections/"
+      },
+      {
+        "date": "2026-11-09",
+        "item": "Gorgias vs Help Scout",
+        "what": "The summary said Help Scout wins at 3 and 5 seats from 500 tickets. The matrix gives 3 seats from 500 and 5 seats from 1,000; at 500 tickets with 5 seats, Gorgias is $140 against $225.",
+        "source": "/corrections/"
+      },
+      {
+        "date": "2026-11-06",
+        "item": "Gorgias cost guide",
+        "what": "First draft said Starter at 500 tickets was 'nearly triple' Basic. It is $190 against $140, about 36% more; the Basic/Pro crossover was also corrected.",
+        "source": "/corrections/"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can I be charged after uninstalling a Shopify app?",
+        "a": "Yes, in three ways recorded in our answer: a charge for a billing period that had already started, an app billing on its own 30-day cycle, or an app billing outside Shopify. Check the app's own cycle date, not the calendar month.",
+        "ref": "answers.json #8 and #16",
+        "checked": "no checked date in the answer"
+      },
+      {
+        "q": "Why does my Shopify app bill not match the calendar month?",
+        "a": "Apps bill on their own cycles, often 30 days from install; usage-based apps bill for the period in which usage happened rather than the calendar month.",
+        "ref": "answers.json #9",
+        "checked": "no checked date in the answer"
+      },
+      {
+        "q": "Is Yotpo forced onto Pro at 1,001 orders?",
+        "a": "No. The published Starter band ends at 1,000 orders, but Yotpo's Reviews Booster lets a store stay on Starter and pay a per-order rate above the limit. At 1,001 orders our answer computes $129.20 on Starter with Booster against $299 on Pro.",
+        "ref": "answers.json #6",
+        "checked": "2026-11-29"
+      },
+      {
+        "q": "How much does Gorgias cost at 2,000 tickets?",
+        "a": "Pro is $360/mo and includes 2,000 tickets; above that, tickets are $0.36 each.",
+        "ref": "answers.json #1",
+        "checked": "2026-11-29; re-read 2026-12-21 unchanged"
+      },
+      {
+        "q": "Does Gorgias charge extra for AI replies?",
+        "a": "Yes, beyond the included allowance. Each further automated interaction is billed at $1.00/$0.90/$0.90/$0.85 by plan. Whether an AI interaction also consumes a ticket is still not stated on the vendor page, so it is not added to ticket totals.",
+        "ref": "answers.json #109; prices.json Gorgias notes",
+        "checked": "2026-12-02; page re-read 2026-12-21"
+      },
+      {
+        "q": "At what ticket volume does Gorgias Pro become cheaper than Basic?",
+        "a": "Around 1,050 tickets/month. Basic is $60 for 300 tickets plus $0.40 each; Pro is $360 for 2,000 tickets.",
+        "ref": "answers.json #108",
+        "checked": "2026-12-02"
+      },
+      {
+        "q": "Does Weglot count words per month or in total?",
+        "a": "Total translated words: the allowance is a running total rather than a figure that resets each billing cycle, so the plan caps the size of the site, not its traffic.",
+        "ref": "answers.json #19",
+        "checked": "2026-11-29"
+      },
+      {
+        "q": "Is Judge.me really $15 a month at any volume?",
+        "a": "In our recorded data, the paid plan is a flat $15/mo with no order-volume tiers. This is a fact about the 32 apps we checked, not a claim about every app in the Shopify App Store.",
+        "ref": "answers.json #5",
+        "checked": "answer says 2026-11-11; page re-read 2026-12-21, unchanged"
+      },
+      {
+        "q": "Do Shopify apps count every order, even refunded ones?",
+        "a": "Depends on the vendor. Smile.io states that monthly orders include paid, unpaid and refunded orders, and that at most 1.2 times last month's orders count toward usage. Other apps count fulfilled orders or subscription transactions.",
+        "ref": "answers.json #112",
+        "checked": "no checked date in the answer"
+      },
+      {
+        "q": "How often do prices change, and how can I follow changes?",
+        "a": "In the window our change log covers (2026-11-27 to 2026-12-03) we have 9 entries across 7 apps: 7 vendor changes and 2 corrections of our own earlier readings. One plan was retired, tiers were added or confirmed, one Starter price rose. RSS at apppricedb.com/feed-changes.xml carries one item per logged change and needs no account; the data is also served as version-stamped JSON.",
+        "ref": "price-changes.json; answers.json #113 and #114",
+        "checked": "2026-12-03"
+      }
+    ]
+  },
+  "downloads": [
+    {
+      "label": "Report JSON (this file)",
+      "format": "json",
+      "url": "https://apppricedb.com/data/report-2026-shopify-app-pricing.json",
+      "note": "Page data and static tables for this report"
+    },
+    {
+      "label": "Report CSV — plans",
+      "format": "csv",
+      "url": "https://apppricedb.com/data/report-2026-shopify-app-pricing.csv",
+      "note": "One row per plan (143 rows); app, slug, category, billing unit, plan, price, includes, checked, source"
+    },
+    {
+      "label": "Report CSV — changes",
+      "format": "csv",
+      "url": "https://apppricedb.com/data/report-2026-shopify-app-pricing-changes.csv",
+      "note": "9 change/correction rows"
+    },
+    {
+      "label": "Report CSV — rules",
+      "format": "csv",
+      "url": "https://apppricedb.com/data/report-2026-shopify-app-pricing-rules.csv",
+      "note": "62 rule rows"
+    },
+    {
+      "label": "Apps JSON",
+      "format": "json",
+      "url": "https://apppricedb.com/data/apps.json",
+      "note": "32 apps with plans and notes"
+    },
+    {
+      "label": "Prices JSON",
+      "format": "json",
+      "url": "https://apppricedb.com/data/prices.json",
+      "note": "CC BY 4.0; flat list"
+    },
+    {
+      "label": "Rules JSON",
+      "format": "json",
+      "url": "https://apppricedb.com/data/rules.json",
+      "note": "62 rules"
+    },
+    {
+      "label": "Answers JSON",
+      "format": "json",
+      "url": "https://apppricedb.com/data/answers.json",
+      "note": "114 answers; CC BY 4.0"
+    },
+    {
+      "label": "Price changes JSON",
+      "format": "json",
+      "url": "https://apppricedb.com/data/price-changes.json",
+      "note": "9 entries"
+    },
+    {
+      "label": "Klaviyo staircase JSON",
+      "format": "json",
+      "url": "https://apppricedb.com/data/klaviyo-tiers.json",
+      "note": "49 steps"
+    },
+    {
+      "label": "Omnisend bands JSON",
+      "format": "json",
+      "url": "https://apppricedb.com/data/omnisend-tiers.json",
+      "note": "65 bands"
+    },
+    {
+      "label": "Change feed (RSS)",
+      "format": "xml",
+      "url": "https://apppricedb.com/feed-changes.xml",
+      "note": "No account needed"
+    },
+    {
+      "label": "Watch page",
+      "format": "html",
+      "url": "https://apppricedb.com/watch/",
+      "note": "Manual email list; one email per real change; no newsletter gate"
+    },
+    {
+      "label": "MCP server",
+      "format": "html",
+      "url": "https://github.com/liuq88450-del/apppricedb-mcp",
+      "note": "list_apps, app_price, billing_rules"
+    }
+  ],
+  "data_files": [
+    {
+      "file": "site/data/apps.json",
+      "content": "Source app records: 32 apps, 143 plans, notes, category, billing unit, per-app checked date",
+      "fields": "checked (top level 2026-11-27); apps{slug: name, category, source, billing_unit, plans[{name, price, includes}], notes[], checked, model, rule_source, rule_source_status, note_rule}",
+      "rows": "32 apps / 143 plans"
+    },
+    {
+      "file": "site/data/prices.json",
+      "content": "Flat list generated for the API and report",
+      "fields": "name, description, license (CC BY 4.0), checked (2026-11-27), apps[{name, slug, category, billing_unit, checked, source, plans[{name, price, includes}], notes[]}]",
+      "rows": "32 apps"
+    },
+    {
+      "file": "site/data/rules.json",
+      "content": "Billing rules library",
+      "fields": "checked (2026-12-03), rule_types{9 keys}, rules[{app, type, detail}]",
+      "rows": "62 rules / 11 types in use"
+    },
+    {
+      "file": "site/data/answers.json",
+      "content": "Checked answers to merchant questions",
+      "fields": "name, description, license (CC BY 4.0), generated (2026-12-01), count (114), answers[{question, answer, source_page}]",
+      "rows": "114"
+    },
+    {
+      "file": "site/data/price-changes.json",
+      "content": "Change and correction log",
+      "fields": "changes[{date, app, what, source, note}]",
+      "rows": "9 (7 vendor + 2 corrections)"
+    },
+    {
+      "file": "site/data/ledger.json",
+      "content": "Per-app check ledger",
+      "fields": "{app: {first, last, checks, changes}}",
+      "rows": "13 apps / 96 checks"
+    },
+    {
+      "file": "site/data/history/",
+      "content": "Daily JSON snapshots",
+      "fields": "one JSON snapshot per date, 2026-11-06 through 2026-12-02",
+      "rows": "11 files"
+    },
+    {
+      "file": "site/data/klaviyo-tiers.json",
+      "content": "Klaviyo Email staircase",
+      "fields": "product, currency, billing, source, source_rules, extracted (2026-11-27), method, steps[{profiles, price, sends}]",
+      "rows": "49 steps"
+    },
+    {
+      "file": "site/data/omnisend-tiers.json",
+      "content": "Omnisend contact bands",
+      "fields": "source, checked (2026-11-29), bands[{band, standard, pro, standard_emails}]",
+      "rows": "65 bands; 63 priced Standard bands"
+    },
+    {
+      "file": "site/data/tidio-tiers.json",
+      "content": "Tidio conversation ladders",
+      "fields": "source, extracted (2026-12-06), currency, note, aiConversations, humanConversations, flowsVisitors, voiceConversations",
+      "rows": "one file"
+    },
+    {
+      "file": "site/data/okendo-tiers.json",
+      "content": "Okendo order bands, single products and bundles",
+      "fields": "source, checked (2026-11-29), bands, platform, bundles, single",
+      "rows": "one file"
+    },
+    {
+      "file": "site/data/pushowl-tiers.json",
+      "content": "PushOwl push/email/SMS ladders",
+      "fields": "source, docs, checked (2026-11-29), push_plus, push_power, email, sms",
+      "rows": "one file"
+    }
+  ],
+  "citations": {
+    "report": "AppPriceDB. 2026 Shopify App Pricing Report: 32 apps, 62 billing rules, 114 checked answers. Data checked through 2026-12-21. https://apppricedb.com/report/2026-shopify-app-pricing/ (CC BY 4.0).",
+    "data_license": "CC BY 4.0 (attribution required)",
+    "checked_dates_note": "Every app row in prices.json/apps.json carries its own checked date; the dataset's top-level checked field is 2026-11-27."
+  },
+  "sources": [
+    "https://apps.shopify.com/rivo-loyalty",
+    "https://fera.ai/pricing",
+    "https://getrecharge.com/pricing/",
+    "https://growave.io/pricing",
+    "https://judge.me/pricing",
+    "https://junip.co/pricing",
+    "https://loopwork.co/pricing",
+    "https://loox.app/pricing",
+    "https://loyaltylion.com/pricing",
+    "https://marsello.com/pricing",
+    "https://paywhirl.com/pricing",
+    "https://pushowl.com/pricing",
+    "https://sealsubscriptions.com/pricing",
+    "https://searchanise.io/pricing/",
+    "https://seguno.com/pricing",
+    "https://smile.io/pricing",
+    "https://upsell.com/pricing",
+    "https://www.gorgias.com/pricing",
+    "https://www.helpscout.com/pricing/",
+    "https://www.klaviyo.com/pricing",
+    "https://www.okendo.io/pricing/",
+    "https://www.omnisend.com/pricing/",
+    "https://www.opinew.com/pricing",
+    "https://www.postscript.io/pricing",
+    "https://www.reamaze.com/pricing",
+    "https://www.referralcandy.com/pricing",
+    "https://www.skio.com/pricing",
+    "https://www.tidio.com/pricing/",
+    "https://www.vitals.app/pricing",
+    "https://www.weglot.com/pricing",
+    "https://www.yotpo.com/pricing/",
+    "https://www.zendesk.com/pricing/"
+  ],
+  "caveats": [
+    "32 apps is a sample; do not describe it as all Shopify apps or as an industry-wide index.",
+    "Percent meters and add-ons can raise the bill above the plan fee; the tables do not turn those into forecasts.",
+    "Quote-only items are left as quote; no estimate is invented.",
+    "Some answers in answers.json predate the latest page re-reads; each answer's own checked date is shown.",
+    "Known internal data issues are listed in chapter 7 and should be cleaned before the next report."
+  ]
+}
