@@ -388,7 +388,7 @@ for slug, a in apps.items():
         _desc = "Zendesk pricing read 2026-12-15: $19/$55/$115 per agent/month on annual billing; featured add-ons at US$50, US$50 and US$83 per agent/month, paid yearly."
     if slug == "klaviyo":
         # 只改这一页：标题/描述直接给规模价，避开与官方页抢 "klaviyo pricing"
-        _title = "Klaviyo pricing 2026: $150 at 10k contacts, $400 at 25k, $720 at 50k"
+        _title = "Klaviyo pricing 2026: $150 at 10k, $400 at 25k, $720 at 50k"
         _desc = ("Klaviyo pricing: the price at your list size, read from Klaviyo's own ladder on 2026-12-08: "
                  "$150/mo at 10,000 active profiles, $400 at 25,000, $720 at 50,000 with 500,000 sends. Every step to 150,000 priced.")
     page(f"apps/{slug}/index.html", _title, _desc, body, p)

@@ -9,7 +9,7 @@
       "slug": "klaviyo",
       "category": "Email & SMS marketing",
       "billing_unit": "active profiles (contacts who can receive marketing email)",
-      "checked": "2026-11-29",
+      "checked": "2026-12-21",
       "source": "https://www.klaviyo.com/pricing",
       "plans": [
         {
@@ -29,6 +29,7 @@
         }
       ],
       "notes": [
+        "Re-read 2026-12-21: Free $0, Email from $20/mo and Marketing from $25/mo unchanged; all 49 published ladder steps compared and identical.",
         "Every plan is priced by contact count, not by seats: above the entry tier the price rises with active profiles and is shown only in Klaviyo's own pricing calculator.",
         "The $35 Email + SMS plan that was on the page until November 2026 has been replaced by Marketing at $25/month for 500 profiles.",
         "The Email page and the comparison table disagree about SMS: the comparison table marks SMS as an add-on on both paid plans, while the Email card lists $5 of mobile messages inside the plan. No per-message SMS price is published, so SMS cannot be costed from the page.",
@@ -40,7 +41,7 @@
       "slug": "gorgias",
       "category": "Helpdesk for ecommerce",
       "billing_unit": "support tickets per month",
-      "checked": "2026-12-02",
+      "checked": "2026-12-21",
       "source": "https://www.gorgias.com/pricing",
       "plans": [
         {
@@ -70,6 +71,7 @@
         }
       ],
       "notes": [
+        "Re-read 2026-12-21: helpdesk-only prices unchanged ($10 / $60 / $360 / $900 monthly; $10 / $50 / $300 / $750 annual). The page now defaults to showing Helpdesk + AI Agent combined: $40 / $90 / $550 / $1,430 monthly; AI Agent alone is $30 / $30 / $190 / $530. This page keeps the helpdesk-only line.",
         "Our affiliate links for Gorgias returned 404 on 2026-12-04 and were removed, so this page does not link to a signup; the prices here still cite Gorgias's own pricing page.",
         "Advanced at $900/month is new in November 2026: the 5,000-ticket band used to be described as Enterprise, and Enterprise now starts above 5,000 tickets with a quote.",
         "AI interactions are billed per automated interaction at a rate that differs by plan: $1.00 on Starter, $0.90 on Basic, $0.90 on Pro and $0.85 on Advanced, each plan including an allowance (30 / 30 / 190 / 530). Our earlier note read that four-column table as monthly against annual billing and called the $0.85 row a contradiction on the vendor's page; that was our misreading, corrected on 2026-12-02. Whether an AI interaction also consumes a ticket is still not stated, so it is not added to ticket totals.",
@@ -119,7 +121,7 @@
       "slug": "judge.me",
       "category": "Product reviews",
       "billing_unit": "flat monthly fee (not order or review volume)",
-      "checked": "2026-12-05",
+      "checked": "2026-12-21",
       "source": "https://judge.me/pricing",
       "plans": [
         {
@@ -134,6 +136,7 @@
         }
       ],
       "notes": [
+        "Re-read 2026-12-21: Free $0 and Awesome $15 flat, unchanged.",
         "Re-read 2026-12-05: Free $0 and Awesome $15 flat, unchanged.",
         "Judge.me prices by plan, not by order volume: a store doing 50 orders a month and one doing 5,000 pay the same $15 on the Awesome plan.",
         "The free plan is not a trial; the vendor describes it as a permanent tier with unlimited review requests, so the paid tier is bought for automation and integrations rather than for volume.",
@@ -276,7 +279,7 @@
       "slug": "yotpo",
       "category": "Reviews, loyalty and UGC",
       "billing_unit": "product line plus monthly order volume",
-      "checked": "2026-12-03",
+      "checked": "2026-12-21",
       "source": "https://www.yotpo.com/pricing/",
       "plans": [
         {
@@ -293,9 +296,15 @@
           "name": "Discover",
           "price": "custom quote",
           "includes": "Yotpo's discovery/shopping product"
+        },
+        {
+          "name": "AI Visibility Bundle",
+          "price": "$89/mo Starter, $169/mo Pro, Premium/Enterprise quote",
+          "includes": "Up to 500 orders/month; bundles Reviews & UGC with AI-driven review display and Discover; Starter and Pro shown, Premium and Enterprise on quote."
         }
       ],
       "notes": [
+        "Re-read 2026-12-21: Reviews & UGC (free to 50 orders, paid from $15/mo) and Loyalty (& Referrals from $199/mo) unchanged per the page FAQ; a new AI Visibility Bundle is shown at $89/mo (Starter) and $169/mo (Pro) for up to 500 orders, with Premium and Enterprise on quote.",
         "Yotpo is not one price: each product line is priced separately, so a store using reviews and loyalty pays two subscriptions.",
         "Its 'free plan' is capped by monthly order volume (50), which means a growing store crosses into paid without changing anything.",
         "Re-read 2026-12-03 from the page's own embedded band data: all 13 published bands unchanged (0-50 $15 through 5,001-5,999 $429, above that disabled)."
@@ -456,7 +465,7 @@
       "slug": "tidio",
       "category": "Live chat and AI support",
       "billing_unit": "two plans priced separately; inside the With Lyro AI plan, conversations handled by Lyro AI and by the team share the monthly allowance",
-      "checked": "2026-12-06",
+      "checked": "2026-12-21",
       "source": "https://www.tidio.com/pricing/",
       "plans": [
         {
@@ -496,6 +505,7 @@
         }
       ],
       "notes": [
+        "Re-read 2026-12-21: both ladders unchanged — human-only $0 / $29 / $49-$199 and with Lyro AI $39 / $75-$700 (monthly), annual is ten months for twelve.",
         "The pricing page is two product lines, not one ladder: with Lyro AI answering, or with your team (human only). The same store pays differently depending on which line it is on, and the two lines do not share prices.",
         "Annual billing is ten months for twelve. The capacity slider shows the annual-equivalent monthly figure ($91 at 500 conversations on the human line), while monthly billing is $109; both columns are now on the page.",
         "Conversations answered by Lyro AI and by the team count toward the same monthly limit on the AI line; the human-only line is priced separately.",
@@ -676,7 +686,7 @@
       "slug": "omnisend",
       "category": "Email & SMS marketing",
       "billing_unit": "billable contacts (subscribers plus non-subscribers who received an automated message)",
-      "checked": "2026-11-29",
+      "checked": "2026-12-21",
       "source": "https://www.omnisend.com/pricing/",
       "plans": [
         {
@@ -701,6 +711,7 @@
         }
       ],
       "notes": [
+        "Re-read 2026-12-21: Free $0, Standard from $16/mo and Pro from $59/mo unchanged; the 30%-off 3-month figure ($11.20 / $41.30) is still shown first.",
         "You are billed for subscribers and non-subscribers who received automated messages; unsubscribed contacts are not billed, so the number that matters is not your list size.",
         "The price the page shows first is a 3-months-upfront option at 30% off ($11.20 and $41.30). Omnisend's help centre says billing reverts to the full price from month four, so the real monthly cost is $16 and $59.",
         "There is no per-email overage rate: exceeding the sending allowance means moving up a band. Each band's allowance is 12x the band ceiling, not 12x your actual contact count.",
