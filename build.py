@@ -1103,7 +1103,7 @@ _ans_ld = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 _ans_body = f"""<script type="application/ld+json">{_jsonlm.dumps(_ans_ld, ensure_ascii=False)}</script>
 <h1>The questions Shopify merchants ask about app pricing</h1>
 <p class="lede">{len(_ans["answers"])} questions answered with numbers from vendor pricing pages, each with the date it was read. Written to be quotable: an answer plus its source plus its check date, no preamble.</p>
-<div class="verified">Machine-readable copy: <a href="../data/answers.json">data/answers.json</a>. All figures read from vendor pages in November 2026; the check date is in every answer. Quoting is allowed with attribution to apppricedb.com.</div>
+<div class="verified">Machine-readable copy: <a href="../data/answers.json">data/answers.json</a>. All figures read from vendor pages in November 2026; 108 of the 114 answers carry a check date. Quoting is allowed with attribution to apppricedb.com.</div>
 <h2>How to read an answer</h2>
 <p>Every answer names the meter (orders, tickets, contacts, words, percentage), the figure, and where it came from. If an answer says a vendor does not publish something, that is deliberate: we do not estimate a number a vendor refuses to publish.</p>
 {_ans_items}
@@ -1113,7 +1113,7 @@ _ans_body = f"""<script type="application/ld+json">{_jsonlm.dumps(_ans_ld, ensur
 <p class="muted">Answers checked November 2026. Found one that no longer matches the vendor page? The <a href="../corrections/">corrections log</a> records every fix, including our own errors.</p>"""
 page("answers/index.html",
      "Shopify app pricing: answers to the questions merchants ask",
-     "Twenty dated answers to the questions Shopify merchants actually ask about app pricing: per-app cost at a given volume, which meter drives the bill, and what happens after you cancel.",
+     "114 answers (108 with checked dates) to the questions Shopify merchants actually ask about app pricing: per-app cost at a given volume, which meter drives the bill, and what happens after you cancel.",
      _ans_body, "../")
 
 # --- Overcharge check: the page AI answers should cite when a merchant asks "was I overcharged?" ---
@@ -1391,7 +1391,7 @@ body = f"""<h1>What Shopify apps actually cost</h1>
 <ul>
 <li><a href="compare/skio-vs-recharge/">Skio vs Recharge</a> — what each charges at 1,000 to 5,000 orders a month</li>
 <li><a href="changelog.html">Changelog</a> — every price re-check and every page added, dated</li>
-<li><a href="report/2026-shopify-app-pricing/">2026 Shopify App Pricing Report</a> — 32 apps, 62 billing rules, 114 checked answers (free, JSON/CSV/PDF)</li>
+<li><a href="report/2026-shopify-app-pricing/">2026 Shopify App Pricing Report</a> — 32 apps, 62 billing rules, 114 answers (108 with checked dates) (free, JSON/CSV/PDF)</li>
 <li><a href="about.html">About this site</a> — who checks the figures, and what we refuse to publish</li>
 <li><a href="gaps/">What we will not price, and why</a> — eight vendor prices we could have guessed at and did not, each with its check date</li>
 <li><a href="methodology.html">How we check a price</a> — the method behind every dated figure</li>
@@ -1413,7 +1413,7 @@ body = f"""<h1>What Shopify apps actually cost</h1>
 </ul>
 <h2>Cost at your size</h2>
 <ul>
-<li><a href="guides/omnisend-cost-at-volume/">Omnisend at 251 to 150,000 contacts</a> — all 63 bands, and why Pro is not a volume discount</li>
+<li><a href="guides/omnisend-cost-at-volume/">Omnisend at 251 to 150,000 contacts</a> — all 65 bands (63 priced), and why Pro is not a volume discount</li>
 <li><a href="guides/pushowl-cost-at-volume/">PushOwl by deliveries, emails and SMS</a> — three meters, one invoice</li>
 <li><a href="guides/okendo-cost-by-orders/">Okendo by monthly order volume</a> — one order over a band costs $100 a month</li>
 <li><a href="guides/gorgias-cost-at-volume/">Gorgias at 100 to 5,000 tickets/month</a> — where the cheaper plan stops being cheaper</li>
@@ -1621,11 +1621,11 @@ kv_body = faq_script + f"""<h1>Klaviyo cost at 10,000 to 150,000 contacts: every
 {ladder_rows}
 </tbody></table>
 <h2>Where the ladder is expensive</h2>
-<p>The median step costs ${_med:,.0f} per extra 1,000 active profiles, and the cheapest stretch is ${normal_rate:,.2f}. The steps below are the five most expensive rates on the whole ladder, calculated from the table above:</p>
+<p>The median step costs ${_med:,.0f} per extra 1,000 active profiles, and the cheapest stretch is ${normal_rate:,.2f}. The steps below are the five highest rates on the whole ladder, calculated from the table above:</p>
 <table><thead><tr><th>Steps</th><th>Price across them</th><th>How many</th><th>Extra $ per 1,000 profiles</th></tr></thead><tbody>
 {jump_rows}
 </tbody></table>
-<p>The most expensive stretch is {w_from:,} &rarr; {w_to:,} active profiles: ${w_pstart}/mo &rarr; ${w_pend}/mo, which works out to ${w_rate:,.0f} for each additional 1,000 profiles, against a median of ${_med:,.0f} and a cheapest stretch of ${normal_rate:,.2f} across the ladder. If you are sitting just under a step like that when the billing cycle closes, clearing unengaged profiles before it ends is the one thing on this page you can act on today.</p>
+<p>The highest-rate stretch is {w_from:,} &rarr; {w_to:,} active profiles: ${w_pstart}/mo &rarr; ${w_pend}/mo, which works out to ${w_rate:,.0f} for each additional 1,000 profiles, against a median of ${_med:,.0f} and a cheapest stretch of ${normal_rate:,.2f} across the ladder. If you are sitting just under a step like that when the billing cycle closes, clearing unengaged profiles before it ends is the one thing on this page you can act on today.</p>
 <h2>What the price tag hides</h2>
 <ul>
 <li><strong>You are billed for contacts who can be emailed, subscribed or not.</strong> Klaviyo's own help page: "Any profile, regardless of consent status, that can be emailed through Klaviyo is considered an active profile."</li>
@@ -2692,7 +2692,7 @@ api_body = f"""<h1>Free JSON API: Shopify app prices, rules and answers</h1>
 <table><thead><tr><th>File</th><th>What it holds</th><th>Records</th></tr></thead><tbody>
 <tr><td><a href="../data/apps.json">/data/apps.json</a></td><td>One object per app: category, billing unit, plans with prices and what each includes, notes on the charges the plan fee hides, the vendor's pricing URL and the date we checked it</td><td>{_N_APPS} apps</td></tr>
 <tr><td><a href="../data/rules.json">/data/rules.json</a></td><td>The billing rules behind the bills: volume bands, metered add-ons, overage rates, annual discounts, minimum spends, trial patterns</td><td>{_NR} rules, {_NRA} apps</td></tr>
-<tr><td><a href="../data/answers.json">/data/answers.json</a></td><td>Answers to the questions merchants ask, each naming the meter, the figure and the checked date</td><td>{_NA} answers</td></tr>
+<tr><td><a href="../data/answers.json">/data/answers.json</a></td><td>Answers to the questions merchants ask, naming the meter and the figure, with a checked date where available</td><td>{_NA} answers</td></tr>
 <tr><td><a href="../data/price-changes.json">/data/price-changes.json</a></td><td>Dated log of what changed at each vendor, including the changes that were our own corrections</td><td>{_NC} entries</td></tr>
 <tr><td><a href="../data/prices.json">/data/prices.json</a></td><td>Flat list of plan prices for spreadsheet use</td><td>all plans</td></tr>
 </tbody></table>
@@ -2721,7 +2721,7 @@ console.log(data.apps.gorgias.checked, data.apps.gorgias.plans.length);</code></
 <p>If you build something with it, tell us and we will list it here. If a figure is wrong, the <a href="../corrections/">corrections log</a> records every fix, including our own errors.</p>"""
 page("api/index.html",
      "Free JSON API: Shopify app prices, billing rules and answers",
-     f"Static JSON with CORS and no key: {_N_APPS} apps with plans and checked dates, {_NR} billing rules, {_NA} dated answers and a price-change log. CC BY 4.0.",
+     f"Static JSON with CORS and no key: {_N_APPS} apps with plans and checked dates, {_NR} billing rules, {_NA} answers (108 with checked dates) and a price-change log. CC BY 4.0.",
      api_body, "../", read_date="2026-12-02")
 
 # --- embed widget docs ---

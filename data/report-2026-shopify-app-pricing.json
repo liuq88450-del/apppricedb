@@ -1,11 +1,12 @@
 {
   "meta": {
     "title": "2026 Shopify App Pricing Report",
-    "subtitle": "32 apps, 62 billing rules, 114 checked answers",
+    "subtitle": "32 apps, 62 billing rules, 114 answers (108 with checked dates)",
     "slug": "report/2026-shopify-app-pricing",
     "url": "https://apppricedb.com/report/2026-shopify-app-pricing/",
     "published": "2026-12-22",
     "data_as_of": "2026-12-21",
+    "corrected": "2026-12-22",
     "scope": "32 Shopify apps in our dataset, not all 16,000 Shopify apps",
     "kind": "data report",
     "email_gate": false,
@@ -20,8 +21,9 @@
     "categories": 23,
     "rules": 62,
     "rule_types_total": 11,
-    "rule_types_defined": 9,
+    "rule_types_defined": 11,
     "answers": 114,
+    "answers_generated": "2026-12-03",
     "changes": 9,
     "vendor_changes": 7,
     "corrections_in_changelog": 2,
@@ -41,7 +43,7 @@
   "chapters": [
     {
       "id": "1",
-      "title": "Who is most expensive: the top of the published price list, and the entry price",
+      "title": "The highest published plan fees: top of the published price list and entry prices",
       "points": [
         "The highest published monthly plan fee in our 32-app dataset is Okendo's Platform tier at $1,497/mo for 3,501–10,000 orders (the page also lists a $2,495 list price, shown at 40% off; checked 2026-11-29).",
         "Gorgias Advanced is $900/mo helpdesk-only ($750 annual); the 2026-12-21 page default with AI Agent shows a $1,430/mo combined figure.",
@@ -62,7 +64,7 @@
     },
     {
       "id": "3",
-      "title": "How usage is priced: 11 meters, 49 Klaviyo steps, 63 priced Omnisend bands",
+      "title": "How usage is priced: 11 meters, 49 Klaviyo steps, 65 Omnisend bands (63 priced)",
       "points": [
         "We group the 32 apps into 11 pricing meters; orders/order volume is the largest group (11 apps), followed by percentage-of-subscription-value (4 apps).",
         "Klaviyo's Email plan has 49 published steps from 500 to 150,000 profiles; sampled steps: 500=$20, 1,000=$30, 5,000=$100, 10,000=$150, 25,000=$400, 50,000=$720, 150,000=$1,955 (2026-12-21 re-read).",
@@ -76,9 +78,9 @@
       "title": "Hidden fees and billing rules: the 62 rules we record",
       "points": [
         "The 62 rules fall into 11 type labels: 17 volume bands, 13 metered add-ons, 8 overage rules, 7 free-plan rules, 6 annual-discount rules, 3 seat-billing, 3 trial, 2 minimum-spend, 1 tax, 1 billing-rule and 1 plan-structure entry.",
-        "Two type labels (billing_rule, plan_structure) are used in rules.json but are not defined in rule_types; the other 9 are defined.",
+        "All 11 type labels are now defined in rule_types; billing_rule and plan_structure were added on 2026-12-22.",
         "Missable examples: Postscript's $49 monthly minimum; PushOwl's no-per-unit rule (buy the next rung); Gorgias AI interactions at $1.00/$0.90/$0.90/$0.85; Help Scout's paid inbox/doc-site add-ons; Weglot's lifetime word total and VAT-exclusive prices.",
-        "The data library contains two stale Gorgias AI-rate entries that predate the 2026-12-02 correction; the corrected rate is $1.00 Starter / $0.90 Basic / $0.90 Pro / $0.85 Advanced."
+        "Following the 2026-12-22 data correction, the Gorgias AI rules record the by-plan rates ($1.00 Starter / $0.90 Basic / $0.90 Pro / $0.85 Advanced), the prepaid allowance (30/30/190/530), and that the vendor does not state whether an AI interaction consumes a ticket."
       ]
     },
     {
@@ -93,7 +95,7 @@
     },
     {
       "id": "6",
-      "title": "Common pitfalls: 10 answers from the 114 checked questions",
+      "title": "Common pitfalls: 10 answers from the 114 questions (108 with checked dates)",
       "points": [
         "Billing-cycle pitfalls: an app can charge for a period that started before uninstall (#8, #16), and app bills often follow a 30-day cycle rather than the calendar month (#9).",
         "Yotpo at 1,001 orders is not a forced Pro upgrade: Reviews Booster keeps Starter at $129.20 against $299 on Pro (#6, checked 2026-11-29).",
@@ -108,7 +110,7 @@
       "points": [
         "Prices are read from the vendor's own pricing page and stored with a checked date and source URL; quote-only and unpublished items stay as quote/unpublished, never estimated.",
         "Coverage: 32 apps, 143 plans, 23 category labels, 62 rules, 114 answers; this is a sample, not all 16,000 Shopify apps; feature differences and negotiated discounts are not measured.",
-        "Data quality notes: answers.json has generated=2026-12-01 but cites checked dates through 2026-12-03 and was last modified 2026-12-03; answer #110 conflicts with the corrected #6 on Yotpo Booster; answer #109 says the vendor does not state whether an AI interaction consumes a ticket, while a stale rule in rules.json says it does.",
+        "Data consistency: on 2026-12-22 we corrected two stale Gorgias AI rules, answers #110 and #113, the answers generated date (now 2026-12-03), and two missing rule_types definitions. Remaining gaps: 6 of 114 answers do not carry a checked date, and the rules library is partial.",
         "Corrections are logged at /corrections/: Gorgias AI rate (2026-12-02), Smile.io overage (2026-11-30), Yotpo at 1,001 orders (2026-11-28), Help Scout seat comparison (2026-11-09), Gorgias guide (2026-11-06); Seguno and Help Scout annual/monthly corrections are also recorded there."
       ]
     },
@@ -120,7 +122,7 @@
         "JSON: report JSON, apps, prices, rules, answers, price-changes, Klaviyo staircase, Omnisend bands; CSV: plans (143 rows), changes (9 rows), rules (62 rows).",
         "Existing dataset field map: prices.json holds the flat app list; rules.json holds 62 {app,type,detail} rows; answers.json holds 114 {question,answer,source_page} rows; price-changes.json holds 9 {date,app,what,source,note} rows.",
         "Licence: prices.json and answers.json say CC BY 4.0 (attribution required). Keep the source and checked date when reusing a figure.",
-        "Citation: AppPriceDB. 2026 Shopify App Pricing Report: 32 apps, 62 billing rules, 114 checked answers. Data checked through 2026-12-21. https://apppricedb.com/report/2026-shopify-app-pricing/"
+        "Citation: AppPriceDB. 2026 Shopify App Pricing Report: 32 apps, 62 billing rules, 114 answers (108 with checked dates). Data checked through 2026-12-21. https://apppricedb.com/report/2026-shopify-app-pricing/"
       ]
     }
   ],
@@ -1108,13 +1110,13 @@
     {
       "file": "site/data/rules.json",
       "content": "Billing rules library",
-      "fields": "checked (2026-12-03), rule_types{9 keys}, rules[{app, type, detail}]",
+      "fields": "checked (2026-12-03), rule_types{11 keys}, rules[{app, type, detail}]",
       "rows": "62 rules / 11 types in use"
     },
     {
       "file": "site/data/answers.json",
       "content": "Checked answers to merchant questions",
-      "fields": "name, description, license (CC BY 4.0), generated (2026-12-01), count (114), answers[{question, answer, source_page}]",
+      "fields": "name, description, license (CC BY 4.0), generated (2026-12-03), count (114), answers[{question, answer, source_page}]",
       "rows": "114"
     },
     {
@@ -1145,7 +1147,7 @@
       "file": "site/data/omnisend-tiers.json",
       "content": "Omnisend contact bands",
       "fields": "source, checked (2026-11-29), bands[{band, standard, pro, standard_emails}]",
-      "rows": "65 bands; 63 priced Standard bands"
+      "rows": "65 bands (63 priced)"
     },
     {
       "file": "site/data/tidio-tiers.json",
@@ -1167,7 +1169,7 @@
     }
   ],
   "citations": {
-    "report": "AppPriceDB. 2026 Shopify App Pricing Report: 32 apps, 62 billing rules, 114 checked answers. Data checked through 2026-12-21. https://apppricedb.com/report/2026-shopify-app-pricing/ (CC BY 4.0).",
+    "report": "AppPriceDB. 2026 Shopify App Pricing Report: 32 apps, 62 billing rules, 114 answers (108 with checked dates). Data checked through 2026-12-21. https://apppricedb.com/report/2026-shopify-app-pricing/ (CC BY 4.0).",
     "data_license": "CC BY 4.0 (attribution required)",
     "checked_dates_note": "Every app row in prices.json/apps.json carries its own checked date; the dataset's top-level checked field is 2026-11-27."
   },
@@ -1205,11 +1207,43 @@
     "https://www.yotpo.com/pricing/",
     "https://www.zendesk.com/pricing/"
   ],
+  "data_corrections": [
+    {
+      "date": "2026-12-22",
+      "file": "rules.json",
+      "entry": "Gorgias metered_addon (2 entries)",
+      "change": "Replaced two pre-correction AI-rate entries with the corrected prepaid-block rule and the statement that Gorgias does not say whether an AI interaction consumes a ticket."
+    },
+    {
+      "date": "2026-12-22",
+      "file": "answers.json",
+      "entry": "#110",
+      "change": "Aligned with #6: the published Starter band ends at 1,000 orders, but Reviews Booster allows staying on Starter; documented example $129.20 vs $299 on Pro; not a forced upgrade."
+    },
+    {
+      "date": "2026-12-22",
+      "file": "answers.json",
+      "entry": "#113",
+      "change": "Updated change-log count from 8 entries/6 apps to 9 entries/7 apps (7 vendor changes + 2 corrections), window 2026-11-27 to 2026-12-03."
+    },
+    {
+      "date": "2026-12-22",
+      "file": "answers.json",
+      "entry": "generated",
+      "change": "Changed from 2026-12-01 to 2026-12-03, matching the latest checked date in the answers."
+    },
+    {
+      "date": "2026-12-22",
+      "file": "rules.json",
+      "entry": "rule_types",
+      "change": "Added definitions for billing_rule and plan_structure; all 11 types used in the rules are now defined."
+    }
+  ],
   "caveats": [
     "32 apps is a sample; do not describe it as all Shopify apps or as an industry-wide index.",
     "Percent meters and add-ons can raise the bill above the plan fee; the tables do not turn those into forecasts.",
     "Quote-only items are left as quote; no estimate is invented.",
     "Some answers in answers.json predate the latest page re-reads; each answer's own checked date is shown.",
-    "Known internal data issues are listed in chapter 7 and should be cleaned before the next report."
+    "The five internal data inconsistencies listed in the draft were corrected on 2026-12-22; remaining gaps are noted in chapter 7."
   ]
 }

@@ -1,326 +1,328 @@
 {
- "checked": "2026-12-03",
- "rule_types": {
-  "free_plan": "Whether a permanent free tier exists, and what caps it",
-  "volume_band": "Price rises with a meter (orders/contacts/tickets) at fixed bands",
-  "overage": "Per-unit charge once the included amount is used",
-  "metered_addon": "Separate meter billed on top of the plan",
-  "minimum_spend": "A floor you pay even on the cheapest plan",
-  "annual_discount": "Discount for paying yearly instead of monthly",
-  "seat_billing": "Price multiplies with people, not usage",
-  "tax_treatment": "Whether tax is included in the published price",
-  "trial": "Whether the free entry is a trial rather than a permanent tier"
- },
- "rules": [
-  {
-   "app": "Klaviyo",
-   "type": "free_plan",
-   "detail": "Permanent free tier capped at 250 active profiles and 500 email sends per month"
+  "checked": "2026-12-03",
+  "rule_types": {
+    "free_plan": "Whether a permanent free tier exists, and what caps it",
+    "volume_band": "Price rises with a meter (orders/contacts/tickets) at fixed bands",
+    "overage": "Per-unit charge once the included amount is used",
+    "metered_addon": "Separate meter billed on top of the plan",
+    "minimum_spend": "A floor you pay even on the cheapest plan",
+    "annual_discount": "Discount for paying yearly instead of monthly",
+    "seat_billing": "Price multiplies with people, not usage",
+    "tax_treatment": "Whether tax is included in the published price",
+    "trial": "Whether the free entry is a trial rather than a permanent tier",
+    "billing_rule": "A note about the billing page path or domain, not a price or a meter",
+    "plan_structure": "How plans are structured or compared, not a price or a meter"
   },
-  {
-   "app": "Klaviyo",
-   "type": "volume_band",
-   "detail": "Above 500 profiles the price is set by contact count in Klaviyo's calculator"
-  },
-  {
-   "app": "Klaviyo",
-   "type": "metered_addon",
-   "detail": "Free tier includes $5 of SMS/MMS credit a month, not unlimited messaging"
-  },
-  {
-   "app": "Gorgias",
-   "type": "metered_addon",
-   "detail": "AI Agent interactions $0.90 each annually, $1.00 monthly, and each also consumes ticket volume"
-  },
-  {
-   "app": "Gorgias",
-   "type": "seat_billing",
-   "detail": "Starter includes 3 agents; larger plans add agent capacity with the plan tier"
-  },
-  {
-   "app": "Vitals",
-   "type": "volume_band",
-   "detail": "Four order bands; the feature set is identical at every band"
-  },
-  {
-   "app": "Judge.me",
-   "type": "free_plan",
-   "detail": "Permanent free tier with unlimited review requests"
-  },
-  {
-   "app": "Judge.me",
-   "type": "seat_billing",
-   "detail": "No volume or seat scaling: the Awesome plan is a flat $15 with no higher tier"
-  },
-  {
-   "app": "Upsell.com",
-   "type": "annual_discount",
-   "detail": "Scale $299/mo becomes $249/mo billed annually; Elite $899 becomes $749"
-  },
-  {
-   "app": "Weglot",
-   "type": "trial",
-   "detail": "The free tier is a 14-day trial of the paid product, not a permanent plan"
-  },
-  {
-   "app": "Weglot",
-   "type": "tax_treatment",
-   "detail": "Prices shown in EUR and USD exclude VAT"
-  },
-  {
-   "app": "Postscript",
-   "type": "metered_addon",
-   "detail": "Messages billed per unit on top, and a dedicated short code costs $750/month through the carriers"
-  },
-  {
-   "app": "Yotpo",
-   "type": "free_plan",
-   "detail": "Free reviews plan stops at 50 monthly orders"
-  },
-  {
-   "app": "Yotpo",
-   "type": "volume_band",
-   "detail": "Reviews, loyalty and discovery are priced as separate product lines, each with its own tiers"
-  },
-  {
-   "app": "Help Scout",
-   "type": "seat_billing",
-   "detail": "$30/$54/$90 per user per month on monthly billing ($25/$45/$75 if paid annually)"
-  },
-  {
-   "app": "Help Scout",
-   "type": "metered_addon",
-   "detail": "Extra inboxes $10/mo each, extra docs sites $20/mo each, on top of seats"
-  },
-  {
-   "app": "Fera",
-   "type": "trial",
-   "detail": "No permanent free plan; the free trial ends and the $9 tier is the floor"
-  },
-  {
-   "app": "Fera",
-   "type": "volume_band",
-   "detail": "Five order bands from 200 to 100,000 orders, with AI moderation and replies included at every band"
-  },
-  {
-   "app": "Fera",
-   "type": "annual_discount",
-   "detail": "Yearly billing takes 30% off"
-  },
-  {
-   "app": "Omnisend",
-   "type": "volume_band",
-   "detail": "Price is set by billable contacts (subscribers + non-subscribers who received an automated message), 65 bands from 0-250 to 150,001+"
-  },
-  {
-   "app": "Omnisend",
-   "type": "free_plan",
-   "detail": "Permanent free tier: 250 billable contacts, 500 emails and 500 web pushes per month"
-  },
-  {
-   "app": "Omnisend",
-   "type": "annual_discount",
-   "detail": "30% off for 3 months upfront, once, on the first upgrade only; billing reverts to full price from month 4"
-  },
-  {
-   "app": "Omnisend",
-   "type": "metered_addon",
-   "detail": "SMS sold separately on Pro only, $0.007/message at high-volume US rates, varies by country; AI content and send-time add-ons from $5/mo"
-  },
-  {
-   "app": "Omnisend",
-   "type": "overage",
-   "detail": "No per-email overage rate: exceeding the send allowance forces a band upgrade; Standard allowance is 12x the band ceiling"
-  },
-  {
-   "app": "PushOwl",
-   "type": "volume_band",
-   "detail": "Billed on notifications actually delivered, not on subscriber count; push ladders, email ladder and SMS credits are three separate meters added together"
-  },
-  {
-   "app": "PushOwl",
-   "type": "free_plan",
-   "detail": "basic bundle is permanent: 500 delivered notifications/month, automation limited to welcome, back-in-stock and price drop"
-  },
-  {
-   "app": "PushOwl",
-   "type": "overage",
-   "detail": "No per-unit rate: you buy the next rung of the ladder; above 500k notifications, 250k emails or 20k SMS credits there is no published price"
-  },
-  {
-   "app": "PushOwl",
-   "type": "minimum_spend",
-   "detail": "Cart recovery and shipping notifications require the plus bundle at $19/mo; the free bundle cannot send them"
-  },
-  {
-   "app": "Okendo",
-   "type": "volume_band",
-   "detail": "Four order-volume bands: 0-200, 201-1,500, 1,501-3,500, 3,501-10,000; 10,001+ is quoted"
-  },
-  {
-   "app": "Okendo",
-   "type": "annual_discount",
-   "detail": "Platform and bundle tiers carry 30-40% off list but normally require an annual term; single products can be monthly"
-  },
-  {
-   "app": "Okendo",
-   "type": "metered_addon",
-   "detail": "Order-credit top-up exists for going over the band, but the unit price is not published and cannot be computed"
-  },
-  {
-   "app": "Okendo",
-   "type": "overage",
-   "detail": "No automatic per-order charge; over the limit you either upgrade a band or buy a one-off top-up"
-  },
-  {
-   "app": "Klaviyo",
-   "type": "metered_addon",
-   "detail": "SMS and MMS are an add-on with no published per-message price; the Email card also lists a $5 mobile-message credit, which contradicts its own comparison table"
-  },
-  {
-   "app": "Gorgias",
-   "type": "overage",
-   "detail": "Ticket overage $0.40 (Starter, Basic) and $0.36 (Pro, Advanced); the overage bills per ticket, it does not force a plan change"
-  },
-  {
-   "app": "Gorgias",
-   "type": "metered_addon",
-   "detail": "AI interactions included per plan as prepaid blocks (30/30/190/530), then $1.00 each monthly or $0.90 on annual; the page also shows $0.85 for the top tier in one table, which we do not quote"
-  },
-  {
-   "app": "Gorgias",
-   "type": "annual_discount",
-   "detail": "Annual billing takes about 16.7% off Basic, Pro and Advanced; Starter has no annual discount"
-  },
-  {
-   "app": "Vitals",
-   "type": "volume_band",
-   "detail": "Four bands by orders in the last 30 days: up to 200, 201-1,000, 1,001-5,000, 5,001+; the band is confirmed in Shopify"
-  },
-  {
-   "app": "Vitals",
-   "type": "trial",
-   "detail": "7-day free trial on every tier; uninstalling inside the trial avoids the charge"
-  },
-  {
-   "app": "Weglot",
-   "type": "volume_band",
-   "detail": "Priced by total translated words, and the allowance is a lifetime total that does not reset monthly, so the plan caps site size rather than traffic"
-  },
-  {
-   "app": "Postscript",
-   "type": "minimum_spend",
-   "detail": "Starter is $0/mo but carries a $49 monthly minimum spend, so the floor is $49 before any message is sent"
-  },
-  {
-   "app": "Postscript",
-   "type": "metered_addon",
-   "detail": "Per message: SMS $0.009/$0.008/$0.007 and MMS $0.045/$0.030/$0.024 by tier, plus average US carrier fees of $0.00435 per SMS and $0.00832 per MMS on top"
-  },
-  {
-   "app": "Postscript",
-   "type": "metered_addon",
-   "detail": "A short code is $750/month billed by the carrier, outside the Postscript invoice"
-  },
-  {
-   "app": "Searchanise",
-   "type": "annual_discount",
-   "detail": "Annual billing saves 15.4%-16.9% by tier, rounded to 'up to 17%' on the page"
-  },
-  {
-   "app": "Recharge",
-   "type": "volume_band",
-   "detail": "Two published tiers: Starter $149/mo + 1.50% + 20c; Scale $499/mo + 1.25% + 20c; above that volume-based custom rates"
-  },
-  {
-   "app": "Smile.io",
-   "type": "overage",
-   "detail": "Growth: 2,500 orders included, then $20 per additional 100 orders; Smile Plus $999 (annual billing) includes 7,500 then $5 per 100. How a partial block rounds is not published, so a bill just over a boundary cannot be computed exactly."
-  },
-  {
-   "app": "Judge.me",
-   "type": "volume_band",
-   "detail": "No volume bands at all: one flat $15/mo paid plan regardless of order count, which is why it wins every volume comparison above roughly 200 orders"
-  },
-  {
-   "app": "Loox",
-   "type": "overage",
-   "detail": "Photo reviews are priced by orders in a band, and extra capacity is bought in blocks of 300 orders for $50 rather than billed per order; the top published plan is $299.99"
-  },
-  {
-   "app": "Gorgias",
-   "type": "overage",
-   "detail": "Ticket overage bills per ticket ($0.40 on Starter/Basic, $0.36 on Pro/Advanced) instead of forcing a plan change, so a busy month raises the bill rather than the tier"
-  },
-  {
-   "app": "Klaviyo",
-   "type": "volume_band",
-   "detail": "Email plan steps through 49 profile bands up to 150,000 profiles; Marketing (from $25/mo for 500 profiles) replaces the retired $35 Email + SMS tier and its full ladder is not published"
-  },
-  {
-   "app": "Weglot",
-   "type": "volume_band",
-   "detail": "Priced by total translated words and the allowance is a running total rather than a monthly quota, so the plan caps site size, not traffic"
-  },
-  {
-   "app": "Postscript",
-   "type": "metered_addon",
-   "detail": "Per-message rates sit on top of the plan fee, and average US carrier fees ($0.00435 per SMS, $0.00832 per MMS) are charged in addition, so one US SMS on Starter costs about $0.0134 rather than $0.009"
-  },
-  {
-   "app": "Gorgias",
-   "type": "metered_addon",
-   "detail": "Automated AI interactions are billed per interaction at a rate that changes with the plan ($1.00 Starter, $0.90 Basic, $0.90 Pro, $0.85 Advanced), so moving up a plan lowers the per-interaction rate as well as raising the included allowance"
-  },
-  {
-   "app": "Recharge",
-   "type": "billing_rule",
-   "detail": "The vendor's pricing page now lives at getrecharge.com; rechargepayments.com still resolves and redirects there, so a link that looks live can be pointing at the old domain and hiding a re-read"
-  },
-  {
-   "app": "Klaviyo",
-   "type": "plan_structure",
-   "detail": "Email (from $20/mo) and Marketing (from $25/mo) are two separate plans at the same 500-profile start, not two billing cycles of one plan; comparing them as monthly against annual is the most common misreading of that page"
-  },
-  {
-   "app": "Loop Subscriptions",
-   "type": "metered_addon",
-   "detail": "Paid plans charge a percentage of subscription transaction volume (1.0% Starter, 0.75% Pro) with no flat per-order fee, but the plan cards also list a per-loyalty-order charge (15¢ Starter, 10¢ Pro) without defining which orders count"
-  },
-  {
-   "app": "Seal Subscriptions",
-   "type": "volume_band",
-   "detail": "Billed by total active subscriptions with a 0% transaction fee at every one of the seven published tiers (50 / 100 / 250 / 500 / 2,000 / 50,000 / 150,000), so unlike percentage-based subscription apps the bill does not grow with order value; yearly billing saves 20%"
-  },
-  {
-   "app": "LoyaltyLion",
-   "type": "volume_band",
-   "detail": "Classic is $199 at 500 orders and rises in $50 steps per 500 orders to $549 at 4,000; the band table ships inside the pricing slider's JavaScript rather than the visible HTML, so a page-text scrape sees only the $199 default. Above 4,000 orders it is a quote."
-  },
-  {
-   "app": "Growave",
-   "type": "free_plan",
-   "detail": "Permanent free tier capped at 100 monthly orders"
-  },
-  {
-   "app": "Growave",
-   "type": "volume_band",
-   "detail": "Five order bands: Free to 100, Entry $15 to 500, Growth $199 to 1,500, Plus $499 to 3,000, Unlimited $999 with no cap"
-  },
-  {
-   "app": "Growave",
-   "type": "overage",
-   "detail": "Extra orders are sold in blocks of 100: $20 on Entry, $15 on Growth, $10 on Plus; how a partial block rounds is not published"
-  },
-  {
-   "app": "Seguno",
-   "type": "volume_band",
-   "detail": "$35 covers 251-2,500 active subscribers, then $20/month for every additional 2,500; the $215 'Professional' card is the top of that ladder at 25,000, not a separate flat tier"
-  },
-  {
-   "app": "Seguno",
-   "type": "free_plan",
-   "detail": "Free for stores with 250 subscribers or fewer; paid changes are prorated for the current 30-day Shopify cycle"
-  }
- ]
+  "rules": [
+    {
+      "app": "Klaviyo",
+      "type": "free_plan",
+      "detail": "Permanent free tier capped at 250 active profiles and 500 email sends per month"
+    },
+    {
+      "app": "Klaviyo",
+      "type": "volume_band",
+      "detail": "Above 500 profiles the price is set by contact count in Klaviyo's calculator"
+    },
+    {
+      "app": "Klaviyo",
+      "type": "metered_addon",
+      "detail": "Free tier includes $5 of SMS/MMS credit a month, not unlimited messaging"
+    },
+    {
+      "app": "Gorgias",
+      "type": "metered_addon",
+      "detail": "Gorgias does not state whether an AI interaction also consumes a ticket; we do not add AI interactions to ticket totals"
+    },
+    {
+      "app": "Gorgias",
+      "type": "seat_billing",
+      "detail": "Starter includes 3 agents; larger plans add agent capacity with the plan tier"
+    },
+    {
+      "app": "Vitals",
+      "type": "volume_band",
+      "detail": "Four order bands; the feature set is identical at every band"
+    },
+    {
+      "app": "Judge.me",
+      "type": "free_plan",
+      "detail": "Permanent free tier with unlimited review requests"
+    },
+    {
+      "app": "Judge.me",
+      "type": "seat_billing",
+      "detail": "No volume or seat scaling: the Awesome plan is a flat $15 with no higher tier"
+    },
+    {
+      "app": "Upsell.com",
+      "type": "annual_discount",
+      "detail": "Scale $299/mo becomes $249/mo billed annually; Elite $899 becomes $749"
+    },
+    {
+      "app": "Weglot",
+      "type": "trial",
+      "detail": "The free tier is a 14-day trial of the paid product, not a permanent plan"
+    },
+    {
+      "app": "Weglot",
+      "type": "tax_treatment",
+      "detail": "Prices shown in EUR and USD exclude VAT"
+    },
+    {
+      "app": "Postscript",
+      "type": "metered_addon",
+      "detail": "Messages billed per unit on top, and a dedicated short code costs $750/month through the carriers"
+    },
+    {
+      "app": "Yotpo",
+      "type": "free_plan",
+      "detail": "Free reviews plan stops at 50 monthly orders"
+    },
+    {
+      "app": "Yotpo",
+      "type": "volume_band",
+      "detail": "Reviews, loyalty and discovery are priced as separate product lines, each with its own tiers"
+    },
+    {
+      "app": "Help Scout",
+      "type": "seat_billing",
+      "detail": "$30/$54/$90 per user per month on monthly billing ($25/$45/$75 if paid annually)"
+    },
+    {
+      "app": "Help Scout",
+      "type": "metered_addon",
+      "detail": "Extra inboxes $10/mo each, extra docs sites $20/mo each, on top of seats"
+    },
+    {
+      "app": "Fera",
+      "type": "trial",
+      "detail": "No permanent free plan; the free trial ends and the $9 tier is the floor"
+    },
+    {
+      "app": "Fera",
+      "type": "volume_band",
+      "detail": "Five order bands from 200 to 100,000 orders, with AI moderation and replies included at every band"
+    },
+    {
+      "app": "Fera",
+      "type": "annual_discount",
+      "detail": "Yearly billing takes 30% off"
+    },
+    {
+      "app": "Omnisend",
+      "type": "volume_band",
+      "detail": "Price is set by billable contacts (subscribers + non-subscribers who received an automated message), 65 bands from 0-250 to 150,001+"
+    },
+    {
+      "app": "Omnisend",
+      "type": "free_plan",
+      "detail": "Permanent free tier: 250 billable contacts, 500 emails and 500 web pushes per month"
+    },
+    {
+      "app": "Omnisend",
+      "type": "annual_discount",
+      "detail": "30% off for 3 months upfront, once, on the first upgrade only; billing reverts to full price from month 4"
+    },
+    {
+      "app": "Omnisend",
+      "type": "metered_addon",
+      "detail": "SMS sold separately on Pro only, $0.007/message at high-volume US rates, varies by country; AI content and send-time add-ons from $5/mo"
+    },
+    {
+      "app": "Omnisend",
+      "type": "overage",
+      "detail": "No per-email overage rate: exceeding the send allowance forces a band upgrade; Standard allowance is 12x the band ceiling"
+    },
+    {
+      "app": "PushOwl",
+      "type": "volume_band",
+      "detail": "Billed on notifications actually delivered, not on subscriber count; push ladders, email ladder and SMS credits are three separate meters added together"
+    },
+    {
+      "app": "PushOwl",
+      "type": "free_plan",
+      "detail": "basic bundle is permanent: 500 delivered notifications/month, automation limited to welcome, back-in-stock and price drop"
+    },
+    {
+      "app": "PushOwl",
+      "type": "overage",
+      "detail": "No per-unit rate: you buy the next rung of the ladder; above 500k notifications, 250k emails or 20k SMS credits there is no published price"
+    },
+    {
+      "app": "PushOwl",
+      "type": "minimum_spend",
+      "detail": "Cart recovery and shipping notifications require the plus bundle at $19/mo; the free bundle cannot send them"
+    },
+    {
+      "app": "Okendo",
+      "type": "volume_band",
+      "detail": "Four order-volume bands: 0-200, 201-1,500, 1,501-3,500, 3,501-10,000; 10,001+ is quoted"
+    },
+    {
+      "app": "Okendo",
+      "type": "annual_discount",
+      "detail": "Platform and bundle tiers carry 30-40% off list but normally require an annual term; single products can be monthly"
+    },
+    {
+      "app": "Okendo",
+      "type": "metered_addon",
+      "detail": "Order-credit top-up exists for going over the band, but the unit price is not published and cannot be computed"
+    },
+    {
+      "app": "Okendo",
+      "type": "overage",
+      "detail": "No automatic per-order charge; over the limit you either upgrade a band or buy a one-off top-up"
+    },
+    {
+      "app": "Klaviyo",
+      "type": "metered_addon",
+      "detail": "SMS and MMS are an add-on with no published per-message price; the Email card also lists a $5 mobile-message credit, which contradicts its own comparison table"
+    },
+    {
+      "app": "Gorgias",
+      "type": "overage",
+      "detail": "Ticket overage $0.40 (Starter, Basic) and $0.36 (Pro, Advanced); the overage bills per ticket, it does not force a plan change"
+    },
+    {
+      "app": "Gorgias",
+      "type": "metered_addon",
+      "detail": "Each plan includes a prepaid block of automated AI interactions: 30 on Starter, 30 on Basic, 190 on Pro and 530 on Advanced"
+    },
+    {
+      "app": "Gorgias",
+      "type": "annual_discount",
+      "detail": "Annual billing takes about 16.7% off Basic, Pro and Advanced; Starter has no annual discount"
+    },
+    {
+      "app": "Vitals",
+      "type": "volume_band",
+      "detail": "Four bands by orders in the last 30 days: up to 200, 201-1,000, 1,001-5,000, 5,001+; the band is confirmed in Shopify"
+    },
+    {
+      "app": "Vitals",
+      "type": "trial",
+      "detail": "7-day free trial on every tier; uninstalling inside the trial avoids the charge"
+    },
+    {
+      "app": "Weglot",
+      "type": "volume_band",
+      "detail": "Priced by total translated words, and the allowance is a lifetime total that does not reset monthly, so the plan caps site size rather than traffic"
+    },
+    {
+      "app": "Postscript",
+      "type": "minimum_spend",
+      "detail": "Starter is $0/mo but carries a $49 monthly minimum spend, so the floor is $49 before any message is sent"
+    },
+    {
+      "app": "Postscript",
+      "type": "metered_addon",
+      "detail": "Per message: SMS $0.009/$0.008/$0.007 and MMS $0.045/$0.030/$0.024 by tier, plus average US carrier fees of $0.00435 per SMS and $0.00832 per MMS on top"
+    },
+    {
+      "app": "Postscript",
+      "type": "metered_addon",
+      "detail": "A short code is $750/month billed by the carrier, outside the Postscript invoice"
+    },
+    {
+      "app": "Searchanise",
+      "type": "annual_discount",
+      "detail": "Annual billing saves 15.4%-16.9% by tier, rounded to 'up to 17%' on the page"
+    },
+    {
+      "app": "Recharge",
+      "type": "volume_band",
+      "detail": "Two published tiers: Starter $149/mo + 1.50% + 20c; Scale $499/mo + 1.25% + 20c; above that volume-based custom rates"
+    },
+    {
+      "app": "Smile.io",
+      "type": "overage",
+      "detail": "Growth: 2,500 orders included, then $20 per additional 100 orders; Smile Plus $999 (annual billing) includes 7,500 then $5 per 100. How a partial block rounds is not published, so a bill just over a boundary cannot be computed exactly."
+    },
+    {
+      "app": "Judge.me",
+      "type": "volume_band",
+      "detail": "No volume bands at all: one flat $15/mo paid plan regardless of order count, which is why it wins every volume comparison above roughly 200 orders"
+    },
+    {
+      "app": "Loox",
+      "type": "overage",
+      "detail": "Photo reviews are priced by orders in a band, and extra capacity is bought in blocks of 300 orders for $50 rather than billed per order; the top published plan is $299.99"
+    },
+    {
+      "app": "Gorgias",
+      "type": "overage",
+      "detail": "Ticket overage bills per ticket ($0.40 on Starter/Basic, $0.36 on Pro/Advanced) instead of forcing a plan change, so a busy month raises the bill rather than the tier"
+    },
+    {
+      "app": "Klaviyo",
+      "type": "volume_band",
+      "detail": "Email plan steps through 49 profile bands up to 150,000 profiles; Marketing (from $25/mo for 500 profiles) replaces the retired $35 Email + SMS tier and its full ladder is not published"
+    },
+    {
+      "app": "Weglot",
+      "type": "volume_band",
+      "detail": "Priced by total translated words and the allowance is a running total rather than a monthly quota, so the plan caps site size, not traffic"
+    },
+    {
+      "app": "Postscript",
+      "type": "metered_addon",
+      "detail": "Per-message rates sit on top of the plan fee, and average US carrier fees ($0.00435 per SMS, $0.00832 per MMS) are charged in addition, so one US SMS on Starter costs about $0.0134 rather than $0.009"
+    },
+    {
+      "app": "Gorgias",
+      "type": "metered_addon",
+      "detail": "Automated AI interactions are billed per interaction at a rate that changes with the plan ($1.00 Starter, $0.90 Basic, $0.90 Pro, $0.85 Advanced), so moving up a plan lowers the per-interaction rate as well as raising the included allowance"
+    },
+    {
+      "app": "Recharge",
+      "type": "billing_rule",
+      "detail": "The vendor's pricing page now lives at getrecharge.com; rechargepayments.com still resolves and redirects there, so a link that looks live can be pointing at the old domain and hiding a re-read"
+    },
+    {
+      "app": "Klaviyo",
+      "type": "plan_structure",
+      "detail": "Email (from $20/mo) and Marketing (from $25/mo) are two separate plans at the same 500-profile start, not two billing cycles of one plan; comparing them as monthly against annual is the most common misreading of that page"
+    },
+    {
+      "app": "Loop Subscriptions",
+      "type": "metered_addon",
+      "detail": "Paid plans charge a percentage of subscription transaction volume (1.0% Starter, 0.75% Pro) with no flat per-order fee, but the plan cards also list a per-loyalty-order charge (15¢ Starter, 10¢ Pro) without defining which orders count"
+    },
+    {
+      "app": "Seal Subscriptions",
+      "type": "volume_band",
+      "detail": "Billed by total active subscriptions with a 0% transaction fee at every one of the seven published tiers (50 / 100 / 250 / 500 / 2,000 / 50,000 / 150,000), so unlike percentage-based subscription apps the bill does not grow with order value; yearly billing saves 20%"
+    },
+    {
+      "app": "LoyaltyLion",
+      "type": "volume_band",
+      "detail": "Classic is $199 at 500 orders and rises in $50 steps per 500 orders to $549 at 4,000; the band table ships inside the pricing slider's JavaScript rather than the visible HTML, so a page-text scrape sees only the $199 default. Above 4,000 orders it is a quote."
+    },
+    {
+      "app": "Growave",
+      "type": "free_plan",
+      "detail": "Permanent free tier capped at 100 monthly orders"
+    },
+    {
+      "app": "Growave",
+      "type": "volume_band",
+      "detail": "Five order bands: Free to 100, Entry $15 to 500, Growth $199 to 1,500, Plus $499 to 3,000, Unlimited $999 with no cap"
+    },
+    {
+      "app": "Growave",
+      "type": "overage",
+      "detail": "Extra orders are sold in blocks of 100: $20 on Entry, $15 on Growth, $10 on Plus; how a partial block rounds is not published"
+    },
+    {
+      "app": "Seguno",
+      "type": "volume_band",
+      "detail": "$35 covers 251-2,500 active subscribers, then $20/month for every additional 2,500; the $215 'Professional' card is the top of that ladder at 25,000, not a separate flat tier"
+    },
+    {
+      "app": "Seguno",
+      "type": "free_plan",
+      "detail": "Free for stores with 250 subscribers or fewer; paid changes are prorated for the current 30-day Shopify cycle"
+    }
+  ]
 }

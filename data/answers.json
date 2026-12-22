@@ -2,7 +2,7 @@
  "name": "AppPriceDB answers",
  "description": "Dated answers to the questions Shopify merchants actually ask about app pricing. Every figure read from the vendor's own pricing page; check date attached.",
  "license": "CC BY 4.0 (attribution: apppricedb.com)",
- "generated": "2026-12-01",
+ "generated": "2026-12-03",
  "count": 114,
  "answers": [
   {
@@ -551,8 +551,8 @@
    "source_page": "https://apppricedb.com/apps/gorgias/"
   },
   {
-   "question": "Which review app is cheapest at 2,000 orders a month?",
-   "answer": "Judge.me at $15 flat, then Fera at $29. At 2,000 monthly orders the published prices are Judge.me $15, Fera $29, Yotpo $299 and Okendo $933 on its discounted Platform tier. Yotpo's jump happens because its Starter plan stops being sold above 1,000 orders. Sources: each vendor's pricing page, checked 2026-11-13 to 2026-11-29.",
+   "question": "Which review app has the lowest published price at 2,000 orders a month?",
+   "answer": "Judge.me at $15 flat, then Fera at $29. At 2,000 monthly orders the published prices are Judge.me $15, Fera $29, Yotpo $299 and Okendo $933 on its discounted Platform tier. Yotpo's published Starter band ends at 1,000 orders, but its Reviews Booster lets a store stay on Starter and pay a per-order rate above the limit; the documented example at 1,001 orders is $129.20 on Starter against $299 on Pro, so this is not a forced upgrade. Sources: each vendor's pricing page and Yotpo's Booster documentation, checked 2026-11-13 to 2026-11-29. Corrected 2026-12-22.",
    "source_page": "https://apppricedb.com/compare/review-app-cost/"
   },
   {
@@ -567,7 +567,7 @@
   },
   {
    "question": "How often do Shopify app prices change?",
-   "answer": "In the five days our change log covers (2026-11-27 to 2026-12-02) we logged 8 entries across 6 of the apps we track: one plan was retired (Klaviyo's $35 Email + SMS tier), three tiers were added (Gorgias Advanced, Weglot Advanced and Extended, Searchanise Enterprise), one price rose (Recharge Starter) and one was corrected by us. A price list without a checked date cannot tell you whether it is still true.",
+   "answer": "In the window our change log covers (2026-11-27 to 2026-12-03) we have logged 9 entries across 7 of the apps we track: 7 vendor changes and 2 corrections of our own readings. One plan was retired (Klaviyo's $35 Email + SMS tier), tiers were added or confirmed (Gorgias Advanced, Weglot Advanced and Extended, Searchanise Enterprise, Recharge Scale, Smile.io overage clarification), one Starter price rose (Recharge), and two entries corrected our own earlier readings (Gorgias AI rates, Seal tiers). A price list without a checked date cannot tell you whether it is still true. Source: price-changes.json, checked 2026-12-03. Corrected 2026-12-22.",
    "source_page": "https://apppricedb.com/stats/"
   },
   {
