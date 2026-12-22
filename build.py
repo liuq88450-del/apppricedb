@@ -2718,7 +2718,8 @@ console.log(data.apps.gorgias.checked, data.apps.gorgias.plans.length);</code></
 <p>There is a one-snippet widget that renders any app table from this data and keeps the checked date visible: <a href="../embed/">the embed widget</a>.</p>
 <h2>Cite this</h2>
 <p>AppPriceDB (2026). <em>Shopify app pricing data set</em>. Retrieved from <a href="https://apppricedb.com/api/">https://apppricedb.com/api/</a>.</p>
-<p>If you build something with it, tell us and we will list it here. If a figure is wrong, the <a href="../corrections/">corrections log</a> records every fix, including our own errors.</p>"""
+<p>If you build something with it, tell us and we will list it here. If a figure is wrong, the <a href="../corrections/">corrections log</a> records every fix, including our own errors.</p>
+<p>Need a custom export? <a href="https://www.fiverr.com/s/aez2WaN" rel="nofollow noopener" target="_blank">Hire me on Fiverr →</a></p>"""
 page("api/index.html",
      "Free JSON API: Shopify app prices, billing rules and answers",
      f"Static JSON with CORS and no key: {_N_APPS} apps with plans and checked dates, {_NR} billing rules, {_NA} answers (108 with checked dates) and a price-change log. CC BY 4.0.",
