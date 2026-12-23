@@ -359,8 +359,16 @@ for slug, a in apps.items():
         _ar = "".join(f'<tr><td><strong>{html.escape(x["name"])}</strong></td><td>{html.escape(x["price"])}</td><td>{html.escape(x.get("note",""))}</td></tr>' for x in a["addons"])
         _addons = ('<h2>Add-ons</h2><table><thead><tr><th>Add-on</th><th>Price</th><th>What it is</th></tr></thead><tbody>' + _ar + '</tbody></table>'
                    + f'<p class="muted">Add-ons read from the vendor pricing page on {a.get("addons_checked", app_checked)}. {html.escape(a.get("addons_note",""))}</p>\n')
-    body = ld_script + f"""<h1>{html.escape(a['name'])} pricing: what you actually pay</h1>
-<p class="lede">{html.escape(a['category'])}. Billed by {html.escape(a['billing_unit'])}.</p>
+    _h1 = f"{a['name']} pricing: what you actually pay"
+    _lede = f"{html.escape(a['category'])}. Billed by {html.escape(a['billing_unit'])}."
+    if slug == "klaviyo":
+        _h1 = "How much does Klaviyo cost on Shopify?"
+        _lede = ("<strong>Short answer:</strong> Klaviyo is free on Shopify for up to 250 active profiles and 500 email sends a month. "
+                 "Its Email plan is $20/month at 500 active profiles, $150/month at 10,000 and $720/month at 50,000; "
+                 "the Marketing plan starts at $25/month at 500 profiles. "
+                 "These are USD, monthly-billing prices read from Klaviyo's own pricing page on 2026-12-21.")
+    body = ld_script + f"""<h1>{html.escape(_h1)}</h1>
+<p class="lede">{_lede}</p>
 {_glance}{affiliate_cta}<div class="verified">The plan prices and allowances below were read from <a href="{a['source']}" rel="nofollow noopener" target="_blank">the vendor's own pricing page</a> on {app_checked}; every total on this site is our arithmetic on those inputs.{record}</div>
 {extra_link}<h2>{plans_h2}</h2>
 {rows}
