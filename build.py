@@ -399,6 +399,7 @@ for slug, a in apps.items():
         _title = "Klaviyo pricing 2026: $150 at 10k, $400 at 25k, $720 at 50k"
         _desc = ("Klaviyo pricing: the price at your list size, read from Klaviyo's own ladder on 2026-12-08: "
                  "$150/mo at 10,000 active profiles, $400 at 25,000, $720 at 50,000 with 500,000 sends. Every step to 150,000 priced.")
+    body += '\n<p class="muted">See the full 32-app analysis: <a href="../../report/2026-shopify-app-pricing/">2026 Shopify App Pricing Report</a> — 62 billing rules and 114 checked answers (PDF, JSON, CSV).</p>'
     page(f"apps/{slug}/index.html", _title, _desc, body, p)
 
 rows = []
