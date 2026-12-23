@@ -4,13 +4,15 @@ Every plan band, overage rate and billing rule in this repository was read from 
 vendor's own pricing page, and each record carries the date it was checked. The site
 that publishes the same data with worked cost tables is **[apppricedb.com](https://apppricedb.com/)**.
 
+**Read it as a report:** [2026 Shopify App Pricing Report](https://apppricedb.com/report/2026-shopify-app-pricing/) — 32 apps, 62 billing rules, 114 checked answers (PDF, JSON, CSV).
+
 ## What is in here
 
 | Path | What it holds |
 | --- | --- |
-| `data/apps.json` | One record per app: category, billing unit, plans with prices and what each includes, notes on the fees the plan fee hides, the vendor's pricing URL, and the date we checked it. 23 apps. |
-| `data/rules.json` | The billing rules behind the bills: volume bands, metered add-ons, overage rates, annual discounts, minimum spends, trial patterns. 57 rules. |
-| `data/answers.json` | Dated answers to the questions merchants ask. 109 answers. |
+| `data/apps.json` | One record per app: category, billing unit, plans with prices and what each includes, notes on the fees the plan fee hides, the vendor's pricing URL, and the date we checked it. 32 apps. |
+| `data/rules.json` | The billing rules behind the bills: volume bands, metered add-ons, overage rates, annual discounts, minimum spends, trial patterns. 62 rules. |
+| `data/answers.json` | Dated answers to the questions merchants ask. 114 answers. |
 | `data/price-changes.json` | Dated log of what changed at each vendor, including changes that were **our own corrections**. |
 
 The same files are served over HTTP with CORS enabled and no key:
