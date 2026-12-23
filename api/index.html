@@ -47,6 +47,7 @@ console.log(data.apps.gorgias.checked, data.apps.gorgias.plans.length);</code></
 <li>Included allowances and overage rates are separate fields on purpose: the plan fee and the meter behind it are different facts.</li>
 <li>Dates are ISO 8601. A record without a checked date is a record you should not trust.</li>
 </ul>
+<p>Read the data as a report: <a href="../report/2026-shopify-app-pricing/">2026 Shopify App Pricing Report</a> — 32 apps, 62 billing rules, 114 checked answers, with PDF and CSV downloads.</p>
 <h2>Use it from an AI agent (MCP)</h2>
 <p>There is an MCP server so Claude Code, Codex, Cursor and other agents can read this data directly: <a href="https://github.com/liuq88450-del/apppricedb-mcp" rel="nofollow noopener" target="_blank">liuq88450-del/apppricedb-mcp</a>. Three tools &mdash; <code>list_apps</code>, <code>app_price</code>, <code>billing_rules</code> &mdash; and the server is instructed never to estimate a price: if an app is not in the dataset it says so. Standard library only, no API key.</p>
 <h2>Watch for changes</h2>

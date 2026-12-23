@@ -410,7 +410,8 @@ body = f"""<h1>Shopify app pricing index</h1>
 <table><thead><tr><th>App</th><th>Category</th><th>Billed by</th><th>Published tiers</th></tr></thead><tbody>
 {chr(10).join(rows)}
 </tbody></table>
-<p class="muted">A figure only appears here after it has been read from the vendor page on the date shown.</p>"""
+<p class="muted">A figure only appears here after it has been read from the vendor page on the date shown.</p>
+<p>Full analysis: <a href="../report/2026-shopify-app-pricing/">2026 Shopify App Pricing Report</a> — 32 apps, 62 billing rules, 114 checked answers (PDF, JSON, CSV).</p>"""
 page("pricing-index/index.html",
      "Shopify app pricing index — verified prices and billing units",
      "A verified index of Shopify app prices: the billing unit, the published tiers, and the date each figure was checked.",
@@ -1112,6 +1113,7 @@ _ans_body = f"""<script type="application/ld+json">{_jsonlm.dumps(_ans_ld, ensur
 <h1>The questions Shopify merchants ask about app pricing</h1>
 <p class="lede">{len(_ans["answers"])} questions answered with numbers from vendor pricing pages, each with the date it was read. Written to be quotable: an answer plus its source plus its check date, no preamble.</p>
 <div class="verified">Machine-readable copy: <a href="../data/answers.json">data/answers.json</a>. All figures read from vendor pages in November 2026; 108 of the 114 answers carry a check date. Quoting is allowed with attribution to apppricedb.com.</div>
+<p>Looking for the full picture? Read the <a href="../report/2026-shopify-app-pricing/">2026 Shopify App Pricing Report</a> — the same 32 apps, 62 billing rules and 114 answers in one place.</p>
 <h2>How to read an answer</h2>
 <p>Every answer names the meter (orders, tickets, contacts, words, percentage), the figure, and where it came from. If an answer says a vendor does not publish something, that is deliberate: we do not estimate a number a vendor refuses to publish.</p>
 {_ans_items}
@@ -2718,6 +2720,7 @@ console.log(data.apps.gorgias.checked, data.apps.gorgias.plans.length);</code></
 <li>Included allowances and overage rates are separate fields on purpose: the plan fee and the meter behind it are different facts.</li>
 <li>Dates are ISO 8601. A record without a checked date is a record you should not trust.</li>
 </ul>
+<p>Read the data as a report: <a href="../report/2026-shopify-app-pricing/">2026 Shopify App Pricing Report</a> — 32 apps, 62 billing rules, 114 checked answers, with PDF and CSV downloads.</p>
 <h2>Use it from an AI agent (MCP)</h2>
 <p>There is an MCP server so Claude Code, Codex, Cursor and other agents can read this data directly: <a href="https://github.com/liuq88450-del/apppricedb-mcp" rel="nofollow noopener" target="_blank">liuq88450-del/apppricedb-mcp</a>. Three tools &mdash; <code>list_apps</code>, <code>app_price</code>, <code>billing_rules</code> &mdash; and the server is instructed never to estimate a price: if an app is not in the dataset it says so. Standard library only, no API key.</p>
 <h2>Watch for changes</h2>
