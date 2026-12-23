@@ -46,6 +46,7 @@ Every figure carries the date it was read. Where a vendor quotes privately, the 
 - [Machine-readable data](https://apppricedb.com/data/): JSON with plans, tiers and check dates, plus citation formats.
 - [Audit service](https://apppricedb.com/audit/): a four-page audit of what a store's stack costs at its own volume.
 - [Corrections log](https://apppricedb.com/corrections/): every mistake we found and when we fixed it.
+- [AI search check — sample](https://apppricedb.com/ai-search-check/): 20 buyer questions asked of Google Gemini about AppPriceDB; 1 of 20 mentioned it, 0 cited it. Full questions, quotes, sources and date.
 
 ## How to cite
 AppPriceDB, <page title>, checked <date>, https://apppricedb.com/<path>

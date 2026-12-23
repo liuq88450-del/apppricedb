@@ -1,0 +1,21 @@
+id,question,apppricedb_mentioned,apps_mentioned,sources_cited,answer_chars,waited_s
+Q01,How much does Klaviyo cost on Shopify?,no,Klaviyo,MailingPlatform / Your eCom Team,2672,11.1
+Q02,How much does Gorgias cost for a Shopify store?,no,Gorgias / Help Scout,Gorgias / YouTube / Macha AI,2724,9.1
+Q03,What are Judge.me's pricing plans for Shopify?,no,Klaviyo / Gorgias / Judge.me,judge.me / Judge.me / WiserReview,1642,10.1
+Q04,How much does Loox cost on Shopify?,no,Loox,WiserReview / Loox Help Center / Commercelogica / Loox,2364,9.1
+Q05,How much does Yotpo cost for Shopify?,no,Klaviyo / Yotpo,Commercelogica / Reviewz / WiserReview / Yotpo / GoPrimy,2200,8.1
+Q06,How much does Recharge cost for a Shopify subscription store?,no,Recharge,Recharge / solo media group / Tagada,2765,10.1
+Q07,What are Omnisend's pricing plans for Shopify?,no,Klaviyo / Omnisend,Trio / Kanal - WhatsApp Marketing for Shopify / Omnisend Help Center,2467,9.1
+Q08,How much does Postscript cost for SMS marketing on Shopify?,no,Klaviyo / Postscript,Magicianly / Postscript,2053,9.0
+Q09,How much does LoyaltyLion cost for Shopify?,no,Klaviyo / LoyaltyLion,Mage Loyalty / Loyalty Lion,2621,10.1
+Q10,How much does Smile.io cost for a Shopify loyalty program?,no,Smile.io,Mage Loyalty / Trio / Smile.io,2381,9.1
+Q11,Which Shopify apps charge a percentage of sales or a per-order fee?,no,Gorgias / LoyaltyLion / Recharge / Skio / Rivo,Ecompanda / Charle Agency / Rivo / Gorgias / aisellerindex.com,3095,18.2
+Q12,Which Shopify apps have usage-based pricing or overage fees?,no,Klaviyo / Gorgias / Judge.me / Loox / Okendo / Growave / Junip,Shopify Dev Docs / Dialog / Conversion / ShopperQuiz / Power Commerce / BotSupport.ai / Shopify Help Center / AppStorePulse / Yes,3339,11.1
+Q13,What are the hidden costs of Shopify apps that merchants miss?,no,,Rovela / Shopify Help Center / oContis Studio / Build a quarterly Shopify app audit checklist,3013,9.1
+Q14,How much does Weglot cost for Shopify?,no,Weglot,Lokalize / GPTranslate / AI Glot / Weglot,2122,17.1
+Q15,How much does Tidio cost for Shopify?,no,Tidio,Tidio Help Center / eesel AI / Tidio / Talkbar.ai,3588,11.1
+Q16,How much does Zendesk cost for Shopify?,no,Gorgias / Zendesk,Wise / Convot / Enjo AI / Engaige / Shopify App Store / Can I Help,2610,14.1
+Q17,"Which Shopify subscription app is cheapest: Recharge, Skio or Loop?",no,Recharge / Skio / Loop Subscriptions,skio.com / Easy Subscriptions / Shopify App Store / Loop Subscriptions,2343,9.1
+Q18,"What is the best Shopify app for product reviews, and how much does it cost?",no,Judge.me / Yotpo / Loox / Okendo,judge.me / Spectrum / WiserReview / Commercelogica,2371,11.1
+Q19,"What is the best Shopify app for email and SMS marketing, and what does it cost?",no,Klaviyo / Postscript / Omnisend,EcommerceGold / Square Apps / Amy,2726,10.1
+Q20,Is there a public database that compares Shopify app pricing and billing rules?,yes,,Shopify Dev Docs / Apify,2782,14.1
