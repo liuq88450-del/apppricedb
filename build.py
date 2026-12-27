@@ -390,7 +390,7 @@ for slug, a in apps.items():
     _desc = f"{a['name']} pricing checked {_app_date}: billed by {a['billing_unit']}. {_span}, plus the fees the price tag hides."
     if slug == "zendesk":
         _title = "Zendesk pricing 2026: $19–$115 per agent/month (annual)"
-        _desc = "Zendesk pricing, checked 15 Dec 2026: $19/$55/$115 per agent/month on annual billing, or $25/$69/$149 monthly. Add-ons (paid yearly): $50, $50, $83 per agent/month."
+        _desc = "Zendesk pricing, checked 15 Dec 2026: $19/$55/$115 per agent/month on annual billing, or $25/$69/$149 monthly. Add-ons (paid yearly): $50, $50, $83 each."
     if slug == "klaviyo":
         _title = "Klaviyo pricing 2026: free, then $20–$1,955/mo by list size"
         _desc = "Klaviyo pricing, checked 21 Dec 2026: free up to 250 active profiles; Email $20/mo at 500 profiles, $150 at 10,000, $720 at 50,000. Full 49-step ladder."
