@@ -324,18 +324,6 @@ for slug, a in apps.items():
     if slug == "tidio":
         extra_link = f'<p>The entry price above is only the 50-conversation case. Every quota, with AI and with human agents, is on one page: <a href="{BASE}/guides/tidio-cost-at-volume/">Tidio cost at every conversation quota</a>.</p>'
     _glance = ""
-    if slug == "klaviyo":
-        _glance = (
-            '<div class="cta"><p><strong>At a glance &mdash; Email plan, USD, monthly billing:</strong></p>'
-            '<ul>'
-            '<li><strong>500</strong> active profiles &mdash; <strong>$20/mo</strong>, 5,000 email sends included</li>'
-            '<li><strong>10,000</strong> active profiles &mdash; <strong>$150/mo</strong>, 100,000 email sends included</li>'
-            '<li><strong>50,000</strong> active profiles &mdash; <strong>$720/mo</strong>, 500,000 email sends included</li>'
-            '</ul>'
-            f'<p class="muted">Every step to 150,000 is on the <a href="{p}guides/klaviyo-cost-at-volume/">full ladder page</a>. '
-            'The 50,000 figure was re-read from Klaviyo\'s own page on 2026-12-08. '
-            f'<a href="{p}calculator/?apps=klaviyo">Price Klaviyo at your own profile count in the calculator &rarr;</a></p></div>'
-        )
     _vb = _vol_block(slug).replace("__DATE__", a.get("checked", checked))
     _bk = ""
     _gs = _GUIDE_FOR_APP.get(slug, [])
@@ -362,11 +350,20 @@ for slug, a in apps.items():
     _h1 = f"{a['name']} pricing: what you actually pay"
     _lede = f"{html.escape(a['category'])}. Billed by {html.escape(a['billing_unit'])}."
     if slug == "klaviyo":
-        _h1 = "How much does Klaviyo cost on Shopify?"
-        _lede = ("<strong>Short answer:</strong> Klaviyo is free on Shopify for up to 250 active profiles and 500 email sends a month. "
-                 "Its Email plan is $20/month at 500 active profiles, $150/month at 10,000 and $720/month at 50,000; "
-                 "the Marketing plan starts at $25/month at 500 profiles. "
-                 "These are USD, monthly-billing prices read from Klaviyo's own pricing page on 2026-12-21.")
+        _h1 = "Klaviyo pricing: what it costs at 500 to 150,000 profiles"
+        _lede = ("<strong>Klaviyo pricing, checked 21 Dec 2026:</strong> Free up to 250 active profiles · Email from $20/mo at 500 profiles · Marketing from $25/mo."
+                 "</p>\n<p class=\"lede\">Email is $150/mo at 10,000 profiles, $400 at 25,000, $720 at 50,000 &mdash; 49 published steps up to $1,955/mo at 150,000."
+                 f"</p>\n<p class=\"lede\">USD list prices from Klaviyo's own pricing page. <a href=\"{p}calculator/?apps=klaviyo\">Price your list size in the calculator &rarr;</a>")
+    if slug == "zendesk":
+        _h1 = "Zendesk pricing: what it costs per agent, plan by plan"
+        _lede = ("Zendesk pricing, checked 15 Dec 2026: Support Team $19, Suite Team $55, Suite Professional $115 per agent/month on annual billing."
+                 "</p>\n<p class=\"lede\">Monthly: $25 / $69 / $149. Add-ons: Copilot $50, Workforce Engagement Bundle $50, Contact Center $83 per agent/month, paid yearly."
+                 "</p>\n<p class=\"lede\">Automated AI resolutions are $2.00 each. USD prices from Zendesk's own pricing page; Enterprise is quote-only.")
+    if slug == "paywhirl":
+        _h1 = "PayWhirl pricing: what Shopify stores actually pay"
+        _lede = ("PayWhirl pricing, Shopify list, checked 4 Dec 2026: Free $0/mo + 3.0%, Pro $9/mo + 2.0%, Traction $29/mo + 1.5%, Scale $149/mo + 0.75%."
+                 "</p>\n<p class=\"lede\">You pay the monthly plan fee plus that percentage of transaction value; payment-gateway fees are still on top."
+                 "</p>\n<p class=\"lede\">PayWhirl also publishes a higher 'Any Website' list — the Shopify list above is the one that applies to a Shopify store.")
     body = ld_script + f"""<h1>{html.escape(_h1)}</h1>
 <p class="lede">{_lede}</p>
 {_glance}{affiliate_cta}<div class="verified">The plan prices and allowances below were read from <a href="{a['source']}" rel="nofollow noopener" target="_blank">the vendor's own pricing page</a> on {app_checked}; every total on this site is our arithmetic on those inputs.{record}</div>
@@ -392,13 +389,14 @@ for slug, a in apps.items():
     _title = f"{a['name']} pricing 2026: plans, limits and overage"
     _desc = f"{a['name']} pricing checked {_app_date}: billed by {a['billing_unit']}. {_span}, plus the fees the price tag hides."
     if slug == "zendesk":
-        _title = "Zendesk: $19-$115/agent/mo; add-ons $50-$83/agent/mo yearly"
-        _desc = "Zendesk pricing read 2026-12-15: $19/$55/$115 per agent/month on annual billing; featured add-ons at US$50, US$50 and US$83 per agent/month, paid yearly."
+        _title = "Zendesk pricing 2026: $19–$115 per agent/month (annual)"
+        _desc = "Zendesk pricing, checked 15 Dec 2026: $19/$55/$115 per agent/month on annual billing, or $25/$69/$149 monthly. Add-ons (paid yearly): $50, $50, $83 per agent/month."
     if slug == "klaviyo":
-        # 只改这一页：标题/描述直接给规模价，避开与官方页抢 "klaviyo pricing"
-        _title = "Klaviyo pricing 2026: $150 at 10k, $400 at 25k, $720 at 50k"
-        _desc = ("Klaviyo pricing: the price at your list size, read from Klaviyo's own ladder on 2026-12-08: "
-                 "$150/mo at 10,000 active profiles, $400 at 25,000, $720 at 50,000 with 500,000 sends. Every step to 150,000 priced.")
+        _title = "Klaviyo pricing 2026: free, then $20–$1,955/mo by list size"
+        _desc = "Klaviyo pricing, checked 21 Dec 2026: free up to 250 active profiles; Email $20/mo at 500 profiles, $150 at 10,000, $720 at 50,000. Full 49-step ladder."
+    if slug == "paywhirl":
+        _title = "PayWhirl pricing 2026: $0–$149/mo + 0.75%–3% per transaction"
+        _desc = "PayWhirl pricing checked 4 Dec 2026: Shopify plans Free $0/mo + 3.0%, Pro $9/mo + 2.0%, Traction $29/mo + 1.5%, Scale $149/mo + 0.75%. Gateway fees extra."
     body += '\n<p class="muted">See the full 32-app analysis: <a href="../../report/2026-shopify-app-pricing/">2026 Shopify App Pricing Report</a> — 62 billing rules and 114 checked answers (PDF, JSON, CSV).</p>'
     page(f"apps/{slug}/index.html", _title, _desc, body, p)
 
