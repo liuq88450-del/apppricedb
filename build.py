@@ -398,6 +398,7 @@ for slug, a in apps.items():
         _title = "PayWhirl pricing 2026: $0–$149/mo + 0.75%–3% per transaction"
         _desc = "PayWhirl pricing checked 4 Dec 2026: Shopify plans Free $0/mo + 3.0%, Pro $9/mo + 2.0%, Traction $29/mo + 1.5%, Scale $149/mo + 0.75%. Gateway fees extra."
     body += '\n<p class="muted">See the full 32-app analysis: <a href="../../report/2026-shopify-app-pricing/">2026 Shopify App Pricing Report</a> — 62 billing rules and 114 checked answers (PDF, JSON, CSV).</p>'
+    body += f'\n<p class="muted"><strong>Pricing check for your app:</strong> one page, $49 — <a href="{p}pricing-check/">see the Okendo sample and reply “check”</a>.</p>'
     page(f"apps/{slug}/index.html", _title, _desc, body, p)
 
 rows = []
@@ -3493,9 +3494,112 @@ for _from, _to in _REDIRECTS.items():
 <script>location.replace("{_to}" + (location.hash || ""));</script>
 </body></html>""", encoding="utf-8")
 
+# --- pricing-check landing page (W545) ---
+_PC_FAQ = [
+    ("What exactly do I get for $49?",
+     "One page: your app at your volume — 1,000 orders/month in the sample, or the meter your app charges on — next to the comparable apps in our database (usually 5–15; the exact list is in the scope we send before you pay), plus the price cliff to watch and three moves to test — every number with its source and checked date."),
+    ("What do you need from me?",
+     "Your app URL and its pricing page, your current band or volume (e.g. monthly orders, active profiles, conversations or seats) and up to 5 competitors. No store login or password."),
+    ("Do you guarantee results?",
+     "No. This is a dated measurement and our arithmetic; it is not a forecast or a promise of revenue."),
+    ("How long does it take?",
+     "A one-page PDF within 2 business days after you confirm the scope and pay."),
+    ("What if the numbers do not support a change?",
+     "The page says so. We will not sell a price change the data does not support."),
+    ("Is this only for Shopify apps?",
+     "Yes — the database covers the Shopify app ecosystem and its billing meters."),
+]
+_pc_faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": q,
+     "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _PC_FAQ]}
+_pc_faq_html = "\n".join(
+    f"<p><strong>{html.escape(q)}</strong><br>{html.escape(a)}</p>" for q, a in _PC_FAQ)
+_pc_form = """<form class="lead" method="POST" action="https://formsubmit.co/liuq88450@gmail.com">
+  <input type="hidden" name="_subject" value="pricing-check: reply check">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_next" value="https://apppricedb.com/pricing-check/?sent=1">
+  <input type="hidden" name="message" value="check">
+  <label>Your app URL <input type="text" name="app_url" required></label>
+  <label>Your email <input type="email" name="email" required></label>
+  <label>Anything else (optional) <input type="text" name="note"></label>
+  <button type="submit">Send “check” →</button>
+</form>
+<p id="pcsent" class="verified" style="display:none">Got it — we will reply with the scope and next step.</p>
+<script>if(location.search.indexOf('sent=1')>=0){document.getElementById('pcsent').style.display='block';}</script>
+<p class="muted">The form goes to our email and is used only to reply. If you got this page from our email, you can simply reply “check” to that email.</p>"""
+
+_pc_body = f"""<h1>A one-page pricing check for your Shopify app</h1>
+<p class="lede">One page. Your app next to the apps your buyers compare it with — at your billing meter (orders, contacts, conversations, seats or words), with a source and a checked date for every number. <strong>$49.</strong></p>
+
+<h2 id="reply">Reply “check”</h2>
+<p>Send your app URL below. We reply with the scope (which competitors, which volume band) and how to pay. You pay the $49 after you approve the scope.</p>
+{_pc_form}
+
+<h2>What you get</h2>
+<ul>
+<li><strong>Where you sit.</strong> Your monthly bill at your volume — 1,000 orders/month in the sample, or the billing meter your app charges on — next to the comparable apps in our database (usually 5–15; the exact list is in the scope we send before you pay).</li>
+<li><strong>The cliff.</strong> The order count where your price jumps — e.g. Okendo goes from $105 at 200 orders to $417 at 201.</li>
+<li><strong>Three moves to test.</strong> A different tier, a mid-band, a packaging change — with the arithmetic for each.</li>
+<li><strong>Dated sources.</strong> Every number is read from the vendor's own pricing page, with the date checked.</li>
+<li><strong>One page.</strong> A PDF. No dashboard, no login, no subscription.</li>
+</ul>
+
+<h2>Sample: Okendo at 1,000 orders a month</h2>
+<p>This is the whole sample page. Okendo is one of the 32 apps in the AppPriceDB database.</p>
+<table>
+<thead><tr><th>App</th><th>1,000 orders / month</th><th>Checked</th></tr></thead>
+<tbody>
+<tr><td><a href="../apps/judge.me/">Judge.me</a></td><td>$0</td><td>21 Dec 2026</td></tr>
+<tr><td><a href="../apps/junip/">Junip</a></td><td>$0</td><td>3 Dec 2026</td></tr>
+<tr><td><a href="../apps/fera.ai/">Fera</a></td><td>$29</td><td>5 Dec 2026</td></tr>
+<tr><td><a href="../apps/smile.io/">Smile.io</a></td><td>$79</td><td>29 Nov 2026</td></tr>
+<tr><td><a href="../apps/opinew/">Opinew</a></td><td>$89</td><td>4 Dec 2026</td></tr>
+<tr><td><a href="../apps/growave/">Growave</a></td><td>$115</td><td>3 Dec 2026</td></tr>
+<tr><td><a href="../apps/rivo/">Rivo</a></td><td>$169</td><td>4 Dec 2026</td></tr>
+<tr><td><a href="../apps/loox/">Loox</a></td><td>$199.99</td><td>29 Nov 2026</td></tr>
+<tr><td><a href="../apps/loyaltylion/">LoyaltyLion</a></td><td>$249</td><td>3 Dec 2026</td></tr>
+<tr><td><a href="../apps/okendo/"><strong>Okendo</strong></a></td><td><strong>$417</strong></td><td>29 Nov 2026</td></tr>
+</tbody></table>
+<p class="muted">Prices are USD monthly list, before tax; Checked = the day we read that app's own pricing page. Median $102 · mean $134.7. Yotpo does not publish a 1,000-order price, so it is not ranked.</p>
+
+<h3>The cliff: 200 → 201 orders</h3>
+<ul>
+<li><strong>Platform:</strong> $105/mo at 0–200 orders → $417/mo at 201–1,500 orders (+$312, 4.0×).</li>
+<li><strong>Single product (Reviews):</strong> $19 → $119 at 201.</li>
+<li><strong>Next:</strong> 1,500 → 1,501 orders: $417 → $933 (+$516, +124%). From 10,001 orders it is quote-only.</li>
+</ul>
+<p class="muted">The Platform price is shown at 40% off list ($695); Platform and bundles usually require an annual term.</p>
+
+<h3>Three moves we would test</h3>
+<ol>
+<li>Put a “Reviews only — $119” line next to Platform. At 1,000 orders that is the single-product price; the $417 Platform bundle includes five products.</li>
+<li>Break the 201-order cliff. Test a 201–500 band, or at least show the $417 step on the pricing page before the renewal surprises the merchant.</li>
+<li>Show the 1,501-order $933 step in the calculator. 1,500 → 1,501 is +124%; from 10,001 orders it is quote-only.</li>
+</ol>
+
+<p class="muted">Sample from Okendo's own pricing page, read 29 Nov 2026; a 23 Dec 2026 re-read was blocked by Cloudflare, so the 29 Nov values stand. USD monthly list prices, before tax, for the lowest plan that covers 1,000 orders/month. Not a quote; the vendor's page is the source of truth. See the <a href="../apps/okendo/">Okendo price page</a> and the <a href="../guides/okendo-cost-by-orders/">full order-volume ladder</a>.</p>
+
+<h2>What a paid check adds</h2>
+<p>The sample is the shape. A paid check puts your app in the same frame: your volume band, the comparable apps in our database (usually 5–15; the exact list is in the scope we send before you pay), the cliff that matters to you, and three things to test. $49, one page, 2 business days after you confirm the scope and pay.</p>
+
+<h2>Questions</h2>
+{_pc_faq_html}
+
+<h2>Where the numbers come from</h2>
+<p>AppPriceDB tracks 32 apps · 143 plans · 62 billing rules, each read from the vendor's own pricing page on the date shown. See the <a href="../data/">data</a>, the <a href="../methodology.html">method</a> and the <a href="../corrections/">corrections log</a>. The full report: <a href="../report/2026-shopify-app-pricing/">2026 Shopify App Pricing Report</a>.</p>
+<p><strong><a href="#reply">Reply “check” ↑</a></strong></p>
+<script type="application/ld+json">{json.dumps(_pc_faq_ld, ensure_ascii=False)}</script>
+"""
+
+page("pricing-check/index.html",
+     "Shopify app pricing check — one page, $49",
+     "A one-page pricing check for your Shopify app: where you sit at 1,000 orders, the cliff to watch and three moves to test. $49; sources and dates included.",
+     _pc_body, "../")
+
 # --- sitemap ---
 base = BASE
-urls = [("", "1.0"), ("pricing-index/", "0.9"), ("changelog.html", "0.5"),
+urls = [("", "1.0"), ("pricing-index/", "0.9"), ("pricing-check/", "0.9"), ("changelog.html", "0.5"),
         ("methodology.html", "0.5"), ("about.html", "0.4"),
         ("guides/gorgias-cost-at-volume/", "0.8"), ("compare/gorgias-vs-help-scout/", "0.8"), ("guides/how-shopify-apps-bill/", "0.8"), ("compare/judge-me-vs-fera/", "0.8"), ("changes/", "0.8"), ("guides/hidden-app-fees/", "0.8"), ("corrections/", "0.5"), ("data/", "0.6"), ("guides/review-app-cost/", "0.8"), ("guides/vitals-cost-at-volume/", "0.8"), ("guides/fera-cost-at-volume/", "0.8"), ("guides/help-scout-cost-by-seats/", "0.8"), ("guides/starter-stack-cost/", "0.8"), ("guides/billing-rules/", "0.9"), ("guides/apps-that-rise-with-growth/", "0.8"), ("guides/app-audit-checklist/", "0.9"), ("guides/billing-reconciliation-report/", "0.9"), ("guides/all-in-one-vs-single-apps/", "0.8"), ("guides/smile-cost-at-volume/", "0.9"), ("guides/growave-cost-by-orders/", "0.9"), ("guides/reamaze-cost-by-seats/", "0.9"), ("guides/opinew-cost-by-credits/", "0.9"), ("guides/marsello-cost-by-plan/", "0.9"), ("guides/zendesk-cost-by-agents/", "0.9"), ("guides/rivo-cost-by-orders/", "0.9"), ("guides/why-app-bills-jump/", "0.9"), ("guides/paywhirl-cost-by-revenue/", "0.9"), ("compare/recharge-vs-paywhirl/", "0.9"), ("compare/klaviyo-vs-omnisend/", "0.9"), ("compare/loox-vs-judge-me/", "0.9"), ("compare/support-app-cost-matrix/", "0.9"), ("guides/where-shopify-app-bills-go/", "0.9"), ("guides/seguno-cost-by-subscribers/", "0.9"), ("guides/junip-cost-by-orders/", "0.9"), ("stats/", "0.8"), ("watch/", "0.8"), ("api/", "0.8"), ("embed/", "0.8"), ("guides/apps-that-charge-a-percentage/", "0.9"), ("guides/klaviyo-cost-at-volume/", "0.9"), ("guides/tidio-cost-at-volume/", "0.9"), ("calculator/", "1.0"), ("guides/postscript-cost-at-volume/", "0.9"), ("guides/weglot-cost-by-words/", "0.9"), ("guides/searchanise-cost-by-products/", "0.9"), ("guides/why-shopify-months-dont-close/", "0.9"), ("guides/uninstalled-app-still-charged/", "0.9"), ("guides/recharge-cost-at-volume/", "0.9"), ("guides/yotpo-cost-by-orders/", "0.9"), ("guides/loyaltylion-cost-by-orders/", "0.9"), ("guides/support-app-comparison/", "0.9"), ("compare/skio-vs-recharge/", "0.9"), ("compare/subscription-app-cost/", "0.9"), ("compare/smile-vs-loyaltylion/", "0.9"), ("compare/review-app-cost/", "0.9"), ("subscription-cost-review/", "0.9"), ("audit/", "1.0"), ("guides/referralcandy-cost-by-referral-revenue/", "0.9"), ("guides/upsell-cost-by-orders/", "0.9"), ("guides/judge-me-worth-15-dollars/", "0.9"), ("guides/omnisend-cost-at-volume/", "0.9"), ("guides/pushowl-cost-at-volume/", "0.9"), ("guides/okendo-cost-by-orders/", "0.9"), ("guides/shopify-plus-app-cost/", "0.9"), ("overcharged/", "0.9"), ("gaps/", "0.7"), ("answers/", "0.9"), ("all/", "0.7"), ("baoben/", "0.9"), ("kadian/", "0.9"), ("shopee-calc/", "0.9"), ("shopify-calc/", "0.9"), ("alternatives/", "0.8"), ("alternatives/reviews/", "0.8"), ("alternatives/helpdesk/", "0.8"), ("alternatives/email/", "0.8"), ("report/", "0.4"), ("report/2026-shopify-app-pricing/", "0.9")]
 for slug in apps:
