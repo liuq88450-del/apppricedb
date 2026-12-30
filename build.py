@@ -376,6 +376,11 @@ for slug, a in apps.items():
 {_bk}<h2>How to read this</h2>
 <p>Start from the billing unit, not the headline price. If your store sits above the entry tier, the number that matters is the next tier up, which is why we publish the unit rather than a single "starting at" figure.</p>
 <p class="muted">Found an error? Send the vendor page showing the right figure. Our own mistakes are logged in the <a href="{p}corrections/">corrections log</a>.</p>"""
+    if slug == "zendesk":
+        body += ('\n<p class="muted"><strong>Paying for Zendesk seats — is the invoice right?</strong> '
+                 'Send your latest Shopify app invoice → <a href="../../app-bill-audit/">we check every line against '
+                 "Zendesk's published per-agent prices</a> (read 2026-12-04). "
+                 '$99 flat; if the report finds no verifiable saving, you pay $0.</p>')
     import re as _re2
     _app_date = a.get("checked", checked)
     _prices = [float(m2.group(1).replace(",", "")) for m2 in
@@ -3251,6 +3256,7 @@ zd_body = f"""<h1>Zendesk cost by agents, and the annual discount its page round
 {_zd_cost}
 </tbody></table>
 <p class="muted">Left figure in each column is monthly billing, right is annual billing per month. Both are per-agent rates multiplied by seats; the numbers assume no add-ons and no AI usage.</p>
+<p class="muted"><strong>Paying for Zendesk seats — is the invoice right?</strong> Send your latest Shopify app invoice → <a href="../app-bill-audit/">we check every line against Zendesk's published per-agent prices</a> (checked 2026-12-04). $99 flat; if the report finds no verifiable saving, you pay $0.</p>
 <h2>The meter that is easy to miss</h2>
 <p>Automated AI resolutions cost <strong>$2.00 each</strong> on all three plans. A bot resolving 1,000 conversations a month adds $2,000, which is more than the seat bill of a five-agent Suite Team. The seat price is not the budget; the resolution count is.</p>
 <h2>What this leaves out</h2>

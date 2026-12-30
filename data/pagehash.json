@@ -297,11 +297,11 @@
  },
  "apps/zendesk/": {
   "d": "2026-12-28",
-  "h": "d0955bba5e43de28"
+  "h": "a57871b04825549c"
  },
  "apps/zendesk/index.html": {
   "d": "2026-12-28",
-  "h": "22b6fee9f37b8f86"
+  "h": "60bcf45c5a92eb5b"
  },
  "audit/": {
   "d": "2026-12-06",
@@ -727,14 +727,6 @@
   "d": "2026-12-06",
   "h": "cf72a573958b0ca4"
  },
- "guides/tidio-cost-at-volume/": {
-  "d": "2026-12-08",
-  "h": "ecf0ceec0da659c5"
- },
- "guides/tidio-cost-at-volume/index.html": {
-  "d": "2026-12-08",
-  "h": "202caf012dbbd83f"
- },
  "guides/uninstalled-app-still-charged/": {
   "d": "2026-12-06",
   "h": "006bc8b612b8f66c"
@@ -798,14 +790,6 @@
  "guides/yotpo-cost-by-orders/index.html": {
   "d": "2026-12-06",
   "h": "d26fe1bf2c07f198"
- },
- "guides/zendesk-cost-by-agents/": {
-  "d": "2026-12-06",
-  "h": "d3224fae069b932a"
- },
- "guides/zendesk-cost-by-agents/index.html": {
-  "d": "2026-12-06",
-  "h": "000ddd1759b778a1"
  },
  "index.html": {
   "d": "2026-12-28",
